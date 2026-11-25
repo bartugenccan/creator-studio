@@ -1,0 +1,343 @@
+#!/usr/bin/env node
+/** cs — Creator Studio komut satırı. Kullanım: npm run cs -- <komut> ... */
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { addAsset } from './assets.ts';
+import { resolveTarget, runAudit, takeSnapshot } from './audit.ts';
+import { pendingPath, startBoard } from './board.ts';
+import { writeCaptions } from './captions.ts';
+import { runAudioPost } from './audiopost.ts';
+import { doctor } from './doctor.ts';
+import { attributionBlock, validateManifest } from './manifest.ts';
+import { narrationDiff } from './narration.ts';
+import { qcSummary, runQc } from './qc.ts';
+import { transcribe } from './transcribe.ts';
+import { exportFinal, renderPreview } from './render.ts';
+import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
+import { DEFAULT_REPO, isChannel, loadConfig } from './paths.ts';
+import { type GateId } from './stages.ts';
+import { listProductions, loadState } from './state.ts';
+import { CsError, fail } from './util.ts';
+import { VERDICTS, type Verdict, createIdea, deferIdea, listIdeas, recordEvaluation, rejectIdea, reopenIdea } from './vault.ts';
+
+const HELP = `cs — Creator Studio
+
+  doctor
+  idea new --id <id> --title <t> --channel <kanal> --format <f> [--priority N] [--source-report <yol>]
+  idea evaluated <id> --verdict <HÜKÜM> --report <evaluations/...md>
+  idea defer|reject|reopen <id> --reason "<gerekçe>"
+  idea list
+  gate approve G1 <id> [--waiver "<gerekçe>"]       (kullanıcının açık onayıyla)
+  gate approve G2|G3|G4 <id> [--note "..."]         (kullanıcının açık onayıyla)
+  gate waive G2 <id> --reason "<gerekçe>"            (kullanıcının açık isteğiyle)
+  gate check <id>
+  start <id> [--fixture]                             (kullanıcının açık isteğiyle)
+  advance <id>
+  status [<id>]
+  state <id>
+  review-info <id>                                   (senaryo sha256 + inceleme hash'leri; yazmaz)
+  transcribe <id> [--file audio/raw/<dosya>] [--model small.en]
+                                                     (aşama ≥13, G3 öncesi; faster-whisper CPU int8 → words.json)
+  narration-diff <id>                           (G2 senaryosu ↔ words.json → transcript.md, narration-deviations.md)
+  manifest validate|attribution <id>                 (yalnız VERIFIED klip; atıf yalnız geçerli manifestten)
+  asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>"
+                                                     (aşama ≥14; kullanıcının edindiği dosya → assets/, sha256; rights_status'a dokunmaz)
+  audio-post <id> [--denoise]                        (aşama ≥17; ham kayıt → audio/post/narration.wav, −14 LUFS)
+  render <id>                                        (aşama ≥18; edit-plan → render/preview.mp4)
+  qc <id> [--file render/<dosya>]                    (aşama ≥19; ölçüm → qc/measurements.json)
+  captions <id> [--script]                           (words.json → captions.srt + captions.json; --script: metin onaylı senaryodan)
+  export-final <id>                                  (aşama ≥21, geçerli G4; final.mp4 = onaylı önizleme)
+  snapshot --agent <ajan> (--production <id> | --idea <id>)
+  audit
+  board [--port 4317]                                (salt okunur karar panosu, http://localhost:4317; yazmaz)
+
+G5 bu sürümde yok (Faz 6) ve yalnız kullanıcı çalıştırır.`;
+
+function loadDotEnv(): void {
+  const p = join(process.env.CS_REPO_ROOT || DEFAULT_REPO, '.env');
+  if (existsSync(p)) process.loadEnvFile(p);
+}
+
+function atStage(cfg: ReturnType<typeof loadConfig>, id: string, min: number, cmd: string): ReturnType<typeof loadState> {
+  const s = loadState(cfg, id);
+  if (s.paused) fail(`${id} duraklatılmış.`);
+  if (s.stage < min) fail(`${cmd} aşama ${min} ve sonrasında çalışır; ${id} şu an aşama ${s.stage}.`);
+  return s;
+}
+
+function need(v: string | undefined, name: string): string {
+  if (!v?.trim()) fail(`Eksik: ${name}`);
+  return v;
+}
+
+export function main(argv: string[]): number {
+  loadDotEnv();
+  const cfg = loadConfig();
+  const { values: o, positionals: pos } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    strict: true,
+    options: {
+      id: { type: 'string' },
+      title: { type: 'string' },
+      channel: { type: 'string' },
+      format: { type: 'string' },
+      priority: { type: 'string' },
+      'source-report': { type: 'string' },
+      verdict: { type: 'string' },
+      report: { type: 'string' },
+      reason: { type: 'string' },
+      waiver: { type: 'string' },
+      note: { type: 'string' },
+      by: { type: 'string' },
+      agent: { type: 'string' },
+      production: { type: 'string' },
+      idea: { type: 'string' },
+      fixture: { type: 'boolean' },
+      file: { type: 'string' },
+      denoise: { type: 'boolean' },
+      script: { type: 'boolean' },
+      asset: { type: 'string' },
+      from: { type: 'string' },
+      method: { type: 'string' },
+      evidence: { type: 'string' },
+      model: { type: 'string' },
+      port: { type: 'string' },
+      help: { type: 'boolean', short: 'h' },
+    },
+  });
+  const [cmd, sub, a1, a2] = pos;
+  if (!cmd || o.help) {
+    console.log(HELP);
+    return 0;
+  }
+  switch (cmd) {
+    case 'doctor': {
+      const lines = doctor(cfg);
+      for (const l of lines) console.log(`${l.ok ? 'OK  ' : l.required ? 'HATA' : 'yok '} ${l.name.padEnd(14)} ${l.detail}`);
+      return lines.some((l) => l.required && !l.ok) ? 1 : 0;
+    }
+    case 'idea': {
+      switch (sub) {
+        case 'new': {
+          const channel = need(o.channel, '--channel');
+          if (!isChannel(channel)) fail(`Kanal geçersiz: ${channel}`);
+          const n = createIdea(cfg, {
+            id: need(o.id, '--id'),
+            title: need(o.title, '--title'),
+            channel,
+            format: need(o.format, '--format'),
+            priority: o.priority ? Number(o.priority) : null,
+            source_report: o['source-report'] ?? null,
+          });
+          console.log(`oluşturuldu: ${n.path} (inbox)`);
+          return 0;
+        }
+        case 'evaluated': {
+          const v = need(o.verdict, '--verdict').toUpperCase();
+          if (!(VERDICTS as readonly string[]).includes(v)) fail(`Hüküm: ${VERDICTS.join(' | ')}`);
+          recordEvaluation(cfg, need(a1, '<id>'), v as Verdict, need(o.report, '--report'));
+          console.log(`${a1} → evaluated (${v})`);
+          return 0;
+        }
+        case 'defer':
+          deferIdea(cfg, need(a1, '<id>'), need(o.reason, '--reason'));
+          console.log(`${a1} → deferred`);
+          return 0;
+        case 'reject':
+          rejectIdea(cfg, need(a1, '<id>'), need(o.reason, '--reason'));
+          console.log(`${a1} → rejected`);
+          return 0;
+        case 'reopen':
+          reopenIdea(cfg, need(a1, '<id>'), o.reason ?? '');
+          console.log(`${a1} → inbox`);
+          return 0;
+        case 'list':
+          for (const i of listIdeas(cfg)) console.log(i.error ? `${i.id}  HATA: ${i.error}` : `${i.id}  ${i.status}  ${i.channel}  ${i.title}`);
+          return 0;
+        default:
+          return fail(`idea alt komutu: new | evaluated | defer | reject | reopen | list`);
+      }
+    }
+    case 'gate': {
+      if (sub === 'check') {
+        const r = gateCheckText(cfg, need(a1, '<id>'));
+        console.log(r.text);
+        return r.ok ? 0 : 1;
+      }
+      // Tam eşleşme: settings.json izin kuralları büyük-küçük harfe duyarlı (Faz 2 testi b);
+      // "g5" kabul edilseydi deny kuralı atlanabilirdi.
+      const gate = need(a1, '<kapı>') as GateId;
+      if (!['G1', 'G2', 'G3', 'G4', 'G5'].includes(gate)) fail(`Kapı tam olarak G1..G5 yazılır (büyük G): ${gate}`);
+      const id = need(a2, '<id>');
+      if (sub === 'approve') {
+        console.log(approveGate(cfg, gate, id, { by: o.by ?? 'user', ...(o.note ? { note: o.note } : {}), ...(o.waiver ? { waiver: o.waiver } : {}) }));
+        return 0;
+      }
+      if (sub === 'waive') {
+        if (gate !== 'G2') fail('Bu sürümde yalnız G2 feragati var.');
+        waiveG2(cfg, id, need(o.reason, '--reason'), o.by ?? 'user');
+        console.log(`G2 feragati kaydedildi: ${id}`);
+        return 0;
+      }
+      return fail('gate alt komutu: approve | waive | check');
+    }
+    case 'start': {
+      const s = startProduction(cfg, need(sub, '<id>'), { fixture: !!o.fixture });
+      console.log(`başlatıldı: productions/${s.channel}/${s.id} (aşama ${s.stage})`);
+      return 0;
+    }
+    case 'advance': {
+      const s = advance(cfg, need(sub, '<id>'));
+      console.log(`${s.id}: aşama ${s.stage}`);
+      return 0;
+    }
+    case 'status': {
+      if (sub) console.log(statusText(cfg, sub));
+      else {
+        const all = listProductions(cfg);
+        if (!all.length) console.log('prodüksiyon yok');
+        for (const p of all) {
+          const s = loadState(cfg, p.id);
+          console.log(`${p.id}  ${p.channel}  aşama ${s.stage}${s.paused ? ' (duraklatılmış)' : ''}`);
+        }
+      }
+      return 0;
+    }
+    case 'review-info': {
+      const r = reviewInfo(cfg, need(sub, '<id>'));
+      if (!r.script) fail('script.vN.md yok.');
+      console.log(`# incelemeci istemine: script + script_sha256\nscript: ${r.script}\nscript_sha256: ${r.sha}`);
+      console.log('# script-review.md frontmatter (yalnız mevcut incelemeler):');
+      console.log(`script_sha256: ${r.sha}\nreviews:`);
+      for (const v of r.reviews) console.log(v.sha ? `  ${v.file}: ${v.sha}` : `  # ${v.file}: YOK (${v.agent} · ${v.role})`);
+      return 0;
+    }
+    case 'state': {
+      console.log(JSON.stringify(loadState(cfg, need(sub, '<id>')), null, 2));
+      return 0;
+    }
+    case 'snapshot': {
+      const t = resolveTarget(cfg, { ...(o.production ? { production: o.production } : {}), ...(o.idea ? { idea: o.idea } : {}) });
+      const s = takeSnapshot(cfg, need(o.agent, '--agent'), t);
+      console.log(`anlık görüntü: ${s.snapshot_id} · ${s.agent} · ${t.kind} ${t.id} · ${Object.keys(s.files).length} dosya`);
+      return 0;
+    }
+    case 'audit': {
+      const r = runAudit(cfg);
+      console.log(`denetim: ${r.agent} · ${r.changed.length} değişiklik`);
+      for (const c of r.changed) console.log(`  ~ ${c}`);
+      if (r.violations.length) {
+        console.log(`İHLAL (${r.violations.length}) — teslim reddedilmeli, kullanıcıya gösterilmeli, geri alma sorulmalı:`);
+        for (const v of r.violations) console.log(`  ! ${v}`);
+        return 1;
+      }
+      console.log('ihlal yok');
+      return 0;
+    }
+    case 'transcribe': {
+      const s = atStage(cfg, need(sub, '<id>'), 13, cmd);
+      const r = transcribe(cfg, s, { file: o.file, model: o.model });
+      console.log(`${r.file} → words.json · ${r.words} kelime · ${r.model}`);
+      console.log('Sıradaki: npm run cs -- narration-diff ' + s.id);
+      return 0;
+    }
+    case 'narration-diff': {
+      const s = atStage(cfg, need(sub, '<id>'), 13, cmd);
+      const r = narrationDiff(cfg, s);
+      console.log(`${r.script} ↔ words.json: ${r.deviations.length} sapma → narration-deviations.md, transcript.md`);
+      return 0;
+    }
+    case 'manifest': {
+      const s = loadState(cfg, need(a1, '<id>'));
+      if (sub === 'validate') {
+        const v = validateManifest(cfg, s);
+        console.log(v.ok ? `manifest geçerli · ${v.used.length} dış klip (hepsi VERIFIED)` : `manifest GEÇERSİZ:\n  - ${v.problems.join('\n  - ')}`);
+        return v.ok ? 0 : 1;
+      }
+      if (sub === 'attribution') {
+        const r = attributionBlock(cfg, s);
+        if (!r.ok) {
+          console.log(`atıf üretilmedi:\n  - ${r.problems.join('\n  - ')}`);
+          return 1;
+        }
+        console.log(r.text || '(atıf gerektiren dış klip yok)');
+        if (r.omitted.length) console.error(`atıf metni boş (lisans gerektirmiyor): ${r.omitted.join(', ')}`);
+        return 0;
+      }
+      return fail('manifest alt komutu: validate | attribution');
+    }
+    case 'asset': {
+      if (sub !== 'add') return fail('asset alt komutu: add');
+      const s = atStage(cfg, need(a1, '<id>'), 14, 'asset add');
+      const r = addAsset(cfg, s, {
+        asset: need(o.asset, '--asset'),
+        from: need(o.from, '--from'),
+        method: need(o.method, '--method'),
+        evidence: need(o.evidence, '--evidence'),
+      });
+      console.log(`${r.asset_id} → ${r.file} · sha256 ${r.sha256}${r.unchanged ? ' (dosya zaten vardı)' : ''}`);
+      console.log('rights_status değişmedi; VERIFIED için kullanıcının bu satır için açık onayı gerekir.');
+      return 0;
+    }
+    case 'audio-post': {
+      const s = atStage(cfg, need(sub, '<id>'), 17, cmd);
+      const r = runAudioPost(cfg, s, { denoise: !!o.denoise });
+      console.log(`${r.input} → ${r.output} · ${r.second_pass.output_i} LUFS · TP ${r.second_pass.output_tp} · ${r.normalization_type ?? '?'}`);
+      return 0;
+    }
+    case 'render': {
+      const s = atStage(cfg, need(sub, '<id>'), 18, cmd);
+      const r = renderPreview(cfg, s);
+      console.log(`${r.output} · ${r.frames} kare (${r.duration.toFixed(3)} sn) · ${r.scenes.length} sahne · sha256 ${r.sha256.slice(0, 12)}`);
+      return 0;
+    }
+    case 'qc': {
+      const s = atStage(cfg, need(sub, '<id>'), 19, cmd);
+      const m = runQc(cfg, s, o.file ?? 'render/preview.mp4');
+      console.log(qcSummary(m));
+      return m.open_critical ? 1 : 0;
+    }
+    case 'captions': {
+      const s = atStage(cfg, need(sub, '<id>'), 13, cmd);
+      const r = writeCaptions(cfg, s, { script: !!o.script });
+      console.log(`${r.file} + captions.json: ${r.cues} altyazı (metin: ${r.source})`);
+      return 0;
+    }
+    case 'export-final': {
+      const r = exportFinal(cfg, loadState(cfg, need(sub, '<id>')));
+      console.log(`${r.output} · sha256 ${r.sha256.slice(0, 12)} (G4 önizlemesiyle aynı)`);
+      return 0;
+    }
+    case 'board': {
+      const port = Number(o.port ?? 4317);
+      if (!Number.isInteger(port) || port < 1 || port > 65535) fail(`--port geçersiz: ${o.port}`);
+      startBoard(cfg, port)
+        .on('listening', () => {
+          console.log(`pano: http://localhost:${port} (salt okunur; durdurmak için Ctrl+C)`);
+          console.log(`bekleyen kartlar: ${pendingPath(cfg)}`);
+        })
+        .on('error', (e: NodeJS.ErrnoException) => {
+          console.error(`cs: pano açılamadı (${e.code ?? e.message}); başka bir --port dene`);
+          process.exitCode = 2;
+        });
+      return 0;
+    }
+    default:
+      return fail(`Bilinmeyen komut: ${cmd}\n\n${HELP}`);
+  }
+}
+
+const isMain = !!process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
+if (isMain) {
+  try {
+    process.exitCode = main(process.argv.slice(2));
+  } catch (e) {
+    if (e instanceof CsError || String((e as NodeJS.ErrnoException).code ?? '').startsWith('ERR_PARSE_ARGS')) {
+      console.error(`cs: ${(e as Error).message}`);
+      process.exitCode = 2;
+    } else throw e;
+  }
+}

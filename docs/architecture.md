@@ -1,0 +1,177 @@
+# Mimari
+
+Ayrıntılı gerekçeler ve tüm kurallar: [plan.md](plan.md) (v1, rev. 4). Bu belge çalışan sistemin özetidir ve fazlar ilerledikçe güncellenir.
+
+## Bileşenler
+| Katman | Ne | Nerede |
+|---|---|---|
+| Executive Producer (EP) | Ana Claude Code oturumu: aşama makinesi, kapılar, kabul/ret | `CLAUDE.md` + `/produce` skill'i (Faz 2) |
+| Alt ajanlar | 15 uzman (pilotta 14) | `.claude/agents/*.md` (Faz 2 ve 4) |
+| Skill'ler | 13 skill, her birinin tek sahibi var | `.claude/skills/<ad>/SKILL.md` (Faz 2 ve 4) |
+| `cs` CLI | durum, kapılar, snapshot/audit, transkripsiyon, manifest, QC, yayın | `tools/` (TypeScript) + `tools/transcribe/` (Python 3.12 + faster-whisper, uv) |
+| Remotion | motion graphics ve render | `remotion/` (Faz 4) |
+| Fikir kuyruğu | fikir durumunun tek kaynağı | vault `icerik/fikirler/` ([idea-schema.md](idea-schema.md)) |
+| Üretim durumu | üretimin tek kaynağı | `productions/<channel>/<id>/state.json` |
+| Medya | ham kayıt, görüntü, render | `MEDIA_DIR=D:\creator-studio` |
+| Yerel sırlar | OAuth token'ları, upload journal, snapshot'lar | `.cs-local/` (gitignore) |
+
+Alt ajanlar başka alt ajan çağıramaz; bu yüzden EP ana oturumdur.
+
+## Ajanlar
+| Ajan | Kanal | Çıktı | Faz |
+|---|---|---|---|
+| research-agent | ortak | research.md, sources.csv, claim-ledger.md | 2 |
+| idea-evaluator | ortak | `evaluations/<channel>/<id>.md` (yalnız öneri) | 2 |
+| scriptwriter | ortak | story-analysis.md, outline.md, script.vN.md | 2 |
+| script-doctor | ortak | review-script-doctor.md (Gaming'de Story Editor) | 2 |
+| viewer-critic | ortak | review-viewer.md (Gaming'de Target Viewer) | 2 |
+| retention-critic | Gaming | review-retention.md | 2 |
+| gaming-enthusiast | Gaming | review-enthusiast.md | 2 |
+| skeptic | Gaming | review-skeptic.md | 2 |
+| creative-director | ortak | director-notes.md, storyboard.md, shot-list.csv | 4 |
+| gameplay-researcher | Gaming | footage-plan.md, asset-manifest satırları | 4 |
+| sound-designer | ortak | sound-design-plan.md, audio-cue-sheet.csv | 4 |
+| motion-graphics | ortak | Remotion bileşen/sekans kodu | 4 |
+| video-editor | ortak | edit-plan.json (audio-post/render EP'nin `cs` komutları; açık karar 11) | 4 |
+| quality-control | ortak | qc-report.md | 4 |
+| screen-recording-agent | AI | recording-guide.md (OBS) | AI pilotu |
+
+Gaming incelemeleri sıralı ve birbirinden bağımsızdır: Target Viewer → Retention Critic → Story Editor → Gaming Enthusiast → Skeptic. Her biri yalnız aynı `script.vN.md` + `claim-ledger.md` + kanal belgesini görür. EP sentezi (`script-review.md`) beşi bitince yapılır.
+
+Faz 2'de yazılanlar [diskte]: 8 ajan (`.claude/agents/`), 5 skill (`produce`, `story-research`, `scriptwriting`, `script-review`, `gaming-video-essay`), `templates/`, `fixtures/gaming-toy-fixture-001/`. Sorumluluk, girdi, çıktı ve sahip tablosu: [agents-and-skills.md](agents-and-skills.md). Hiçbir alt ajanın Bash aracı yoktur.
+
+Eleştirmenler sha256 hesaplayamadığı için EP `npm run cs -- review-info <id>` çalıştırır: güncel senaryo adı + sha256 (eleştirmen istemine) ve mevcut incelemelerin hash haritası (`script-review.md` frontmatter'ına). Komut hiçbir şey yazmaz.
+
+Uçtan uca test [çalıştırıldı, 2026-11-25]: `tools/test/e2e-phase2.test.ts` fixture fikri sandbox vault'ta inbox → evaluated → selected → `cs start --fixture` → RESEARCH → STORY → SCRIPT → 5 sıralı inceleme (her biri snapshot → yazma → audit) → sentez → G2 → aşama 9'a götürür. Toplam 37/37 test geçiyor. Bu test gerçek alt ajan çalıştırmaz; ajanların içeriği yerine fixture dosyalarını yazar.
+
+Faz 3'te yazılanlar [diskte, 2026-11-25]: `channels/{gaming-entertainment,ai-product-building}/` altında `CHANNEL.md`, `EDIT_STYLE.md` ve `BRANDING.md`.
+- `CHANNEL.md` ile `EDIT_STYLE.md`'nin "Sabit" bölümü yalnız PROMPT.md §3'te sabitlenmiş bilgiyi taşır. Ajanlar bunları kanal belgesi olarak okur.
+- `BRANDING.md` ve `EDIT_STYLE.md`'nin "Seçenekler" bölümü karar bekler. Ajanlar bunları kural olarak kullanmaz.
+- Ad kontrolleri [çalıştırıldı]:
+  - YouTube handle için `/@handle` sayfası istendi; 404 "muhtemelen boş" demektir.
+  - `.com` için Verisign RDAP sorgulandı; 404 "kayıtlı değil" demektir.
+- Yazı tipi lisansları `google/fonts` deposunun `ofl/` dizininden kontrol edildi.
+- Renk kontrastları WCAG formülüyle hesaplandı.
+- `components/` klasörleri plan gereği Faz 4'te, storyboard'da kullanılan bileşenlerle oluşur.
+
+Faz 4'te yazılanlar [diskte, 2026-11-25] — **kısmi**:
+- **Kod** (`tools/src/`):
+  - `editplan.ts`: words/edit-plan sözleşmeleri, sahne zamanlaması.
+  - `narration.ts`: `cs narration-diff`.
+  - `manifest.ts`: `cs manifest validate|attribution`.
+  - `audiopost.ts`: `cs audio-post`.
+  - `render.ts`: `cs render`, `cs export-final`.
+  - `qc.ts`: `cs qc`.
+  - `captions.ts`: `cs captions`.
+  - `transcribe.ts`: `cs transcribe` (faster-whisper → `words.json`).
+  - `assets.ts`: `cs asset add` (kullanıcının edindiği dosyayı manifest satırına hash'iyle bağlar).
+  - G3 ve G4 kapıları `ops.ts`'te.
+  - Sözleşmeler: [edit-plan.md](edit-plan.md).
+- **Ajanlar** (6): creative-director, gameplay-researcher, sound-designer, video-editor, quality-control, motion-graphics.
+- **Skill'ler** (7): creative-direction, media-sourcing, sound-design, audio-post, video-quality-control, creator-motion-system, gaming-retro-cinematic.
+- **Remotion** [çalıştırıldı, 2026-11-25]: `remotion/` ayrı paket, 4.0.547 exact pin, Chrome Headless Shell 158.0.8127.2. Windows'ta `Blank` (mp4) ve `GamingTokensSmoke` (still) render edildi. Still, repo dışındaki `brand-tokens.json`'ın bundle'a girdiğini ve letterbox çubuklarını piksel örneğiyle doğruladı. Kök `.env` bundle'a girmez (yalnız `remotion/.env*` ve `REMOTION_*` okunur). Not: `--pixel-format yuv420p` verilse de ffprobe çıktıyı `yuvj420p` gösterdi; `cs render` ↔ Remotion bağlanırken QC (yuv420p bekler) için ele alınacak.
+- **Testler** [çalıştırıldı, 2026-11-25]: 72 test; 70 geçiyor, 2 atlanıyor. `remotion.test.ts`: snapshot/audit `remotion/node_modules` ve `remotion/out`'u hash'lemez, `remotion/.env*` yok, Remotion paketleri tek ve tam sabit sürüm, video sözleşmesi, token dosyasında sabit renk yok. Atlananlar gerçek faster-whisper testleridir (kütüphane ve CLI). İkisi de `CS_TEST_WHISPER_WAV` verilince çalışır; verildiğinde ikisi de geçti. `cli.test.ts` ayrıca `cs transcribe` ve `cs asset add` için aşama alt sınırı ile başarılı yolu sınar. Yeni dosyalar: `assets.test.ts`, `transcribe.test.ts`. `cli.test.ts`, gerçek `cli.ts` sürecini sandbox'a karşı çalıştırır: aşama alt sınırları (çıkış 2), `--denoise`/`--file` ayrıştırma, narration-diff → `gate approve G3`, yanlış aşamada G4 reddi ve CRITICAL bulguda `cs qc` çıkış 1. Bunlardan `phase4-media.test.ts` gerçek ffmpeg ile şu zinciri çalıştırır: test tonu → narration-diff → G3 → audio-post → render → QC → G4 → export-final. Ayrıca kasıtlı bozuk bir dosyada QC'nin siyah kare, loudness, 25 fps ve faststart eksikliğini yakaladığını sınar.
+- **Yazılmayanlar**:
+  - Pilot Remotion bileşenleri (`RetroTitleCard`, `CaptionTrack`, `EvidenceLabel`, `FootageFrame`, `GrainOverlay`): storyboard'dan sonra yazılır.
+  - Remotion çıktısını MEDIA_DIR `motion/` altına alan `cs` adımı ve `cs render` ile bağlantısı.
+  - Yazı tipi dosyaları ve `OFL.txt` (henüz repoda yok).
+  - Render'da müzik/SFX katmanı ve geçişler.
+- **Doğrulanmayanlar** [belirsiz]:
+  - Gerçek bir insan kaydıyla audio-post sonucu.
+  - Gerçek klip ve grafiklerle render.
+  - faster-whisper'ın gerçek insan sesindeki kelime zamanı doğruluğu. Sentetik test sesinde 0 sapma çıktı.
+
+## Dosya denetimi
+Her alt ajan çalıştırmasından önce `cs snapshot`, sonra `cs audit`. Snapshot: `git status --porcelain`, repo dosyalarının sha256'sı (`node_modules` ve build çıktıları hariç), vault `icerik/fikirler/` ve ilgili MEDIA_DIR prodüksiyon klasörü. İzinli yollar `tools/src/stages.ts`'te aşama başına tanımlıdır.
+
+**Snapshot/audit tespit eder, önlemez.** İzlenen alanların dışını görmez. Bir anda tek açık snapshot olabilir; bu yüzden denetlenen ajanlar sırayla çalışır.
+
+### Faz 2 testleri (2026-11-25, Claude Code 2.1.326, headless `claude -p --model haiku`, scratchpad'de yalıtılmış proje)
+**(a) Hook girdisinde ajan kimliği — [çalıştırıldı] VAR.** Alt ajanın Write çağrısının PreToolUse girdisinde `agent_id` ve `agent_type` (ajan dosyasındaki `name`) alanları geldi; ana oturumun girdisinde bu iki alan yok. Test hook'u kaldırıldı.
+
+Bu yüzden önleyici katman eklendi (`.claude/settings.json` → `tools/src/hook-guard.ts`, karar mantığı `tools/src/guard.ts`):
+- **Dosya araçları** (Write, Edit, MultiEdit, NotebookEdit): ana oturum (EP) serbest. Proje ajanı (`AGENT_WRITES`'taki adlar) yalnız açık snapshot kendi adına alınmışsa ve hedef yol o snapshot'ın prodüksiyonu için izinli desenlerden biriyse yazabilir; yoksa deny. Proje ajanı olmayan alt ajanlar (yerleşik/eklenti) repo, vault `icerik/fikirler/` ve MEDIA_DIR'a yazamaz. `D:\creator-studio-media` herkese kapalı. Uçtan uca doğrulandı [çalıştırıldı]: research-agent'ın `outline.md` yazması hook'ça reddedildi, gerekçe ajana iletildi.
+- **Komut araçları** (Bash, PowerShell): `gate approve G5` her biçimde (büyük-küçük harf, tırnak, fazla boşluk, `cd &&` zinciri) herkese deny. Alt ajanlar hiçbir `cs` komutu çalıştıramaz.
+- Hata olursa: alt ajan ya da kimliği okunamayan çağrı → deny (kapalı başarısız); ana oturum → uyarıyla serbest (G5 yine deny).
+
+Sınırlar (garanti değildir): Bash/PowerShell ile yapılan **dosya** yazmalarını bu katman görmez (proje ajanlarına Bash verilmez; yine de snapshot/audit son denetimdir). Komut başka bir betiğin içinden çağrılırsa görülmez. Hook `.claude/settings.json`'dan yüklenir; çalışma alanı güvenilir değilse proje ayarlarındaki `permissions` yok sayılır (test sırasında görüldü).
+
+**(b) `ask`/`deny` kuralları — [çalıştırıldı]:**
+| Biçim | Önek kuralı `Bash(node tools/src/cli.ts gate approve G1 *)` | Joker kural `Bash(*gate approve G2*)` / `Bash(*gate approve G5*)` |
+|---|---|---|
+| `npm run cs -- …`, `node tools/src/cli.ts …` | yakaladı | yakaladı |
+| `node ./tools/src/cli.ts …` | **kaçırdı (komut çalıştı)** | yakaladı |
+| `node "$PWD/tools/src/cli.ts" …`, `cd tools && node src/cli.ts …` | — | yakaladı |
+| `npx --no-install node …`, `X=1 node …`, `echo ok && …` | — | yakaladı (G5 deny) |
+| PowerShell aracı | — | yakaladı (`PowerShell(*…*)` kuralıyla) |
+| küçük harf `gate approve g5` | — | **kaçırdı (komut çalıştı)** |
+
+Sonuç: `settings.json`'da yalnız joker biçim kullanılır. Kurallar büyük-küçük harfe duyarlı olduğu için CLI kapı adını artık tam eşleşmeyle kabul eder (`g5` reddedilir) ve hook G5'i harf duyarsız reddeder. `tsx` projede kurulu değil; test edilmedi. `npx cs` biçimi yok (paket `bin` tanımlamıyor).
+
+`.claude/settings.json` [diskte, 2026-11-25]:
+- `deny`: `gate approve G5` (Bash ve PowerShell) ve `D:\creator-studio-media`.
+- `ask`: `gate approve G1–G4`, `gate waive`, `start`, `idea new|evaluated|defer|reject|reopen`, vault `icerik/fikirler/**` dosya yazımı, dosya silme (`rm`, `rmdir`, `unlink`, `Remove-Item`, `del`), ElevenLabs API, `.env` / `.cs-local/` değişikliği.
+- `start` için `*cs -- start *` biçimi gerekir: `npm run cs -- start` komutu `*cs start*` jokeriyle eşleşmez.
+- Hook ana oturumda canlı doğrulandı [çalıştırıldı]: metninde G5 onay ifadesi geçen bir Bash komutu (bir `echo` içinde bile) reddedildi. EP yazması serbest; alt ajanın `cs` komutu ve snapshot'sız yazması reddedildi.
+
+`!` önekiyle kullanıcının G5 çalıştırabilmesi: headless modda test edilemez — **[belirsiz]**. G5 komutu Faz 6'da yazılır; o zaman kullanıcı bir kez `! npm run cs -- gate approve G5 <kod>` dener. `!` önekli komutlar araç çağrısı olmadığı için izin kurallarının ve PreToolUse hook'unun dışında kalması beklenir; doğrulanana kadar alternatif kullanıcının kendi terminalidir.
+
+## Üretim hattı (23 aşama)
+| # | Aşama | Sahip | Kapı / giriş |
+|---|---|---|---|
+| 1 | IDEA INBOX | EP | — |
+| 2 | IDEA EVALUATION | idea-evaluator | açık değerlendirme isteği |
+| 3 | IDEA SELECTED | kullanıcı/EP | **G1** |
+| 4 | RESEARCH | research-agent | **`cs start`** |
+| 5 | STORY DEVELOPMENT | scriptwriter | araştırmada açık CRITICAL boşluk yok |
+| 6 | SCRIPT DRAFT | scriptwriter | outline |
+| 7 | SCRIPT REVIEW | eleştirmenler → EP | taslak |
+| 8 | USER SCRIPT APPROVAL | kullanıcı | **G2** |
+| 9 | CREATIVE DIRECTION | creative-director | G2 |
+| 10 | STORYBOARD | creative-director | 9 |
+| 11 | SHOT LIST | creative-director + gameplay-researcher | 10 |
+| 12 | VOICE RECORDING | kullanıcı (Audacity) | G2 |
+| 13 | TRANSCRIPTION & TIMING | EP (`cs transcribe`, `cs narration-diff`) | **G3** |
+| 14 | ASSET COLLECTION | gameplay-researcher / sound-designer; dosyayı EP bağlar (`cs asset add`) | 11 |
+| 15 | MOTION GRAPHICS | motion-graphics | 10, 13 |
+| 16 | VIDEO ASSEMBLY | video-editor (`edit-plan.json`) | G3 (13–15) |
+| 17 | AUDIO POST | EP (`cs audio-post`) | 16 |
+| 18 | PREVIEW | EP (`cs render`) | 17 + `cs manifest validate` (açık karar 10) |
+| 19 | QUALITY CONTROL | quality-control | gerçek render |
+| 20 | USER FINAL APPROVAL | kullanıcı | **G4** |
+| 21 | FINAL EXPORT | EP (`cs export-final`) | G4 |
+| 22 | PUBLISHING | EP (`cs publish`) | **G5** |
+| 23 | PUBLISHED | EP | `publish_status = published` |
+
+## Yayın durumu
+`state.json` → `publish_status`: `not_uploaded → uploading → uploaded_private → uploaded_unlisted | scheduled | published`; hata `upload_failed`. Her değer yalnız API ile doğrulandıktan sonra yazılır. Yükleme her zaman `private`'tır (CLAUDE.md → "Yayın gizlilik kuralı").
+
+## Açık kararlar
+| # | Karar | Durum | Ne zamana |
+|---|---|---|---|
+"Yetki devri" = kullanıcının 2026-11-25 yanıtı ("hangisi mantıklı geliyorsa", "nasıl uygunsa"); EP seçti, kullanıcı istediği an değiştirebilir.
+
+| # | Karar | Durum | Ne zamana |
+|---|---|---|---|
+| 1 | Unlisted yayın `published` sayılır mı? | **Karar: hayır** (`uploaded_unlisted`, vault `in-production`). Yetki devri, 2026-11-25 · [publishing.md](publishing.md#kararlar-2026-11-25) | — |
+| 2 | G5'i kim çalıştırır | **Karar: yalnız kullanıcı.** Yetki devri, 2026-11-25 | — |
+| 3 | `publishing` skill'i olacak mı | **Karar: hayır**, kurallar [publishing.md](publishing.md)'de. Yetki devri, 2026-11-25 | — |
+| 4 | CC kliplerin edinme yolu | **Karar (kullanıcının "indirmek" önerisinden sapma, onay bekliyor):** YouTube'dan indirme yok. YouTube Hizmet Şartları, YouTube'un açıkça izin verdiği yollar dışında indirmeyi yasaklar [resmi]. CC filtresi yalnız keşif yoludur. Dosyayı kullanıcı izinli bir yoldan edinir (yayıncı basın kiti, yükleyicinin yazılı izniyle gönderdiği dosya, lisanslı stok). EP dosyayı `cs asset add` ile satıra bağlar ([edit-plan.md](edit-plan.md#görüntü-dosyası-edinme-cs-asset-add)) 2026-11-25: kullanıcı GTA 6 için "No Copyright" YouTube listeleri ve klip kütüphanesi adları verdi; bu, indirmeme kararıyla çelişebilir ve kullanıcıya yeniden soruldu. Seçenekler A–D: [footage-rights-gta6.md §9](footage-rights-gta6.md). İkinci yanıtta kullanıcı "pratikte göz yumulur" tutumunu bildirdi (risk kararı kullanıcıda, §9); dosya kaynağı Rockstar resmi medya sayfası, satır satır kullanıcı onayı. Üçüncü yanıt: "Ben alırım videoları". Dosyaları kullanıcı edinir; Claude ve `cs` indirmez. Edinme yöntemi satır başına `cs asset add --method/--evidence` ile kaydedilir; YouTube indirmesi kabul edilen bir yöntem değildir | Satır başına, `cs asset add` sırasında |
+| 5 | Remotion uygunluğu | **Karar: ücretsiz lisans.** Kullanıcı bireydir (kullanıcı beyanı, 2026-11-25). Hukuki tavsiye değildir | — |
+| 6 | Pilot konusu | **Karar: GTA 6** ("What If GTA 6's World Doesn't Need You?", ~~60 sn~~ 8–12 dk, açık karar 20; kullanıcı, 2026-11-25). G1 2026-11-25 (hüküm DEVELOP FURTHER; para kazanılacak, koşullu DEFER için kullanıcının feragati), `cs start` aynı gün. Görüntü edinme yolu karar 4'e bağlı: seçenekler [footage-rights-gta6.md §9](footage-rights-gta6.md#9-ek-2026-11-25-pilot-konusu-gta-6-edinme-yolu-kullanıcının-seçimini-bekliyor) | Edinme yolu: shot list (11) öncesi |
+| 7 | Gaming marka seçimleri (ve AI kanalınınki) | **Gaming: onaylandı** (EP seçti, kullanıcı "Uygun" dedi, 2026-11-25); kanal adı **Press Start Theory** (kullanıcı seçti). **AI: geçici** (kullanıcı "geçici yapalım yine"; AI-A, F-1 EP seçti). AI kanal adı **seçilmedi**: kullanıcı adayları beğenmedi, yeni ad sonra (öncelik değil). Seçim ve gerekçe `channels/<kanal>/BRANDING.md` ile `EDIT_STYLE.md`'de, değerler `brand-tokens.json`'da. `@pressstarttheory` handle'ını kullanıcı aldı (2026-11-25; kanal sayfası HTTP 200 döndü, 08:58Z'deki kontrolde 404'tü [çalıştırıldı]; sahiplik doğrulanmadı); marka tescili kontrol edilmedi [belirsiz] | Yayından önce kesinleşir |
+| 8 | `projeler/youtube-automation.md` `durum: silindi` yapılsın mı | **Tamam** (vault notunda `durum: silindi`) | — |
+| 9 | Klasörün `creator-studio` olarak yeniden adlandırılması | **Tamam** (2026-11-24, oturum yeni adla açıldı) | — |
+| 10 | Aşama 16'daki `manifest-valid` döngüsü | **Tamam:** koşul aşama 18 (render) girişine taşındı (kullanıcı, 2026-11-25) | — |
+| 11 | EP modeli: render/audio-post/QC ölçümü/transkript farkını EP `cs` ile çalıştırır | **Karar: kalır** (kullanıcı "kalsın", 2026-11-25) | — |
+| 12 | QC şiddet eşikleri ve CLI aşama alt sınırları | **Karar: mevcut eşikler kalır** (kullanıcı "nasıl uygunsa", 2026-11-25). Gerçek pilot render'ında yeniden bakılır | — |
+| 13 | faster-whisper ve Audacity kurulumu | **Tamam:** kullanıcı onayladı, 2026-11-25 kuruldu [çalıştırıldı] ([setup-windows.md](setup-windows.md)) | — |
+| 14 | gameplay-researcher medya yazamaz; klip dosyasını EP bağlar | **Uygulandı:** `cs asset add`. Karar 4'e bağlı | — |
+| 15 | İnceleme dili | **Karar: inceleme Türkçe**, senaryo alıntıları İngilizce ve birebir (kullanıcı, 2026-11-25) | — |
+| 16 | Ücretli MCP'ler (ElevenLabs, Higgsfield) | **Karar: her çağrı onaya bağlı** (`.claude/settings.json` `ask`; kullanıcı, 2026-11-25) | — |
+| 17 | Fikir şeması (Hermes ile ortak) | **Karar: çatışma yok.** [idea-schema.md](idea-schema.md) tek kaynak. Yetki devri, 2026-11-25 | — |
+| 18 | Gaming'de kullanıcının kendi oyun kaydı | **Karar: bazı oyunlarda kullanılacak** (kullanıcı, 2026-11-25: "Bazı oyunlarda kullanacağız tabii ki"). Plan §0 ve rev. 4'teki "kendi oyun kaydı yok / OBS yalnız AI" kuralından sapma. CLAUDE.md, CHANNEL.md ve creative-director güncellendi. Açık olan: kayıt aracı (OBS ya da başka), kayıt ayarları, manifest edinme yöntemi (`own-capture`), media-sourcing skill eki. Bunlar o videoyu kullanan fazda yazılır. Kendi kaydı da yayıncı politikasına tabidir ve `VERIFIED` kuralı ona da uygulanır. Pilotta yok | Kendi kaydı kullanılacak ilk videodan önce |
+| 19 | Kullanıcının YouTube'dan indirdiği lisanslı (CC / "free to use") kayıt | **Karar: kabul edilir** (kullanıcı, 2026-11-25: "bu tür kaynakları kabul edebilirsin"). Plandan sapma: önceki kural (açık karar 14) YouTube indirmesini edinme yöntemi saymıyordu. Yeni yöntem `user-downloaded-youtube-cc`; kanıtta video URL'si + lisans metni zorunlu (`cs asset add` denetler). Claude ve `cs` indirmez; satır başına VERIFIED sürer; yayıncı politikası ayrıca değerlendirilir | — |
+| 20 | Video süresi; 60 sn pilot/demo | **Karar: 60 sn format kaldırıldı; her Gaming videosu, pilot dahil, 8–12 dk** (kullanıcı, 2026-11-25: "asıl hedefimiz 8-12 dakika arasında bir çıktı almak… Diğer videolar için de 60 saniyelik demoları kaldıralım"). Plandan sapma: plan Faz 5 ve gaming-video-essay 60 sn pilot tanımlıyordu. `pilot-short` formatı `cs`'ten çıkarıldı; GTA 6 pilotunun formatı `cinematic-entertainment-essay`. Hak değerlendirmesinin 8–12 dk için yenilenmesi açık karar 21 ile kapandı. `fixtures/gaming-toy-fixture-001` test verisi olarak 60 sn kalır | — |
+| 21 | Görüntü hakları sorumluluğu | **Karar: görüntüleri kullanıcı hazırlar, hak sorumluluğu kullanıcıdadır** (kullanıcı, 2026-11-25: "ben görüntüleri hazırlayacağım, haklarla alakalı bir şey daha duymak istemiyorum sorumluluğu ben alıyorum"). Plandan ve CLAUDE.md'den sapma: EP ve alt ajanlar hak uyarısı yapmaz, hak raporu yenilenmez, gameplay-researcher kullanıcının verdiği görüntü için kaynak/hak değerlendirmesi yazmaz. Kullanıcının verdiği klip manifestte bu karara dayanarak VERIFIED işaretlenir (`verified_by: user`, gerekçe açık karar 21); satır satır ayrıca sorulmaz. Değişmeyen: Claude ve `cs` YouTube'dan indirmez; montaj teknik olarak yine yalnız manifestte VERIFIED ve hash'i tutan klibi kullanır (`cs manifest validate`); senaryoda kanıt olarak yalnız gerçekten izlenmiş an anlatılır (bu kanıt kuralıdır, hak kuralı değil) | — |
+| 22 | Anlatım: kullanıcının ses klonu (ElevenLabs IVC) | **Karar: GTA 6 pilotunda şimdilik kullanılır** (kullanıcı, 2026-11-26: "bunu kullanalım şimdilik"). CLAUDE.md "Sentetik anlatım yoktur" kuralından sapma. Dosyaları kullanıcı ElevenLabs'te script.v4 metninden üretti; EP iki parçayı 0,6 sn araya sessizlik koyup `audio/raw/narration-v4-elevenlabs-ivc.wav` olarak birleştirdi. Claude ElevenLabs çağırmaz. Kullanıcı kendi kaydını yaparsa yerine geçer (yeni transkript farkı + G3). YouTube beyanı: kullanıcı 2026-11-26'da bildirdi — YouTube kendi sesini klonlayıp voice-over üretmeyi AI beyanı gerektirmeyen örnekler arasında sayıyor; tek başına para kazanma uygunluğunu etkilemiyor. Bu yüzden ses klonu için `containsSyntheticMedia` beyanı gerekmez (videoda başka gerçekçi sentetik içerik yoksa) | — |

@@ -1,0 +1,31 @@
+# Sırlar ve yerel durum
+.env
+.env.*
+!.env.example
+.cs-local/
+
+# Bağımlılıklar ve build çıktıları
+node_modules/
+dist/
+out/
+build/
+.venv/
+__pycache__/
+*.pyc
+remotion/out/
+
+# Medya repoya girmez (MEDIA_DIR=D:\creator-studio)
+*.wav
+*.mp4
+*.mov
+*.mkv
+*.m4a
+*.mp3
+
+# Sistem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Marka yazı tipleri (OFL, google/fonts). brand-tokens.json files_in_repo=false: repoya girmez, yerelde tutulur.
+remotion/public/fonts/

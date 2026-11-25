@@ -1,0 +1,792 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "gaming-gta6-living-world-001",
+  "channel": "gaming-entertainment",
+  "title": "What If GTA 6's World Doesn't Need You?",
+  "format": "cinematic-entertainment-essay",
+  "fixture": false,
+  "stage": 14,
+  "paused": false,
+  "created_at": "2026-11-25T09:33:50.540Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-11-25",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-11-25"
+    },
+    "G2": {
+      "gate": "G2",
+      "approved_at": "2026-11-25T20:35:52.866Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "script.v4.md": "e1d9036ddf641606ba8925bc93c5dcfa5a0d7bff2bcc6d2a33bf5e2b5ea8797b",
+        "review-viewer.md": "50dc36218f3106c6519368d5988ca8dadc3f7c7d978402474c8babb630a3c33d",
+        "review-retention.md": "23ff326ff3dbd0cf63fa2322d6e22f03aeca30b916adb22f8070659e9895d46d",
+        "review-script-doctor.md": "2fa74d0d72f7ed5c4f5bd4337097b238df2a8ef78a4d7a18cd750bf218183b0e",
+        "review-enthusiast.md": "08c4a9fd690099f164fda62a4abacb5033ac2f84d5380e8f38493a50df04a3fb",
+        "review-skeptic.md": "650e5b0cc3aa4d94dc08811df826afc1e9c66e48f665e871e679d84db2b1afbf",
+        "script-review.md": "4f5a0267fe04c8e60c9c4df764a474ac5b7754cb97783dda153627bfee5023c2"
+      }
+    },
+    "G3": {
+      "gate": "G3",
+      "approved_at": "2026-11-25T21:27:44.428Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "words.json": "b4951d9f41fd683a3b7061772c8237af1e4591da6cecd1dfb7c73596dcb4ead9",
+        "transcript.md": "753522591041cef6f2d55a16c0c073081b0c07eec1d6c002748b05191c77355d",
+        "narration-deviations.md": "f430fd272dcfc60f0ba931d779f9b05fd49f251840f4054cb82fd28d11a8c3bf",
+        "media:audio/raw/narration-v4-elevenlabs-ivc-0.9x.wav": "4c18ba9809c2de08f489910de06c6543cc99577c05a07a6b621c5226335cbcde"
+      },
+      "note": "Kullanıcı onayı 2026-11-26: ElevenLabs IVC 0.9x kayıt; 26 sapma metne dökme kaynaklı kabul; 04:33 'pedestrian (and) dialogue writers' kontrol parçası dinlendi, onaylandı."
+    }
+  },
+  "waivers": [
+    {
+      "at": "2026-11-25T20:35:15.337Z",
+      "gate": "G2",
+      "reason": "kullanıcı kararı (2026-11-25): v4 için eleştirmen turu atlandı; v4 = A + B + skeptic F5 (v3 sentezi), EP kontrolü ve iki audit temiz",
+      "by": "user",
+      "applies_to": {
+        "script.v4.md": "e1d9036ddf641606ba8925bc93c5dcfa5a0d7bff2bcc6d2a33bf5e2b5ea8797b"
+      }
+    }
+  ],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-11-25T09:33:50.540Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-11-25T09:33:50.567Z",
+      "type": "started",
+      "detail": "stage 4"
+    },
+    {
+      "at": "2026-11-25T10:01:39.414Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T10:27:15.565Z",
+      "type": "retitle",
+      "detail": "kullanıcı seçti (title-options T2): \"What If GTA 6's World Doesn't Need You?\" → \"GTA 6's NPCs Feel Alive. Can We Prove It?\""
+    },
+    {
+      "at": "2026-11-25T10:52:53.203Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T11:08:06.180Z",
+      "type": "decision",
+      "detail": "Tek kopya alıntılar (C11,C14,C27,C28,C30,C31): STRONGLY SUPPORTED + \"tek kopya\" notu; senaryoda kaynak adıyla; skeptic ayrıca sorgular; asıl sayfa açılırsa CONFIRMED. Kullanıcı: \"Öneriyi uygulayalım\". Bkz. editorial-decisions.md"
+    },
+    {
+      "at": "2026-11-25T11:51:48.264Z",
+      "type": "audit",
+      "detail": "research-agent: rejected (5 değişiklik, 2 ihlal)"
+    },
+    {
+      "at": "2026-11-25T11:52:50.356Z",
+      "type": "ep-note",
+      "detail": "Denetim 2026-11-25T11-37-52-548Z-f9d768: iki ihlal (README.md, docs/clip-tooling-research.md) research-agent değil EP yazımı; ajan çalışırken EP aynı anda yazdı. Ajanın üç dosyası (research.md, claim-ledger.md, sources.csv) izinli yollarda. Teslim içeriği EP incelemesinden geçti; K2 CRITICAL→HIGH düşürmesi kullanıcı kararına bırakıldı (pano kartı). Aşama 4te kalır."
+    },
+    {
+      "at": "2026-11-25T13:16:09.401Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T14:32:52.358Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T14:37:23.099Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
+    },
+    {
+      "at": "2026-11-25T14:57:28.909Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (4 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T14:58:06.928Z",
+      "type": "advance",
+      "detail": "5 → 6 script-draft"
+    },
+    {
+      "at": "2026-11-25T14:58:07.823Z",
+      "type": "advance",
+      "detail": "6 → 7 script-review"
+    },
+    {
+      "at": "2026-11-25T15:06:02.404Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T15:16:02.810Z",
+      "type": "audit",
+      "detail": "retention-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T15:29:04.066Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T15:35:15.103Z",
+      "type": "audit",
+      "detail": "gaming-enthusiast: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T15:43:31.358Z",
+      "type": "audit",
+      "detail": "skeptic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T15:46:49.093Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-11-25T16:00:44.000Z",
+      "type": "note",
+      "detail": "EP: kullanıcı kararı (2026-11-25) — format pilot-short → cinematic-entertainment-essay (8–12 dk, açık karar 20); başlık 'GTA 6's NPCs Feel Alive. Can We Prove It?' → 'What If GTA 6's World Doesn't Need You?'; v1 için revizyon istendi (aşama 8'de kalır, story-analysis/outline yeniden yazılacak)."
+    },
+    {
+      "at": "2026-11-25T16:20:31.855Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T16:21:13.000Z",
+      "type": "note",
+      "detail": "EP: kullanıcı kararı (2026-11-25) — görüntüleri kullanıcı hazırlar, hak sorumluluğu kullanıcıda (açık karar 21); yeni klipler N1 (random-npc-interaction.mp4) ve N2 (#6 JP1hFy04VGk) eklendi; sürüş B-roll'ü döngüyle kullanılabilir. scriptwriter story-analysis + outline (8–12 dk) teslim etti, audit ihlal yok, kabul edildi."
+    },
+    {
+      "at": "2026-11-25T16:37:21.081Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T16:39:19.000Z",
+      "type": "note",
+      "detail": "EP: araştırma 6. tur kabul (audit ihlal yok; S41–S48, C57–C68; open_critical_gaps 0, A1 HIGH + senaryo kısıtı). Kullanıcı kararı: kapanış A ('…built an entire city on top of it.'); Jason rutini §4'te. Sıradaki: scriptwriter script.v2.md."
+    },
+    {
+      "at": "2026-11-25T17:00:33.937Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T17:00:44.000Z",
+      "type": "note",
+      "detail": "EP: scriptwriter script.v2.md teslim etti (audit ihlal yok, ~1650 kelime, ~11:00), kabul edildi. Kullanıcı kararı: C10/C12/C13'e de 'tek kopya' notu (sonraki araştırma turu); 3. tur iki ihlal dosyası (EP yazımı) kalır. Sıradaki: beş inceleme v2 üzerinde."
+    },
+    {
+      "at": "2026-11-25T17:11:27.967Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T17:22:31.432Z",
+      "type": "audit",
+      "detail": "retention-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T17:22:58.000Z",
+      "type": "note",
+      "detail": "EP: kullanıcı kararı — oyun kayıtları yalnız arka plan B-roll'ü, anlatımda yorumlanmaz ('in this gameplay video'); bölüm başlık kartı + gizemli SFX. v2 incelemeleri durduruldu (viewer tamam, retention durduruldu; history/v2). Sıradaki: script.v3.md."
+    },
+    {
+      "at": "2026-11-25T17:26:11.104Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (0 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T18:06:16.795Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T18:06:35+00:00",
+      "type": "note",
+      "detail": "7. araştırma turu kabul (audit temiz; C69–C84, S49–S53, C10/C12/C13 tek kopya). Kullanıcı kararları: oyuncu anları kaynağıyla tek cümle + ekranda kaynak; hiçbir video sesli kullanılmaz; 2 Reddit klibi + 2 görsel eklendi. Açık soru: bar anı yalnız Hermes'e dayanıyor (P1). Sıradaki: kullanıcı cevabı → script.v3.md."
+    },
+    {
+      "at": "2026-11-25T18:22:06.103Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T18:22:29Z",
+      "type": "note",
+      "detail": "Araştırma 8. tur kabul (audit ihlal yok): kullanıcı teyitleri işlendi — S54 (u/Ember57, r/GTA6, 23 Kas; aynı NPC kullanıcıca doğrulandı) ve S55 (u/newmaker---, r/GTA6unmoderated, 19–20 Kas). C74 OBSERVED (paylaşım iddiası), C70/C75 INTERPRETATION; open_critical_gaps 0. Sıradaki: script.v3.md."
+    },
+    {
+      "at": "2026-11-25T18:43:59.184Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T18:44:25Z",
+      "type": "note",
+      "detail": "script.v3.md kabul (audit ihlal yok; sha256 85565ffc…, 1505 kelime, ~602 sn). Kullanıcı kararı: S54/S55 için kendi doğrulaması yeterli kanıt. v3 incelemeleri başlıyor (viewer → retention → story editor → enthusiast → skeptic)."
+    },
+    {
+      "at": "2026-11-25T18:49:35.920Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T18:59:43.602Z",
+      "type": "audit",
+      "detail": "retention-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T19:02:00Z",
+      "type": "note",
+      "detail": "G2 ön cevapları (6 madde) ve hız protokolü kaydedildi (editorial-decisions.md); skill'ler güncellendi: script-review, produce, scriptwriting, gaming-video-essay, creative-direction. Kalan v3 incelemeleri yeni protokolle."
+    },
+    {
+      "at": "2026-11-25T19:12:18.332Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T19:20:30.610Z",
+      "type": "audit",
+      "detail": "gaming-enthusiast: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T19:32:31.226Z",
+      "type": "audit",
+      "detail": "skeptic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T19:40:00Z",
+      "type": "note",
+      "detail": "v3 beş inceleme tamam (audit temiz, bağımsızlık 0): viewer REVISE 0/2/5/4, retention REVISE 0/4/7/3, Story Editor REVISE 0/1/4/2, enthusiast READY 0/0/4/2, skeptic REVISE 0/1/3/3. script-review.md sentezi yazıldı: CRITICAL yok; kurala uyan uzlaşı A (hüküm dayanağı) ve B (§8 bitiş); C (§7 yönü) kullanıcı yorumuna; skeptic F3 EP kontrolüyle kapandı (S10 2026-11-18, S25 2026-10-05 < çıkış 2026-11-19); skeptic F5 ifade hatası. G2 kararı kullanıcıda."
+    },
+    {
+      "at": "2026-11-25T20:23:35.264Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T20:24:55.324Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T20:25:07Z",
+      "type": "note",
+      "detail": "script.v4.md yazıldı (kullanıcı: 'v4'ü de yazalım ama tekrar tüm kontrollerden geçirmeyelim'). Kapsam: A + B + skeptic F5; C ve tek eleştirmen bulguları uygulanmadı. İlk teslim ledger tek kopya kuralı (C27/C12 kaynak adıyla seslendirilir) nedeniyle reddedildi, düzeltildi. İki audit temiz. 1562 kelime, ~625 sn. sha256 e1d9036ddf641606ba8925bc93c5dcfa5a0d7bff2bcc6d2a33bf5e2b5ea8797b. Eleştirmen turu yapılmadı; G2 için v3 incelemeleri v4 sha'sıyla eşleşmiyor."
+    },
+    {
+      "at": "2026-11-25T20:35:15.338Z",
+      "type": "waiver",
+      "detail": "G2 script.v4.md: kullanıcı kararı (2026-11-25): v4 için eleştirmen turu atlandı; v4 = A + B + skeptic F5 (v3 sentezi), EP kontrolü ve iki audit temiz"
+    },
+    {
+      "at": "2026-11-25T20:35:52.866Z",
+      "type": "gate",
+      "detail": "G2 script.v4.md e1d9036ddf64"
+    },
+    {
+      "at": "2026-11-25T20:36:06.042Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-11-25T20:55:01.917Z",
+      "type": "audit",
+      "detail": "creative-director: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T20:55:13.830Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-11-25T20:55:14.925Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-11-25T20:55:29Z",
+      "type": "note",
+      "detail": "Aşama 9–11 creative-director teslimi kabul edildi (audit temiz; EP kabul listesi: hash G2 ile aynı, 58 sahnenin hepsinde tür+süre, 108 shot satırı 8 sütun tam, her clip'in yedeği var, needs_external=0, yasak genel başlıklar ve 'dense, varied' kartı kullanılmamış). Aşama 11'de; 12'ye geçiş için footage-plan.md eksik. Kullanıcıya: bölüm başlığı seçimi + director-notes açık soruları."
+    },
+    {
+      "at": "2026-11-25T20:59:24.113Z",
+      "type": "audit",
+      "detail": "gameplay-researcher: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T21:00:20.718Z",
+      "type": "audit",
+      "detail": "gameplay-researcher: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-25T21:00:21.954Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
+    },
+    {
+      "at": "2026-11-25T21:00:37.091092Z",
+      "type": "note",
+      "detail": "footage-plan.md kabul (gameplay-researcher; ilk teslim SH105/SH106 eksik diye reddedildi, aynı ajan düzeltti; audit ihlal yok). 38/38 clip eşlendi, yedeğe düşen yok. Aşama 12."
+    },
+    {
+      "at": "2026-11-25T21:18:06.668Z",
+      "type": "advance",
+      "detail": "12 → 13 transcription"
+    },
+    {
+      "at": "2026-11-25T21:19:41.722Z",
+      "type": "transcribe",
+      "detail": "audio/raw/narration-v4-elevenlabs-ivc.wav → words.json · 1559 kelime · faster-whisper small.en (cpu int8)"
+    },
+    {
+      "at": "2026-11-25T21:22:41.676Z",
+      "type": "transcribe",
+      "detail": "audio/raw/narration-v4-elevenlabs-ivc-0.9x.wav → words.json · 1561 kelime · faster-whisper small.en (cpu int8)"
+    },
+    {
+      "at": "2026-11-25T21:27:44.430Z",
+      "type": "gate",
+      "detail": "G3 audio/raw/narration-v4-elevenlabs-ivc-0.9x.wav 4c18ba9809c2 · sapma 26"
+    },
+    {
+      "at": "2026-11-25T21:27:45.487Z",
+      "type": "advance",
+      "detail": "13 → 14 asset-collection"
+    },
+    {
+      "at": "2026-11-25T21:38:08.501Z",
+      "type": "asset-add",
+      "detail": "S40 ← user-provided · productions/gaming-entertainment/gaming-gta6-living-world-001/assets/S40.mp4 · sha256 fb95cdb678fc"
+    },
+    {
+      "at": "2026-11-25T21:38:09.786Z",
+      "type": "asset-add",
+      "detail": "N1 ← user-provided · productions/gaming-entertainment/gaming-gta6-living-world-001/assets/N1.mp4 · sha256 2c48cf013467"
+    },
+    {
+      "at": "2026-11-25T21:38:10.849Z",
+      "type": "asset-add",
+      "detail": "N2 ← user-provided · productions/gaming-entertainment/gaming-gta6-living-world-001/assets/N2.mp4 · sha256 e82eac8ae6db"
+    },
+    {
+      "at": "2026-11-25T21:38:11.886Z",
+      "type": "asset-add",
+      "detail": "SCOPE ← user-provided · productions/gaming-entertainment/gaming-gta6-living-world-001/assets/SCOPE.mp4 · sha256 44b4a4359965"
+    },
+    {
+      "at": "2026-11-25T21:38:12.908Z",
+      "type": "asset-add",
+      "detail": "BAR ← user-provided · productions/gaming-entertainment/gaming-gta6-living-world-001/assets/BAR.mp4 · sha256 e277f840e4b8"
+    },
+    {
+      "at": "2026-11-25T21:38:13.913Z",
+      "type": "asset-add",
+      "detail": "ART_COVER ← user-provided · productions/gaming-entertainment/gaming-gta6-living-world-001/assets/ART_COVER.jpg · sha256 e2e213e7f516"
+    },
+    {
+      "at": "2026-11-25T21:38:14.920Z",
+      "type": "asset-add",
+      "detail": "ART_ROOFTOP ← user-provided · productions/gaming-entertainment/gaming-gta6-living-world-001/assets/ART_ROOFTOP.jpg · sha256 5e5f5314dbb9"
+    },
+    {
+      "at": "2026-11-25T21:44:51.962Z",
+      "type": "audit",
+      "detail": "sound-designer: accepted (2 değişiklik, 0 ihlal)"
+    }
+  ],
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T09-34-39-993Z-13a1c2",
+      "started_at": "2026-11-25T09:34:39.994Z",
+      "ended_at": "2026-11-25T10:01:39.412Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T10-29-22-021Z-77c4dd",
+      "started_at": "2026-11-25T10:29:22.022Z",
+      "ended_at": "2026-11-25T10:52:53.202Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T11-37-52-548Z-f9d768",
+      "started_at": "2026-11-25T11:37:52.550Z",
+      "ended_at": "2026-11-25T11:51:48.262Z",
+      "result": "rejected",
+      "changed": [
+        "repo:README.md",
+        "repo:docs/clip-tooling-research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": [
+        "izin dışı değişiklik: repo:README.md",
+        "izin dışı değişiklik: repo:docs/clip-tooling-research.md"
+      ]
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T13-00-03-863Z-ebfe5f",
+      "started_at": "2026-11-25T13:00:03.864Z",
+      "ended_at": "2026-11-25T13:16:09.399Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T14-21-59-680Z-5a9914",
+      "started_at": "2026-11-25T14:21:59.681Z",
+      "ended_at": "2026-11-25T14:32:52.356Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-25T14-37-29-994Z-90507a",
+      "started_at": "2026-11-25T14:37:29.995Z",
+      "ended_at": "2026-11-25T14:57:28.908Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/CHANGELOG.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/outline.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/script.v1.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/story-analysis.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-11-25T14-58-17-053Z-c5c74f",
+      "started_at": "2026-11-25T14:58:17.054Z",
+      "ended_at": "2026-11-25T15:06:02.403Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "retention-critic",
+      "snapshot_id": "2026-11-25T15-06-03-342Z-b0ffca",
+      "started_at": "2026-11-25T15:06:03.343Z",
+      "ended_at": "2026-11-25T15:16:02.809Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-retention.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-11-25T15-16-03-728Z-8af6bb",
+      "started_at": "2026-11-25T15:16:03.729Z",
+      "ended_at": "2026-11-25T15:29:04.065Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "gaming-enthusiast",
+      "snapshot_id": "2026-11-25T15-29-04-980Z-13b173",
+      "started_at": "2026-11-25T15:29:04.981Z",
+      "ended_at": "2026-11-25T15:35:15.102Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-enthusiast.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "skeptic",
+      "snapshot_id": "2026-11-25T15-35-16-040Z-2b972c",
+      "started_at": "2026-11-25T15:35:16.041Z",
+      "ended_at": "2026-11-25T15:43:31.356Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-skeptic.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-25T16-01-48-389Z-31c1e3",
+      "started_at": "2026-11-25T16:01:48.390Z",
+      "ended_at": "2026-11-25T16:20:31.853Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/outline.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/story-analysis.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T16-22-17-614Z-d0ffb9",
+      "started_at": "2026-11-25T16:22:17.616Z",
+      "ended_at": "2026-11-25T16:37:21.079Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-25T16-39-21-694Z-4999c6",
+      "started_at": "2026-11-25T16:39:21.695Z",
+      "ended_at": "2026-11-25T17:00:33.936Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/CHANGELOG.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/script.v2.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-11-25T17-01-16-949Z-4dab3a",
+      "started_at": "2026-11-25T17:01:16.950Z",
+      "ended_at": "2026-11-25T17:11:27.965Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "retention-critic",
+      "snapshot_id": "2026-11-25T17-11-28-920Z-6969df",
+      "started_at": "2026-11-25T17:11:28.921Z",
+      "ended_at": "2026-11-25T17:22:31.431Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-retention.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T17-24-32-638Z-e06ff0",
+      "started_at": "2026-11-25T17:24:32.639Z",
+      "ended_at": "2026-11-25T17:26:11.102Z",
+      "result": "accepted",
+      "changed": [],
+      "violations": []
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T17-48-05-461Z-0780a7",
+      "started_at": "2026-11-25T17:48:05.462Z",
+      "ended_at": "2026-11-25T18:06:16.793Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-11-25T18-09-52-536Z-846169",
+      "started_at": "2026-11-25T18:09:52.537Z",
+      "ended_at": "2026-11-25T18:22:06.102Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/claim-ledger.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/research.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-25T18-22-56-435Z-9fb5d8",
+      "started_at": "2026-11-25T18:22:56.436Z",
+      "ended_at": "2026-11-25T18:43:59.182Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/CHANGELOG.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/script.v3.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-11-25T18-44-26-572Z-6e6b5a",
+      "started_at": "2026-11-25T18:44:26.573Z",
+      "ended_at": "2026-11-25T18:49:35.919Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "retention-critic",
+      "snapshot_id": "2026-11-25T18-49-37-021Z-cb96fe",
+      "started_at": "2026-11-25T18:49:37.023Z",
+      "ended_at": "2026-11-25T18:59:43.600Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-retention.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-11-25T19-02-49-002Z-7b675b",
+      "started_at": "2026-11-25T19:02:49.003Z",
+      "ended_at": "2026-11-25T19:12:18.331Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "gaming-enthusiast",
+      "snapshot_id": "2026-11-25T19-12-22-141Z-96e37e",
+      "started_at": "2026-11-25T19:12:22.142Z",
+      "ended_at": "2026-11-25T19:20:30.608Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-enthusiast.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "skeptic",
+      "snapshot_id": "2026-11-25T19-20-33-771Z-3601d9",
+      "started_at": "2026-11-25T19:20:33.772Z",
+      "ended_at": "2026-11-25T19:32:31.225Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/review-skeptic.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-25T20-14-42-633Z-4f177d",
+      "started_at": "2026-11-25T20:14:42.634Z",
+      "ended_at": "2026-11-25T20:23:35.263Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/CHANGELOG.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/script.v4.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-25T20-23-44-953Z-89a564",
+      "started_at": "2026-11-25T20:23:44.956Z",
+      "ended_at": "2026-11-25T20:24:55.322Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/CHANGELOG.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/script.v4.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "creative-director",
+      "snapshot_id": "2026-11-25T20-37-07-649Z-c1354a",
+      "started_at": "2026-11-25T20:37:07.650Z",
+      "ended_at": "2026-11-25T20:55:01.915Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/director-notes.md",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/shot-list.csv",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/storyboard.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "gameplay-researcher",
+      "snapshot_id": "2026-11-25T20-57-16-005Z-2ea385",
+      "started_at": "2026-11-25T20:57:16.006Z",
+      "ended_at": "2026-11-25T20:59:24.111Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/footage-plan.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "gameplay-researcher",
+      "snapshot_id": "2026-11-25T20-59-35-608Z-68b861",
+      "started_at": "2026-11-25T20:59:35.610Z",
+      "ended_at": "2026-11-25T21:00:20.717Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/footage-plan.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "sound-designer",
+      "snapshot_id": "2026-11-25T21-38-27-713Z-1f52c6",
+      "started_at": "2026-11-25T21:38:27.714Z",
+      "ended_at": "2026-11-25T21:44:51.951Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/audio-cue-sheet.csv",
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sound-design-plan.md"
+      ],
+      "violations": []
+    }
+  ]
+}

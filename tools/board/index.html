@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Studio · Karar Panosu</title>
+<style>
+  :root {
+    --bg: #111214; --panel: #1a1c1f; --panel2: #222529; --line: #2e3237;
+    --text: #e8e6e1; --muted: #9a9890; --dim: #6b6a65;
+    --amber: #e0a43c; --red: #e0574f; --green: #5fb37a; --blue: #6aa5d8; --violet: #a58ad8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", Inter, system-ui, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 22px 32px 14px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header .live { margin-left: auto; color: var(--dim); font-size: 12px; }
+  header .live b { color: var(--green); font-weight: 600; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 32px 80px; display: grid; gap: 28px; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  h2 .count { background: var(--panel2); color: var(--text); border-radius: 10px; padding: 1px 9px; font-size: 12px; letter-spacing: 0; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+
+  /* Bekleyenler */
+  .asks { display: grid; gap: 14px; }
+  .ask { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 10px; padding: 18px 22px; }
+  .ask.minor { border-left-color: var(--dim); }
+  .ask h3 { margin: 0 0 4px; font-size: 17px; }
+  .ask .blocking { color: var(--amber); font-size: 13px; margin-bottom: 10px; }
+  .ask.minor .blocking { color: var(--dim); }
+  .ask p { margin: 6px 0; color: var(--muted); }
+  .ask ol { margin: 8px 0 0; padding-left: 20px; }
+  .ask li { margin: 3px 0; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+  .opt { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .opt.rec { border-color: var(--green); }
+  .opt b { display: block; }
+  .opt .tag { display: inline-block; font-size: 11px; color: var(--green); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+  .opt span.note { color: var(--muted); font-size: 13px; }
+  .hint { margin-top: 12px; font-size: 13px; color: var(--dim); }
+  .hint b { color: var(--text); font-weight: 500; }
+
+  /* Prodüksiyon */
+  .prod-head { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; justify-content: space-between; }
+  .prod-head .t { font-size: 22px; font-weight: 600; }
+  .prod-head .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .kpis { display: flex; gap: 12px; }
+  .kpi { background: var(--panel2); border-radius: 8px; padding: 8px 14px; min-width: 110px; }
+  .kpi .v { font-size: 24px; font-weight: 700; }
+  .kpi .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .kpi.bad .v { color: var(--red); }
+  .kpi.ok .v { color: var(--green); }
+  .pipe { display: grid; grid-template-columns: repeat(23, 1fr); gap: 3px; margin: 20px 0 6px; }
+  .st { height: 30px; border-radius: 4px; background: var(--panel2); position: relative; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--dim); cursor: default; }
+  .st.done { background: #2f4a39; color: #b6dcc2; }
+  .st.cur { background: var(--amber); color: #1a1203; font-weight: 700; box-shadow: 0 0 0 2px #e0a43c55; }
+  .st .g { position: absolute; top: -17px; font-size: 10px; font-weight: 700; color: var(--violet); }
+  .st .g.ok { color: var(--green); }
+  .pipe-legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+  .pipe-legend b { color: var(--text); }
+  .gates { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .gate { border: 1px solid var(--line); border-radius: 20px; padding: 3px 12px; font-size: 13px; color: var(--muted); }
+  .gate.ok { border-color: var(--green); color: var(--green); }
+  .gate.user { border-style: dashed; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+  @media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+
+  /* Boşluklar */
+  .gap { border-top: 1px solid var(--line); padding: 10px 0; }
+  .gap:first-child { border-top: 0; padding-top: 0; }
+  .gap summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+  .gap summary::-webkit-details-marker { display: none; }
+  .sev { font-size: 11px; font-weight: 700; letter-spacing: .06em; border-radius: 4px; padding: 1px 7px; flex: none; }
+  .sev.CRITICAL { background: var(--red); color: #fff; }
+  .sev.HIGH { background: #8a4a2a; color: #ffd9c4; }
+  .sev.MEDIUM { background: #4a4430; color: #e8dcae; }
+  .sev.LOW { background: var(--panel2); color: var(--muted); }
+  .gap .gid { font-weight: 600; flex: none; }
+  .gap .short { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gap[open] .short { white-space: normal; }
+  .gap .full { margin: 8px 0 0 0; color: var(--text); font-size: 14px; }
+  .gap[open] .short { display: none; }
+
+  /* Başlıklar */
+  .ttl { display: grid; grid-template-columns: 34px 1fr 44px; gap: 10px; align-items: center; padding: 7px 0; }
+  .ttl .id { color: var(--dim); font-size: 13px; }
+  .ttl .name { font-size: 14px; }
+  .ttl .bar { height: 6px; background: var(--panel2); border-radius: 3px; margin-top: 5px; overflow: hidden; }
+  .ttl .bar i { display: block; height: 100%; background: #56606b; }
+  .ttl.chosen .bar i { background: var(--green); }
+  .ttl.chosen .name { font-weight: 600; }
+  .ttl .score { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ttl.out { opacity: .45; }
+  .chip { font-size: 11px; color: var(--green); border: 1px solid var(--green); border-radius: 10px; padding: 0 7px; margin-left: 6px; }
+  .sm { color: var(--dim); font-size: 12px; margin-top: 10px; }
+
+  /* Kararlar */
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tabs button { background: var(--panel2); color: var(--muted); border: 1px solid var(--line); border-radius: 18px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tabs button.on { color: var(--text); border-color: var(--text); }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  td.n { color: var(--dim); width: 34px; }
+  td.name { width: 24%; font-weight: 500; }
+  td.when { width: 18%; color: var(--muted); font-size: 13px; }
+  td.status { color: var(--muted); }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: .05em; border-radius: 4px; padding: 1px 7px; margin-right: 6px; text-transform: uppercase; }
+  .badge.acik { background: var(--amber); color: #1a1203; }
+  .badge.karar { background: #2f4a39; color: #b6dcc2; }
+  .badge.devir { background: #3a3352; color: #d6c9f5; }
+  .badge.diger { background: var(--panel2); color: var(--muted); }
+
+  /* Olaylar */
+  .ev { display: grid; grid-template-columns: 150px 120px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .ev:first-child { border-top: 0; }
+  .ev .at { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .ev .type { color: var(--blue); }
+  .ev .d { color: var(--muted); }
+  .err { color: var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Creator Studio</h1>
+  <span class="sub">Karar panosu · salt okunur</span>
+  <span class="live" id="live">yükleniyor…</span>
+</header>
+<main id="app"></main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = (s) => esc(s)
+  .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+  .replace(/`([^`]+)`/g, '<code>$1</code>');
+const fmtTime = (iso) => { try { return new Date(iso).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch { return iso; } };
+const GATE_LABEL = { G1: 'G1 fikir', G2: 'G2 senaryo', G3: 'G3 kayıt', G4: 'G4 önizleme', G5: 'G5 yayın' };
+let filter = null;
+
+function renderAsks(list) {
+  if (!list.length) return `<section><h2>Senden beklenenler <span class="count">0</span></h2><div class="panel" style="color:var(--muted)">Şu an senden beklenen bir karar yok.</div></section>`;
+  return `<section><h2>Senden beklenenler <span class="count">${list.length}</span></h2><div class="asks">${list.map((a) => `
+    <div class="ask ${/durdurmuyor/i.test(a.blocking) ? 'minor' : ''}">
+      <h3>${md(a.title)}</h3>
+      <div class="blocking">${md(a.blocking)}</div>
+      <p>${md(a.why)}</p>
+      ${a.steps?.length ? `<ol>${a.steps.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}
+      ${a.options?.length ? `<div class="opts">${a.options.map((o) => `
+        <div class="opt ${o.label === a.recommendation ? 'rec' : ''}">
+          ${o.label === a.recommendation ? '<span class="tag">Önerim</span>' : ''}
+          <b>${md(o.label)}</b><span class="note">${md(o.note)}</span>
+        </div>`).join('')}</div>` : ''}
+      ${a.answer_hint ? `<div class="hint">Nasıl cevaplarsın: <b>${md(a.answer_hint)}</b> — sohbete yazman yeterli.</div>` : ''}
+    </div>`).join('')}</div></section>`;
+}
+
+function renderProd(p, d) {
+  const cur = d.stages.find((s) => s.n === p.stage);
+  const gs = d.gate_stages;
+  const cells = d.stages.map((s) => {
+    const cls = s.n < p.stage ? 'done' : s.n === p.stage ? 'cur' : '';
+    const g = gs[s.n];
+    return `<div class="st ${cls}" title="${s.n}. ${esc(s.name)} · ${esc(s.owner)}">${g ? `<span class="g ${p.gates.includes(g) ? 'ok' : ''}">${g}</span>` : ''}${s.n}</div>`;
+  }).join('');
+  const gaps = p.open_critical_gaps;
+  const gates = ['G1', 'G2', 'G3', 'G4', 'G5'].map((g) => `<span class="gate ${p.gates.includes(g) ? 'ok' : ''} ${g === 'G5' ? 'user' : ''}">${p.gates.includes(g) ? '✓ ' : ''}${GATE_LABEL[g]}${g === 'G5' ? ' · komutu sen çalıştırırsın' : ''}</span>`).join('');
+  const sevOrder = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+  const gapList = [...p.gaps].sort((a, b) => sevOrder[a.severity] - sevOrder[b.severity]);
+  const maxT = Math.max(100, ...p.titles.map((t) => t.total));
+  return `
+  <section>
+    <h2>Prodüksiyon</h2>
+    <div class="panel">
+      <div class="prod-head">
+        <div>
+          <div class="t">${esc(p.title)}</div>
+          <div class="meta">${esc(p.id)} · ${esc(p.channel)} · ${esc(p.format)}${p.fixture ? ' · fixture' : ''}${p.paused ? ' · <span class="err">duraklatıldı</span>' : ''}</div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="v">${p.stage}<span style="font-size:14px;color:var(--dim)">/23</span></div><div class="l">aşama</div></div>
+          <div class="kpi ${gaps > 0 ? 'bad' : gaps === 0 ? 'ok' : ''}"><div class="v">${gaps ?? '–'}</div><div class="l">kritik boşluk</div></div>
+          <div class="kpi"><div class="v" style="font-size:15px;padding-top:6px">${esc(p.publish_status)}</div><div class="l">yayın</div></div>
+        </div>
+      </div>
+      <div class="pipe">${cells}</div>
+      <div class="pipe-legend"><span>Şu an: <b>${cur ? `${cur.n}. ${esc(cur.name)}` : '?'}</b> · sahibi ${esc(cur?.owner)}</span><span>${gaps > 0 ? '<span class="err">Kritik boşluk kapanmadan 5. aşamaya geçilmez</span>' : ''}</span></div>
+      <div class="gates">${gates}</div>
+    </div>
+  </section>
+  <div class="cols">
+    <section>
+      <h2>Araştırma boşlukları <span class="count">${p.gaps.length}</span></h2>
+      <div class="panel">${gapList.length ? gapList.map((g) => `
+        <details class="gap">
+          <summary><span class="sev ${g.severity}">${g.severity}</span><span class="gid">${esc(g.id)}</span>${g.scope ? `<span style="color:var(--dim);font-size:12px;flex:none">${esc(g.scope)}</span>` : ''}<span class="short">${md(g.text)}</span></summary>
+          <div class="full">${md(g.text)}</div>
+        </details>`).join('') : '<span style="color:var(--muted)">research.md yok ya da boşluk listesi okunamadı.</span>'}
+        <div class="sm">Satıra tıklayınca tamamı açılır. Kaynak: research.md</div>
+      </div>
+    </section>
+    <section>
+      <h2>Başlık adayları</h2>
+      <div class="panel">${p.titles.length ? p.titles.slice().sort((a, b) => b.total - a.total).map((t) => `
+        <div class="ttl ${t.chosen ? 'chosen' : ''} ${t.total < 60 ? 'out' : ''}" title="Arama ${t.scores[0]} · Sinema ${t.scores[1]} · Merak ${t.scores[2]} · Dürüst ${t.scores[3]} · Kısa ${t.scores[4]}">
+          <span class="id">${esc(t.id)}</span>
+          <div><div class="name">${esc(t.title)}${t.chosen ? '<span class="chip">seçildi</span>' : ''}${t.total < 60 ? ' <span style="color:var(--dim);font-size:12px">(elendi)</span>' : ''}</div><div class="bar"><i style="width:${(t.total / maxT) * 100}%"></i></div></div>
+          <span class="score">${t.total}</span>
+        </div>`).join('') : '<span style="color:var(--muted)">title-options.md yok.</span>'}
+        <div class="sm">Ağırlıklar: arama 25 · sinema 20 · merak 20 · dürüstlük 25 · kısalık 10. Üzerine gelince alt puanlar görünür. Arama sinyali yalnız otomatik tamamlamadan; hacim ölçülmedi.</div>
+      </div>
+    </section>
+  </div>
+  <section>
+    <h2>Son olaylar</h2>
+    <div class="panel">${p.events.map((e) => `<div class="ev"><span class="at">${fmtTime(e.at)}</span><span class="type">${esc(e.type)}</span><span class="d">${md(e.detail)}</span></div>`).join('')}
+      ${p.runs.length ? `<div class="sm">Ajan çalıştırmaları: ${p.runs.map((r) => `${esc(r.agent)} → ${esc(r.result || 'sürüyor')}${r.violations ? ` (${r.violations} ihlal)` : ''}`).join(' · ')}</div>` : ''}
+    </div>
+  </section>`;
+}
+
+function renderDecisions(list) {
+  const counts = { acik: 0, karar: 0, devir: 0, diger: 0 };
+  list.forEach((d) => counts[d.kind]++);
+  if (!filter) filter = counts.acik ? 'acik' : 'hepsi';
+  const shown = filter === 'hepsi' ? list : list.filter((d) => d.kind === filter);
+  const tab = (k, l) => `<button class="${filter === k ? 'on' : ''}" onclick="setFilter('${k}')">${l} · ${k === 'hepsi' ? list.length : counts[k]}</button>`;
+  const lbl = { acik: 'açık', karar: 'karar', devir: 'yetki devri', diger: 'diğer' };
+  return `<section><h2>Plan kararları</h2><div class="panel">
+    <div class="tabs">${tab('acik', 'Açık')}${tab('karar', 'Karar verildi')}${tab('devir', 'Yetki devri (EP seçti)')}${tab('diger', 'Diğer')}${tab('hepsi', 'Hepsi')}</div>
+    <table>${shown.map((d) => `<tr><td class="n">${d.n}</td><td class="name">${md(d.name)}</td><td class="status"><span class="badge ${d.kind}">${lbl[d.kind]}</span>${md(d.status)}</td><td class="when">${md(d.when)}</td></tr>`).join('') || '<tr><td style="color:var(--muted)">Bu filtrede karar yok.</td></tr>'}</table>
+    <div class="sm">Kaynak: docs/architecture.md · Açık kararlar. "Yetki devri" = EP seçti; istediğin an değiştirebilirsin.</div>
+  </div></section>`;
+}
+
+function renderIdeas(list) {
+  return `<section><h2>Fikir kuyruğu (vault) <span class="count">${list.length}</span></h2><div class="panel"><table>${list.map((i) => `<tr><td class="name">${esc(i.title)}</td><td class="when">${esc(i.channel)}</td><td class="when">${esc(i.format)}</td><td><span class="badge ${i.status === 'in-production' ? 'karar' : 'diger'}">${esc(i.status)}</span></td></tr>`).join('')}</table></div></section>`;
+}
+
+let last;
+function render(d) {
+  last = d;
+  document.getElementById('app').innerHTML =
+    renderAsks(d.pending) +
+    d.productions.filter((p) => !p.fixture).map((p) => renderProd(p, d)).join('') +
+    renderDecisions(d.decisions) +
+    renderIdeas(d.ideas);
+}
+function setFilter(k) { filter = k; render(last); }
+
+async function tick() {
+  const live = document.getElementById('live');
+  try {
+    const r = await fetch('/api/data', { cache: 'no-store' });
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    const openDetails = [...document.querySelectorAll('details[open] .gid')].map((e) => e.textContent);
+    if (JSON.stringify(d) !== JSON.stringify({ ...last, generated_at: d.generated_at })) render(d);
+    document.querySelectorAll('details.gap').forEach((el) => { if (openDetails.includes(el.querySelector('.gid').textContent)) el.open = true; });
+    live.innerHTML = `<b>●</b> canlı · ${fmtTime(d.generated_at)}`;
+  } catch (e) {
+    live.innerHTML = `<span class="err">sunucuya ulaşılamadı</span>`;
+  }
+}
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>

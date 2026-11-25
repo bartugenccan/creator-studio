@@ -1,0 +1,24 @@
+{
+  "name": "creator-studio-remotion",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Creator Studio motion graphics (Remotion). Render'ı EP çalıştırır; ajan yalnız src/** yazar.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:blank": "remotion render src/index.ts Blank out/blank.mp4",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.1",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

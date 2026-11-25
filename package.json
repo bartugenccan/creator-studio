@@ -1,0 +1,22 @@
+{
+  "name": "creator-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Multi-agent, gated YouTube production system (personal use).",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "cs": "node tools/src/cli.ts",
+    "test": "node --test \"tools/test/**/*.test.ts\"",
+    "typecheck": "tsc -p tools/tsconfig.json"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.7",
+    "typescript": "7.0.2"
+  }
+}

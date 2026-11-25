@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(*gate approve G5*)",
+      "PowerShell(*gate approve G5*)",
+      "Read(//d/creator-studio-media/**)",
+      "Edit(//d/creator-studio-media/**)",
+      "Write(//d/creator-studio-media/**)",
+      "Bash(*creator-studio-media*)",
+      "PowerShell(*creator-studio-media*)"
+    ],
+    "ask": [
+      "Bash(*gate approve G1*)",
+      "Bash(*gate approve G2*)",
+      "Bash(*gate approve G3*)",
+      "Bash(*gate approve G4*)",
+      "Bash(*gate waive*)",
+      "Bash(*cs -- start *)",
+      "Bash(*cs start *)",
+      "Bash(*cli.ts start *)",
+      "Bash(*idea new *)",
+      "Bash(*idea evaluated *)",
+      "Bash(*idea defer *)",
+      "Bash(*idea reject *)",
+      "Bash(*idea reopen *)",
+      "PowerShell(*gate approve G1*)",
+      "PowerShell(*gate approve G2*)",
+      "PowerShell(*gate approve G3*)",
+      "PowerShell(*gate approve G4*)",
+      "PowerShell(*gate waive*)",
+      "PowerShell(*cs -- start *)",
+      "PowerShell(*cs start *)",
+      "PowerShell(*cli.ts start *)",
+      "PowerShell(*idea new *)",
+      "PowerShell(*idea evaluated *)",
+      "PowerShell(*idea defer *)",
+      "PowerShell(*idea reject *)",
+      "PowerShell(*idea reopen *)",
+      "Edit(//c/Users/bartu/Desktop/personal/workflowsetup/icerik/fikirler/**)",
+      "Write(//c/Users/bartu/Desktop/personal/workflowsetup/icerik/fikirler/**)",
+      "Bash(rm *)",
+      "Bash(*&& rm *)",
+      "Bash(*; rm *)",
+      "Bash(*rmdir *)",
+      "Bash(*unlink *)",
+      "PowerShell(*Remove-Item*)",
+      "PowerShell(rm *)",
+      "PowerShell(del *)",
+      "PowerShell(*rmdir *)",
+      "Bash(*api.elevenlabs.io*)",
+      "PowerShell(*api.elevenlabs.io*)",
+      "WebFetch(domain:api.elevenlabs.io)",
+      "Edit(.env)",
+      "Write(.env)",
+      "Edit(.env.*)",
+      "Write(.env.*)",
+      "Edit(.cs-local/**)",
+      "Write(.cs-local/**)",
+      "Bash(*.cs-local*)",
+      "PowerShell(*.cs-local*)",
+      "mcp__elevenlabs",
+      "mcp__claude_ai_ElevenLabs",
+      "mcp__claude_ai_Higgsfield"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/src/hook-guard.ts\""
+          }
+        ]
+      }
+    ]
+  }
+}

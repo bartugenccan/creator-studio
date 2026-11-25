@@ -1,0 +1,11 @@
+[project]
+name = "cs-transcribe"
+version = "0.1.0"
+description = "Creator Studio: faster-whisper -> kelime zamanları (creator-studio/words@1 için ham çıktı)"
+requires-python = "==3.12.*"
+dependencies = [
+    "faster-whisper==1.2.1",
+]
+
+[tool.uv]
+package = false

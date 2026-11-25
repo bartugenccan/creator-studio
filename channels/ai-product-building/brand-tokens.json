@@ -1,0 +1,42 @@
+{
+  "$comment": "AI geçici marka seçimi (2026-11-25, EP, kullanıcının yetki devriyle: \"geçici yapalım yine\"): B1 AI-A, B2 F-1; kanal adı seçilmedi (kullanıcı adayları beğenmedi, 2026-11-25); kurgu A1-a/A2-a/A3-b. Kaynak: BRANDING.md ve EDIT_STYLE.md 'Geçici seçim'. Tek kaynak budur. Remotion token modülü (remotion/src/ai/tokens.ts) henüz yok. motion-graphics ajanı bu dosyayı yazamaz.",
+  "status": "provisional",
+  "selected_at": "2026-11-25",
+  "channel": {
+    "id": "B4",
+    "name": null,
+    "handle": null,
+    "note": "Seçilmedi; kullanıcı 10 adayı beğenmedi (2026-11-25). Yeni adaylar AI fazında."
+  },
+  "palette": {
+    "id": "AI-A",
+    "background": "#0F172A",
+    "text": "#F8FAFC",
+    "accent": "#22D3EE",
+    "verdict_fact": "#22C55E",
+    "verdict_partially_hype": "#F59E0B",
+    "verdict_hype": "#EF4444"
+  },
+  "contrast_on_background": {
+    "text": 17.06,
+    "accent": 9.88,
+    "verdict_fact": 7.83,
+    "verdict_partially_hype": 8.31,
+    "verdict_hype": 4.74
+  },
+  "rules": {
+    "verdict_never_color_only": true
+  },
+  "fonts": {
+    "id": "F-1",
+    "title": "Space Grotesk",
+    "body": "Inter",
+    "code": "JetBrains Mono",
+    "files_in_repo": false
+  },
+  "edit_style": {
+    "screen_frame": "A1-a",
+    "narrator": "A2-a",
+    "verdict_card": "A3-b"
+  }
+}
