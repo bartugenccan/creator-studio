@@ -61,7 +61,7 @@
     },
     "G5": {
       "gate": "G5",
-      "approved_at": "2026-11-26T21:45:40.637Z",
+      "approved_at": "2026-11-26T22:31:05.646Z",
       "approved_by": "user",
       "recorded_by": "user",
       "files": {
@@ -586,6 +586,16 @@
       "at": "2026-11-26T21:46:03.327Z",
       "type": "publish",
       "detail": "published · public · paket 35aa3332"
+    },
+    {
+      "at": "2026-11-26T22:31:05.648Z",
+      "type": "gate",
+      "detail": "G5 paket 35aa3332 · hedef public"
+    },
+    {
+      "at": "2026-11-26T22:31:13.183Z",
+      "type": "publish",
+      "detail": "published · hedef zaten uygulanmış (public)"
     }
   ],
   "runs": [
