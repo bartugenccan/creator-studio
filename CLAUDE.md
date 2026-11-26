@@ -61,6 +61,7 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 - Medya: `MEDIA_DIR=D:\creator-studio` (repo dışında)
 - `D:\creator-studio-media` yoluna ve altına hiçbir komut erişmez.
 - Medya yazan her komut iki yolu gerçek yola çevirir ve şu durumlarda durur: MEDIA_DIR tanımsız; MEDIA_DIR = repo; biri diğerinin içinde; MEDIA_DIR vault içinde; MEDIA_DIR `D:\creator-studio-media` ya da altı.
+- Kanal kütüphanesi (videolar arası tekrar kullanılan müzik, SFX, karakter): `MEDIA_DIR\library\<channel>\`; dizini `channels/<channel>/library.json` (yol, sha256, rol, lisans). Prodüksiyon kendi klasörüne kopya alır; sha256 kütüphaneyle aynı olmalı. Masaüstü kaynak klasörü değildir.
 - Fikir kuyruğu vault'ta `C:\Users\bartu\Desktop\personal\workflowsetup\icerik\fikirler\`. Fikir durumunun tek kaynağı vault'tur. Şema: [docs/idea-schema.md](docs/idea-schema.md).
 - Üretim durumunun tek kaynağı `productions/<channel>/<id>/state.json`.
 

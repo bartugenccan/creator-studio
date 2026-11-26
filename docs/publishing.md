@@ -1,6 +1,6 @@
 # Yayın (aşama 21–23)
 
-Durum: **taslak, Faz 6 öncesi.** Uploader (`cs publish`) henüz yok. Bu belge plan §11'deki açık karar 3'ün (a) seçeneğidir: yayın kuralları ayrı bir skill'de değil burada, [CLAUDE.md](../CLAUDE.md) "Yayın gizlilik kuralı" bölümünde ve uploader kodunda tutulur. `produce` skill'i PUBLISHING aşamasında bu belgeye bağlanır (skill sayısı 13 kalır).
+Durum: **uygulandı (2026-11-26), sahte transport testleriyle; canlı yükleme henüz yapılmadı.** Kod: `tools/src/publish/` (package.ts, upload.ts), testler: `tools/test/publish.test.ts`. Bu belge plan §11'deki açık karar 3'ün (a) seçeneğidir: yayın kuralları ayrı bir skill'de değil burada, [CLAUDE.md](../CLAUDE.md) "Yayın gizlilik kuralı" bölümünde ve uploader kodunda tutulur. `produce` skill'i PUBLISHING aşamasında bu belgeye bağlanır (skill sayısı 13 kalır).
 
 Çelişki olursa CLAUDE.md'deki "Yayın gizlilik kuralı" geçerlidir; bu belge onu tekrar etmez, uygulamasını tarif eder.
 
@@ -13,16 +13,43 @@ Durum: **taslak, Faz 6 öncesi.** Uploader (`cs publish`) henüz yok. Bu belge p
 | 2 | G5'i kim çalıştırır? | **Yalnız kullanıcı**, kendi terminalinde ya da `!` önekiyle: `cs gate approve G5 <paket-kodu>` | Alternatif (izin penceresi) daha zayıftır. Hook ve `.claude/settings.json` bu komutu Claude için zaten reddeder |
 | 3 | `publishing` skill'i olacak mı? | **Hayır**, seçenek (a): bu belge | Planın 13 skill sınırı ve "yeni skill ekleme" talimatı |
 
-## Akış (Faz 6'da uygulanacak)
+## Akış
 1. **Aşama 21:** `cs export-final` → `render/final.mp4` (G4 önizlemesiyle aynı hash), `cs captions` → `captions.srt`, `cs manifest attribution` → atıf bloğu.
-2. **Aşama 22:** `cs publish <id> --preview` yayın paketini (`publish-package.md`: başlık, açıklama + atıf, etiketler, thumbnail, altyazı, hedef görünürlük, zaman) ve paket kodunu hash'lere bağlı olarak üretir. G5'siz yalnız bu çalışır.
-3. Kullanıcı paketi inceler ve G5'i kendisi verir.
-4. Yükleme: `videos.insert` her zaman `privacyStatus: private`. Ardından `videos.list part=status,processingDetails` ile doğrulama.
-5. Yayına alma: CLAUDE.md "Yayın gizlilik kuralı" 2–4. maddelerindeki koşulların hepsi sağlanınca ayrı `videos.update`.
-6. **Aşama 23:** `publish_status = published` API ile doğrulanınca vault notu `published` olur (`published_at`, `youtube_url`, `video_id`).
+2. **Aşama 22 — paket:** `npm run cs -- publish <id> --preview`
+   - Önce yerel denetimler (ağsız): G4 geçerli, `final.mp4` sha256 = G4 önizlemesi; `publishing-metadata.md` `status: approved` ve YouTube sınırları; atıf bloğu açıklamada birebir; `thumbnail.json` seçili aday (sha256, JPEG, ≥640 px, ≤2 MB); altyazı dosyası; `publish_at` varsa en az 15 dakika ileride.
+   - Sonra yalnız okuma: token yenileme + `channels.list mine`; tek kanal olmalı ve handle `brand-tokens.json` ile aynı olmalı.
+   - `publish-package.md` yazılır: insan okur bölüm + makine okur JSON. Paket sha256'sı JSON'dan hesaplanır; **paket kodu** = ilk 8 hex. Aynı dosyalar her zaman aynı baytı ve aynı kodu verir.
+3. **G5:** kullanıcı paketi okur ve kendi terminalinde `npm run cs -- gate approve G5 <paket-kodu>` çalıştırır. Kayıt şunlara bağlanır: `publish-package.md`, `publishing-metadata.md`, `captions.srt`, `media:render/final.mp4`, `media:render/thumbnail/thumbnail-A.jpg`. Bunlardan biri değişirse G5 geçersizdir; yeni `--preview` yeni kod üretir.
+4. **Yükleme:** `npm run cs -- publish <id>`
+   - G5 ve paket **ağdan önce** yeniden doğrulanır (token yenileme dahil hiçbir çağrı yapılmaz). Kanal kimliği paketteki kanalla aynı olmalı.
+   - `videos.insert` resumable, `part=snippet,status`, gövdede açık `status.privacyStatus: private`. İstek tek bir kapıdan (`guardedInsert`) geçer; private değilse, `part=status` yoksa ya da `publishAt` varsa istek gönderilmez.
+   - Parçalı yükleme (256 KiB katı, varsayılan 32 MiB). Sunucu hatasında üstel bekleme ile yeniden deneme, sonra oturum durumu sorgusu. Oturum düşerse (404/410) yeni oturum.
+   - **Journal:** `.cs-local/uploads/<id>/<video-sha256>.json` (gitignore). Oturum adresi, onaylanan bayt, video kimliği, uygulanan metadata/küçük resim/altyazı hash'leri, yayına alma kaydı. Yeniden çalıştırma kaldığı yerden sürer; aynı dosya iki kez yüklenmez. Oturum adresi kimlik bilgisi sayılır: log, hata metni ve `state.json`'a yazılmaz.
+5. **Doğrulama:** `videos.list part=snippet,status,processingDetails`. Gizlilik private değilse video private'a çekilir (tam status nesnesiyle, `publishAt` silinir), olay journal'a yazılır, komut durur. Ardından metadata (başlık, açıklama, etiketler, kategori, diller, lisans, yerleştirme, çocuk/sentetik beyanı) geri okunup karşılaştırılır, farklıysa güncellenip yeniden okunur; `thumbnails.set` ve `captions.insert|update` uygulanır. Küçük resmin görseli API'den geri okunamaz [belirsiz]; Studio'da bakılmalı.
+6. **Hedef private ise** burada biter: `publish_status = uploaded_private`.
+7. **Yayına alma** (hedef unlisted / public / zamanlı), hemen öncesinde: G5 + paket yeniden doğrulanır; journal'daki video sha256'sı G5'dekiyle aynı; metadata/küçük resim/altyazı bu paketle uygulanmış; `uploadStatus=processed` ve `processingStatus=succeeded` (bitmediyse çıkış kodu 3, video private kalır, komut sonra yeniden çalıştırılır); zaman kuralı yeniden. Mevcut status okunur, yalnız gizlilik (ve `publishAt`) değişmiş **tam** status gönderilir, yeniden okunur; fark varsa private'a çekilir. `fixture` prodüksiyonlarda bu adım kapalıdır.
+8. **Aşama 23:** public doğrulanınca `publish_status = published` ve vault notu `published` olur (`published_at`, `youtube_url`, `video_id`). Unlisted → `uploaded_unlisted`, zamanlı → `scheduled`; vault `in-production` kalır.
 
-Hata, belirsizlik ya da uyuşmazlık durumunda video `private` kalır; hiçbir hata yolu görünürlüğü artırmaz. `fixtures/` prodüksiyonlarında yayına alma adımı kapalıdır.
+Hata, belirsizlik ya da uyuşmazlık durumunda video `private` kalır; hiçbir hata yolu görünürlüğü artırmaz. Hedefi sonradan değiştirmek (ör. private → public) = metadata'da `target_privacy` + yeni `--preview` + yeni G5; video yeniden yüklenmez.
+
+## OAuth
+Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/), testler: [tools/test/youtube-oauth.test.ts](../tools/test/youtube-oauth.test.ts) (sahte transport kullanır, ağa çıkmaz).
+
+- **İstemci:** Google Cloud'da Desktop app tipi OAuth istemcisi. Değerler `.env` dosyasında durur: `YOUTUBE_CLIENT_ID` ve `YOUTUBE_CLIENT_SECRET`.
+- **Yönlendirme:** `YOUTUBE_REDIRECT_URI=http://127.0.0.1:8765`. Bu, loopback IP ve açık porttur; port `.env` içinden değiştirilebilir. Desktop istemcilerde loopback adresi Console'a kaydedilmez [resmi, native-app].
+- **Akış:** `access_type=offline`, `prompt=consent`, PKCE S256 ve `state` kullanılır. Yerel sunucu yalnız 127.0.0.1'de dinler ve en çok 5 dakika bekler.
+- **Kapsamlar:** `youtube.upload` + `youtube.force-ssl`.
+  - `youtube.upload` tek başına `videos.list` / `videos.update` / `channels.list` / `captions` çağrılarını yetkilendirmez [resmi, discovery doc].
+  - Bu durumda gizlilik kuralının 5. maddesi (insert sonrası doğrulama) ve 7. maddesi (private'a geri çekme) uygulanamaz.
+- **Token saklama:** kullanıcı kararıyla (2026-11-26) refresh token `.env` içinde `YOUTUBE_REFRESH_TOKEN` olarak durur.
+  - Bu, CLAUDE.md'deki "OAuth token'ları `.cs-local/`" ifadesinden bir sapmadır. İki konum da gitignore'dadır.
+  - `cs` açılışta `YOUTUBE_*` değişkenlerini ortamdan siler; böylece ffmpeg, Remotion ve whisper bunları devralmaz.
+  - Access token yalnız bellekte tutulur. Hiçbir değer terminale ya da günlüğe yazılmaz; hata metinleri temizlenir.
+- **Komutlar:**
+  - `npm run cs -- youtube auth`: tarayıcıda Google girişi açar → token `.env`'e yazılır → ardından `check` çalışır.
+  - `npm run cs -- youtube check`: token yenilemeyi, kapsamları, `channels.list mine` (handle `@pressstarttheory` ile karşılaştırılır) ve kategori 20'nin atanabilir olup olmadığını dener. İkisi de video yüklemez.
+- **Süre:** OAuth uygulaması *External + Testing* durumundaysa refresh token 7 gün sonra geçersiz olur [resmi]; `auth` bunu uyarır. Kalıcı token için uygulama *In production*'a alınmalıdır. `invalid_grant` hatası alırsan `youtube auth` komutunu yeniden çalıştır.
 
 ## Henüz yapılmayanlar
-- OAuth istemcisi, token saklama (`.cs-local/`), upload journal, uploader ve sahte transport ile testler (Faz 6).
-- Canlı API çağrısı yapılmadı.
+- Canlı yükleme yapılmadı; ilk canlı çalıştırma pilotla (`gaming-gta6-living-world-001`) kullanıcının G5'inden sonra olacak.
+- Zamanlı yayının `publishAt` aşamasında video public olduğunda aşama 23'e geçiş (vault `published`) elle `cs publish` yeniden çalıştırılarak doğrulanmalı; otomatik izleme yok.

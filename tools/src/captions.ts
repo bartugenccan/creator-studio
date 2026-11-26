@@ -6,11 +6,11 @@
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Word, loadWords, round3 } from './editplan.ts';
+import { type Word, loadEditPlan, loadWords, round3, timeline, timelineSignature } from './editplan.ts';
 import { align, spokenText, tokenize } from './narration.ts';
 import { type Config, productionDir } from './paths.ts';
 import type { State } from './state.ts';
-import { fail, sha256FileSync, writeFileAtomic, writeJson } from './util.ts';
+import { fail, fileExists, sha256FileSync, writeFileAtomic, writeJson } from './util.ts';
 
 export const CAPTIONS_JSON_SCHEMA = 'creator-studio/captions@1';
 
@@ -148,6 +148,16 @@ export function writeCaptions(
     words = scriptAlignedWords(readFileSync(join(dir, script), 'utf8'), words);
     source = script;
   }
+  // Video zamanı: edit-plan'daki intro ve es'ler uygulanır (render ile aynı zaman çizelgesi).
+  let tlInfo: ReturnType<typeof timelineSignature> | undefined;
+  if (fileExists(join(dir, 'edit-plan.json'))) {
+    const ep = loadEditPlan(dir);
+    if (!ep.plan) fail(`edit-plan.json geçersiz; altyazı video zamanına çevrilemez:\n- ${ep.problems.join('\n- ')}`);
+    const t = timeline(ep.plan, wr.words.words);
+    if (t.problems.length) fail(`Zaman çizelgesi geçersiz:\n- ${t.problems.join('\n- ')}`);
+    words = words.map((x) => ({ ...x, start: t.tl.start(x.start), end: t.tl.end(x.end) }));
+    tlInfo = timelineSignature(ep.plan);
+  }
   const cues = buildCues(words);
   writeFileAtomic(join(dir, 'captions.srt'), toSrt(cues));
   writeJson(join(dir, 'captions.json'), {
@@ -155,6 +165,7 @@ export function writeCaptions(
     source,
     ...(scriptSha ? { source_sha256: scriptSha } : {}),
     words_sha256: sha256FileSync(join(dir, 'words.json')),
+    ...(tlInfo ? { timeline: tlInfo } : {}),
     // @remotion/captions Caption biçimi; her öğe bir altyazı (satırlar \n ile ayrılır).
     captions: cues.map((c) => ({
       text: c.lines.join('\n'),

@@ -132,6 +132,7 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
   - Sahne başlangıcı = ilk kelimesinin `start` değeri (ilk sahne 0'dan başlar).
   - Sahne sonu = bir sonraki sahnenin başlangıcı.
   - Toplam süre = son kelimenin `end` değeri + `tail_seconds` (0–10, varsayılan 0.5).
+  - Intro ve es varsa bu üç kural **video zamanında** (aşağıda) uygulanır.
 - Kare bölme 30 fps'tir. Sınırlar `round(t·30)` ile kareye yuvarlanır, böylece toplamda kayma birikmez.
 - Görsel türleri:
   - `color`: düz renk (`#RRGGBB`).
@@ -141,16 +142,31 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
 - Render, kaynak klipte `in + sahne süresi` kadar görüntü olduğunu ffprobe ile doğrular; yoksa durur.
 - Durağan görsel (`.png/.jpg/.jpeg/.webp`) dış klip olarak kullanılabilir; manifest satırında kesit `0–0` olur ve `in` verilmez (görsel sahne boyunca döngülenir).
 
+### Intro ve es (`intro_seconds`, `pauses`; 2026-11-26)
+
+```json
+"intro_seconds": 6,
+"pauses": [{ "before_word": 77, "seconds": 1.5 }, { "before_word": 211, "seconds": 1.5 }]
+```
+
+- `intro_seconds` (0–30): anlatım bu kadar geç başlar; ilk sahne yine 0'dan açılır, intro onun görüntüsü üzerinde akar.
+- `pauses`: `before_word` kelimesinden önce `seconds` (0–10, 0 hariç) sessizlik. `before_word` ≥ 1, kesin artan, son kelimeden küçük.
+- Kesim noktası `cut = cut_at ?? words[before_word-1].end` (words.json zamanı). **`cut_at` (2026-11-26, G4 rev. 3):** whisper kelime bitişi gerçek konuşmadan 70–260 ms erken olabildiği için son hece es/başlıktan sonra duyuluyordu. `cs pauses snap <id>` anlatımda `silencedetect -45 dB, ≥0.12 sn` çalıştırır, `[önceki kelime başı, sonraki kelime sonu]` ile çakışan en uzun sessizliğin ortasını `cut_at` olarak yazar. `cut_at` önceki kelimenin başı ile sonraki kelimenin sonu arasında olmalıdır. Render koruması: her kesim ölçülen bir sessizliğin içinde, iki yanda ≥50 ms payla değilse `cs render` durur. Es öncesi kelimenin video bitişi `max(end, cut_at)`, es sonrası kelimenin başlangıcı `max(start, cut_at)` + es. Render anlatımı bu noktalarda böler, her parçanın sonuna sessizlik ekler (`atrim` + `apad` + `concat`), başa `adelay` koyar.
+- Video zamanı: `t + intro + Σ seconds` (kesimden sonraki her es). Başlangıç anı kesime eşitse es'ten sonradır, bitiş anı eşitse öncedir.
+- Es kelimesiyle başlayan sahne, önceki kelimenin (kaymış) `end`'inde açılır: sessizlik bu sahnenin (ör. bölüm kartı) üstüne düşer.
+- Tek kaynak `tools/src/editplan.ts` → `timeline` / `timelineWords`. `sceneTimings`, `musicTimings`, `cs captions` ve `cs overlay-props` bunu kullanır; `words.json` değişmez (G3 hash'i).
+
 ### Çerçeveleme alanları (Faz 5, `clip` ve `own` görselleri)
 
 | Alan | Değer | Etki |
 |---|---|---|
 | `zoom` | 1–3 | Sabit yakınlaştırma: tuvale sığdırıldıktan sonra `W/zoom × H/zoom` kırpılır, 1920×1080'e ölçeklenir. Kenardaki arayüzü (minimap, HUD) kadraj dışına itmek için. |
 | `anchor` | `center` (varsayılan) · `left` · `right` · `top` · `bottom` · `top-left` · `top-right` · `bottom-left` · `bottom-right` | Kırpma/push'un hangi kenara yaslanacağı. |
-| `push` | `[z0, z1]`, 1–3 | Sahne boyunca z0'dan z1'e doğrusal yakınlaştırma (zoompan, 4K ara ölçek). `zoom` ile birlikte kullanılamaz. Her sahne baştan başlar: aynı görüntüde ardışık sahneler değerleri zincirlemelidir (`[1,1.05]` → `[1.05,1.1]`). |
-| `letterbox` | `true/false` | E1-b: üstte ve altta 138 px siyah çubuk (2.39:1). Yakınlaştırmadan **sonra** çizilir. |
-| `freeze` | `true/false` | `in` anındaki tek kare sahne boyunca dondurulur. |
+| `push` | `[z0, z1]`, 1–3 | Sahne boyunca z0'dan z1'e doğrusal yakınlaştırma. 2026-11-26'dan beri `perspective` (cubic, `eval=frame`) 2× tuvalde (3840×2160) alt piksel bükme + `scale=1920:1080`; zoompan tam piksele yuvarladığı için titretiyordu. Durağan görsellerde tek kare + `tpad`. `zoom` ile birlikte kullanılamaz. Her sahne baştan başlar: aynı görüntüde ardışık sahneler değerleri zincirlemelidir (`[1,1.05]` → `[1.05,1.1]`). |
+| `letterbox` | `true/false` | Üstte ve altta 138 px siyah çubuk (2.39:1). Yakınlaştırmadan **sonra** çizilir. **Gaming pilotunda kullanılmaz** (kullanıcı kararı 2026-11-26: bantlar görüntüyü kesiyordu; altyazı ve atıf görüntünün içinde). |
+| `freeze` | `true/false` | `in` anındaki tek kare sahne boyunca dondurulur. `push` ile birlikte kare önce çoğaltılır, sonra push uygulanır (donmuş karede kamera hareketi). |
 | `blur` | 1–40 | `gblur` sigma; arka plan (defocus) için. |
+| `blur_in_ms`, `blur_out_ms` | >0, yalnız `blur` ile | Sahne başında netten bulanığa / sonunda bulanıktan nete yumuşak geçiş (`split → gblur → alpha fade → overlay`). Toplamı sahne süresini aşarsa render durur. |
 
 ### Overlay (`overlay`)
 
@@ -160,12 +176,39 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
 
 - Tüm video boyunca saydam katman (Remotion PNG dizisi, RGBA). Altyazı (CaptionTrack), kartlar, alt bantlar ve atıf satırları buradadır.
 - Yol medya klasörüne göreli, `motion/` altında; PNG dizisi deseni `%0Nd.png` ya da `.mov/.webm` (alfa).
+- PNG dizisinde Remotion tam opak kareleri rgb24, diğerlerini rgba yazar. `cs render` diziyi önce tek biçimli kayıpsız ara videoya (ffv1, bgra) çevirir; biçimi değişen giriş, son geçişte ffmpeg grafiğini yeniden kurdurup çok girişli ses karışımını kilitliyordu (2026-11-26).
 - Overlay video toplam kare sayısından kısa ise render durur. Overlay'i yeniden render etmeden önce klasör boşaltılır (eski kareler kalmasın).
 - Tam ekran kart, overlay'de opak çizilir; altındaki sahne yalnız zaman tutucudur (`color #0A0A0A`).
 
+### Müzik (`music`)
+
+```json
+"music": [{ "id": "C29", "file": "audio/music/theme.wav", "at_word": 1560, "anchor": "end", "in": 170, "gain_db": -2, "fade_in_ms": 600, "fade_out_ms": 1500 }]
+```
+
+| Alan | Değer | Anlamı |
+|---|---|---|
+| `id` | benzersiz | Ses ipucu tablosundaki kimlik (ör. `C29`). |
+| `file` | `audio/music/` ya da `audio/sfx/` altında, medya klasörüne göreli | Lisansı ses planında kayıtlı dosya. |
+| `at_word` | kelime indeksi | Giriş anı: kelimenin video zamanındaki `start`'ı (`anchor: "start"`, varsayılan) ya da `end`'i (`"end"`). |
+| `at_seconds` | sn, ≥0 | `at_word` yerine mutlak video zamanı (ör. intro müziği 0'da). İkisinden yalnız biri; `anchor` yalnız `at_word` ile. |
+| `in` | sn, ≥0 | Dosyada başlangıç noktası. |
+| `duration` | sn, >0 | Verilmezse video sonuna kadar; her durumda video sonunda kesilir. |
+| `gain_db` | −40…6 | Kazanç. |
+| `fade_in_ms`, `fade_out_ms` | ≥0 | Toplamı ipucu süresini aşamaz. |
+| `gain_ramps` | `[{ at_word, anchor?, gain_db, ms }]` | İpucu içinde kazanç basamakları: `at_word` anında (`anchor` start/end) `ms` boyunca önceki düzeyden `gain_db`'ye doğrusal geçiş (`volume=…:eval=frame`). Adımlar örtüşemez, ipucu başından önce ya da sonundan sonra olamaz. Aynı dosyadan iki üst üste ipucu yerine bunu kullan (faz/comb riski). |
+
+- Anlatım stereo'ya çevrilir ve ipuçlarıyla `amix normalize=0` ile toplanır; anlatımın seviyesi değişmez. Ducking yoktur: ipucunu anlatımın üstüne koyacaksan `gain_db` ile düşür.
+- Dosya `in + süre`'den kısaysa render durur.
+- Müzik ve SFX dosyaları manifeste girmez (görüntü manifestidir); lisans kaydı `sound-design-plan.md`'dedir.
+
 ### Altyazı (`cs captions <id> --script`)
 
-`--script` ile metin onaylı senaryodan alınır (G2), zamanlama `words.json`'dan hizalanır; transkripsiyon yazım hataları altyazıya geçmez. Altyazı en az 0.8 sn kalır.
+`--script` ile metin onaylı senaryodan alınır (G2), zamanlama `words.json`'dan hizalanır; transkripsiyon yazım hataları altyazıya geçmez. Altyazı en az 0.8 sn kalır. `edit-plan.json` varsa zamanlar intro ve es ile video zamanına çevrilir; `captions.json` kullanılan `timeline`'ı kaydeder.
+
+### Overlay props (`cs overlay-props <id> --out <dosya.json>`)
+
+Remotion overlay'inin girdisi: video zamanındaki kelimeler, altyazılar (`overlay-plan.json` `hide_captions` aralıklarıyla örtüşenler düşer; `burn_captions: false` ise hiç altyazı geçmez — Gaming varsayılanı, 2026-11-26), sahne başına `start`/`end` saniyesi, `introSeconds`, `tailSeconds`, atıflar ve öğeler. `captions.json`'daki `timeline` edit-plan ile aynı değilse ya da `tail_seconds` iki planda farklıysa durur.
 
 ## asset-manifest.csv
 
@@ -204,7 +247,7 @@ Render iki adımlıdır: (1) sahneler en çok 24'lük parçalar hâlinde `render
 
 Önce `render/.preview.partial.mp4` dosyasına yazılır, sonra yeniden adlandırılır. `preview.json` sahne başına kare sayısını ve sha256'yı kaydeder. x264 `ultrafast` ön ayarı izinli değildir: High profil üretemez ve QC'de CRITICAL olur.
 
-**Henüz yok:** müzik/SFX katmanı, geçişler (E4-a düz kesme). Remotion overlay'i EP `npx remotion render … --sequence --image-format=png` ile `motion/overlay/` altına üretir.
+Müzik/SFX ipuçları son birleştirme adımında anlatıma eklenir (`music`). **Henüz yok:** ducking, geçişler (E4-a düz kesme). Remotion overlay'i EP `cs overlay-props` → `npx remotion render … --props <dosya> --sequence --image-format=png` ile `motion/overlay/` altına üretir.
 
 ## QC ölçümleri (`qc/measurements.json`)
 

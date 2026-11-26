@@ -9,9 +9,10 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import { gateValid } from './checks.ts';
-import { ANCHORS, OVERLAY_SEQ_RE, type Timing, type Visual, loadWords, sceneTimings } from './editplan.ts';
+import { ANCHORS, type MusicTiming, OVERLAY_SEQ_RE, type Timeline, type Timing, type Visual, loadWords, musicTimings, round3, sceneTimings, timeline } from './editplan.ts';
 import { validateManifest } from './manifest.ts';
 import { ffmpegOk, ffprobe } from './media.ts';
+import { requireCutsInSilence } from './pauses.ts';
 import { type Config, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
 import type { State } from './state.ts';
 import { fail, fileExists, nowIso, sha256FileSync, toPosix, writeJson } from './util.ts';
@@ -42,29 +43,58 @@ export interface RenderResult {
 export const LETTERBOX_BAR = Math.round((H - W / 2.39) / 2);
 
 /**
- * Bir sahnenin video filtre zinciri (giriş etiketi ve çıkış etiketi hariç). Sıra: tuvale sığdır →
- * yakınlaştır (sabit: kırp+ölçekle; push: zoompan) → fps/biçim → letterbox → süreye sabitle.
- * freeze: girişte tek kare okunur, tpad ile sahne boyunca uzatılır.
+ * Alt-piksel kadraj: kaynağın (W/z × H/z) bölgesi `anchor` yönünde seçilir ve çıkış karesine bükülür
+ * (perspective, kübik ara değer). zoompan'ın tam piksel adımları yavaş itmede titreme yapıyordu
+ * (pilot G4 rev. 2, ölçüm: kare farkı sapması 1.59 → 0.04).
  */
-export function sceneFilter(vis: Visual, frames: number): string {
-  // freeze: yalnız `in` anındaki tek kare alınır (sonraki kareler hiç kullanılmaz), tpad sahne boyunca tutar.
-  const f: string[] = [...(vis.freeze ? ['trim=end_frame=1'] : []), `scale=${W}:${H}:force_original_aspect_ratio=decrease`, `pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black`, 'setsar=1'];
+function perspectiveZoom(z: string, ax: number, ay: number, evalMode: 'init' | 'frame'): string {
+  const w = `W/${z}`;
+  const h = `H/${z}`;
+  const x = `(W-${w})*${ax}`;
+  const y = `(H-${h})*${ay}`;
+  return `perspective=x0='${x}':y0='${y}':x1='${x}+${w}':y1='${y}':x2='${x}':y2='${y}+${h}':x3='${x}+${w}':y3='${y}+${h}':interpolation=cubic:sense=source:eval=${evalMode}`;
+}
+
+/**
+ * Bir sahnenin video filtre zinciri (giriş etiketi ve çıkış etiketi hariç). Sıra: tuvale sığdır →
+ * yakınlaştır → fps → (tek kare ise sahne boyunca çoğalt) → push → bulanıklık → biçim → letterbox → süreye sabitle.
+ * freeze ve durağan görsel (`still`): girişte tek kare okunur, tpad ile sahne boyunca uzatılır.
+ * Durağan görsel ve push, 2× tuvalde alt-piksel bükülür, sonra 1920×1080'e küçültülür (titreme yok;
+ * aynı görselde sabit zoom ile push aynı kadraj formülünü kullanır, sahne sınırında sıçrama olmaz).
+ * `tag`: blur geçişindeki iç etiketlerin öneki (filtre grafiğinde tekil olmalı).
+ */
+export function sceneFilter(vis: Visual, frames: number, opts: { still?: boolean; tag?: string } = {}): string {
+  const still = !!opts.still;
+  const hold = !!vis.freeze || still;
+  const big = still || !!vis.push;
+  const cw = big ? W * 2 : W;
+  const ch = big ? H * 2 : H;
+  // hold: yalnız `in` anındaki tek kare alınır (sonraki kareler hiç kullanılmaz), tpad sahne boyunca tutar.
+  const f: string[] = [...(hold ? ['trim=end_frame=1'] : []), `scale=${cw}:${ch}:force_original_aspect_ratio=decrease`, `pad=${cw}:${ch}:(ow-iw)/2:(oh-ih)/2:color=black`, 'setsar=1'];
   const [ax, ay] = ANCHORS[vis.anchor ?? 'center'];
-  if (vis.zoom !== undefined && vis.zoom > 1) {
-    f.push(`crop=${W}/${vis.zoom}:${H}/${vis.zoom}:(iw-ow)*${ax}:(ih-oh)*${ay}`, `scale=${W}:${H}`, 'setsar=1');
-  }
+  const zoomed = vis.zoom !== undefined && vis.zoom > 1;
+  if (!big && zoomed) f.push(`crop=${W}/${vis.zoom}:${H}/${vis.zoom}:(iw-ow)*${ax}:(ih-oh)*${ay}`, `scale=${W}:${H}`, 'setsar=1');
+  if (big && !vis.push) f.push(...(zoomed ? [perspectiveZoom(String(vis.zoom), ax, ay, 'init')] : []), `scale=${W}:${H}`, 'setsar=1');
   f.push(`fps=${FPS}`);
+  // Tek kare, push ve blur geçişinden önce sahne boyunca çoğaltılır (hareket ve geçiş kare kare uygulanır).
+  if (hold) f.push(`tpad=stop_mode=clone:stop_duration=${(frames / FPS + 1).toFixed(3)}`, `trim=end_frame=${frames}`);
   if (vis.push) {
     const [z0, z1] = vis.push;
     const n = Math.max(1, frames - 1);
-    // Önce 2× büyütme: zoompan tam piksel adımlarıyla kaydırır; büyük tuvalde titreme görünmez.
-    f.push(
-      `scale=${W * 2}:${H * 2}`,
-      `zoompan=z='${z0}+(${z1 - z0})*min(on/${n}\\,1)':x='(iw-iw/zoom)*${ax}':y='(ih-ih/zoom)*${ay}':d=1:s=${W}x${H}:fps=${FPS}`,
-      'setsar=1',
-    );
+    f.push(perspectiveZoom(`(${z0}+(${round3(z1 - z0)})*min(on/${n}\\,1))`, ax, ay, 'frame'), `scale=${W}:${H}`, 'setsar=1');
   }
-  if (vis.blur) f.push(`gblur=sigma=${vis.blur}`);
+  if (vis.blur) {
+    const nIn = vis.blur_in_ms ? Math.max(1, Math.round((vis.blur_in_ms / 1000) * FPS)) : 0;
+    const nOut = vis.blur_out_ms ? Math.max(1, Math.round((vis.blur_out_ms / 1000) * FPS)) : 0;
+    if (!nIn && !nOut) f.push(`gblur=sigma=${vis.blur}`);
+    else {
+      if (nIn + nOut > frames) fail(`blur geçişleri (${nIn}+${nOut} kare) sahneden (${frames} kare) uzun`);
+      // Net ve bulanık kopya: bulanık kopyanın alfası kare sayısıyla açılır/kapanır, netin üstüne biner.
+      const t = opts.tag ?? 'bx';
+      const fades = [...(nIn ? [`fade=t=in:s=0:n=${nIn}:alpha=1`] : []), ...(nOut ? [`fade=t=out:s=${frames - nOut}:n=${nOut}:alpha=1`] : [])];
+      f.push(`setpts=PTS-STARTPTS,split[${t}n][${t}b];[${t}b]gblur=sigma=${vis.blur},format=yuva420p,${fades.join(',')}[${t}f];[${t}n][${t}f]overlay=format=auto:shortest=1`);
+    }
+  }
   f.push('format=yuv420p');
   if (vis.letterbox) {
     f.push(`drawbox=x=0:y=0:w=iw:h=${LETTERBOX_BAR}:color=black:t=fill`, `drawbox=x=0:y=ih-${LETTERBOX_BAR}:w=iw:h=${LETTERBOX_BAR}:color=black:t=fill`);
@@ -89,11 +119,14 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
   if (!wr.words) fail(`words.json geçersiz:\n- ${wr.problems.join('\n- ')}`);
   const t = sceneTimings(plan, wr.words.words);
   if (t.problems.length) fail(`Sahne zamanlaması geçersiz:\n- ${t.problems.join('\n- ')}`);
+  const mu = musicTimings(plan, wr.words.words, t.total);
+  if (mu.problems.length) fail(`Müzik ipuçları geçersiz:\n- ${mu.problems.join('\n- ')}`);
 
   const media = requireMediaDir(cfg);
   const prodMedia = mediaProductionDir(media, s.channel, s.id);
   const narration = join(prodMedia, plan.narration);
   if (!fileExists(narration)) fail(`Anlatım dosyası yok: ${plan.narration} (önce cs audio-post)`);
+  requireCutsInSilence(cfg, s, plan, wr.words.words);
 
   const frames = frameSplit(t.timings, t.total);
   const totalFrames = frames.reduce((a, b) => a + b, 0);
@@ -157,7 +190,9 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
       ids.forEach((i, k) => {
         sceneInput(args, i);
         const vis = plan.scenes[i]!.visual;
-        chains.push(`[${k}:v]${sceneFilter(vis.type === 'color' ? { type: 'color' } : vis, frames[i]!)}[v${k}]`);
+        const src = vis.type === 'own' ? vis.file : vis.type === 'color' ? undefined : rows.get(vis.asset_id!)?.file;
+        const still = !!src && IMAGE_EXT.has(extname(src).toLowerCase());
+        chains.push(`[${k}:v]${sceneFilter(vis.type === 'color' ? { type: 'color' } : vis, frames[i]!, { still, tag: `b${k}` })}[v${k}]`);
       });
       chains.push(`${ids.map((_, k) => `[v${k}]`).join('')}concat=n=${ids.length}:v=1:a=0[v]`);
       const file = join(work, `chunk-${String(chunks.length).padStart(3, '0')}.mkv`);
@@ -178,7 +213,14 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
       const of = join(prodMedia, plan.overlay.file);
       if (OVERLAY_SEQ_RE.test(plan.overlay.file)) {
         overlayFrames = countSequence(of);
-        args.push('-framerate', String(FPS), '-start_number', '0', '-i', of);
+        if (overlayFrames < totalFrames) fail(`overlay ${overlayFrames} kare, video ${totalFrames} kare: overlay kısa (altyazı/grafik sonda kaybolur). Overlay'i yeniden render edin.`);
+        // Remotion tam opak kareleri rgb24, diğerlerini rgba PNG yazar. Biçim değişince ffmpeg ana grafiği
+        // yeniden kurar ve çok girişli ses karışımıyla kilitlenir (pilot, 2026-11-26; -reinit_filter 0 ise çöker).
+        // Bu yüzden dizi önce tek biçimli (bgra) kayıpsız ara videoya çevrilir.
+        const ovf = join(work, 'overlay.mkv');
+        ffmpegOk(['-nostats', '-y', '-framerate', String(FPS), '-start_number', '0', '-i', of, '-frames:v', String(totalFrames),
+          '-vf', 'format=bgra', '-c:v', 'ffv1', '-level', '3', '-slices', '16', ovf], 'render (overlay ara dosyası)');
+        args.push('-i', ovf);
       } else {
         if (!fileExists(of)) fail(`overlay dosyası yok: ${plan.overlay.file}`);
         overlayFrames = Math.floor(Number(ffprobe(of).format.duration ?? 0) * FPS + 1e-6);
@@ -190,7 +232,23 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
     }
     chains.push(`${chunks.map((_, k) => `[${k}:v]`).join('')}concat=n=${m}:v=1:a=0,setpts=PTS-STARTPTS[v]`);
     if (plan.overlay) chains.push(`[${m + 1}:v]fps=${FPS},setpts=PTS-STARTPTS[ov];[v][ov]overlay=0:0:format=auto:eof_action=pass:shortest=0,format=yuv420p,trim=end_frame=${totalFrames}[vo]`);
-    chains.push(`[${m}:a]aresample=48000,apad,atrim=0:${total},asetpts=PTS-STARTPTS[a]`);
+    // Müzik/SFX ipuçları: overlay girişinden sonra; anlatımla birlikte normalize=0 karışır (anlatım seviyesi değişmez).
+    let next = m + 1 + (plan.overlay ? 1 : 0);
+    const mixIn: string[] = [];
+    for (const c of mu.cues) {
+      const f = join(prodMedia, c.file);
+      if (!fileExists(f)) fail(`müzik dosyası yok: ${c.file}`);
+      requireLength(f, c.in + c.duration, `müzik ${c.id} (${c.file})`);
+      args.push('-ss', String(c.in), '-t', c.duration.toFixed(3), '-i', f);
+      chains.push(musicChain(c, next, `m${mixIn.length}`));
+      mixIn.push(`[m${mixIn.length}]`);
+      next++;
+    }
+    const tl = timeline(plan, wr.words.words).tl;
+    if (mixIn.length) {
+      chains.push(narrationChain(m, tl, total, 'an', true));
+      chains.push(`[an]${mixIn.join('')}amix=inputs=${mixIn.length + 1}:normalize=0:duration=first:dropout_transition=0[a]`);
+    } else chains.push(narrationChain(m, tl, total, 'a', false));
     args.push(
       '@GRAPH@',
       '-map', vOut, '-map', '[a]',
@@ -217,6 +275,53 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
   };
   writeJson(join(prodMedia, 'render/preview.json'), result);
   return result;
+}
+
+/**
+ * Anlatım zinciri: es noktalarında (words.json zamanı) parçalara bölünür, her parçanın sonuna es kadar sessizlik
+ * eklenir, parçalar birleştirilir ve intro kadar geciktirilir; sonra video süresine sabitlenir.
+ * Es ve intro yoksa zincir eskisiyle aynıdır.
+ */
+export function narrationChain(input: number, tl: Timeline, total: string, label: string, stereo: boolean): string {
+  const head = `[${input}:a]aresample=48000${stereo ? ',aformat=channel_layouts=stereo' : ''}`;
+  const tail = `apad,atrim=0:${total},asetpts=PTS-STARTPTS[${label}]`;
+  const delay = tl.intro > 0 ? `adelay=${Math.round(tl.intro * 1000)}:all=1,` : '';
+  if (!tl.cuts.length) return `${head},${delay}${tail}`;
+  const n = tl.cuts.length + 1;
+  const parts: string[] = [`${head},asplit=${n}${Array.from({ length: n }, (_, i) => `[np${i}]`).join('')}`];
+  tl.cuts.forEach((c, i) => {
+    const from = i === 0 ? '0' : String(tl.cuts[i - 1]!.at);
+    parts.push(`[np${i}]atrim=start=${from}:end=${c.at},asetpts=PTS-STARTPTS,apad=pad_dur=${c.seconds}[ns${i}]`);
+  });
+  parts.push(`[np${n - 1}]atrim=start=${tl.cuts.at(-1)!.at},asetpts=PTS-STARTPTS[ns${n - 1}]`);
+  parts.push(`${Array.from({ length: n }, (_, i) => `[ns${i}]`).join('')}concat=n=${n}:v=0:a=1,${delay}${tail}`);
+  return parts.join(';');
+}
+
+/** Bir müzik ipucunun ses zinciri: stereo 48 kHz → süreye kırp → fade → kazanç → video zamanına kaydır. */
+export function musicChain(c: MusicTiming, input: number, label: string): string {
+  const f = [`[${input}:a]aresample=48000`, 'aformat=channel_layouts=stereo', `atrim=0:${c.duration}`, 'asetpts=PTS-STARTPTS'];
+  if (c.fade_in > 0) f.push(`afade=t=in:st=0:d=${c.fade_in}`);
+  if (c.fade_out > 0) f.push(`afade=t=out:st=${round3(c.duration - c.fade_out)}:d=${c.fade_out}`);
+  if (c.ramps?.length) f.push(`volume='pow(10\\,(${gainExpr(c.gain_db, c.ramps)})/20)':eval=frame`);
+  else if (c.gain_db !== 0) f.push(`volume=${c.gain_db}dB`);
+  f.push(`adelay=${Math.round(c.start * 1000)}:all=1`);
+  return `${f.join(',')}[${label}]`;
+}
+
+/**
+ * Parça parça doğrusal kazanç (dB) ifadesi; t ipucu başından saniye. Adımlar sıralı ve örtüşmesizdir
+ * (musicTimings denetler): her adım öncekinin bittiği kazançtan kendi hedefine gider.
+ */
+export function gainExpr(g0: number, ramps: { at: number; dur: number; gain_db: number }[]): string {
+  let expr = String(g0);
+  let prev = g0;
+  for (const r of ramps) {
+    const end = round3(r.at + r.dur);
+    expr = `if(lt(t\\,${r.at})\\,${expr}\\,if(lt(t\\,${end})\\,${prev}+(${round3(r.gain_db - prev)})*(t-${r.at})/${r.dur}\\,${r.gain_db}))`;
+    prev = r.gain_db;
+  }
+  return expr;
 }
 
 /** PNG dizisi desenindeki (…%05d.png) 0'dan başlayan kesintisiz kare sayısı. */

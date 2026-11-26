@@ -63,7 +63,7 @@ export function normalizeCommand(cmd: string): string {
 }
 
 const G5_RE = /\bgate approve g5\b/i;
-const CS_RE = /(tools\/src\/cli\.ts|tools src cli\.ts|\bnpm(\.cmd)? run cs\b|\bcs (gate|start|advance|snapshot|audit|idea)\b)/i;
+const CS_RE = /(tools\/src\/cli\.ts|tools src cli\.ts|\bnpm(\.cmd)? run cs\b|\bcs (gate|start|advance|snapshot|audit|idea|publish|youtube)\b)/i;
 
 /**
  * Komut katmanı. settings.json kuralları büyük-küçük harfe ve biçime duyarlıdır (Faz 2 testi b);

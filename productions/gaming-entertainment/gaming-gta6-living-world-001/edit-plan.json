@@ -1,0 +1,1212 @@
+{
+  "schema": "creator-studio/edit-plan@1",
+  "production": "gaming-gta6-living-world-001",
+  "narration": "audio/post/narration.wav",
+  "tail_seconds": 10,
+  "intro_seconds": 6,
+  "pauses": [
+    {
+      "before_word": 77,
+      "seconds": 1.5,
+      "cut_at": 32.449
+    },
+    {
+      "before_word": 211,
+      "seconds": 1.5,
+      "cut_at": 91.109
+    },
+    {
+      "before_word": 320,
+      "seconds": 1.5,
+      "cut_at": 132.097
+    },
+    {
+      "before_word": 549,
+      "seconds": 1.5,
+      "cut_at": 223.158
+    },
+    {
+      "before_word": 792,
+      "seconds": 1.5,
+      "cut_at": 317.004
+    },
+    {
+      "before_word": 1084,
+      "seconds": 1.5,
+      "cut_at": 423.779
+    },
+    {
+      "before_word": 1297,
+      "seconds": 1.5,
+      "cut_at": 499.154
+    }
+  ],
+  "overlay": {
+    "file": "motion/overlay/element-%05d.png"
+  },
+  "music": [
+    {
+      "id": "C00",
+      "file": "audio/music/bed-a-start.mp3",
+      "at_seconds": 0,
+      "in": 0,
+      "duration": 6.4,
+      "gain_db": -6,
+      "fade_in_ms": 800,
+      "fade_out_ms": 600
+    },
+    {
+      "id": "C01",
+      "file": "audio/music/bed-a-start.mp3",
+      "at_word": 0,
+      "anchor": "start",
+      "in": 6,
+      "duration": 27.32,
+      "gain_db": -18,
+      "fade_in_ms": 600,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C03",
+      "file": "audio/sfx/sting-title.mp3",
+      "at_word": 67,
+      "anchor": "start",
+      "in": 1.2,
+      "duration": 3,
+      "gain_db": -2,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1200
+    },
+    {
+      "id": "C04a",
+      "file": "audio/music/bed-b.mp3",
+      "at_word": 76,
+      "anchor": "end",
+      "in": 0,
+      "duration": 60.2,
+      "gain_db": -24,
+      "fade_in_ms": 2500,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C06",
+      "file": "audio/sfx/sting-section.mp3",
+      "at_word": 210,
+      "anchor": "end",
+      "in": 1.3,
+      "duration": 3,
+      "gain_db": -4,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1500
+    },
+    {
+      "id": "C04b",
+      "file": "audio/music/bed-b.mp3",
+      "at_word": 211,
+      "anchor": "end",
+      "in": 0,
+      "duration": 39.74,
+      "gain_db": -24,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C07",
+      "file": "audio/sfx/hit-low.mp3",
+      "at_word": 294,
+      "anchor": "start",
+      "in": 1.46,
+      "duration": 1.5,
+      "gain_db": -10,
+      "fade_in_ms": 5,
+      "fade_out_ms": 300
+    },
+    {
+      "id": "C08",
+      "file": "audio/sfx/hit-low.mp3",
+      "at_word": 297,
+      "anchor": "start",
+      "in": 1.46,
+      "duration": 1.5,
+      "gain_db": -10,
+      "fade_in_ms": 5,
+      "fade_out_ms": 300
+    },
+    {
+      "id": "C09",
+      "file": "audio/sfx/hit-low.mp3",
+      "at_word": 299,
+      "anchor": "start",
+      "in": 1.46,
+      "duration": 1.5,
+      "gain_db": -10,
+      "fade_in_ms": 5,
+      "fade_out_ms": 300
+    },
+    {
+      "id": "C11",
+      "file": "audio/sfx/sting-section.mp3",
+      "at_word": 319,
+      "anchor": "end",
+      "in": 1.3,
+      "duration": 3,
+      "gain_db": -4,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1500
+    },
+    {
+      "id": "C04c",
+      "file": "audio/music/bed-b.mp3",
+      "at_word": 320,
+      "anchor": "end",
+      "in": 0,
+      "duration": 30.18,
+      "gain_db": -24,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 300
+    },
+    {
+      "id": "C04d",
+      "file": "audio/music/bed-b.mp3",
+      "at_word": 397,
+      "anchor": "end",
+      "in": 0,
+      "duration": 58.8,
+      "gain_db": -24,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C14",
+      "file": "audio/sfx/sting-section.mp3",
+      "at_word": 548,
+      "anchor": "end",
+      "in": 1.3,
+      "duration": 3,
+      "gain_db": -4,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1500
+    },
+    {
+      "id": "C04e",
+      "file": "audio/music/bed-b.mp3",
+      "at_word": 549,
+      "anchor": "end",
+      "in": 0,
+      "duration": 92.52,
+      "gain_db": -24,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C15",
+      "file": "audio/sfx/hit-low.mp3",
+      "at_word": 768,
+      "anchor": "start",
+      "in": 1.46,
+      "duration": 1.5,
+      "gain_db": -10,
+      "fade_in_ms": 5,
+      "fade_out_ms": 300
+    },
+    {
+      "id": "C17",
+      "file": "audio/sfx/sting-section.mp3",
+      "at_word": 791,
+      "anchor": "end",
+      "in": 1.3,
+      "duration": 3,
+      "gain_db": -4,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1500
+    },
+    {
+      "id": "C04f",
+      "file": "audio/music/bed-b.mp3",
+      "at_word": 792,
+      "anchor": "end",
+      "in": 0,
+      "duration": 105.6,
+      "gain_db": -24,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C18",
+      "file": "audio/sfx/hit-low.mp3",
+      "at_word": 1072,
+      "anchor": "start",
+      "in": 1.46,
+      "duration": 1.5,
+      "gain_db": -14,
+      "fade_in_ms": 5,
+      "fade_out_ms": 300
+    },
+    {
+      "id": "C20",
+      "file": "audio/sfx/sting-section.mp3",
+      "at_word": 1083,
+      "anchor": "end",
+      "in": 1.3,
+      "duration": 3,
+      "gain_db": -4,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1500
+    },
+    {
+      "id": "C04g",
+      "file": "audio/music/bed-b.mp3",
+      "at_word": 1084,
+      "anchor": "end",
+      "in": 0,
+      "duration": 43.9,
+      "gain_db": -24,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C22",
+      "file": "audio/music/bed-a-start.mp3",
+      "at_word": 1212,
+      "anchor": "start",
+      "in": 30,
+      "duration": 28.88,
+      "gain_db": -16,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 2500
+    },
+    {
+      "id": "C24",
+      "file": "audio/sfx/sting-section.mp3",
+      "at_word": 1296,
+      "anchor": "end",
+      "in": 1.3,
+      "duration": 3,
+      "gain_db": -4,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1500
+    },
+    {
+      "id": "C25",
+      "file": "audio/music/bed-c.mp3",
+      "at_word": 1296,
+      "anchor": "end",
+      "in": 0,
+      "duration": 32.96,
+      "gain_db": -19,
+      "fade_in_ms": 3000,
+      "fade_out_ms": 400
+    },
+    {
+      "id": "C27",
+      "file": "audio/music/bed-c.mp3",
+      "at_word": 1370,
+      "anchor": "end",
+      "in": 12,
+      "duration": 71.12,
+      "gain_db": -16,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 2500,
+      "note": "G4 rev3: kapanis temasi (C29, 1537 basi) girdikten ~1 sn sonra biter. Video: baslangic words[1370].end 531.84+16.5=548.34; tema 601.96+16.5=618.46; bitis 619.46 -> duration 71.12 (kaynak 12.00-83.12). Fade-out 616.96-619.46, tema fade-in 618.46-619.96 ile ~1 sn ust uste"
+    },
+    {
+      "id": "C29",
+      "file": "audio/music/press-start-theory-theme.wav",
+      "at_word": 1537,
+      "anchor": "start",
+      "in": 162,
+      "gain_db": -22,
+      "fade_in_ms": 1500,
+      "fade_out_ms": 1500,
+      "gain_ramps": [
+        {
+          "at_word": 1546,
+          "anchor": "start",
+          "gain_db": -14,
+          "ms": 2000
+        },
+        {
+          "at_word": 1560,
+          "anchor": "end",
+          "gain_db": -2,
+          "ms": 1500
+        }
+      ],
+      "note": "G4 rev3: kanal temasi 'Red Dead 2' (1537 basi) ile kisik (-22) girer, 'GTA 6' (1546 basi) ile 2 sn'de -14'e, son kelime bitisinde (1560 sonu) 1.5 sn'de -2'ye cikar; EndCard alti tam duzey. Sure verilmez = video sonuna kadar. Oda = (609.92+10) - 601.96 = 17.96 sn (es kaymasi iki uca esit, cut_at farki degistirmez); in = 180 - 17.96 = 162.04, 40 ms pay icin 162.00 (dosya 3:00; kaynak 162.00-179.96). Rampalar ipucuna gore 3.12-5.12 ve 7.96-9.46 sn"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "words": [
+        0,
+        15
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1526.5,
+        "push": [
+          1.14,
+          1.2
+        ],
+        "anchor": "left"
+      },
+      "note": "Acilis: 6 sn intro bu goruntu uzerinde + anlatim; S40 1526.50-1537.94 (11.44 sn; tam temiz gun batimi 1526-1581). s57 (1519.5-1526.5) ile bitisik, cakisma yok (G4 rev3: s11/s13 artik 1580.6+ ve 1404 kaynaginda, bu aralikla ortusmez)"
+    },
+    {
+      "id": "s02",
+      "words": [
+        16,
+        66
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "SCOPE",
+        "in": 5.44
+      },
+      "note": "SCOPE 5.44-27.90 (eski in 0 + 5.44); tam kare"
+    },
+    {
+      "id": "s03",
+      "words": [
+        67,
+        76
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_COVER",
+        "in": 0,
+        "push": [
+          1,
+          1.06
+        ]
+      },
+      "note": "G10 VideoTitleCard altinda kapak gorseli"
+    },
+    {
+      "id": "s04",
+      "words": [
+        77,
+        79
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "SEC1 (1.5 sn es bu sahnenin basinda)"
+    },
+    {
+      "id": "s05",
+      "words": [
+        80,
+        99
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1549.4,
+        "zoom": 1.14
+      },
+      "note": "S40 1549.40-1559.98 tam temiz gun batimi, zoom 1 (eski bulanik 849.5 zoom 1.25 yerine). YENI tam kare S40 kesiti: 1526-1581 tamamen temiz pencere (HUD/minimap yok). Brifteki 1540 s58 (1540-1552.04, net) ile birebir tekrar olurdu; en yakin alternatif. Kalan ortusme: 1549.40-1552.04 (2.64 sn) s58'in sonu (net); s34 1560'ta baslar (G4 rev3: s11/s13 bu araligi artik kullanmaz)"
+    },
+    {
+      "id": "s06",
+      "words": [
+        100,
+        146
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 478.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 478.50-498.44 sahil dukkani; C03"
+    },
+    {
+      "id": "s07",
+      "words": [
+        147,
+        163
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 540.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 540.50-548.70 sokak yuruyusu; C04"
+    },
+    {
+      "id": "s08",
+      "words": [
+        164,
+        176
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "T01 TermCard"
+    },
+    {
+      "id": "s09",
+      "words": [
+        177,
+        210
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 890.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 890.50-904.12 Ammu-Nation onu; C05"
+    },
+    {
+      "id": "s10",
+      "words": [
+        211,
+        216
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "SEC2 (1.5 sn es bu sahnenin basinda)"
+    },
+    {
+      "id": "s11",
+      "words": [
+        217,
+        248
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1580.6,
+        "zoom": 1.25,
+        "anchor": "right"
+      },
+      "note": "G4 rev3 net (blur kalkti). S40 1580.60-1591.64 (11.04 sn): 'two people... keep a life going' surucu yakin plani (Jason), 'Everyone else' (~1586.4) ile disaridan yesil araba/trafik cekimine gecer. s41 (1574.8-1580.58) ile bitisik, cakisma yok. Kaynakta gomulu ust/alt bant (~%6) ve ~1582-1583'ten itibaren sol altta mini harita (x ~%2-18): 1.25 + right -> gorunen x %20-100, y %10-90; bant ve mini harita kadraj disi. Sol %20 kesimi surucunun sapka arkasini kirpar, yuz (x ~%30-40) kalir"
+    },
+    {
+      "id": "s11b",
+      "words": [
+        249,
+        284
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1404,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "G4 rev3 yeni cekim (s11 bolundu). S40 1404.00-1415.56 (11.56 sn) pikap arkasindan surus, kavsak trafigi ve otobus. Kullanilmamis, yasak bolge disi (1425 menu oncesi; 1394-1400 telefon, 1403 GPS 'Turn Right' kutusu, 1418 menu gecis bulanikligi disarida). Bantsiz; mini harita x ~%2-18 y ~%82-97, GPS kutusu x <%18: 1.25 + top-right -> x %20-100, y %0-80, ikisi de disarida"
+    },
+    {
+      "id": "s12",
+      "words": [
+        285,
+        288
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "BAR",
+        "in": 0
+      },
+      "note": "BAR flas 0.00-1.16; tam kare"
+    },
+    {
+      "id": "s13",
+      "words": [
+        289,
+        293
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1592,
+        "zoom": 1.25,
+        "anchor": "right"
+      },
+      "note": "G4 rev3 net (blur kalkti). S40 1592.00-1594.30 (2.30 sn) BEACH sapkali surucu yakin plani; s11 (1580.60-1591.64) kaynaginin devami, BAR flasindan sonra ayni cekime donus; cakisma yok. 1.25 + right: bant ve sol alt mini harita kadraj disi (s11 ile ayni gerekce)"
+    },
+    {
+      "id": "s14",
+      "words": [
+        294,
+        324
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "B01 (fullFrame) + E01 EvidenceBoard + SEC3 (1.5 sn es kelime 320 oncesi)"
+    },
+    {
+      "id": "s15",
+      "words": [
+        325,
+        338
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_ROOFTOP",
+        "in": 0,
+        "push": [
+          1,
+          1.03
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "words": [
+        339,
+        391
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_ROOFTOP",
+        "in": 0,
+        "push": [
+          1.03,
+          1.08
+        ]
+      },
+      "note": "R01 + C06"
+    },
+    {
+      "id": "s17",
+      "words": [
+        392,
+        397
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_ROOFTOP",
+        "in": 0,
+        "zoom": 1.08
+      }
+    },
+    {
+      "id": "s18",
+      "words": [
+        398,
+        501
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_ROOFTOP",
+        "in": 0,
+        "zoom": 1.08,
+        "blur": 14,
+        "blur_in_ms": 1200,
+        "blur_out_ms": 800
+      },
+      "note": "B02 + S01 SplitReviewCards altinda bulanik. G4 rev3: 'Then the reviews came in' boyunca 1.2 sn'de netten bulaniga, sonda 0.8 sn'de nete (s19 push [1.08,1] net, sert donus yok). Kadraj s17 zoom 1.08 -> s18 zoom 1.08 -> s19 1.08'den baslar, kesintisiz. Sure 206.66-165.28 = 41.38 sn > 2.0 sn"
+    },
+    {
+      "id": "s19",
+      "words": [
+        502,
+        538
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_ROOFTOP",
+        "in": 0,
+        "push": [
+          1.08,
+          1
+        ]
+      },
+      "note": "geri cekilme"
+    },
+    {
+      "id": "s20",
+      "words": [
+        539,
+        548
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 501,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 501.00-504.78 (storyboard S24)"
+    },
+    {
+      "id": "s21",
+      "words": [
+        549,
+        556
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "SEC4 (1.5 sn es bu sahnenin basinda)"
+    },
+    {
+      "id": "s22",
+      "words": [
+        557,
+        610
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 860.5,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 860.50-881.78 gunduz surus; C07-C08"
+    },
+    {
+      "id": "s23",
+      "words": [
+        611,
+        650
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "BC1 BarCounter"
+    },
+    {
+      "id": "s24",
+      "words": [
+        651,
+        674
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1861,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 1861.00-1870.28 pembe gokyuzu surusu; C09"
+    },
+    {
+      "id": "s25",
+      "words": [
+        675,
+        698
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "N1",
+        "in": 0,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "N1 0.00-8.32; HUD/prompt konumu dogrulanmadi"
+    },
+    {
+      "id": "s26",
+      "words": [
+        699,
+        746
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "C10 (fullFrame)"
+    },
+    {
+      "id": "s27",
+      "words": [
+        747,
+        765
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1821.3,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 1821.30-1827.52; C11 kose karti altinda"
+    },
+    {
+      "id": "s28",
+      "words": [
+        766,
+        768
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "B03 (fullFrame)"
+    },
+    {
+      "id": "s29",
+      "words": [
+        769,
+        783
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1497,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 1497.00-1502.02 sinematik surus"
+    },
+    {
+      "id": "s30",
+      "words": [
+        784,
+        791
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1876.5,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 1876.50-1879.84"
+    },
+    {
+      "id": "s31",
+      "words": [
+        792,
+        798
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "SEC5 (1.5 sn es bu sahnenin basinda)"
+    },
+    {
+      "id": "s32",
+      "words": [
+        799,
+        813
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1920,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 1920.00-1927.82 alacakaranlik; L01 + C12"
+    },
+    {
+      "id": "s33",
+      "words": [
+        814,
+        837
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 549.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 549.50-559.38; L01 + C13"
+    },
+    {
+      "id": "s34",
+      "words": [
+        838,
+        882
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1560,
+        "zoom": 1.14
+      },
+      "note": "S40 1560.00-1574.76 tam temiz; L01 + C14"
+    },
+    {
+      "id": "s35",
+      "words": [
+        883,
+        901
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 505,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 505.00-511.78; C15"
+    },
+    {
+      "id": "s36",
+      "words": [
+        902,
+        910
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 882.5,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 882.50-886.24"
+    },
+    {
+      "id": "s37",
+      "words": [
+        911,
+        921
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "SCOPE",
+        "in": 31
+      },
+      "note": "SCOPE 31.00-34.06 (storyboard S38); tam kare"
+    },
+    {
+      "id": "s38",
+      "words": [
+        922,
+        1012
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "E02 + C16 (fullFrame) + E03"
+    },
+    {
+      "id": "s39",
+      "words": [
+        1013,
+        1058
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1056.6,
+        "zoom": 1.25,
+        "anchor": "top-left"
+      },
+      "note": "G4 rev3 net (blur kalkti). S40 1056.60-1072.22 (15.62 sn): kamyonet magaza sirasina gelir, Jason iner, dovme salonu onunde bankta oturan ve duvara yaslanan NPC lere yurur. EP duzeltmesi (2026-11-26): video-editor penceresi 1066 da basliyordu; 1078.5-1080.2 arasinda oyun ici SIT istemi kadraja giriyordu. Yeni pencere OPEN istemi (1072.55) oncesinde biter; 1.25 + top-left ile aractaki mini harita (y >%82) disarida. Yasak bolgeler (900-1028, 1098+) disinda, baska sahnede kullanilmiyor."
+    },
+    {
+      "id": "s40",
+      "words": [
+        1059,
+        1092
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "TL1 + SEC6 (1.5 sn es kelime 1084 oncesi)"
+    },
+    {
+      "id": "s41",
+      "words": [
+        1093,
+        1106
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1574.8,
+        "zoom": 1.14
+      },
+      "note": "S40 1574.80-1580.58 tam temiz"
+    },
+    {
+      "id": "s42",
+      "words": [
+        1107,
+        1112
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "TL2"
+    },
+    {
+      "id": "s43",
+      "words": [
+        1113,
+        1135
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 905,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 905.00-912.72; C18"
+    },
+    {
+      "id": "s44",
+      "words": [
+        1136,
+        1154
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1928,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 1928.00-1934.36; C19"
+    },
+    {
+      "id": "s45",
+      "words": [
+        1155,
+        1162
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1502.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 1502.50-1505.38"
+    },
+    {
+      "id": "s46",
+      "words": [
+        1163,
+        1196
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 890.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 890.50-903.46 (s09 kaynagi tekrar); C20"
+    },
+    {
+      "id": "s47",
+      "words": [
+        1197,
+        1204
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 886.4,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 886.40-888.66"
+    },
+    {
+      "id": "s48",
+      "words": [
+        1205,
+        1211
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "storyboard S47: siyah nefes"
+    },
+    {
+      "id": "s49",
+      "words": [
+        1212,
+        1268
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "BAR",
+        "in": 0
+      },
+      "note": "BAR 0.00-19.78; tam kare"
+    },
+    {
+      "id": "s50",
+      "words": [
+        1269,
+        1296
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "BAR",
+        "in": 19.78,
+        "freeze": true,
+        "push": [
+          1.25,
+          1.4
+        ],
+        "anchor": "center"
+      },
+      "note": "BAR 19.78 donuk kare + yavas push-in 1.25-1.40 center (9.10 sn; s49 ile kesintisiz). EP kareye bakti: karsilasma kadraj ortasinda; 1.25+ center HUD (can, para, minimap) ve oyun altyazisinin cogunu kirpar."
+    },
+    {
+      "id": "s51",
+      "words": [
+        1297,
+        1375
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "SEC7 + E04 (1.5 sn es bu sahnenin basinda)"
+    },
+    {
+      "id": "s52",
+      "words": [
+        1376,
+        1393
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "SCOPE",
+        "in": 36
+      },
+      "note": "SCOPE 36.00-44.26 hareketli (8.26 sn; eski donuk kare yerine; storyboard S53). s02 (5.44-27.90) ve s37 (31.00-34.06) ile cakismaz"
+    },
+    {
+      "id": "s53",
+      "words": [
+        1394,
+        1407
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 560,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 560.00-566.46"
+    },
+    {
+      "id": "s54",
+      "words": [
+        1408,
+        1458
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 479,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 479.00-498.96 (s06 kaynagi tekrar); C21-C24"
+    },
+    {
+      "id": "s55",
+      "words": [
+        1459,
+        1469
+      ],
+      "visual": {
+        "type": "color",
+        "color": "#0A0A0A"
+      },
+      "note": "TL3"
+    },
+    {
+      "id": "s56",
+      "words": [
+        1470,
+        1483
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 912.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 912.50-918.60; C25"
+    },
+    {
+      "id": "s57",
+      "words": [
+        1484,
+        1499
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1519.5,
+        "zoom": 1.25,
+        "anchor": "left"
+      },
+      "note": "S40 1519.50-1526.50 sinematik surus; C25"
+    },
+    {
+      "id": "s58",
+      "words": [
+        1500,
+        1529
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1540,
+        "zoom": 1.14
+      },
+      "note": "S40 1540.00-1552.04 tam temiz gun batimi (son 2.64 sn s05 ile ortak; G4 rev3: s11 artik bu kaynagi kullanmaz)"
+    },
+    {
+      "id": "s59",
+      "words": [
+        1530,
+        1536
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "S40",
+        "in": 1907.5,
+        "zoom": 1.25,
+        "anchor": "top-right"
+      },
+      "note": "S40 1907.50-1910.32"
+    },
+    {
+      "id": "s60",
+      "words": [
+        1537,
+        1560
+      ],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_COVER",
+        "in": 0,
+        "push": [
+          1,
+          1.08
+        ]
+      },
+      "note": "CL1 ClosingLine altinda kapak (storyboard S57) + son kelime ve 10 sn kuyruk; EndCard 20 karede bu kapagin ustune belirir (s61 renk sahnesi kaldirildi). sceneTimings: son sahne total'e uzar -> 601.96+16.5 = 618.46'dan 609.92+16.5+10 = 636.42'ye, 17.96 sn. Push [1,1.08] dogrusal, 0.0045/sn (eski 7.8 sn'de 0.0103/sn); yavas ve duzgun"
+    }
+  ]
+}

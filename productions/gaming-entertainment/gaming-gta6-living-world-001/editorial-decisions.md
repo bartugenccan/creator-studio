@@ -150,7 +150,7 @@ Hız protokolü (kullanıcı onayı: "Evet uygulayabilirsin … mükemmel hale d
 - **Font yorumu:** "bize özel font" = marka seti F-1: başlık Bebas Neue, gövde ve altyazı Inter, kısa etiket Press Start 2P. Fontlar `remotion/public/fonts/` altında, git dışında.
 - **Altyazı:** videonun tamamında sürekli (E3-b sade stil), SH001/SH107 dahil (storyboard'dan sapma, kullanıcı isteği). Altyazı metni senaryodan, zamanlar words.json'dan gelir.
 - **Bölüm başlıkları:** Welcome to Vice City · Who Lives When You Look Away? · Jason and Lucia, Off-Screen · The Cast Rockstar Built · From Red Dead to Vice City · Open 24 Hours · Built to Feel Alive.
-- **Atıf satırı:** "Official artwork · Rockstar Games". S40/N1 atfı yalnız açıklamada. Grain yok. N2 kullanılmıyor. Ücretli ses yok.
+- **Atıf satırı:** "Official artwork · Rockstar Games". ~~S40/N1 atfı yalnız açıklamada.~~ (geçersiz: kullanıcı kararı "N1 kaynağı" maddesi önceliklidir; S40/N1 çekimlerinde ekranda "Gameplay · Fox - No Copyright Gameplay" gösterilir — EP, 2026-11-26) Grain yok. N2 kullanılmıyor. Ücretli ses yok.
 - **Mimari:** saydam Remotion PNG overlay (kartlar, altyazı, etiketler) + parçalı ffmpeg render; tam ekran kartların altında `color #0A0A0A` sahne; kartlar opak, düz kesme.
 - **Menü/HUD kaldırma (kullanıcı isteği):** S40'ta menü, harita, telefon, mağaza, bildirim, GPS ve buton istemi olan her an kullanılmaz. HUD kırpma kuralı: minimap'li kesitler zoom 1.25 anchor `top-right` (x<384, y>864 kırpılır); sağ üst para/sağ alt istemli kesitler zoom 1.25 anchor `left`. Push yalnız ≥1.25'ten ve aynı anchor ile.
 - **S40 temiz pencereleri (kaynak saniye; kare kare tarandı):**
@@ -162,10 +162,50 @@ Hız protokolü (kullanıcı onayı: "Evet uygulayabilirsin … mükemmel hale d
 | 540–567 | sokak yürüyüşü, bisikletli, tır | 1.25 left | temiz |
 | 849–889 | gündüz mahalle/depo/otopark sürüşü | 1.25 top-right | temiz |
 | 890–919 | Ammu-Nation önü, NPC'ler | 1.25 left | temiz |
-| 1496–1506, 1519–1525 | sinematik sürüş | 1.25 left | bekliyor |
-| 1526–1581 | tamamen temiz sinematik gün batımı (55 sn) | 1 ya da 1.25 left | bekliyor |
-| 1821–1828, 1836–1837, 1860–1887 | gün batımı sürüşü | 1.25 top-right | bekliyor |
-| 1907–1935 | alacakaranlık mahalle sürüşü (1912 civarı küçük "$" dünya işareti) | 1.25 top-right | bekliyor |
+| 1496–1506, 1519–1525 | sinematik sürüş | 1.25 left | temiz (1507–1516 "exit cinematic camera" istemi, 1517–1518 bulanık HUD: yasak) |
+| 1526–1581 | tamamen temiz sinematik gün batımı (55 sn) | 1 ya da 1.25 left | temiz |
+| 1821–1828, 1836–1837, 1860–1873, 1876–1881, 1885–1887 | gün batımı sürüşü, pembe gökyüzü | 1.25 top-right | temiz; 1874–1875, 1882–1884 küçük beyaz dünya işaretleri: kullanılmaz |
+| 1907–1911, 1919–1935 | alacakaranlık mahalle sürüşü | 1.25 top-right | temiz; 1912–1918 küçük beyaz dünya işaretleri: kullanılmaz |
 
 - **S40 yasak aralıkları (kaynak saniye):** 4–8 ve 40–84 telefon; 84–104 harita; 119–146 GPS/bildirim/waypoint; 155–164 istemler; 232–332 giyim mağazası; 388–416; 461–477; 514–539 sosisli menüsü/istemler; 569; 572–600; 692–764; 792–844; 846–848; 920–931 kavga; 940–957 aksesuar bildirimi/mağaza; 1036–1052; 1096–1340; 1384–1400; 1416–1486; 1493–1495; 1507–1518; 1582–1599 (yalnız kırpılarak); 1672–1792; 1810–1820; 1829–1835; 1838–1859 duraklatma/ayar menüsü; 1888–1906; 1941; 1944–1960; 2124–2152; 2176–2180; 2324–2336; 2408; 2452–2456; 2624; 2652–2668; 2904–2908; **3200–3360 çıplaklık — asla**; 3420–3460 menüler; 2220–3600 arası görevlerde gömülü altyazı.
-- Kalan kontrol: 1496+ pencerelerin kırpılmış kontak sayfaları (aşama 16 öncesi).
+- Kontak sayfası kontrolü tamam (2026-11-26, EP; kırpılmış 1 fps sayfalar).
+
+- **Açılış (öneri, 2026-11-26; kullanıcı itirazı üzerine EP önerisi, G4'te kullanıcı onaylar):** kullanıcı açılışın "bam diye" başlamasının sinematik tonu öldürdüğünü söyledi (anlatım 0.00 sn'de başlıyor, ilk kare dürbün). Director-notes'taki "0:00 doğrudan dürbün klibi" yerine: ilk sahne S40 sakin gün batımı kuruluş planı (letterbox, yavaş push-in), SCOPE'a "they'd been watching through a scope" kelimesinde kesme. Anlatım değişmez, araç değişikliği yok. Alternatif (lead-in ~3 sn sessiz giriş) `cs render` değişikliği ve alt ses ister; kullanıcı isterse.
+
+## 2026-11-26 · Aşama 16 kurgu ve BED_A
+- **edit-plan.json** video-editor teslimi kabul (61 sahne; audit ihlal yok; `cs manifest validate` geçerli). EP S40 kaynak aralıklarını temiz pencere tablosuna karşı ayrıca kontrol etti; s57 (1519.5–1526.5) iki temiz pencerenin sınırını geçiyor, 1525–1526 kareleri bakıldı: temiz (yalnız oyun içi kamera kesmesi).
+- **BED_A (kullanıcı, "dark mysterious" `start.mp3`):** `audio/music/bed-a-start.mp3` (73.9 sn, −16.9 LUFS, sha256 06324b40…). EP edit-plan `music` dizisine ekledi (yalnız bu alan; ses ipucu tablosundan): C01 kelime 0–65, −18 dB, fade 3000/400 ms (tablodaki −24→−16 dB doğrusal yükselme yerine sabit kazanç + uzun fade-in; araçta otomasyon yok) · C22 kelime 1212–1296, kaynak 30. sn'den, −16 dB, fade 1500/2500 ms. Lisans/kaynak bilgisi kullanıcıdan bekleniyor.
+- BED_B, BED_C, sting ve vuruş dosyaları yok; kullanıcıya kaynak önerileri verildi. Gelirse plana eklenir ve yeniden render edilir.
+- **Kalan sesler (kullanıcı, 2026-11-26, "Bütün sesler masaüstünde"):** BED_B → `audio/music/bed-b.mp3` (146.0 sn, −10.9 LUFS, sha256 4b15ca21…) · BED_C → `audio/music/bed-c.mp3` (108.5 sn, −16.1 LUFS, sha256 d6a7c064…) · STING_TITLE → `audio/sfx/sting-title.mp3` (792b5ca3…) · STING_SECTION → `audio/sfx/sting-section.mp3` (8ab3b3c3…) · HIT_LOW → `audio/sfx/hit-low.mp3` (2fab60e6…). EP `music` dizisini ses ipucu tablosundan 24 ipucuya genişletti. Kazançlar dosyaların ölçülen loudness'ına göre ayarlandı (yataklar ≈ −35/−32 LUFS, anlatımın ~19 LU altında); tablodaki dB değerleri dosya bilinmeden yazılmıştı.
+  - BED_B: tablodaki her sessizlikte iner, dönüşte parçanın başından (C04a–g, −24 dB).
+  - Sting/vuruş: STING_SECTION yükselişinin tepesi (1.78 sn) kart boşluğuna düşsün diye 1.3 sn'den başlar; STING_TITLE 1.2 sn'den 'What' ile; HIT_LOW darbesi dosyada 1.48 sn'de, 1.46 sn'den kelime başında.
+  - C18: S42'deki beş damga aynı kelimede (1072 'before') basılıyor, bu yüzden beş vuruş yerine tek vuruş.
+  - BED_C: C25 kelime 1297'den 'or'a kadar (−19 dB). C27 'craft' sonrasından son kelime + 2.5 sn'ye kadar, dosyanın 12. sn'sinden (−16 dB). Böylece parçanın doğal sönüşü (≈90. sn) tema girişine denk gelir. C27/C28'deki −16→−14 düzey basamağı uygulanmadı (araçta otomasyon yok).
+  - Lisans/kaynak bilgisi dosyalar için kullanıcıdan bekleniyor (açık karar 21 gereği hak uyarısı yok; sound-design-plan'a yazılacak).
+
+## 2026-11-26 · G4 önizleme geri bildirimi (kullanıcı, 9 madde) — revizyon
+Kullanıcı `preview.mp4`'ü izledi, G4 verilmedi. Kararlar (AskUserQuestion):
+- **Letterbox tamamen kalkar** (E1-b'den sapma; kanal belgesi ve skill güncellendi). Altyazı ve sol üst atıf görüntünün içinde, sabit güvenli alanda (altyazı plakası + gölge).
+- **Kart metinleri cümle düzeni** (InfoCard, TermCard, sayaçlar, EvidenceBoard sütunları "Said" · "Seen" · "Can't prove"). Ledger ifadesi aynen kalır, yalnız harf düzeni değişir.
+- **Bölüm başlığından önce 1.5 sn es** (7 bölüm kartı). Anlatım dosyası ve `words.json` değişmez; es `edit-plan.json` `pauses` ile render'da eklenir (`docs/edit-plan.md`).
+- **~6 sn intro:** "Press Start Theory" + video başlığı + müzik; anlatım 6. saniyede girer (`intro_seconds`). G10'daki başlık kartı (~0:36) şimdilik kalır, tekrar olup olmadığı G4'te sorulur.
+- Diğer maddeler EP/ajan kararı: başlık kartı animasyonu akıcı (adımlı değil); s50 donuk karede yavaş push-in; s05 bulanık araba sahnesi yerine S40 1540 (zoom 1); s52 SCOPE donuk kare yerine hareketli.
+- invideo bu turda kullanılmaz (hash'e bağlı QC/G4 zinciri, bulut yükleme); pilottan sonra kısa bölümle denenebilir.
+
+## 2026-11-26 · G4 revizyonu: aşama 15–16 teslimleri
+- **motion-graphics** teslimi kabul (12 dosya; audit ihlal yok; `tsc` temiz): akıcı RetroTitleCard, letterbox'sız güvenli alan + altyazı plakası, sahne aralıkları saniyeden, `introSeconds`, saniye çapalı öğe, `IntroTitles`.
+- **video-editor** teslimi kabul (audit ihlal yok; `cs manifest validate` geçerli): letterbox kaldırıldı, `intro_seconds: 6`, 7 es × 1.5 sn, s01 in 1526.5, s05 S40 1549.4 zoom 1, s52 SCOPE 36 hareketli (8.26 sn), C00 intro müziği, C01 in 6, C04a/C25 es içinde fade-in.
+- **EP kararları:** s05 ile s58 arasındaki 2.64 sn net tekrar kabul (≈9 dk arayla; pencere sıfır çakışmaya yetmiyor). s50 push [1,1.10] yerine [1.25,1.40] center: BAR 19.78 karesinde HUD ve oyun altyazısı açık, karşılaşma ortada. C24 sting `at_word 1296 end`: diğer altı bölüm gibi kartla girer (storyboard S48'deki "~1 sn sessizlik sonra sting" yerine tutarlılık; kullanıcının "başlıkta es, daha çarpıcı" isteği).
+- **EP kararı (kare kontrolü, aşama 18):** S40'ın 1497–1590 sn kesitinde kaynağa gömülü siyah bantlar var (cropdetect: 1920×960, y=60). Bu bantlar letterbox kalkınca s01, s05, s11, s13, s34, s41 ve s58'de görünür oldu. Bu sahnelere zoom 1.14 verildi (ortalanmış; ≥1.125 bantları kırpar). s01'in push değeri [1,1.06] yerine [1.14,1.20] anchor left oldu. 1.25'ten hafif olduğu için bulanıklık riski düşük. s43'teki daire minimap değil, mağaza camındaki çıkartma; değişiklik yok.
+
+## 2026-11-26 · G4 önizleme geri bildirimi (kullanıcı, 10 madde) — revizyon 3
+Kullanıcı rev. 2 önizlemesini (sha `ceead02e…`) izledi, G4 verilmedi. Plan onaylandı (ExitPlanMode). Anlatım değişmedi → G3 geçerli.
+- **Başlıkta kelime kesilmesi (madde 2, 5, 7, 8):** kök neden whisper kelime bitişinin gerçek konuşmadan 70–260 ms erken olması; kesim `prev.end`'de yapılınca son hece (prove→"ve", dressing, verdict) es/başlıktan sonra çalıyordu. Kesim artık ölçülen sessizliğin ortasında (`cut_at`, `cs pauses snap`): 32.449, 91.109, 132.097, 223.158, 317.004, 423.779, 499.154. Render koruması kesimin sessizlik içinde olmasını zorunlu kılar.
+- **Görseller titremesin (madde 3, 9):** zoompan yerine 2× tuvalde alt piksel `perspective` push; durağan görselde tek kare + tpad. Tüm push sahnelerine uygulanır.
+- **Bulanık araba (madde 1):** s11/s13 bulanıklığı kalktı; tekrar olmasın diye S40'tan yeni pencereler (s11 1580.6, yeni s11b 1404, s13 1592; hepsi zoom 1.25, HUD/mini harita kadraj dışında). Aynı türdeki s39 (6:53) da netleşti.
+- **EP düzeltmesi s39:** video-editor penceresi (S40 1066) 1078.5–1080.2'de oyun içi "SIT" istemini kadraja alıyordu (kare kontrolü). Pencere 1056.6–1072.22'ye alındı ("OPEN" istemi 1072.55'te, öncesinde biter).
+- **Reviews geçişi (madde 4):** s18'de 1.2 sn yumuşak bulanıklaşma ("Then the reviews came in" boyunca), sonunda 0.8 sn netleşme (`blur_in_ms/out_ms`). `SplitReviewCards`'a "Reviews" başlığı ("came in," sonrası, kelime 403); kartlar 12 karede yumuşak girer.
+- **Altyazı (madde 6):** gömülü altyazı kalktı (`burn_captions: false`); E3-b → E3-a kanal varsayılanı (EDIT_STYLE.md, gaming-retro-cinematic skill). `captions.srt` YouTube'a dosya olarak yüklenir.
+- **Kapanış (madde 10):** tema 1537'de kısık girer, 1546'da yükselir, anlatım bitince doruğa çıkar; EndCard 20 karede belirir, ClosingLine 12 karede yumuşak girer. s60 ART_COVER push [1, 1.08] son cümle boyunca; s61 kalktı.
+- **Müzik lisansı (kullanıcı):** "Müziklerin hepsi free ve atıfsız" → müzik atıfı yok; sound-design-plan'a kaydedildi, "müzik lisans bilgisi" açık maddesi kapandı.
+- Teslimler: motion-graphics (SplitReviewCards heading, ClosingLine/EndCard geçişi, Overlay `fadeInFrames`) ve video-editor (edit-plan) kabul, audit ihlal yok.

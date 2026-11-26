@@ -2,7 +2,7 @@
 
 İki bölümden oluşur:
 - **Sabit:** PROMPT.md §3'ten gelir. Ajanlar bunları kural olarak uygular.
-- **Geçici seçim (2026-11-25):** E1-b · E2-b · E3-b · E4-a. EP seçti, kullanıcının yetki devriyle ("stili şimdilik en uygununu seçelim"); kullanıcı 2026-11-25'te "Uygun" diyerek onayladı. Ajanlar bunları uygular; kullanıcı istediği an değiştirebilir. Diğer seçenekler kayıt içindir.
+- **Geçici seçim (2026-11-25):** E1-b · E2-b · E3-b · E4-a. EP seçti, kullanıcının yetki devriyle ("stili şimdilik en uygununu seçelim"); kullanıcı 2026-11-25'te "Uygun" diyerek onayladı. Ajanlar bunları uygular; kullanıcı istediği an değiştirebilir. Diğer seçenekler kayıt içindir. **Güncel kullanıcı kararı (2026-11-26, GTA 6 pilotu G4 geri bildirimi):** letterbox kaldırıldı — bantlar oyun görüntüsünü gereksiz kesiyordu; altyazı ve atıf görüntünün içinde, sabit güvenli alanda durur. Tuval her yerde 16:9 tam kare. **Altyazı (2026-11-26, G4 rev. 3; kullanıcı önerdi, plan onayıyla):** E3-b yerine **E3-a** — görüntüye gömülü altyazı yok (overlay-plan `burn_captions: false`); `captions.srt` yine üretilir ve YouTube'a altyazı dosyası olarak yüklenir. Vurgu kelimeleri (BeatWords) ve kartlar kalır.
 
 ## Sabit (PROMPT.md §3, "Visual identity: RETRO CINEMATIC")
 
@@ -33,7 +33,7 @@
 ## Geçici seçim
 | # | Seçim | Gerekçe |
 |---|---|---|
-| E1 | **E1-b** 16:9 tuval; sinematik anlarda 2.39:1 letterbox, retro kartlarda tam kare | Sabit listedeki "geniş ekran çerçeveleme"yi karşılar ve sinematik ↔ retro geçişini görünür kılar. E1-c tüm videoda okunabilirliği düşürür |
+| E1 | **E1-b, letterbox'sız** (kullanıcı, 2026-11-26): 16:9 tam kare her yerde. Önceki hâli: sinematik anlarda 2.39:1 letterbox, retro kartlarda tam kare | Sabit listedeki "geniş ekran çerçeveleme"yi karşılar ve sinematik ↔ retro geçişini görünür kılar. E1-c tüm videoda okunabilirliği düşürür |
 | E2 | **E2-b** kanca ve kanıtta hızlı, sonuçta yavaş | Kancanın hızlı kurulması gerekir; 8–12 dk videoda sonuç ve bölüm geçişleri nefes alır. Süreler ölçülmüş veri değildir |
 | E3 | **E3-b** sade alt yazı, kelime vurgusu yok | Sessiz izlemede metin verir, sinematik sahneyi bozmaz. E3-c sinematik tonla çatışır |
 | E4 | **E4-a** çoğunlukla düz kesme; retro geçiş yalnız bölüm başlarında | "Kontrollü geçişler" ve "amacı olmayan efekt yok" kurallarına en yakın seçenek |

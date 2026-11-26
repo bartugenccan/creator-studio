@@ -272,6 +272,16 @@ export function markInProduction(cfg: Config, id: string, productionRel: string,
   return writeIdea(note, { status: 'in-production', production_path: productionRel, production_started_at: date }, body, 'in-production');
 }
 
+/** Yayın: in-production → published (yalnız public yayında; unlisted/zamanlı/private published sayılmaz). */
+export function markPublished(cfg: Config, id: string, videoId: string, date = todayIstanbul()): IdeaNote {
+  const note = readIdea(cfg, id);
+  if (note.fm.status === 'published' && note.fm.video_id === videoId) return note;
+  if (note.fm.status !== 'in-production') fail(`Yayın kaydı yalnız 'in-production' fikirde yazılır (şu an: ${note.fm.status}).`);
+  const url = `https://www.youtube.com/watch?v=${videoId}`;
+  const body = withLog(note, date, 'in-production', 'published', `cs publish (${url})`);
+  return writeIdea(note, { status: 'published', published_at: date, youtube_url: url, video_id: videoId }, body, 'published');
+}
+
 export function deferIdea(cfg: Config, id: string, reason: string, date = todayIstanbul()): IdeaNote {
   if (!reason.trim()) fail('Erteleme için gerekçe gerekir.');
   const note = readIdea(cfg, id);

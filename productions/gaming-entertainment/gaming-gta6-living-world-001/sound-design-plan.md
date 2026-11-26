@@ -86,3 +86,7 @@ cue-sheet'te `paid=elevenlabs` yalnız bu üç varlığın satırlarındadır (1
 1. **Tema kesiti (S58):** parçanın son ~10 sn'si mi (doğal bitiş varsa), ilk ~10 sn'si mi? Dinleyip seçer misin?
 2. **SFX kaynağı:** üç sting/vuruş için ElevenLabs'te üç istem mi üretirsin, yoksa tema kesiti ve CC0 kütüphane mi?
 3. **BED_A'nın dönüşü (C22):** BAR klibi ve dondurma sırasında §1 gerilim yatağı geri gelsin mi (açılışla bağ), yoksa klip tamamen sessiz mi kalsın? Cevap "sessiz" ise C22 silinir.
+
+## EP notu · G4 revizyon 3 (2026-11-26)
+- **Lisans:** kullanıcı: "Müziklerin hepsi free ve atıfsız" (2026-11-26). Kullanılan müzik dosyaları ücretsizdir ve atıf gerektirmez; cue-sheet'teki "kullanıcı seçecek" lisans alanlarının yerine bu kayıt geçer. Açık karar 21 gereği hak sorumluluğu kullanıcıdadır.
+- **Kapanış (kullanıcı madde 10):** tema (C29) artık son kelimeden sonra değil, "Red Dead 2 set the bar…" (1537 start) ile kısık girer: `in 162`, −22 dB, fade-in 1500 ms. İkinci cümlede (1546 start) 2 sn'de −14 dB'e, anlatım bitince (1560 end) 1.5 sn'de −2 dB'e çıkar (`gain_ramps`). Dosyanın ana gövdesi logo kartı girerken doruğa ulaşır, sönüşü kartın altında kalır. C27 yatağı tema girişinde fade ile biter (süre 71.12 sn). Render için güncel değerler `edit-plan.json`'dadır; cue-sheet'teki C29 satırı (1560 end, −2 dB, 600 ms) eskidir.

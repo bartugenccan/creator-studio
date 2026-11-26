@@ -5,7 +5,7 @@
   "title": "What If GTA 6's World Doesn't Need You?",
   "format": "cinematic-entertainment-essay",
   "fixture": false,
-  "stage": 14,
+  "stage": 22,
   "paused": false,
   "created_at": "2026-11-25T09:33:50.540Z",
   "gates": {
@@ -45,6 +45,33 @@
         "media:audio/raw/narration-v4-elevenlabs-ivc-0.9x.wav": "4c18ba9809c2de08f489910de06c6543cc99577c05a07a6b621c5226335cbcde"
       },
       "note": "Kullanıcı onayı 2026-11-26: ElevenLabs IVC 0.9x kayıt; 26 sapma metne dökme kaynaklı kabul; 04:33 'pedestrian (and) dialogue writers' kontrol parçası dinlendi, onaylandı."
+    },
+    "G4": {
+      "gate": "G4",
+      "approved_at": "2026-11-26T16:07:28.300Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "media:render/preview.mp4": "f84c160f77fefd0403d50f620fc3729bdd9749b15c634932ff0f280fc6779792",
+        "media:qc/measurements.json": "15f80c33a9801584e2d9cd212dd7de2d2c62ba3262af5d2c5778cf34d67bc967",
+        "qc-report.md": "1c5cea0ed634626cdb3a5ed1aacbe07352644e7849416fc0316067567986d114",
+        "edit-plan.json": "2e2536801b60351a4197ebedfc16bb0bff6f036e21a4a0ded70a6c17211e5b54",
+        "asset-manifest.csv": "d816c72d2cf74e0da527d4c888a75f128e85c29e5b99b3852c41d7ce4d0526e7"
+      }
+    },
+    "G5": {
+      "gate": "G5",
+      "approved_at": "2026-11-26T21:45:40.637Z",
+      "approved_by": "user",
+      "recorded_by": "user",
+      "files": {
+        "publish-package.md": "be44f689c5ccadadb2606acf3b2eb47c3b7d13ecc5ff08f6166983debff7e1e6",
+        "publishing-metadata.md": "723bdb2ab457a597b5baef03aa75ecc86ce5daed9fedce09372446180e50b0bc",
+        "captions.srt": "b10cd34e7ea59f564e42fe067814384320bdf6f3cd4d3a73bf13565fdf91cd20",
+        "media:render/final.mp4": "f84c160f77fefd0403d50f620fc3729bdd9749b15c634932ff0f280fc6779792",
+        "media:render/thumbnail/thumbnail-A.jpg": "c3843880d2e8d6f17337626322bf2368e2261cb171531854785f57887988fea9"
+      },
+      "note": "paket 35aa3332 · 35aa333227fcbae357a68dc7347cd1f128833b33eda0b0ea8e85d8e806ce9ec1"
     }
   },
   "waivers": [
@@ -58,8 +85,8 @@
       }
     }
   ],
-  "publish_status": "not_uploaded",
-  "upload_id": null,
+  "publish_status": "published",
+  "upload_id": "omW3PWJh_WE",
   "events": [
     {
       "at": "2026-11-25T09:33:50.540Z",
@@ -414,6 +441,151 @@
       "at": "2026-11-25T21:44:51.962Z",
       "type": "audit",
       "detail": "sound-designer: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T09:27:56.473Z",
+      "type": "advance",
+      "detail": "14 → 15 motion-graphics"
+    },
+    {
+      "at": "2026-11-26T09:55:05.027Z",
+      "type": "audit",
+      "detail": "motion-graphics: accepted (30 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T10:08:02.107Z",
+      "type": "advance",
+      "detail": "15 → 16 video-assembly"
+    },
+    {
+      "at": "2026-11-26T10:26:22.099Z",
+      "type": "audit",
+      "detail": "video-editor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T10:37:09.437Z",
+      "type": "advance",
+      "detail": "16 → 17 audio-post"
+    },
+    {
+      "at": "2026-11-26T10:37:31.390Z",
+      "type": "advance",
+      "detail": "17 → 18 preview"
+    },
+    {
+      "at": "2026-11-26T11:35:14.973Z",
+      "type": "advance",
+      "detail": "18 → 19 quality-control"
+    },
+    {
+      "at": "2026-11-26T11:39:07.910Z",
+      "type": "audit",
+      "detail": "quality-control: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T11:39:16.774Z",
+      "type": "advance",
+      "detail": "19 → 20 user-final-approval"
+    },
+    {
+      "at": "2026-11-26T12:32:03.152Z",
+      "type": "audit",
+      "detail": "motion-graphics: accepted (12 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T12:45:28.925Z",
+      "type": "audit",
+      "detail": "video-editor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T13:22:40.076Z",
+      "type": "audit",
+      "detail": "quality-control: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T14:30:51.355Z",
+      "type": "audit",
+      "detail": "motion-graphics: accepted (8 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T14:45:54.250Z",
+      "type": "audit",
+      "detail": "video-editor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T16:02:01.187Z",
+      "type": "audit",
+      "detail": "quality-control: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T16:07:28.302Z",
+      "type": "gate",
+      "detail": "G4 render/preview.mp4 f84c160f77fe"
+    },
+    {
+      "at": "2026-11-26T16:07:48.731Z",
+      "type": "advance",
+      "detail": "20 → 21 final-export"
+    },
+    {
+      "at": "2026-11-26T16:46:11.282Z",
+      "type": "advance",
+      "detail": "21 → 22 publishing"
+    },
+    {
+      "at": "2026-11-26T16:53:50.593Z",
+      "type": "audit",
+      "detail": "motion-graphics: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-26T20:21:14.617Z",
+      "type": "gate",
+      "detail": "G5 paket 8e5f6b85 · hedef private"
+    },
+    {
+      "at": "2026-11-26T20:21:23.686Z",
+      "type": "publish",
+      "detail": "uploading · paket 8e5f6b85"
+    },
+    {
+      "at": "2026-11-26T20:24:28.347Z",
+      "type": "publish",
+      "detail": "uploaded_private · video omW3PWJh_WE private doğrulandı"
+    },
+    {
+      "at": "2026-11-26T20:32:37.388Z",
+      "type": "publish",
+      "detail": "uploaded_private · video omW3PWJh_WE private doğrulandı"
+    },
+    {
+      "at": "2026-11-26T20:34:38.681Z",
+      "type": "publish",
+      "detail": "uploaded_private · video omW3PWJh_WE private doğrulandı"
+    },
+    {
+      "at": "2026-11-26T20:37:52.359Z",
+      "type": "publish",
+      "detail": "uploaded_private · video omW3PWJh_WE private doğrulandı"
+    },
+    {
+      "at": "2026-11-26T20:37:56.818Z",
+      "type": "publish",
+      "detail": "uploaded_private · hedef zaten uygulanmış (private (yayına alma adımı yok))"
+    },
+    {
+      "at": "2026-11-26T21:45:40.640Z",
+      "type": "gate",
+      "detail": "G5 paket 35aa3332 · hedef public"
+    },
+    {
+      "at": "2026-11-26T21:45:55.828Z",
+      "type": "publish",
+      "detail": "uploaded_private · video omW3PWJh_WE private doğrulandı"
+    },
+    {
+      "at": "2026-11-26T21:46:03.327Z",
+      "type": "publish",
+      "detail": "published · public · paket 35aa3332"
     }
   ],
   "runs": [
@@ -785,6 +957,164 @@
       "changed": [
         "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/audio-cue-sheet.csv",
         "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/sound-design-plan.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "motion-graphics",
+      "snapshot_id": "2026-11-26T09-28-11-043Z-d03357",
+      "started_at": "2026-11-26T09:28:11.047Z",
+      "ended_at": "2026-11-26T09:55:05.026Z",
+      "result": "accepted",
+      "changed": [
+        "repo:remotion/src/gaming/BarCounter.tsx",
+        "repo:remotion/src/gaming/BarLine.tsx",
+        "repo:remotion/src/gaming/BeatWords.tsx",
+        "repo:remotion/src/gaming/ClosingLine.tsx",
+        "repo:remotion/src/gaming/EndCard.tsx",
+        "repo:remotion/src/gaming/EvidenceBoard.tsx",
+        "repo:remotion/src/gaming/FontLoader.tsx",
+        "repo:remotion/src/gaming/FootageFrame.tsx",
+        "repo:remotion/src/gaming/HourRing.tsx",
+        "repo:remotion/src/gaming/InfoCard.tsx",
+        "repo:remotion/src/gaming/LineageLine.tsx",
+        "repo:remotion/src/gaming/RetroTitleCard.tsx",
+        "repo:remotion/src/gaming/SourceTimeline.tsx",
+        "repo:remotion/src/gaming/SplitReviewCards.tsx",
+        "repo:remotion/src/gaming/TermCard.tsx",
+        "repo:remotion/src/gaming/VideoTitleCard.tsx",
+        "repo:remotion/src/gaming/fonts.ts",
+        "repo:remotion/src/gaming/layout.ts",
+        "repo:remotion/src/gaming/parts.tsx",
+        "repo:remotion/src/gaming/types.ts",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/Overlay.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/index.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/registry.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/sample-props.ts",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/types.ts",
+        "repo:remotion/src/shared/CaptionTrack.tsx",
+        "repo:remotion/src/shared/TimingContext.tsx",
+        "repo:remotion/src/shared/color.ts",
+        "repo:remotion/src/shared/data.ts",
+        "repo:remotion/src/shared/timing.ts"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "video-editor",
+      "snapshot_id": "2026-11-26T10-08-05-815Z-f30485",
+      "started_at": "2026-11-26T10:08:05.816Z",
+      "ended_at": "2026-11-26T10:26:22.097Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/edit-plan.json"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "quality-control",
+      "snapshot_id": "2026-11-26T11-36-07-919Z-8568c9",
+      "started_at": "2026-11-26T11:36:07.920Z",
+      "ended_at": "2026-11-26T11:39:07.909Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/qc-report.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "motion-graphics",
+      "snapshot_id": "2026-11-26T12-16-57-264Z-571ebd",
+      "started_at": "2026-11-26T12:16:57.265Z",
+      "ended_at": "2026-11-26T12:32:03.150Z",
+      "result": "accepted",
+      "changed": [
+        "repo:remotion/src/gaming/FootageFrame.tsx",
+        "repo:remotion/src/gaming/IntroTitles.tsx",
+        "repo:remotion/src/gaming/RetroTitleCard.tsx",
+        "repo:remotion/src/gaming/VideoTitleCard.tsx",
+        "repo:remotion/src/gaming/layout.ts",
+        "repo:remotion/src/gaming/tokens.ts",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/Overlay.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/registry.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/sample-props.ts",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/types.ts",
+        "repo:remotion/src/shared/CaptionTrack.tsx",
+        "repo:remotion/src/shared/timing.ts"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "video-editor",
+      "snapshot_id": "2026-11-26T12-33-43-861Z-5003cc",
+      "started_at": "2026-11-26T12:33:43.862Z",
+      "ended_at": "2026-11-26T12:45:28.924Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/edit-plan.json"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "quality-control",
+      "snapshot_id": "2026-11-26T13-21-24-700Z-c3129f",
+      "started_at": "2026-11-26T13:21:24.702Z",
+      "ended_at": "2026-11-26T13:22:40.074Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/qc-report.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "motion-graphics",
+      "snapshot_id": "2026-11-26T14-21-09-219Z-42c19c",
+      "started_at": "2026-11-26T14:21:09.220Z",
+      "ended_at": "2026-11-26T14:30:51.353Z",
+      "result": "accepted",
+      "changed": [
+        "repo:remotion/src/gaming/ClosingLine.tsx",
+        "repo:remotion/src/gaming/EndCard.tsx",
+        "repo:remotion/src/gaming/FootageFrame.tsx",
+        "repo:remotion/src/gaming/SplitReviewCards.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/Overlay.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/registry.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/sample-props.ts",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/types.ts"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "video-editor",
+      "snapshot_id": "2026-11-26T14-31-15-156Z-b267f6",
+      "started_at": "2026-11-26T14:31:15.157Z",
+      "ended_at": "2026-11-26T14:45:54.248Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/edit-plan.json"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "quality-control",
+      "snapshot_id": "2026-11-26T16-00-36-474Z-388371",
+      "started_at": "2026-11-26T16:00:36.476Z",
+      "ended_at": "2026-11-26T16:02:01.185Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/gaming-entertainment/gaming-gta6-living-world-001/qc-report.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "motion-graphics",
+      "snapshot_id": "2026-11-26T16-46-36-764Z-0277ce",
+      "started_at": "2026-11-26T16:46:36.765Z",
+      "ended_at": "2026-11-26T16:53:50.591Z",
+      "result": "accepted",
+      "changed": [
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/Thumbnail.tsx",
+        "repo:remotion/src/productions/gaming-gta6-living-world-001/index.tsx"
       ],
       "violations": []
     }

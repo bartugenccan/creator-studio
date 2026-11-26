@@ -4,13 +4,14 @@ import { join } from 'node:path';
 import { checkAll, gateValid, latestScript, reviewsComplete } from './checks.ts';
 import { type Config, type Channel, CHANNELS, evaluationsDir, mediaProductionDir, productionDir, productionRel, requireMediaDir } from './paths.ts';
 import { FIRST_PRODUCTION_STAGE, type GateId, REVIEWS, STAGES, stageByNumber } from './stages.ts';
-import { type State, addEvent, loadState, newState, saveState } from './state.ts';
+import { type State, addEvent, listProductions, loadState, newState, saveState } from './state.ts';
 import { loadWords } from './editplan.ts';
 import { MANIFEST_FILE, validateManifest } from './manifest.ts';
 import { MEASUREMENTS_FILE, type Measurements } from './qc.ts';
 import { PREVIEW } from './render.ts';
 import { fail, nowIso, readJson, sha256FileSync } from './util.ts';
 import { type IdeaNote, markInProduction, parseFrontmatter, readIdea, readVerdict, selectIdea } from './vault.ts';
+import { PACKAGE_FILE, g5Files, packageCodeOf, verifyPackage } from './publish/package.ts';
 
 /** evaluations/<channel>/<id>.md ya da en yüksek <id>.vN.md. */
 export function latestEvaluation(cfg: Config, channel: Channel, id: string): { rel: string; abs: string } | undefined {
@@ -203,6 +204,39 @@ export function approveG4(cfg: Config, id: string, by: string, note?: string): S
   return s;
 }
 
+/** Paket koduna sahip prodüksiyonu bulur (publish-package.md frontmatter'ı). */
+export function findByPackageCode(cfg: Config, code: string): { channel: Channel; id: string } {
+  if (!/^[0-9a-f]{8}$/.test(code)) fail(`Paket kodu 8 haneli onaltılık olmalı: ${code}`);
+  const hits = listProductions(cfg).filter((p) => packageCodeOf(join(productionDir(cfg, p.channel, p.id), PACKAGE_FILE)) === code);
+  if (hits.length === 0) fail(`Bu paket koduyla bir ${PACKAGE_FILE} yok: ${code}. Kod güncel değilse cs publish <id> --preview yeniden çalışır.`);
+  if (hits.length > 1) fail(`Paket kodu birden çok prodüksiyonda: ${hits.map((h) => h.id).join(', ')}`);
+  return hits[0]!;
+}
+
+/**
+ * G5 (yalnız kullanıcı): yayın paketini canlı dosyalardan yeniden kurar; kod ve hash kayıtlı paketle aynıysa
+ * paketin bağladığı dosyaların hash'lerini kaydeder. Kanal kimliği ve hedef görünürlük paket + metadata hash'inin içindedir.
+ */
+export function approveG5(cfg: Config, code: string, opts: { id?: string; note?: string; now?: Date } = {}): State {
+  const found = findByPackageCode(cfg, code);
+  if (opts.id && opts.id !== found.id) fail(`Paket kodu ${code} ${found.id} prodüksiyonuna ait, ${opts.id} değil.`);
+  const s = loadState(cfg, found.id);
+  if (s.stage !== 22) fail(`G5 yalnız aşama 22'de (PUBLISHING) verilir; şu an aşama ${s.stage}.`);
+  const v = verifyPackage(cfg, s, opts.now);
+  if (v.code !== code) fail(`Paket kodu değişti (${code} → ${v.code}).`);
+  s.gates.G5 = {
+    gate: 'G5',
+    approved_at: nowIso(),
+    approved_by: 'user',
+    recorded_by: 'user',
+    files: g5Files(cfg, s, v.pkg),
+    note: `paket ${code} · ${v.sha}${opts.note ? ` · ${opts.note}` : ''}`,
+  };
+  addEvent(s, 'gate', `G5 paket ${code} · hedef ${v.pkg.target.privacy}${v.pkg.target.publish_at ? ` ${v.pkg.target.publish_at}` : ''}`);
+  saveState(cfg, s);
+  return s;
+}
+
 export function approveGate(cfg: Config, gate: GateId, id: string, opts: { by?: string; note?: string; waiver?: string }): string {
   switch (gate) {
     case 'G1': {
@@ -221,8 +255,11 @@ export function approveGate(cfg: Config, gate: GateId, id: string, opts: { by?: 
       const s = approveG4(cfg, id, opts.by ?? 'user', opts.note);
       return `G4 kaydedildi: önizleme ${s.gates.G4!.files[`media:${PREVIEW}`]!.slice(0, 12)}`;
     }
-    case 'G5':
-      return fail('G5 yalnız kullanıcının kendisi tarafından çalıştırılır ve Faz 6\'da uygulanır.');
+    case 'G5': {
+      // id = paket kodu (cs gate approve G5 <paket-kodu>).
+      const s = approveG5(cfg, id, { ...(opts.note ? { note: opts.note } : {}) });
+      return `G5 kaydedildi: ${s.id} · ${s.gates.G5!.note}. Sonraki adım: npm run cs -- publish ${s.id}`;
+    }
   }
 }
 

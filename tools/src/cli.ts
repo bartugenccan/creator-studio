@@ -8,15 +8,20 @@ import { addAsset } from './assets.ts';
 import { resolveTarget, runAudit, takeSnapshot } from './audit.ts';
 import { pendingPath, startBoard } from './board.ts';
 import { writeCaptions } from './captions.ts';
+import { writeOverlayProps } from './overlayprops.ts';
 import { runAudioPost } from './audiopost.ts';
 import { doctor } from './doctor.ts';
 import { attributionBlock, validateManifest } from './manifest.ts';
 import { narrationDiff } from './narration.ts';
+import { snapPauses } from './pauses.ts';
 import { qcSummary, runQc } from './qc.ts';
 import { transcribe } from './transcribe.ts';
 import { exportFinal, renderPreview } from './render.ts';
 import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
 import { DEFAULT_REPO, isChannel, loadConfig } from './paths.ts';
+import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
+import { publishPreview, publishRun } from './publish/upload.ts';
+import { captureYoutubeEnv } from './publish/env.ts';
 import { type GateId } from './stages.ts';
 import { listProductions, loadState } from './state.ts';
 import { CsError, fail } from './util.ts';
@@ -31,6 +36,7 @@ const HELP = `cs — Creator Studio
   idea list
   gate approve G1 <id> [--waiver "<gerekçe>"]       (kullanıcının açık onayıyla)
   gate approve G2|G3|G4 <id> [--note "..."]         (kullanıcının açık onayıyla)
+  gate approve G5 <paket-kodu>                       (YALNIZ kullanıcı, kendi terminalinde; kod: publish --preview)
   gate waive G2 <id> --reason "<gerekçe>"            (kullanıcının açık isteğiyle)
   gate check <id>
   start <id> [--fixture]                             (kullanıcının açık isteğiyle)
@@ -45,15 +51,21 @@ const HELP = `cs — Creator Studio
   asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>"
                                                      (aşama ≥14; kullanıcının edindiği dosya → assets/, sha256; rights_status'a dokunmaz)
   audio-post <id> [--denoise]                        (aşama ≥17; ham kayıt → audio/post/narration.wav, −14 LUFS)
+  pauses snap <id>                                   (aşama ≥16; es kesimlerini ölçülen sessizliğe oturtur → edit-plan cut_at)
   render <id>                                        (aşama ≥18; edit-plan → render/preview.mp4)
   qc <id> [--file render/<dosya>]                    (aşama ≥19; ölçüm → qc/measurements.json)
   captions <id> [--script]                           (words.json → captions.srt + captions.json; --script: metin onaylı senaryodan)
+  overlay-props <id> --out <dosya.json>              (aşama ≥15; Remotion overlay props, render ile aynı zaman çizelgesi)
   export-final <id>                                  (aşama ≥21, geçerli G4; final.mp4 = onaylı önizleme)
   snapshot --agent <ajan> (--production <id> | --idea <id>)
   audit
   board [--port 4317]                                (salt okunur karar panosu, http://localhost:4317; yazmaz)
+  youtube auth [--browser chrome|<exe yolu>]        (tarayıcıda Google girişi → refresh token .env'e; değer gösterilmez)
+  youtube check                                      (token yenileme + kanal/kategori okuma testi; video yüklemez)
+  publish <id> --preview                             (aşama 22; hash'e bağlı publish-package.md + paket kodu; yüklemez)
+  publish <id>                                       (geçerli G5 şart; her zaman private yükler, doğrular, hedefe G5 ile alır)
 
-G5 bu sürümde yok (Faz 6) ve yalnız kullanıcı çalıştırır.`;
+G5'i yalnız kullanıcı çalıştırır; Claude ve alt ajanlar çalıştıramaz (guard hook).`;
 
 function loadDotEnv(): void {
   const p = join(process.env.CS_REPO_ROOT || DEFAULT_REPO, '.env');
@@ -72,8 +84,9 @@ function need(v: string | undefined, name: string): string {
   return v;
 }
 
-export function main(argv: string[]): number {
+export function main(argv: string[]): number | Promise<number> {
   loadDotEnv();
+  const ytEnv = captureYoutubeEnv();
   const cfg = loadConfig();
   const { values: o, positionals: pos } = parseArgs({
     args: argv,
@@ -99,12 +112,15 @@ export function main(argv: string[]): number {
       file: { type: 'string' },
       denoise: { type: 'boolean' },
       script: { type: 'boolean' },
+      out: { type: 'string' },
       asset: { type: 'string' },
       from: { type: 'string' },
       method: { type: 'string' },
       evidence: { type: 'string' },
       model: { type: 'string' },
       port: { type: 'string' },
+      browser: { type: 'string' },
+      preview: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -300,10 +316,24 @@ export function main(argv: string[]): number {
       console.log(qcSummary(m));
       return m.open_critical ? 1 : 0;
     }
+    case 'pauses': {
+      if (sub !== 'snap') fail('Kullanım: cs pauses snap <id>');
+      const s = atStage(cfg, need(a1, '<id>'), 16, cmd);
+      for (const c of snapPauses(cfg, s))
+        console.log(`es ${c.before_word}: cut_at ${c.cut_at} (sessizlik ${c.silence[0]}–${c.silence[1]}${c.was !== undefined ? `; önceki ${c.was}` : ''})`);
+      return 0;
+    }
     case 'captions': {
       const s = atStage(cfg, need(sub, '<id>'), 13, cmd);
       const r = writeCaptions(cfg, s, { script: !!o.script });
       console.log(`${r.file} + captions.json: ${r.cues} altyazı (metin: ${r.source})`);
+      return 0;
+    }
+    case 'overlay-props': {
+      const s = atStage(cfg, need(sub, '<id>'), 15, cmd);
+      const out = resolve(need(o.out, '--out <dosya.json>'));
+      const r = writeOverlayProps(cfg, s, out);
+      console.log(`${out}: ${r.frames} kare · ${r.scenes} sahne · ${r.elements} öğe · ${r.captions} altyazı (${r.hidden} gizlendi)`);
       return 0;
     }
     case 'export-final': {
@@ -325,19 +355,49 @@ export function main(argv: string[]): number {
         });
       return 0;
     }
+    case 'youtube': {
+      if (sub === 'auth') return youtubeAuth(cfg, ytEnv, realDeps(o.browser));
+      if (sub === 'check') return youtubeCheck(cfg, ytEnv, realDeps());
+      return fail('Kullanım: youtube auth | youtube check');
+    }
+    case 'publish': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: publish <id> [--preview]');
+      const deps = { transport: realDeps().transport, log: (l: string) => console.log(l) };
+      return o.preview ? publishPreview(cfg, id, ytEnv, deps) : publishRun(cfg, id, ytEnv, deps);
+    }
     default:
       return fail(`Bilinmeyen komut: ${cmd}\n\n${HELP}`);
   }
 }
 
 const isMain = !!process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase();
+function onError(e: unknown): void {
+  if (e instanceof CsError || String((e as NodeJS.ErrnoException).code ?? '').startsWith('ERR_PARSE_ARGS')) {
+    console.error(`cs: ${(e as Error).message}`);
+    process.exitCode = 2;
+  } else throw e;
+}
+
 if (isMain) {
   try {
-    process.exitCode = main(process.argv.slice(2));
+    const r = main(process.argv.slice(2));
+    if (typeof r === 'number') process.exitCode = r;
+    else
+      r.then(
+        (code) => {
+          process.exitCode = code;
+        },
+        (e: unknown) => {
+          // Beklenmeyen hatalarda yığın izi yerine yalnız ileti: istek gövdeleri ya da başlıklar sır içerebilir.
+          if (e instanceof CsError) onError(e);
+          else {
+            console.error(`cs: beklenmeyen hata: ${(e as Error)?.name ?? 'Error'} — ${(e as NodeJS.ErrnoException)?.code ?? 'ayrıntı gizlendi'}`);
+            process.exitCode = 2;
+          }
+        },
+      );
   } catch (e) {
-    if (e instanceof CsError || String((e as NodeJS.ErrnoException).code ?? '').startsWith('ERR_PARSE_ARGS')) {
-      console.error(`cs: ${(e as Error).message}`);
-      process.exitCode = 2;
-    } else throw e;
+    onError(e);
   }
 }
