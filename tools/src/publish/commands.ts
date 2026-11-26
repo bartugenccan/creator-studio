@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { Config } from '../paths.ts';
 import { type YoutubeEnv, envPath, looksLikeRefreshToken, requireEnv, setEnvVar } from './env.ts';
 import { type Transport, fetchTransport } from './http.ts';
-import { type AuthorizeDeps, authorize, grantedAll, openInBrowser, parseRedirect, refreshAccessToken, resolveBrowser } from './oauth.ts';
+import { ANALYTICS_SCOPE, type AuthorizeDeps, authorize, grantedAll, openInBrowser, parseRedirect, refreshAccessToken, resolveBrowser } from './oauth.ts';
 import { channelsMine, sameHandle, videoCategory } from './youtube.ts';
 
 export interface CmdDeps {
@@ -55,6 +55,8 @@ export async function youtubeCheck(cfg: Config, env: YoutubeEnv, deps: CmdDeps):
   const missing = grantedAll(tok.scope);
   if (missing.length) deps.log(`HATA izin eksik: ${missing.join(', ')} → npm run cs -- youtube auth`);
   else deps.log('OK   izinler: youtube.upload + youtube.force-ssl');
+  if (tok.scope.split(/\s+/).includes(ANALYTICS_SCOPE)) deps.log('OK   analitik izni: yt-analytics.readonly');
+  else deps.log('NOT  analitik izni yok (cs analytics için gerekli; yayını etkilemez) → npm run cs -- youtube auth');
 
   const chans = await channelsMine(deps.transport, tok.access_token);
   let bad = missing.length > 0;

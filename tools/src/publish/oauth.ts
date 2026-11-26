@@ -19,6 +19,10 @@ export const TOKEN_URL = 'https://oauth2.googleapis.com/token';
  * Yalnız upload, CLAUDE.md yayın gizlilik kuralının 5. ve 7. maddelerini (insert sonrası doğrulama, private'a çekme) uygulanamaz kılar.
  */
 export const SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube.force-ssl'] as const;
+/** cs analytics için (yalnız okuma). Yayın için zorunlu değil: verilmezse yükleme/yayın yine çalışır, analytics durur. */
+export const ANALYTICS_SCOPE = 'https://www.googleapis.com/auth/yt-analytics.readonly';
+/** Onay ekranında istenen izinler. */
+export const AUTH_SCOPES = [...SCOPES, ANALYTICS_SCOPE] as const;
 
 export interface Loopback {
   host: '127.0.0.1' | 'localhost';
@@ -56,7 +60,7 @@ export function buildAuthUrl(clientId: string, redirectUri: string, pkce: Pkce, 
     client_id: clientId,
     redirect_uri: redirectUri,
     response_type: 'code',
-    scope: SCOPES.join(' '),
+    scope: AUTH_SCOPES.join(' '),
     access_type: 'offline',
     prompt: 'consent',
     include_granted_scopes: 'false',

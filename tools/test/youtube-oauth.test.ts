@@ -7,7 +7,7 @@ import { afterEach, test } from 'node:test';
 import { youtubeAuth, youtubeCheck } from '../src/publish/commands.ts';
 import { type YoutubeEnv, captureYoutubeEnv, redact, resetCapturedEnv, setEnvVar } from '../src/publish/env.ts';
 import type { HttpRequest, Transport } from '../src/publish/http.ts';
-import { SCOPES, TOKEN_URL, authorize, buildAuthUrl, makePkce, parseRedirect, refreshAccessToken } from '../src/publish/oauth.ts';
+import { AUTH_SCOPES, SCOPES, TOKEN_URL, authorize, buildAuthUrl, makePkce, parseRedirect, refreshAccessToken } from '../src/publish/oauth.ts';
 import { CsError } from '../src/util.ts';
 import { type Sandbox, sandbox } from './helpers.ts';
 
@@ -89,7 +89,7 @@ test('buildAuthUrl: offline, consent, iki kapsam, PKCE S256, state', () => {
   assert.equal(u.searchParams.get('access_type'), 'offline');
   assert.equal(u.searchParams.get('prompt'), 'consent');
   assert.equal(u.searchParams.get('response_type'), 'code');
-  assert.equal(u.searchParams.get('scope'), SCOPE);
+  assert.equal(u.searchParams.get('scope'), AUTH_SCOPES.join(' '));
   assert.ok(u.searchParams.get('scope')!.includes('https://www.googleapis.com/auth/youtube.upload'));
   assert.equal(u.searchParams.get('code_challenge_method'), 'S256');
   assert.equal(u.searchParams.get('code_challenge'), p.challenge);

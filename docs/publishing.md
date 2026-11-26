@@ -38,7 +38,7 @@ Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/
 - **İstemci:** Google Cloud'da Desktop app tipi OAuth istemcisi. Değerler `.env` dosyasında durur: `YOUTUBE_CLIENT_ID` ve `YOUTUBE_CLIENT_SECRET`.
 - **Yönlendirme:** `YOUTUBE_REDIRECT_URI=http://127.0.0.1:8765`. Bu, loopback IP ve açık porttur; port `.env` içinden değiştirilebilir. Desktop istemcilerde loopback adresi Console'a kaydedilmez [resmi, native-app].
 - **Akış:** `access_type=offline`, `prompt=consent`, PKCE S256 ve `state` kullanılır. Yerel sunucu yalnız 127.0.0.1'de dinler ve en çok 5 dakika bekler.
-- **Kapsamlar:** `youtube.upload` + `youtube.force-ssl`.
+- **Kapsamlar:** `youtube.upload` + `youtube.force-ssl` (yayın için zorunlu) + `yt-analytics.readonly` (yalnız `cs analytics`; yoksa yayın etkilenmez, `youtube check` NOT yazar).
   - `youtube.upload` tek başına `videos.list` / `videos.update` / `channels.list` / `captions` çağrılarını yetkilendirmez [resmi, discovery doc].
   - Bu durumda gizlilik kuralının 5. maddesi (insert sonrası doğrulama) ve 7. maddesi (private'a geri çekme) uygulanamaz.
 - **Token saklama:** kullanıcı kararıyla (2026-11-26) refresh token `.env` içinde `YOUTUBE_REFRESH_TOKEN` olarak durur.
@@ -50,6 +50,16 @@ Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/
   - `npm run cs -- youtube check`: token yenilemeyi, kapsamları, `channels.list mine` (handle `@pressstarttheory` ile karşılaştırılır) ve kategori 20'nin atanabilir olup olmadığını dener. İkisi de video yüklemez.
 - **Süre:** OAuth uygulaması *External + Testing* durumundaysa refresh token 7 gün sonra geçersiz olur [resmi]; `auth` bunu uyarır. Kalıcı token için uygulama *In production*'a alınmalıdır. `invalid_grant` hatası alırsan `youtube auth` komutunu yeniden çalıştır.
 
+## Yayın sonrası analitik (`cs analytics`, 2026-11-27)
+- `npm run cs -- analytics <id>` yalnız okur: token yenileme (POST) dışında her istek GET'tir; YouTube'da hiçbir şey değiştirmez, state'te yalnız `analytics` olayı ekler.
+- Kaynaklar [resmi]: YouTube Analytics API v2 `reports.query` (`ids=channel==MINE`, `filters=video==<id>`), Data API `videos.list part=snippet,contentDetails`.
+- Çeker: toplamlar (izlenme, izlenme süresi, ort. izleme süresi/yüzdesi, abone ±, beğeni, yorum, paylaşım), günlük seri, trafik kaynakları (`insightTrafficSourceType`), tutma eğrisi (`elapsedVideoTimeRatio` → `audienceWatchRatio`, `relativeRetentionPerformance`).
+- Tutma eğrisi `edit-plan.json` + `words.json` sahne zamanlarına eşlenir; en çok izleyici kaybedilen 5 sahne raporlanır. Plan süresi YouTube süresinden 2 sn'den fazla saparsa rapor uyarır.
+- Çıktı: `productions/<channel>/<id>/analytics/<YYYY-MM-DD>.json` (Istanbul tarihi) + `analytics/report.md` (son çalıştırma).
+- Önerilen zamanlar: yayından ~48 saat, 7 gün, 28 gün sonra. Veri 48–72 saat gecikir; boşsa hata değil, rapor "Henüz veri yok" der.
+- Gösterim (impressions) ve CTR bu API'de yok; şimdilik YouTube Studio'dan okunur. Reporting API sonraya bırakıldı.
+- Kurulum (kullanıcı): Google Cloud'da "YouTube Analytics API"yi etkinleştir → OAuth onay ekranı → Data Access'e `yt-analytics.readonly` ekle → `npm run cs -- youtube auth` (tüm kutuları işaretle).
+- Vault fikir notuna özeti EP elle yazar; komut vault'a yazmaz.
+
 ## Henüz yapılmayanlar
-- Canlı yükleme yapılmadı; ilk canlı çalıştırma pilotla (`gaming-gta6-living-world-001`) kullanıcının G5'inden sonra olacak.
 - Zamanlı yayının `publishAt` aşamasında video public olduğunda aşama 23'e geçiş (vault `published`) elle `cs publish` yeniden çalıştırılarak doğrulanmalı; otomatik izleme yok.
