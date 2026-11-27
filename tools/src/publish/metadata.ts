@@ -135,6 +135,51 @@ export function readMetadata(abs: string): { meta: PublishingMetadata; problems:
   return { meta, problems };
 }
 
+/**
+ * Açıklama bölümleri [resmi, support.google.com/youtube/answer/9884579, okundu 2026-11-27]:
+ * "Make sure that the first timestamp you list starts with 00:00." · "Your video should have at least three timestamps
+ * listed in ascending order." · "The minimum length for video chapters is 10 seconds."
+ * Kurallar yalnız açıklamada satır başında zaman damgası varsa uygulanır.
+ */
+export const CHAPTER_MIN_SECONDS = 10;
+const STAMP_LINE = /^\s*(?:(\d+):)?(\d{1,2}):(\d{2})(?=\s|$)/;
+
+export function chapterStamps(description: string): { line: number; text: string; seconds: number | null }[] {
+  return description.split(/\r?\n/).flatMap((l, i) => {
+    const m = STAMP_LINE.exec(l);
+    if (!m) return [];
+    const [h, mm, ss] = [Number(m[1] ?? 0), Number(m[2]), Number(m[3])];
+    const ok = ss < 60 && (m[1] === undefined || mm < 60);
+    return [{ line: i + 1, text: l.trim(), seconds: ok ? h * 3600 + mm * 60 + ss : null }];
+  });
+}
+
+export function chapterProblems(description: string, durationS?: number | null): string[] {
+  const st = chapterStamps(description);
+  if (!st.length) return [];
+  const p: string[] = [];
+  for (const s of st) if (s.seconds === null) p.push(`bölüm damgası okunamadı (satır ${s.line}): ${s.text}`);
+  if (p.length) return p;
+  if (st[0]!.seconds !== 0) p.push(`ilk bölüm damgası 0:00 olmalı (satır ${st[0]!.line}: ${st[0]!.text})`);
+  if (st.length < 3) p.push(`en az 3 bölüm damgası gerekli (${st.length} var)`);
+  for (let i = 1; i < st.length; i++) {
+    const d = st[i]!.seconds! - st[i - 1]!.seconds!;
+    if (d <= 0) p.push(`bölüm damgaları artan sırada olmalı (satır ${st[i]!.line}: ${st[i]!.text})`);
+    else if (d < CHAPTER_MIN_SECONDS) p.push(`bölüm ${d} sn (≥${CHAPTER_MIN_SECONDS}): ${st[i - 1]!.text}`);
+  }
+  p.push(...lastChapterProblems(description, durationS));
+  return p;
+}
+
+/** Son bölümün uzunluğu: yalnız video süresi biliniyorsa (ör. --preview'da ölçülen süre). */
+export function lastChapterProblems(description: string, durationS?: number | null): string[] {
+  if (typeof durationS !== 'number' || !Number.isFinite(durationS)) return [];
+  const last = chapterStamps(description).at(-1);
+  if (!last || last.seconds === null) return [];
+  const d = Math.floor(durationS) - last.seconds;
+  return d < CHAPTER_MIN_SECONDS ? [`son bölüm ${Math.max(0, d)} sn (≥${CHAPTER_MIN_SECONDS}; video ${durationS} sn): ${last.text}`] : [];
+}
+
 export function validateMetadata(m: PublishingMetadata): string[] {
   const p: string[] = [];
   if (m.status !== 'approved') p.push(`status: ${m.status || '?'} (approved olmalı; metadata kullanıcı onayı olmadan pakete girmez)`);
@@ -143,6 +188,7 @@ export function validateMetadata(m: PublishingMetadata): string[] {
   if (Buffer.byteLength(m.description, 'utf8') > 5000) p.push(`açıklama ${Buffer.byteLength(m.description, 'utf8')} bayt (≤5000)`);
   if (/[<>]/.test(m.description)) p.push('açıklamada < ya da > var');
   if (!m.description.trim()) p.push('açıklama boş');
+  p.push(...chapterProblems(m.description));
   if (m.tags.some((t) => !t.trim() || /[<>,]/.test(t))) p.push('boş ya da < > , içeren etiket var');
   if (tagsLength(m.tags) > 500) p.push(`etiketler toplam ${tagsLength(m.tags)} karakter (≤500)`);
   if (!/^\d+$/.test(m.category_id)) p.push(`category_id sayı olmalı: ${m.category_id}`);

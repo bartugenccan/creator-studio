@@ -24,6 +24,7 @@ import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statu
 import { DEFAULT_REPO, isChannel, loadConfig } from './paths.ts';
 import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
 import { publishPreview, publishRun } from './publish/upload.ts';
+import { chaptersRun } from './chapters.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
 import { captureYoutubeEnv } from './publish/env.ts';
@@ -81,6 +82,7 @@ const HELP = `cs — Creator Studio
   publish <id>                                       (geçerli G5 şart; her zaman private yükler, doğrular, hedefe G5 ile alır)
   keywords <id> [--seed "<q>"]… [--max-seeds 8] [--max-requests 250] [--hl en] [--gl US]
                                                      (YouTube otomatik tamamlama; gün önbelleği → keywords/report.md + summary.json; hacim yok)
+  chapters <id> [--intro-label "Intro"]              (overlay RetroTitleCard / senaryo ## → chapters.suggested.md; approved metadata'ya dokunmaz)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
 
 G5'i yalnız kullanıcı çalıştırır; Claude ve alt ajanlar çalıştıramaz (guard hook).`;
@@ -156,6 +158,7 @@ export function main(argv: string[]): number | Promise<number> {
       concurrency: { type: 'string' },
       seed: { type: 'string', multiple: true },
       'max-seeds': { type: 'string' },
+      'intro-label': { type: 'string' },
       'max-requests': { type: 'string' },
       hl: { type: 'string' },
       gl: { type: 'string' },
@@ -478,6 +481,11 @@ export function main(argv: string[]): number | Promise<number> {
         { seeds: o.seed ?? [], maxSeeds: int(o['max-seeds'], '--max-seeds'), maxRequests: int(o['max-requests'], '--max-requests'), hl: o.hl, gl: o.gl },
         { transport: realDeps().transport, log: (l: string) => console.log(l) },
       );
+    }
+    case 'chapters': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: chapters <id> [--intro-label "Intro"]');
+      return chaptersRun(cfg, id, { introLabel: o['intro-label'] }, (l: string) => console.log(l));
     }
     case 'analytics': {
       const id = need(sub, '<id>');

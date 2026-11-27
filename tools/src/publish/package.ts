@@ -8,11 +8,12 @@ import { join } from 'node:path';
 import { gateValid } from '../checks.ts';
 import { attributionBlock } from '../manifest.ts';
 import { type Config, mediaProductionDir, productionDir, requireMediaDir } from '../paths.ts';
+import { MEASUREMENTS_FILE } from '../qc.ts';
 import { FINAL, PREVIEW } from '../render.ts';
 import type { State } from '../state.ts';
 import { fail, readJson, sha256FileSync, sha256Text } from '../util.ts';
 import { parseFrontmatter } from '../vault.ts';
-import { METADATA_FILE, type PublishingMetadata, istanbulTime, readMetadata, scheduleProblems, tagsLength, targetLabel } from './metadata.ts';
+import { METADATA_FILE, type PublishingMetadata, istanbulTime, lastChapterProblems, readMetadata, scheduleProblems, tagsLength, targetLabel } from './metadata.ts';
 
 export const PACKAGE_FILE = 'publish-package.md';
 export const PACKAGE_SCHEMA = 'publish-package/1';
@@ -120,6 +121,10 @@ export function assemblePackage(cfg: Config, s: State, yt: YtChannel, now = new 
   const { meta, problems: mp } = readMetadata(metaAbs);
   problems.push(...mp.map((p) => `${METADATA_FILE}: ${p}`));
   problems.push(...scheduleProblems(meta.publish_at, now));
+
+  // Son bölüm: video süresi G4'e bağlı ölçümden (yalnız okunur; cs qc yeniden çalıştırılmaz).
+  const measAbs = join(media, MEASUREMENTS_FILE);
+  if (existsSync(measAbs)) problems.push(...lastChapterProblems(meta.description, readJson<{ duration?: number }>(measAbs).duration).map((p) => `${METADATA_FILE}: ${p}`));
 
   // Atıf: cs manifest attribution bloğu açıklamada birebir olmalı (plan §2.9).
   const att = attributionBlock(cfg, s);

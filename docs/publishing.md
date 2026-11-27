@@ -76,5 +76,15 @@ Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/
 - **Ölçülmeyenler:** arama hacmi, sıra, CTR ve izlenme tahmini. Öneri sırası sıklık sinyali değildir. Başlıkların "Arama uyumu" puanını komut vermez, EP verir.
 - `publishing-metadata.md` `approved` değilse yalnız `## Önerilen etiketler (cs keywords, <tarih>)` bölümü yazılır ya da yenilenir. Frontmatter'daki `tags` ve Description değişmez. `approved` dosyaya dokunulmaz, çünkü sha256'sı G5 paketine bağlıdır.
 
+## Bölümler (`cs chapters`, 2026-11-27)
+- `npm run cs -- chapters <id> [--intro-label "Intro"]` ağa çıkmaz. Bölüm noktalarını şuradan alır: `overlay-plan.json` içindeki `RetroTitleCard` öğeleri. Zamanı, intro ve es'ler uygulanmış zaman çizelgesinden alır: es'le başlayan kart için es başlangıcı, öbür kartlar için kelimenin başlangıcı.
+- Kart yoksa G2'de onaylı `script.vN.md` dosyasının `##` başlıklarına düşer. Her başlığın gövdesindeki ilk 6 kelime `words.json`'da sırayla aranır. Aramada sayı okunuşu farkı (19th / nineteen) ve en fazla 2 kelimelik kayma tolere edilir. Bulunamazsa açık hata verir.
+- Damgalar **aşağı yuvarlanır**. Biçim `M:SS`, bir saatten uzun videoda `H:MM:SS`. 0:00 satırının adı `--intro-label` ile verilir. İlk nokta 10 sn'den erkense o nokta 0:00'a çekilir ve intro satırı eklenmez.
+- Çıktı `chapters.suggested.md` dosyasıdır (tablo, ham saniye, kaynak, denetim). `publishing-metadata.md` `approved` değilse ona yalnız `## Önerilen bölümler (cs chapters)` bölümü yazılır; Description bloğu değişmez. `approved` dosyaya dokunulmaz. Description'a alma kararı kullanıcınındır.
+- Denetim [resmi, support.google.com/youtube/answer/9884579, okundu 2026-11-27]: ilk damga 0:00 olmalı, en az 3 damga olmalı, damgalar artan sırada olmalı, her bölüm en az 10 sn olmalı.
+  - Kurallar yalnız açıklamada satır başında damga varsa uygulanır.
+  - Metadata okunurken (`validateMetadata`) her zaman çalışır.
+  - Son bölümün uzunluğu yalnız `cs publish --preview`'da denetlenir. Süre, G4'e bağlı `qc/measurements.json` dosyasından yalnız okunur; `cs qc` yeniden çalıştırılmaz.
+
 ## Henüz yapılmayanlar
 - Zamanlı yayının `publishAt` aşamasında video public olduğunda aşama 23'e geçiş (vault `published`) elle `cs publish` yeniden çalıştırılarak doğrulanmalı; otomatik izleme yok.

@@ -36,7 +36,7 @@ const API = 'https://www.googleapis.com/youtube/v3';
 const KB = 1024;
 const VIDEO_BYTES = 700 * KB; // 256 KiB parçayla 3 parça
 const ENV = { YOUTUBE_CLIENT_ID: 'cid-123.apps.googleusercontent.com', YOUTUBE_CLIENT_SECRET: 'GOCSPX-test', YOUTUBE_REDIRECT_URI: 'http://127.0.0.1:8765', YOUTUBE_REFRESH_TOKEN: RT };
-const DESCRIPTION = 'A test video about living worlds.\n\nChapters:\n0:00 Start';
+const DESCRIPTION = 'A test video about living worlds.\n\nChapters:\n0:00 Start\n0:15 Middle\n0:30 End';
 
 function jpeg(width: number, height: number): Buffer {
   // SOI + APP0 (boş) + SOF0 (boyut) + EOI
