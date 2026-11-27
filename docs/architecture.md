@@ -75,7 +75,7 @@ Faz 4'te yazılanlar [diskte, 2026-11-25] — **kısmi**:
   - Pilot Remotion bileşenleri (`RetroTitleCard`, `CaptionTrack`, `EvidenceLabel`, `FootageFrame`, `GrainOverlay`): storyboard'dan sonra yazılır.
   - Remotion çıktısını MEDIA_DIR `motion/` altına alan `cs` adımı ve `cs render` ile bağlantısı.
   - Yazı tipi dosyaları ve `OFL.txt` (henüz repoda yok).
-  - Render'da müzik/SFX katmanı ve geçişler.
+  - Render'da geçişler. (Müzik/SFX katmanı ve ipucu başına `duck_db` ducking 2026-11-27'de eklendi.)
 - **Doğrulanmayanlar** [belirsiz]:
   - Gerçek bir insan kaydıyla audio-post sonucu.
   - Gerçek klip ve grafiklerle render.

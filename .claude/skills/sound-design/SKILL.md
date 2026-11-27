@@ -24,4 +24,4 @@ Ticari/monetize kullanım açıkça izinli değilse kullanılamaz. Oyun müziği
 
 ## Sınırlar
 - Sentetik anlatım yoktur. ElevenLabs yalnız SFX ve Voice Isolator içindir ve her çağrı kullanıcının açık onayını ister. Bu skill çağrı yapmaz, yalnız öneri yazar.
-- Şimdiki `cs render` müzik/SFX katmanı uygulamıyor; plan kayda geçer, uygulama ayrı iş.
+- `cs render` müzik/SFX katmanını `edit-plan.json` `music[]` ipuçlarından uygular (`gain_db`, `gain_ramps`, fade, `duck_db`); bkz. `docs/edit-plan.md`. Cue sheet bu ipuçlarının kaynağıdır.
