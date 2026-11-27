@@ -26,6 +26,8 @@ Durum: **seçildi ve kullanıcı onayladı, 2026-11-25** (EP seçti, kullanıcı
 | Kanal adı | **Press Start Theory** (B4, kullanıcı seçti) | Ekranda yalnız bu yazım: "Press Start Theory". Handle `@pressstarttheory`. Logo/wordmark henüz yok; gerekirse başlık yazı tipiyle düz metin |
 
 ## Pilot bileşenleri (storyboard'dan sonra yazılır)
+> **Güncel (madde 14, 2026-11-27):** pilottan sonraki Gaming videoları önce kanal format kitini kullanır: `channels/gaming-entertainment/FORMAT_KIT.md`. Kit, `GamingOverlay` ve `GamingThumbnail` kompozisyonları ile 15 kind'lık kataloğu içerir; storyboard ve director-notes kalıpları da oradadır. Aşağıdaki tablo plan §6'daki ilk ad listesidir ve tarihsel kayıttır.
+
 Ad listesi plan §6'dan gelir. creative-director storyboard'da bu adları kullanır, motion-graphics yalnız storyboard'da geçenleri yazar.
 
 | Bileşen | Klasör | Görev |

@@ -10,7 +10,8 @@ import { AbsoluteFill, Composition, Still, cancelRender, continueRender, delayRe
 import { GAMING, letterboxBar } from './gaming/tokens';
 import { VIDEO } from './shared/video';
 import { Compositions as GTA6 } from './productions/gaming-gta6-living-world-001';
-import { BANNER, ChannelBanner, ChannelProfile, ChannelProfilePreview, PROFILE, bannerDefaultProps, profileDefaultProps } from './gaming/channel/ChannelArt';
+import { GamingCompositions } from './gaming/compositions';
+import { BANNER,ChannelBanner, ChannelProfile, ChannelProfilePreview, PROFILE, bannerDefaultProps, profileDefaultProps } from './gaming/channel/ChannelArt';
 
 const Blank: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#000000' }} />;
 
@@ -49,6 +50,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Blank" component={Blank} durationInFrames={VIDEO.fps * 2} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     {/* Prodüksiyon: gaming-gta6-living-world-001 (aşama 15, EP kaydı 2026-11-26) */}
     <GTA6 />
+    {/* Gaming kanal format kiti: GamingOverlay + GamingThumbnail (madde 14, EP kaydı 2026-11-27) */}
+    <GamingCompositions />
     {/* Kanal görselleri: Press Start Theory profil + banner (EP, 2026-11-26) */}
     <Still id="ChannelProfile" component={ChannelProfile} defaultProps={profileDefaultProps} width={PROFILE.width} height={PROFILE.height} />
     <Still id="ChannelProfilePreview" component={ChannelProfilePreview} defaultProps={profileDefaultProps} width={PROFILE.width} height={PROFILE.height} />

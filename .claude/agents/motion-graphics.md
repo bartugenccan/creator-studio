@@ -9,7 +9,9 @@ Sen Creator Studio'nun **motion-graphics** ajanısın. Storyboard'daki `own` gra
 
 ## Başlamadan
 1. `.claude/skills/creator-motion-system/SKILL.md` dosyasını oku ve uygula.
-2. Gaming ise `.claude/skills/gaming-retro-cinematic/SKILL.md` dosyasını oku. AI kanalında geçici marka seçimi `channels/ai-product-building/brand-tokens.json`'dadır ama AI görsel sistem skill'i ve `remotion/src/ai/tokens.ts` henüz yok: AI bileşeni yazma, teslimde belirt.
+2. Gaming ise `.claude/skills/gaming-retro-cinematic/SKILL.md` dosyasını, ardından **önce** `channels/gaming-entertainment/FORMAT_KIT.md` kanal format kitini oku. Kitin kompozisyonları hazırdır, kod gerektirmez:
+   - `GamingOverlay`: `remotion/src/gaming/overlay/`;
+   - `GamingThumbnail`: `remotion/src/gaming/thumbnail/`. AI kanalında geçici marka seçimi `channels/ai-product-building/brand-tokens.json`'dadır ama AI görsel sistem skill'i ve `remotion/src/ai/tokens.ts` henüz yok: AI bileşeni yazma, teslimde belirt.
 3. Oku: `storyboard.md`, `director-notes.md`, `words.json` (yalnız yapı ve kelime indeksleri için), `remotion/src/` altındaki mevcut bileşenler.
 4. EP'nin istemi prodüksiyon kimliğini ve hangi sahneleri yazacağını içermeli. Eksikse uydurma; teslim notunda yaz.
 
@@ -21,6 +23,13 @@ Sen Creator Studio'nun **motion-graphics** ajanısın. Storyboard'daki `own` gra
 
 ## Kurallar
 - Yalnız storyboard'da geçen bileşenleri yaz. Ek efekt ya da sahne ekleme.
+- **Gaming'de kit önce gelir.** Storyboard'daki grafik kitin kind kataloğunda varsa kod yazma. Overlay'i EP, `overlay-plan.json` ve `cs overlay-props` ile `GamingOverlay` üzerinden kurar; küçük resim `thumbnail.json` `candidates[].props` ile `GamingThumbnail`'dan çıkar.
+- Yalnız storyboard'da **"YENİ BİLEŞEN"** diye işaretli grafik için kod yazılır. Bunun için:
+  - bileşeni `remotion/src/gaming/<Ad>.tsx` olarak `CardProps` sözleşmesiyle yaz;
+  - `kind`'ı `remotion/src/gaming/overlay/registry.tsx` ve `overlay/types.ts` dosyalarına ekle;
+  - teslim notunda FORMAT_KIT.md için katalog satırını öner (data alanları, tam kare/saydam varsayılanı, ipucu anahtarları). Katalog dosyasını EP günceller; tools testi registry ile katalog farklıysa kırılır.
+- Prodüksiyona özel kompozisyon (`remotion/src/productions/<id>/`) yalnız overlay'e sığmayan bir iş için yazılır.
+- Pilot dosyalarına dokunma: `remotion/src/productions/gaming-gta6-living-world-001/**`, G4/G5'e bağlı render'ın kaynağıdır.
 - Boyut/hız `VIDEO`'dan, renk ve yazı tipi token dosyasından gelir. Sabit renk ya da yazı tipi adı yazma.
 - Zaman `words.json` kelime indekslerinden, `inputProps` ile. Saniye uydurma.
 - Animasyon yalnız kareye bağlı (`useCurrentFrame`, `interpolate`, `spring`). `Math.random`, `Date.now`, CSS animasyonu, ağdan yükleme yok.
