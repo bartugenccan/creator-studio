@@ -165,3 +165,15 @@ Her biri için beat-by-beat akış tablosu bu turun ajan raporunda var. Seçilen
 2. Müzik kaynağı → kendi sentezimiz, melodi yok ("ses = olay", 4. tur). 128 BPM sabit olmalı; Content ID riski için ≤60 sn kuralı geçerli.
 3. Shorts yazı-anlatım istisnası → onaylı 4. tur planıyla yazıldı (CLAUDE.md + açık karar 23).
 4. Spike dalı (`arge/shorts-3d-spike`) main'e alınsın mı, yoksa pilot yayından sonraya mı kalsın?
+
+## 11. Jet geri bildirimi (2026-11-28)
+Jet Short'u yayımlandı. Kullanıcı onu referansla karşılaştırdı; 1 fps kontakt sayfaları yan yana incelendi [çalıştırıldı].
+1. **Kaynağı görünmeyen beat.** 9–17. saniyelerde kamera yalnız fanda kalıyor. Kompresör, yanma, türbin ve nozul uzak çekimde etiketle geçiyor. İzleyici "fan dönüyor, üstüne beat konmuş" görüyor. Referansta her darbe kendi odacığında kontur + etiket + "BANG!" ile aynı karede.
+2. **Ürün tanınmıyor.** Jet üst üste dizilmiş renkli disklerden oluşuyor. Referansta civatalı kesit gövde, dişliler, buji, borular ve taşıyıcı ayak var.
+3. **Partiküller zayıf.** Bizdekiler rastgele yağan seyrek noktalar. Referansta partiküller odacığı dolduruyor, evreye göre renk alıyor (karışım beyaz-mavi, yanma turuncu, egzoz gri) ve akışı izliyor.
+
+Sonuç: K1–K4 kuralları ([FORMAT_KIT.md](../channels/beat-explainers/FORMAT_KIT.md)).
+Kullanıcı kararları:
+- kamera yavaş çekimde kayarak yaklaşır, drop'ta vuruş karesinde keser;
+- ilk konu dikiş makinesi;
+- spike silindi, hat creator-studio içinde (`cs shorts`) sıfırdan kurulur.
