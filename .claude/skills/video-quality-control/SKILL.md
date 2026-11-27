@@ -5,7 +5,7 @@ description: Creator Studio video QC standardı — cs qc ölçümleri (ffprobe 
 
 # video-quality-control
 
-Sahibi: **quality-control**. Ölçümü EP alır: `npm run cs -- qc <id>` (aşama ≥19) → `MEDIA_DIR/.../qc/measurements.json`. Eşik tablosu ve G4 koşulları: `docs/edit-plan.md` § QC.
+Sahibi: **quality-control**. Ölçümü EP alır: `npm run cs -- qc <id> --sheets` (aşama ≥19) → `MEDIA_DIR/.../qc/measurements.json` ve kare sayfaları `MEDIA_DIR/.../qc/sheets/` (`sheet-NN.jpg`, `sheets.md`, `sheets.json`). Eşik tablosu ve G4 koşulları: `docs/edit-plan.md` § QC.
 
 ## Ölçülenler
 | Ölçüm | Araç | Hedef |
@@ -28,6 +28,11 @@ open_critical: <ölçümdeki değer, aynen>
 ---
 ```
 Bölümler: **Özet** (geçti/kaldı, sayılar) · **Bulgular** (ölçümdeki her bulgu, şiddet, zaman) · **Kullanıcının elle kontrol edeceği** · **Manifest** (`cs manifest validate` sonucu ya da "doğrulanmadı").
+
+## Kare sayfaları (`--sheets`)
+- Sahne başına orta kare, 4×4 sayfa; hücre etiketi `#hücre zaman`. `sheets.md` hücre → sahne → görsel tablosudur.
+- Sayfalar G4'e bağlı değildir (onay girdisi değil, bakış aracı). Önizleme değişirse yeniden üretilir; `sheets.json` önizleme sha256'sını taşır, eşleşmezse sayfalar eskidir.
+- Sayfada görülen sorun (logo/metin çakışması, yanlış klip, siyah ya da boş kare, HUD) `qc-report.md` Bulgular'a hücre ve sahne kimliğiyle yazılır; ölçüm dışı olduğu için şiddeti QC ajanı önerir, `open_critical`'ı değiştirmez.
 
 ## Elle kontrol listesi (ölçülemeyen)
 - Anlatım ile görüntü uyumu, sahne geçişlerinin zamanlaması.

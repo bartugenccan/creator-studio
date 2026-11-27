@@ -11,6 +11,7 @@ import { pendingPath, startBoard } from './board.ts';
 import { writeCaptions } from './captions.ts';
 import { writeOverlayProps } from './overlayprops.ts';
 import { motionRenderOverlay, motionRenderThumbnails } from './motion.ts';
+import { previewSheets } from './previewsheets.ts';
 import { runAudioPost } from './audiopost.ts';
 import { doctor } from './doctor.ts';
 import { attributionBlock, validateManifest } from './manifest.ts';
@@ -63,7 +64,7 @@ const HELP = `cs — Creator Studio
   audio-post <id> [--denoise]                        (aşama ≥17; ham kayıt → audio/post/narration.wav, −14 LUFS)
   pauses snap <id>                                   (aşama ≥16; es kesimlerini ölçülen sessizliğe oturtur → edit-plan cut_at)
   render <id>                                        (aşama ≥18; edit-plan → render/preview.mp4)
-  qc <id> [--file render/<dosya>]                    (aşama ≥19; ölçüm → qc/measurements.json)
+  qc <id> [--file render/<dosya>] [--sheets]         (aşama ≥19; ölçüm → qc/measurements.json; --sheets: sahne başına kare sayfaları → qc/sheets/)
   captions <id> [--script]                           (words.json → captions.srt + captions.json; --script: metin onaylı senaryodan)
   overlay-props <id> --out <dosya.json>              (aşama ≥15; Remotion overlay props, render ile aynı zaman çizelgesi)
   motion render <id> [--composition <Id>] [--replace] [--concurrency N]
@@ -148,6 +149,7 @@ export function main(argv: string[]): number | Promise<number> {
       composition: { type: 'string' },
       replace: { type: 'boolean' },
       thumbnails: { type: 'boolean' },
+      sheets: { type: 'boolean' },
       concurrency: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -387,6 +389,10 @@ export function main(argv: string[]): number | Promise<number> {
       const s = atStage(cfg, need(sub, '<id>'), 19, cmd);
       const m = runQc(cfg, s, o.file ?? 'render/preview.mp4');
       console.log(qcSummary(m));
+      if (o.sheets) {
+        const r = previewSheets(cfg, s, m.file, Math.round(m.duration * 30));
+        console.log(`kare sayfaları: ${r.record.sheets.length} sayfa, ${r.record.cells.length} hücre → ${r.dir.replaceAll('\\', '/')}/sheets.md`);
+      }
       return m.open_critical ? 1 : 0;
     }
     case 'pauses': {

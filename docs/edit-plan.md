@@ -22,7 +22,7 @@ Plan §1 tablosunda video-editor'ün çıktısı "audio-post, önizleme/final re
 | 16+ | `cs manifest validate <id>` | `edit-plan.json` + `asset-manifest.csv` | rapor (yazmaz) |
 | 17 | `cs audio-post <id> [--denoise]` | `words.json`'daki ham kayıt | `media:audio/post/narration.wav` + `narration.json` |
 | 18 | `cs render <id>` | `edit-plan.json`, geçerli manifest, `narration.wav` | `media:render/preview.mp4` + `preview.json` |
-| 19 | `cs qc <id>` | `render/preview.mp4` | `media:qc/measurements.json` (CRITICAL varsa çıkış kodu 1) |
+| 19 | `cs qc <id> [--sheets]` | `render/preview.mp4` | `media:qc/measurements.json` (CRITICAL varsa çıkış kodu 1); `--sheets`: `media:qc/sheets/` (G4'e bağlı değil) |
 | 19 | quality-control ajanı | ölçüm dosyası + önizleme | `qc-report.md` |
 | 20→ | `cs gate approve G4 <id>` (kullanıcı onayıyla) | önizleme, ölçüm, rapor, manifest | G4 kaydı |
 | 21 | `cs export-final <id>` | geçerli G4 | `media:render/final.mp4` (önizlemenin birebir kopyası) |
@@ -264,6 +264,8 @@ Müzik/SFX ipuçları son birleştirme adımında anlatıma eklenir (`music`). D
 ## QC ölçümleri (`qc/measurements.json`)
 
 `cs qc` yalnız `render/` altındaki dosyaları ölçer: ffprobe, blackdetect (d≥0.1, pix_th 0.1), ebur128 (true peak), silencedetect (−50 dB, ≥1.0 sn) ve moov/mdat sırası. Sonuç dosyanın sha256'sına bağlanır.
+
+`--sheets` ölçümden sonra önizlemenin kare sayfalarını üretir (`previewsheets.ts`): her sahnenin orta karesi (`floor(orta·30)`, sahne zamanları `sceneTimings`'ten) tek ffmpeg geçişinde seçilir, `#hücre zaman` etiketiyle 4×4 sayfalara dizilir → `qc/sheets/sheet-NN.jpg`, hücre → sahne tablosu `sheets.md`, kayıt `sheets.json` (önizleme sha256'sı ve sayfa sha'ları). Sayfalar G4 bağlarına girmez; kullanıcının ve quality-control ajanının bakış aracıdır.
 
 | Şiddet | Koşul |
 |---|---|

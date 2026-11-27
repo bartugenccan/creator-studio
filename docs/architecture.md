@@ -61,7 +61,7 @@ Faz 4'te yazılanlar [diskte, 2026-11-25] — **kısmi**:
   - `manifest.ts`: `cs manifest validate|attribution`.
   - `audiopost.ts`: `cs audio-post`.
   - `render.ts`: `cs render`, `cs export-final`.
-  - `qc.ts`: `cs qc`.
+  - `qc.ts`: `cs qc`. `previewsheets.ts`: `cs qc --sheets` kare sayfaları (G4'e bağlı değil).
   - `captions.ts`: `cs captions`.
   - `transcribe.ts`: `cs transcribe` (faster-whisper → `words.json`).
   - `assets.ts`: `cs asset add` (kullanıcının edindiği dosyayı manifest satırına hash'iyle bağlar).

@@ -333,7 +333,7 @@ function loadParent(cfg: Config, s: State, assetId: string, checkSha = true): Pa
   return { row, abs };
 }
 
-function drawtextFont(): string {
+export function drawtextFont(): string {
   if (process.platform !== 'win32') return '';
   for (const f of ['consola.ttf', 'arial.ttf']) if (existsSync(`C:/Windows/Fonts/${f}`)) return `fontfile='C\\:/Windows/Fonts/${f}':`;
   return '';

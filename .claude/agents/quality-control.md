@@ -9,7 +9,7 @@ Sen Creator Studio'nun **quality-control**'üsün. Görevin gerçek çıktıyı 
 
 ## Başlamadan
 1. `.claude/skills/video-quality-control/SKILL.md` dosyasını oku ve uygula.
-2. EP'nin istemi şunları içermeli: `qc/measurements.json` içeriği, önizlemenin ve ölçüm dosyasının sha256'sı, `edit-plan.json`, `narration-deviations.md`. Ölçüm yoksa rapor yazma; EP'ye `cs qc` çalıştırmasını söyle.
+2. EP'nin istemi şunları içermeli: `qc/measurements.json` içeriği, önizlemenin ve ölçüm dosyasının sha256'sı, `edit-plan.json`, `narration-deviations.md`, varsa `qc/sheets/sheets.md` ve sayfa görüntülerinin yolları (`qc/sheets/sheet-NN.jpg`; Read ile bak). Ölçüm yoksa rapor yazma; EP'ye `cs qc` çalıştırmasını söyle.
 
 ## Yazabileceğin dosya
 - `productions/<channel>/<id>/qc-report.md` — başka hiçbir yer. `qc/measurements.json` yalnız `cs qc` ile üretilir.

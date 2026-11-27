@@ -30,7 +30,7 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 | 14 | gameplay-researcher (yalnız dış kaynak) · sound-designer · footage-scout | asset-manifest (ajan yalnız PENDING/REJECTED; kullanıcının dosyası `cs asset add` ile VERIFIED), footage-plan, ses planı; uzun kayıttan klip: `footage/scout/<anahtar>.json` |
 | 15 | motion-graphics | `remotion/src/{productions/<id>,shared,gaming,ai}/` — sonra EP: `npx tsc -p remotion/tsconfig.json`, `Root.tsx` kaydı, render (creator-motion-system → Teslim) |
 | 16 | video-editor | edit-plan.json (yalnız bu dosya) |
-| 17–19 | EP (`cs`) | `cs audio-post` → (aşama 18 girişi: `cs manifest validate`) `cs render` → `cs qc`; quality-control ajanı → qc-report.md |
+| 17–19 | EP (`cs`) | `cs audio-post` → (aşama 18 girişi: `cs manifest validate`) `cs render` → `cs qc --sheets`; quality-control ajanı → qc-report.md |
 | 20 | kullanıcı | **G4** `cs gate approve G4 <id>` |
 | 21 | EP (`cs`) | `cs export-final`, `cs captions`, `cs manifest attribution` |
 | 22–23 | EP | yayın paketi → **G5 (yalnız kullanıcı)** → yayın |
