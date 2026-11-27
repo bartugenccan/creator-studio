@@ -13,6 +13,7 @@
 import { closeSync, existsSync, openSync, readSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { gateValid } from '../checks.ts';
+import { loadEditPlan, outputProfileName } from '../editplan.ts';
 import { type Config, localDir, mediaProductionDir, productionDir, requireMediaDir } from '../paths.ts';
 import { type PublishStatus, type State, addEvent, loadState, saveState } from '../state.ts';
 import { CsError, fail, fileExists, nowIso, readJson, writeFileAtomic, writeJson } from '../util.ts';
@@ -561,6 +562,33 @@ export function requireG5(cfg: Config, s: State, now: Date): ReturnType<typeof v
   return v;
 }
 
+/**
+ * İşleme tamamlanana kadar videos.list ile bekler (kural 2c). Hata durumunda durur; deneme sınırı dolarsa null
+ * (video private kalır; cs publish yeniden çalışınca journal'dan devam eder).
+ */
+async function waitProcessed(api: Api, deps: PublishDeps, videoId: string, id: string): Promise<VideoRead | null> {
+  const sleep = deps.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const tries = deps.pollTries ?? 20;
+  for (let i = 0; ; i++) {
+    const p = await readVideo(api, videoId);
+    const ps = String(p.processingDetails.processingStatus ?? '');
+    const us = String(p.status.uploadStatus ?? '');
+    if (ps === 'failed' || us === 'failed' || us === 'rejected' || us === 'deleted') fail(`YouTube işleme hatası (uploadStatus ${us}, processingStatus ${ps}); video private kalır.`);
+    if (ps === 'succeeded' && us === 'processed') return p;
+    if (i + 1 >= tries) {
+      deps.log(`İşleme henüz bitmedi (uploadStatus ${us || '?'}, processingStatus ${ps || '?'}). Video private kalır; biraz sonra cs publish ${id} yeniden çalışınca kalan adımlar sürer.`);
+      return null;
+    }
+    await sleep(deps.pollMs ?? 30_000);
+  }
+}
+
+/** Dikey çıktı profili (Short) mi: edit-plan.json output.profile. */
+function isVerticalShort(dir: string): boolean {
+  const ep = loadEditPlan(dir);
+  return outputProfileName(ep.plan) === 'vertical-1080x1920';
+}
+
 export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps: PublishDeps): Promise<number> {
   const now = () => deps.now?.() ?? new Date();
   const s0 = loadState(cfg, id);
@@ -621,6 +649,13 @@ export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps:
     // 3) metadata, küçük resim, altyazı
     v = await applyMetadata(api, deps, j, v, meta, pkg.metadata.sha256);
     saveJournal(cfg, j);
+    // Shorts: küçük resim yalnız işleme bittikten sonra uygulanır; önce çağrılırsa uygulanmayabilir
+    // [resmi, thumbnails.set, son güncelleme 2026-11-12: "call this method only after the video has finished processing"].
+    if (isVerticalShort(dir) && j.thumbnail_sha256 !== pkg.thumbnail.sha256) {
+      deps.log('Short: küçük resim için işlemenin bitmesi bekleniyor (thumbnails.set yalnız processingStatus succeeded sonrası).');
+      const p = await waitProcessed(api, deps, videoId, id);
+      if (!p) return 3;
+    }
     await applyThumbnail(api, deps, j, videoId, thumbAbs, pkg);
     saveJournal(cfg, j);
     await applyCaptions(api, deps, j, videoId, capAbs, pkg);
@@ -633,7 +668,7 @@ export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps:
       const st = targetLabel(meta).status;
       setPublishStatus(cfg, id, st, `hedef zaten uygulanmış (${targetLabel(meta).label})`, videoId);
       deps.log(`Bitti. Video ${videoId} · ${targetLabel(meta).label} · https://studio.youtube.com/video/${videoId}/edit`);
-      if (st === 'published') markPublished(cfg, id, videoId);
+      if (st === 'published') markPublishedUnlessDerived(cfg, id, videoId, deps.log);
       return 0;
     }
 
@@ -647,23 +682,9 @@ export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps:
       fail('Metadata / küçük resim / altyazı bu paketle uygulanmamış; video private kalır.');
 
     // işleme tamamlandı mı (kural 2c)
-    const sleep = deps.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
-    const tries = deps.pollTries ?? 20;
-    for (let i = 0; ; i++) {
-      const p = await readVideo(api, videoId);
-      const ps = String(p.processingDetails.processingStatus ?? '');
-      const us = String(p.status.uploadStatus ?? '');
-      if (ps === 'failed' || us === 'failed' || us === 'rejected' || us === 'deleted') fail(`YouTube işleme hatası (uploadStatus ${us}, processingStatus ${ps}); video private kalır.`);
-      if (ps === 'succeeded' && us === 'processed') {
-        v = p;
-        break;
-      }
-      if (i + 1 >= tries) {
-        deps.log(`İşleme henüz bitmedi (uploadStatus ${us || '?'}, processingStatus ${ps || '?'}). Video private kalır; biraz sonra cs publish ${id} yeniden çalışınca yalnız yayına alma adımı kalır.`);
-        return 3;
-      }
-      await sleep(deps.pollMs ?? 30_000);
-    }
+    const processed = await waitProcessed(api, deps, videoId, id);
+    if (!processed) return 3;
+    v = processed;
     if (v.status.privacyStatus !== 'private' && !j.released) fail('Yayına alma öncesi video private değil; durdu.');
     const sp = scheduleProblems(target.publish_at, now());
     if (sp.length) fail(`${sp.join('; ')}. Video private kalır.`);
@@ -688,7 +709,7 @@ export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps:
     saveJournal(cfg, j);
     const st = targetLabel(meta).status;
     setPublishStatus(cfg, id, st, `${targetLabel(meta).label} · paket ${v1.code}`, videoId);
-    if (st === 'published') markPublished(cfg, id, videoId);
+    if (st === 'published') markPublishedUnlessDerived(cfg, id, videoId, deps.log);
     deps.log(`OK   yayına alındı ve doğrulandı: ${targetLabel(meta).label}`);
     deps.log(`Bitti. https://www.youtube.com/watch?v=${videoId}`);
     return 0;
@@ -696,4 +717,14 @@ export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps:
     saveJournal(cfg, j);
     throw e;
   }
+}
+
+/** Türetilmiş prodüksiyonun (açık karar 25) vault fikri yoktur; fikir notu ebeveyndedir, Short'u EP not eder. */
+function markPublishedUnlessDerived(cfg: Config, id: string, videoId: string, log: (m: string) => void): void {
+  const s = loadState(cfg, id);
+  if (s.parent) {
+    log(`Türetilmiş prodüksiyon (${s.parent.id}): vault fikir durumu değişmez; Short ${videoId} ebeveynin notuna EP tarafından eklenir.`);
+    return;
+  }
+  markPublished(cfg, id, videoId);
 }

@@ -1,0 +1,81 @@
+{
+  "schema": "creator-studio/captions@1",
+  "source": "words.json",
+  "words_sha256": "1071e306106f247d5959ed8736854b0d0e3795aa7ca8b28047bd8f7197b936f6",
+  "timeline": {
+    "intro_seconds": 0,
+    "pauses": []
+  },
+  "captions": [
+    {
+      "text": "Right after GTA 6 came out, one player\nposted a clip of a pedestrian they'd been",
+      "startMs": 0,
+      "endMs": 5440,
+      "timestampMs": 0,
+      "confidence": null
+    },
+    {
+      "text": "watching through a scope running straight\nat them.",
+      "startMs": 5440,
+      "endMs": 8320,
+      "timestampMs": 5440,
+      "confidence": null
+    },
+    {
+      "text": "Not away from them.",
+      "startMs": 8900,
+      "endMs": 9940,
+      "timestampMs": 8900,
+      "confidence": null
+    },
+    {
+      "text": "At them.",
+      "startMs": 10500,
+      "endMs": 11300,
+      "timestampMs": 10500,
+      "confidence": null
+    },
+    {
+      "text": "Here's the question that clip leaves me\nwith.",
+      "startMs": 11820,
+      "endMs": 14040,
+      "timestampMs": 11820,
+      "confidence": null
+    },
+    {
+      "text": "Before anyone looked through that scope,\nwhat was that pedestrian doing?",
+      "startMs": 14720,
+      "endMs": 18840,
+      "timestampMs": 14720,
+      "confidence": null
+    },
+    {
+      "text": "Heading somewhere?",
+      "startMs": 19540,
+      "endMs": 20340,
+      "timestampMs": 19540,
+      "confidence": null
+    },
+    {
+      "text": "Living their day?",
+      "startMs": 20780,
+      "endMs": 21580,
+      "timestampMs": 20780,
+      "confidence": null
+    },
+    {
+      "text": "And in a city this big, when nobody's\nlooking, is anyone doing anything?",
+      "startMs": 22320,
+      "endMs": 27900,
+      "timestampMs": 22320,
+      "confidence": null
+    },
+    {
+      "text": "What if GTA 6's world doesn't need you at\nall?",
+      "startMs": 27900,
+      "endMs": 31880,
+      "timestampMs": 27900,
+      "confidence": null
+    }
+  ]
+}

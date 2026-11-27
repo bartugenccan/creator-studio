@@ -1,0 +1,40 @@
+{
+  "schema": "creator-studio/overlay-plan@1",
+  "note": "EP kaydı (aşama 17, 2026-11-27). Türetilmiş dikey tanıtım Short'u (açık karar 25). Öğe aralıkları Short words.json kelime indeksi (0–76); veri şekilleri remotion/src/gaming/short/types.ts. Başlık metni onaylı script.v4.md cümlesinin birebir kopyası (anlatılan cümle; ebeveyn G10 kartındaki kısaltma değil). Bitiş kartı başlığı yayınlanan uzun videonun başlığıdır, iddia değildir. Gömülü altyazı açık (karar 25; kit E3-a yalnız uzun video).",
+  "tail_seconds": 3.5,
+  "burn_captions": true,
+  "hide_captions": [
+    {
+      "from": 67,
+      "to": 76,
+      "reason": "TITLE kartı anlatılan cümlenin kendisi; aynı metin iki kez görünmesin"
+    }
+  ],
+  "attributions": {
+    "SCOPE": "u/newmaker--- · r/GTA6unmoderated · Nov 2026",
+    "ART_COVER": "Official artwork · Rockstar Games"
+  },
+  "elements": [
+    {
+      "id": "TITLE",
+      "kind": "ShortTitle",
+      "from": 67,
+      "to": 76,
+      "data": {
+        "text": "What if GTA 6's world doesn't need you at all?"
+      }
+    },
+    {
+      "id": "END",
+      "kind": "ShortEndCard",
+      "from": 77,
+      "to": "END",
+      "leadIn": "pause",
+      "data": {
+        "title": "GTA 6's NPCs Feel Alive. Can We Prove It?",
+        "cta": "Full video on the channel",
+        "channel": "Press Start Theory"
+      }
+    }
+  ]
+}

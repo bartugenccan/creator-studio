@@ -1,0 +1,59 @@
+{
+  "schema": "creator-studio/edit-plan@1",
+  "production": "gaming-gta6-living-world-001-short01",
+  "output": {
+    "profile": "vertical-1080x1920"
+  },
+  "narration": "audio/post/narration.wav",
+  "tail_seconds": 3.5,
+  "overlay": {
+    "file": "motion/overlay/element-%05d.png",
+    "composition": "GamingShortOverlay"
+  },
+  "music": [
+    {
+      "id": "C01",
+      "file": "audio/music/bed-a-start.mp3",
+      "at_word": 0,
+      "anchor": "start",
+      "in": 6,
+      "gain_db": -18,
+      "fade_in_ms": 600,
+      "fade_out_ms": 1200
+    },
+    {
+      "id": "C03",
+      "file": "audio/sfx/sting-title.mp3",
+      "at_word": 67,
+      "anchor": "start",
+      "in": 1.2,
+      "duration": 3,
+      "gain_db": -2,
+      "fade_in_ms": 60,
+      "fade_out_ms": 1200
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "words": [0, 66],
+      "visual": {
+        "type": "clip",
+        "asset_id": "SCOPE",
+        "in": 0
+      },
+      "note": "SCOPE 0.00-27.90; tam kare, zoom/push yok (v4 s1). Klip zamani = anlatim zamani (ebeveyn s02 in 5.44 = words[16].start 5.44)"
+    },
+    {
+      "id": "s02",
+      "words": [67, 76],
+      "visual": {
+        "type": "clip",
+        "asset_id": "ART_COVER",
+        "in": 0,
+        "push": [1, 1.06]
+      },
+      "note": "ShortTitle altinda kapak gorseli; tail dahil video sonuna kadar (ShortEndCard 31.88'den itibaren bunu orter). Son sahne SCOPE olamaz"
+    }
+  ]
+}

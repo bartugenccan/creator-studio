@@ -30,6 +30,7 @@ import { claimsRun } from './claims.ts';
 import { g4ReadyRun } from './g4ready.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
+import { deriveProduction, parseWordRange, waiveDerivedGate } from './derive.ts';
 import { captureYoutubeEnv } from './publish/env.ts';
 import { type GateId } from './stages.ts';
 import { listProductions, loadState } from './state.ts';
@@ -47,8 +48,11 @@ const HELP = `cs — Creator Studio
   gate approve G2|G3|G4 <id> [--note "..."]         (kullanıcının açık onayıyla)
   gate approve G5 <paket-kodu>                       (YALNIZ kullanıcı, kendi terminalinde; kod: publish --preview)
   gate waive G2 <id> --reason "<gerekçe>"            (kullanıcının açık isteğiyle)
+  gate waive G2|G3 <türetilmiş-id> --reason "<gerekçe>"  (türetilmiş prodüksiyon; ebeveynin kapısına dayanır, açık karar 25)
   gate check <id>
   start <id> [--fixture]                             (kullanıcının açık isteğiyle)
+  derive <ebeveyn-id> --suffix <s> --words <a>-<b> [--assets A,B] [--media audio/music/x.mp3,...] [--title "<ad>"]
+                                                     (ebeveynde G2–G5 gerekir; dilim + kopyalar + derived.json; aşama 15'te açılır)
   advance <id>
   status [<id>]
   state <id>
@@ -168,6 +172,10 @@ export function main(argv: string[]): number | Promise<number> {
       'max-seeds': { type: 'string' },
       'intro-label': { type: 'string' },
       'max-requests': { type: 'string' },
+      suffix: { type: 'string' },
+      words: { type: 'string' },
+      assets: { type: 'string' },
+      media: { type: 'string' },
       hl: { type: 'string' },
       gl: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
@@ -242,7 +250,12 @@ export function main(argv: string[]): number | Promise<number> {
         return 0;
       }
       if (sub === 'waive') {
-        if (gate !== 'G2') fail('Bu sürümde yalnız G2 feragati var.');
+        if (loadState(cfg, id).parent) {
+          waiveDerivedGate(cfg, id, gate, need(o.reason, '--reason'), o.by ?? 'user');
+          console.log(`${gate} feragati (türetilmiş) kaydedildi: ${id}`);
+          return 0;
+        }
+        if (gate !== 'G2') fail('Türetilmiş olmayan prodüksiyonda yalnız G2 feragati var.');
         waiveG2(cfg, id, need(o.reason, '--reason'), o.by ?? 'user');
         console.log(`G2 feragati kaydedildi: ${id}`);
         return 0;
@@ -252,6 +265,18 @@ export function main(argv: string[]): number | Promise<number> {
     case 'start': {
       const s = startProduction(cfg, need(sub, '<id>'), { fixture: !!o.fixture });
       console.log(`başlatıldı: productions/${s.channel}/${s.id} (aşama ${s.stage})`);
+      return 0;
+    }
+    case 'derive': {
+      const list = (v?: string) => (v ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+      const s = deriveProduction(cfg, need(sub, '<ebeveyn-id>'), {
+        suffix: need(o.suffix, '--suffix'),
+        words: parseWordRange(need(o.words, '--words')),
+        assets: list(o.assets),
+        media: list(o.media),
+        ...(o.title ? { title: o.title } : {}),
+      });
+      console.log(`türetildi: productions/${s.channel}/${s.id} (aşama ${s.stage}); sıradaki: cs gate waive G2 / G3 (kullanıcının açık isteğiyle)`);
       return 0;
     }
     case 'advance': {

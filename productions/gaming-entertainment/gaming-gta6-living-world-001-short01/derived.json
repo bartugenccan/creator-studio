@@ -1,0 +1,57 @@
+{
+  "schema": "creator-studio/derived@1",
+  "created_at": "2026-11-27T18:20:52.566Z",
+  "parent": {
+    "id": "gaming-gta6-living-world-001",
+    "channel": "gaming-entertainment"
+  },
+  "parent_gates": {
+    "G2": {
+      "script.v4.md": "e1d9036ddf641606ba8925bc93c5dcfa5a0d7bff2bcc6d2a33bf5e2b5ea8797b",
+      "review-viewer.md": "50dc36218f3106c6519368d5988ca8dadc3f7c7d978402474c8babb630a3c33d",
+      "review-retention.md": "23ff326ff3dbd0cf63fa2322d6e22f03aeca30b916adb22f8070659e9895d46d",
+      "review-script-doctor.md": "2fa74d0d72f7ed5c4f5bd4337097b238df2a8ef78a4d7a18cd750bf218183b0e",
+      "review-enthusiast.md": "08c4a9fd690099f164fda62a4abacb5033ac2f84d5380e8f38493a50df04a3fb",
+      "review-skeptic.md": "650e5b0cc3aa4d94dc08811df826afc1e9c66e48f665e871e679d84db2b1afbf",
+      "script-review.md": "4f5a0267fe04c8e60c9c4df764a474ac5b7754cb97783dda153627bfee5023c2"
+    },
+    "G3": {
+      "words.json": "b4951d9f41fd683a3b7061772c8237af1e4591da6cecd1dfb7c73596dcb4ead9",
+      "transcript.md": "753522591041cef6f2d55a16c0c073081b0c07eec1d6c002748b05191c77355d",
+      "narration-deviations.md": "f430fd272dcfc60f0ba931d779f9b05fd49f251840f4054cb82fd28d11a8c3bf",
+      "media:audio/raw/narration-v4-elevenlabs-ivc-0.9x.wav": "4c18ba9809c2de08f489910de06c6543cc99577c05a07a6b621c5226335cbcde"
+    },
+    "G4_at": "2026-11-26T16:07:28.300Z",
+    "G5_at": "2026-11-26T22:31:05.646Z"
+  },
+  "words": {
+    "from": 0,
+    "to": 76,
+    "cut_start": 0,
+    "cut_end": 32.23,
+    "text": "Right after GTA 6 came out, one player posted a clip of a pedestrian they'd been watching through a scope running straight at them. Not away from them. At them. Here's the question that clip leaves me with. Before anyone looked through that scope, what was that pedestrian doing? Heading somewhere? Living their day? And in a city this big, when nobody's looking, is anyone doing anything? What if GTA 6's world doesn't need you at all?"
+  },
+  "narration": {
+    "source": "audio/raw/narration-v4-elevenlabs-ivc-0.9x.wav",
+    "source_sha256": "4c18ba9809c2de08f489910de06c6543cc99577c05a07a6b621c5226335cbcde",
+    "file": "audio/raw/narration-w0-76.wav",
+    "sha256": "410b1b8211d23dc67adea6fdc8a9ad4a85818476a8a5d307c54034c9f52e4e72"
+  },
+  "words_sha256": "1071e306106f247d5959ed8736854b0d0e3795aa7ca8b28047bd8f7197b936f6",
+  "assets": [
+    {
+      "asset_id": "SCOPE",
+      "file": "productions/gaming-entertainment/gaming-gta6-living-world-001-short01/assets/SCOPE.mp4",
+      "sha256": "44b4a43599658369526cb9b3c53754794741b16decbd5d32b3d50a608b49fc17"
+    },
+    {
+      "asset_id": "ART_COVER",
+      "file": "productions/gaming-entertainment/gaming-gta6-living-world-001-short01/assets/ART_COVER.jpg",
+      "sha256": "e2e213e7f5163a188cc8430005e02e2b86c397c99b088ae2895e142abcd3ef79"
+    }
+  ],
+  "media": {
+    "audio/music/bed-a-start.mp3": "06324b407f8ee7e3ce5f201a2d03b0bee663d2292c83f6387c70852a1881086f",
+    "audio/sfx/sting-title.mp3": "792b5ca3ff047bab10344966812f85e57891de0b8f0e8d93286fa27228f0ed09"
+  }
+}

@@ -9,7 +9,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import { gateValid } from './checks.ts';
-import { ANCHORS, type MusicTiming, OVERLAY_SEQ_RE, type Timeline, type Timing, type Visual, loadWords, musicTimings, round3, sceneTimings, timeline } from './editplan.ts';
+import { ANCHORS, type MusicTiming, OUTPUT_PROFILES, OVERLAY_SEQ_RE, type Timeline, type Timing, type Visual, loadWords, musicTimings, outputProfile, outputProfileName, round3, sceneTimings, timeline } from './editplan.ts';
 import { validateManifest } from './manifest.ts';
 import { ffmpegOk, ffprobe } from './media.ts';
 import { requireCutsInSilence } from './pauses.ts';
@@ -63,7 +63,30 @@ function perspectiveZoom(z: string, ax: number, ay: number, evalMode: 'init' | '
  * aynı görselde sabit zoom ile push aynı kadraj formülünü kullanır, sahne sınırında sıçrama olmaz).
  * `tag`: blur geçişindeki iç etiketlerin öneki (filtre grafiğinde tekil olmalı).
  */
-export function sceneFilter(vis: Visual, frames: number, opts: { still?: boolean; tag?: string } = {}): string {
+export function sceneFilter(vis: Visual, frames: number, opts: { still?: boolean; tag?: string; vertical?: boolean } = {}): string {
+  const base = landscapeSceneFilter(vis, frames, opts);
+  return opts.vertical ? `${base},${verticalWrap(opts.tag ?? 'bx')}` : base;
+}
+
+/** Dikey sarmalayıcıdaki bulanık dolgu ayarı: arka plan ~%45 koyulaşır, ön plan karesi dokunulmaz. */
+export const VERTICAL_FILL = { sigma: 40, brightness: -0.12, saturation: 0.8 } as const;
+
+/**
+ * 1920×1080 içerik karesini 1080×1920'ye sarar (açık karar 25): ön plan 1080 genişliğe **küçültülür** (zoom/kırpma yok),
+ * arka plan aynı karenin dolduracak kadar büyütülmüş, bulanık ve koyulaştırılmış kopyasıdır. Ön plan dikeyde ortalanır.
+ */
+export function verticalWrap(tag: string): string {
+  const { width: vw, height: vh } = OUTPUT_PROFILES['vertical-1080x1920'];
+  const t = `${tag}w`;
+  return [
+    `split[${t}a][${t}b]`,
+    `[${t}b]scale=${vw}:${vh}:force_original_aspect_ratio=increase,crop=${vw}:${vh},gblur=sigma=${VERTICAL_FILL.sigma},eq=brightness=${VERTICAL_FILL.brightness}:saturation=${VERTICAL_FILL.saturation}[${t}g]`,
+    `[${t}a]scale=${vw}:-2:flags=lanczos[${t}f]`,
+    `[${t}g][${t}f]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p`,
+  ].join(';');
+}
+
+function landscapeSceneFilter(vis: Visual, frames: number, opts: { still?: boolean; tag?: string }): string {
   const still = !!opts.still;
   const hold = !!vis.freeze || still;
   const big = still || !!vis.push;
@@ -121,6 +144,9 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
   if (t.problems.length) fail(`Sahne zamanlaması geçersiz:\n- ${t.problems.join('\n- ')}`);
   const mu = musicTimings(plan, wr.words.words, t.total);
   if (mu.problems.length) fail(`Müzik ipuçları geçersiz:\n- ${mu.problems.join('\n- ')}`);
+  const vertical = outputProfileName(plan) === 'vertical-1080x1920';
+  const maxSec = outputProfile(plan).max_seconds;
+  if (maxSec !== null && t.total > maxSec) fail(`${outputProfileName(plan)} en çok ${maxSec} sn; plan ${t.total.toFixed(2)} sn (açık karar 23/25: dış içerikli Short ≤60 sn)`);
 
   const media = requireMediaDir(cfg);
   const prodMedia = mediaProductionDir(media, s.channel, s.id);
@@ -192,7 +218,7 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
         const vis = plan.scenes[i]!.visual;
         const src = vis.type === 'own' ? vis.file : vis.type === 'color' ? undefined : rows.get(vis.asset_id!)?.file;
         const still = !!src && IMAGE_EXT.has(extname(src).toLowerCase());
-        chains.push(`[${k}:v]${sceneFilter(vis.type === 'color' ? { type: 'color' } : vis, frames[i]!, { still, tag: `b${k}` })}[v${k}]`);
+        chains.push(`[${k}:v]${sceneFilter(vis.type === 'color' ? { type: 'color' } : vis, frames[i]!, { still, tag: `b${k}`, vertical })}[v${k}]`);
       });
       chains.push(`${ids.map((_, k) => `[v${k}]`).join('')}concat=n=${ids.length}:v=1:a=0[v]`);
       const file = join(work, `chunk-${String(chunks.length).padStart(3, '0')}.mkv`);

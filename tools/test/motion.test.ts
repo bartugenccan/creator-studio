@@ -78,7 +78,7 @@ test('motion render: overlay PNG dizisi desene göre adlandırılır, sha256 ve 
   const verbs = f.calls.map((c) => c[2]);
   assert.deepEqual(verbs, ['bundle', 'render']);
   assert.ok(f.calls[1]!.includes('--sequence') && f.calls[1]!.includes('--image-format=png') && f.calls[1]!.includes('TestOverlay'));
-  assert.ok(!readdirSync(media(sb!.cfg, GAMING_ID, 'motion')).some((n) => n.includes('.cs-tmp-')));
+  assert.ok(!readdirSync(media(sb!.cfg, GAMING_ID, 'motion')).some((n) => n.includes('cs-tmp-')));
   assert.ok(!existsSync(join(sb!.cfg.repoRoot, 'remotion', 'out', `.cs-bundle-${process.pid}`)));
 });
 

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { type Config, checkMediaDir, mediaProductionDir, productionDir } from './paths.ts';
 import { ALL_REVIEW_FILES, REVIEWS, type Requirement, type GateId, expandPattern } from './stages.ts';
-import type { State } from './state.ts';
+import { DERIVED_FILE, DERIVED_SCHEMA, type DerivedInfo, type State, loadState } from './state.ts';
 import { validateManifest } from './manifest.ts';
 import { parseFrontmatter } from './vault.ts';
 import { fileExists, globToRegExp, sha256FileSync } from './util.ts';
@@ -136,6 +136,8 @@ export function gateValid(cfg: Config, s: State, gate: GateId): CheckResult {
     if (!fileExists(abs)) problems.push(`${gate}: onaylanan dosya yok: ${rel}`);
     else if (sha256FileSync(abs) !== h) problems.push(`${gate}: onaylanan dosya değişti: ${rel}`);
   }
+  // Türetilmiş prodüksiyon (açık karar 25): feragat kaydı ebeveynin aynı kapısına dayanır.
+  if (s.parent && rec.waiver) problems.push(...derivedParentProblems(cfg, s, gate));
   if (gate === 'G2') {
     const latest = latestScript(dir);
     if (latest && !(latest.file in rec.files)) problems.push(`G2: daha yeni senaryo var (${latest.file}); yeniden onay gerekir`);
@@ -181,4 +183,39 @@ export function checkRequirement(cfg: Config, s: State, req: Requirement): Check
 export function checkAll(cfg: Config, s: State, reqs: Requirement[]): CheckResult {
   const problems = reqs.flatMap((r) => checkRequirement(cfg, s, r).problems);
   return { ok: problems.length === 0, problems };
+}
+
+/** Ebeveynin kapısı hâlâ geçerli ve derived.json'daki kayıtla aynı mı. gateValid de kullanır. */
+export function derivedParentProblems(cfg: Config, s: State, gate: GateId, info?: DerivedInfo): string[] {
+  if (!s.parent) return [];
+  if (gate !== 'G2' && gate !== 'G3') return [];
+  const problems: string[] = [];
+  let d = info;
+  if (!d) {
+    const abs = join(productionDir(cfg, s.channel, s.id), DERIVED_FILE);
+    if (!existsSync(abs)) return [`${gate}: ${DERIVED_FILE} yok`];
+    try {
+      d = JSON.parse(readFileSync(abs, 'utf8')) as DerivedInfo;
+    } catch (e) {
+      return [`${gate}: ${DERIVED_FILE} okunamadı: ${(e as Error).message}`];
+    }
+  }
+  if (d.schema !== DERIVED_SCHEMA) problems.push(`${gate}: ${DERIVED_FILE} şeması tanınmıyor`);
+  if (d.parent?.id !== s.parent.id) problems.push(`${gate}: ${DERIVED_FILE} ebeveyni state.json'dakiyle aynı değil`);
+  let parent: State;
+  try {
+    parent = loadState(cfg, s.parent.id);
+  } catch (e) {
+    return [...problems, `${gate}: ebeveyn okunamadı: ${(e as Error).message}`];
+  }
+  const v = gateValid(cfg, parent, gate);
+  if (!v.ok) problems.push(...v.problems.map((p) => `ebeveyn ${p}`));
+  const now = parent.gates[gate]?.files;
+  const rec = d.parent_gates?.[gate];
+  if (!now || !rec || JSON.stringify(sortKeys(now)) !== JSON.stringify(sortKeys(rec))) problems.push(`${gate}: ebeveynin ${gate} kaydı türetmeden sonra değişti`);
+  return problems;
+}
+
+function sortKeys(o: Record<string, string>): [string, string][] {
+  return Object.entries(o).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0));
 }

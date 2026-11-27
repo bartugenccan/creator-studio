@@ -135,9 +135,31 @@ export interface Pause {
   cut_at?: number;
 }
 
+/**
+ * Çıktı profili (açık karar 25, 2026-11-27). Varsayılan `landscape-1080p` = önceki davranış (alan yoksa aynı).
+ * `vertical-1080x1920`: türetilmiş tanıtım Short'u. Sahneler yine 1920×1080 içerik karesinde kurulur, sonra kare
+ * 1080 genişliğe küçültülüp bulanık dolgunun ortasına konur (kırpma = zoom olurdu; v4 §1 "full frame, no zoom").
+ */
+export const OUTPUT_PROFILES = {
+  'landscape-1080p': { width: 1920, height: 1080, max_seconds: null },
+  'vertical-1080x1920': { width: 1080, height: 1920, max_seconds: 60 },
+} as const;
+export type OutputProfileName = keyof typeof OUTPUT_PROFILES;
+export type OutputProfile = (typeof OUTPUT_PROFILES)[OutputProfileName];
+
+export function outputProfileName(plan: Pick<EditPlan, 'output'> | undefined): OutputProfileName {
+  return plan?.output?.profile ?? 'landscape-1080p';
+}
+
+export function outputProfile(plan: Pick<EditPlan, 'output'> | undefined): OutputProfile {
+  return OUTPUT_PROFILES[outputProfileName(plan)];
+}
+
 export interface EditPlan {
   schema: typeof EDIT_PLAN_SCHEMA;
   production: string;
+  /** çıktı profili; yoksa landscape-1080p */
+  output?: { profile: OutputProfileName };
   /** prodüksiyon medya klasörüne göre, ör. audio/post/narration.wav */
   narration: string;
   /** son kelimeden sonra kalan süre (sn), varsayılan 0.5 */
@@ -199,6 +221,14 @@ export function loadEditPlan(prodDir: string): { plan?: EditPlan; problems: stri
   if (typeof plan.narration !== 'string' || !plan.narration.startsWith('audio/post/')) problems.push('edit-plan.json: narration audio/post/ altında olmalı');
   if (plan.tail_seconds !== undefined && (!num(plan.tail_seconds) || plan.tail_seconds < 0 || plan.tail_seconds > 10)) problems.push('edit-plan.json: tail_seconds 0–10 olmalı');
   if (plan.intro_seconds !== undefined && (!num(plan.intro_seconds) || plan.intro_seconds < 0 || plan.intro_seconds > 30)) problems.push('edit-plan.json: intro_seconds 0–30 olmalı');
+  if (plan.output !== undefined) {
+    const o = plan.output as unknown;
+    const keys = o && typeof o === 'object' ? Object.keys(o) : [];
+    const prof = (o as { profile?: unknown } | null)?.profile;
+    if (!o || typeof o !== 'object' || keys.some((k) => k !== 'profile') || typeof prof !== 'string' || !Object.hasOwn(OUTPUT_PROFILES, prof)) {
+      problems.push(`edit-plan.json: output.profile ${Object.keys(OUTPUT_PROFILES).join(' | ')} olmalı (başka alan yok)`);
+    }
+  }
   if (plan.pauses !== undefined) problems.push(...pauseProblems(plan.pauses).map((p) => `edit-plan.json: pauses: ${p}`));
   if (plan.overlay !== undefined) problems.push(...overlayProblems(plan.overlay).map((p) => `edit-plan.json: overlay: ${p}`));
   if (plan.music !== undefined) problems.push(...musicProblems(plan.music).map((p) => `edit-plan.json: music: ${p}`));

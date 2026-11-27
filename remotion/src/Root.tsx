@@ -11,6 +11,7 @@ import { GAMING, letterboxBar } from './gaming/tokens';
 import { VIDEO } from './shared/video';
 import { Compositions as GTA6 } from './productions/gaming-gta6-living-world-001';
 import { GamingCompositions } from './gaming/compositions';
+import { GamingShortCompositions } from './gaming/short/compositions';
 import { BANNER,ChannelBanner, ChannelProfile, ChannelProfilePreview, PROFILE, bannerDefaultProps, profileDefaultProps } from './gaming/channel/ChannelArt';
 
 const Blank: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#000000' }} />;
@@ -52,6 +53,7 @@ export const RemotionRoot: React.FC = () => (
     <GTA6 />
     {/* Gaming kanal format kiti: GamingOverlay + GamingThumbnail (madde 14, EP kaydı 2026-11-27) */}
     <GamingCompositions />
+    <GamingShortCompositions />
     {/* Kanal görselleri: Press Start Theory profil + banner (EP, 2026-11-26) */}
     <Still id="ChannelProfile" component={ChannelProfile} defaultProps={profileDefaultProps} width={PROFILE.width} height={PROFILE.height} />
     <Still id="ChannelProfilePreview" component={ChannelProfilePreview} defaultProps={profileDefaultProps} width={PROFILE.width} height={PROFILE.height} />

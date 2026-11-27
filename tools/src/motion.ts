@@ -132,7 +132,8 @@ export function motionRenderOverlay(
   mkdirSync(dirname(propsFile), { recursive: true });
   writeFileSync(propsFile, propsText, 'utf8');
 
-  const tmp = `${target}.cs-tmp-${process.pid}`;
+  // Noktasız ad: Remotion görüntü dizisi çıktı klasöründe uzantı görürse ("overlay.cs-tmp-N") render'ı reddeder.
+  const tmp = `${target}-cs-tmp-${process.pid}`;
   rmSync(tmp, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });
   const b = bundle(d);

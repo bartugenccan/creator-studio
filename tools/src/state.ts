@@ -64,6 +64,25 @@ export interface State {
   upload_id: string | null;
   events: StateEvent[];
   runs: RunRecord[];
+  /** Türetilmiş prodüksiyon (cs derive, açık karar 25): ebeveyn prodüksiyon. Ayrıntı derived.json'da. */
+  parent?: { id: string; channel: Channel };
+}
+
+/** Türetilmiş prodüksiyonun kaynak kaydı (cs derive, açık karar 25). */
+export const DERIVED_FILE = 'derived.json';
+export const DERIVED_SCHEMA = 'creator-studio/derived@1';
+export interface DerivedInfo {
+  schema: typeof DERIVED_SCHEMA;
+  created_at: string;
+  parent: { id: string; channel: Channel };
+  /** türetme anında ebeveynin G2/G3 kayıtlı dosyaları (göreli yol → sha256) */
+  parent_gates: { G2: Record<string, string>; G3: Record<string, string>; G4_at: string; G5_at: string };
+  words: { from: number; to: number; cut_start: number; cut_end: number; text: string };
+  narration: { source: string; source_sha256: string; file: string; sha256: string };
+  words_sha256: string;
+  assets: { asset_id: string; file: string; sha256: string }[];
+  /** medya klasörüne göre müzik/SFX kopyaları → sha256 */
+  media: Record<string, string>;
 }
 
 export function statePath(cfg: Config, channel: Channel, id: string): string {
