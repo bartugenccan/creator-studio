@@ -142,6 +142,8 @@ Sonuç: `settings.json`'da yalnız joker biçim kullanılır. Kurallar büyük-k
 | 22 | PUBLISHING | EP (`cs publish`) | **G5** |
 | 23 | PUBLISHED | EP | `publish_status = published` |
 
+Süre ölçümü: `cs timing <id>` (salt okunur) `state.json` olaylarından aşama başına duvar saati, ajan turları ve kapılarda bekleme süresini `productions/<kanal>/<id>/timing.md` dosyasına yazar. Aşama 1–3 vault'tadır, ölçülmez; duraklatma ve gerçek çalışma süresi olay olarak kaydedilmez.
+
 ## Yayın durumu
 `state.json` → `publish_status`: `not_uploaded → uploading → uploaded_private → uploaded_unlisted | scheduled | published`; hata `upload_failed`. Her değer yalnız API ile doğrulandıktan sonra yazılır. Yükleme her zaman `private`'tır (CLAUDE.md → "Yayın gizlilik kuralı").
 

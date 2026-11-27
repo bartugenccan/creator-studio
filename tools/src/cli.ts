@@ -25,6 +25,7 @@ import { DEFAULT_REPO, isChannel, loadConfig } from './paths.ts';
 import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
 import { publishPreview, publishRun } from './publish/upload.ts';
 import { chaptersRun } from './chapters.ts';
+import { timingRun } from './timing.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
 import { captureYoutubeEnv } from './publish/env.ts';
@@ -83,6 +84,7 @@ const HELP = `cs — Creator Studio
   keywords <id> [--seed "<q>"]… [--max-seeds 8] [--max-requests 250] [--hl en] [--gl US]
                                                      (YouTube otomatik tamamlama; gün önbelleği → keywords/report.md + summary.json; hacim yok)
   chapters <id> [--intro-label "Intro"]              (overlay RetroTitleCard / senaryo ## → chapters.suggested.md; approved metadata'ya dokunmaz)
+  timing <id>                                       (state.json olaylarından aşama / kapı / tur süreleri → timing.md; salt okunur)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
 
 G5'i yalnız kullanıcı çalıştırır; Claude ve alt ajanlar çalıştıramaz (guard hook).`;
@@ -486,6 +488,11 @@ export function main(argv: string[]): number | Promise<number> {
       const id = need(sub, '<id>');
       if (a1) fail('Kullanım: chapters <id> [--intro-label "Intro"]');
       return chaptersRun(cfg, id, { introLabel: o['intro-label'] }, (l: string) => console.log(l));
+    }
+    case 'timing': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: timing <id>');
+      return timingRun(cfg, id, (l: string) => console.log(l));
     }
     case 'analytics': {
       const id = need(sub, '<id>');
