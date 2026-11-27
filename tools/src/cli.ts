@@ -27,6 +27,7 @@ import { publishPreview, publishRun } from './publish/upload.ts';
 import { chaptersRun } from './chapters.ts';
 import { timingRun } from './timing.ts';
 import { claimsRun } from './claims.ts';
+import { shortsCheck, shortsCheckText, shortsNew, shortsStills } from './shorts.ts';
 import { g4ReadyRun } from './g4ready.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
@@ -91,6 +92,9 @@ const HELP = `cs — Creator Studio
   claims <id>                                        (senaryonun <!-- claims --> iddiaları ledger'da destekli mi; araştırma turu / 3; salt okunur)
   timing <id>                                       (state.json olaylarından aşama / kapı / tur süreleri → timing.md; salt okunur)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
+  shorts new <id> [--title "<ad>"]                   (beat-explainers Short iskeleti: short.json + claims.md + topics/<id>/Scene.tsx)
+  shorts check <id>                                  (şema + K2 yakın çekim + her ekran yazısının claims.md satırı; salt okunur)
+  shorts stills <id>                                 (K3 model onayı: ön, 3/4, kesit + hook karesi → MEDIA_DIR/…/stills/)
 
 G5'i yalnız kullanıcı çalıştırır; Claude ve alt ajanlar çalıştıramaz (guard hook).`;
 
@@ -523,6 +527,27 @@ export function main(argv: string[]): number | Promise<number> {
       const id = need(sub, '<id>');
       if (a1) fail('Kullanım: analytics <id>');
       return analyticsRun(cfg, id, ytEnv, { transport: realDeps().transport, log: (l: string) => console.log(l) });
+    }
+    case 'shorts': {
+      const id = need(a1, '<id>');
+      if (a2) fail('Kullanım: shorts new|check|stills <id>');
+      if (sub === 'new') {
+        for (const f of shortsNew(cfg, id, o.title)) console.log(`yazıldı: ${f}`);
+        console.log(`Sahne kaydı: remotion/src/shorts/topics/index.ts içine TOPICS['${id}'] satırını ekle.`);
+        return 0;
+      }
+      if (sub === 'check') {
+        const r = shortsCheck(cfg, id);
+        console.log(shortsCheckText(r));
+        return r.ok ? 0 : 1;
+      }
+      if (sub === 'stills') {
+        const r = shortsStills(cfg, id);
+        for (const f of r.files) console.log(`${f.name}: ${f.file}`);
+        console.log(`kare sayfası: ${r.sheet}`);
+        return 0;
+      }
+      return fail('Kullanım: shorts new|check|stills <id>');
     }
     case 'publish': {
       const id = need(sub, '<id>');

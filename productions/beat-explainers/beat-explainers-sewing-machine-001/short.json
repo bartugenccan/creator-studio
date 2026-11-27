@@ -1,0 +1,730 @@
+{
+  "schema": "beat-short/1",
+  "id": "beat-explainers-sewing-machine-001",
+  "topic": "sewing-machine",
+  "title": "How a sewing machine ties a knot it can't reach",
+  "fps": 30,
+  "bpm": 128,
+  "beatsPerBar": 4,
+  "bars": 22,
+  "dropBeat": 48,
+  "sections": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "from": 0,
+      "to": 4,
+      "badge": "PLAY",
+      "sound": "machine"
+    },
+    {
+      "id": "slowing",
+      "kind": "slow",
+      "from": 4,
+      "to": 8,
+      "badge": "SLOWING",
+      "sound": "machine"
+    },
+    {
+      "id": "slowmo",
+      "kind": "slow",
+      "from": 8,
+      "to": 24,
+      "badge": "SLOW-MO",
+      "sound": "all"
+    },
+    {
+      "id": "x2",
+      "kind": "x2",
+      "from": 24,
+      "to": 32,
+      "badge": "X2",
+      "sound": "all"
+    },
+    {
+      "id": "x4",
+      "kind": "x2",
+      "from": 32,
+      "to": 40,
+      "badge": "X4",
+      "sound": "all"
+    },
+    {
+      "id": "x8",
+      "kind": "x2",
+      "from": 40,
+      "to": 48,
+      "badge": "X8",
+      "sound": "all"
+    },
+    {
+      "id": "drop",
+      "kind": "drop",
+      "from": 48,
+      "to": 80,
+      "badge": "DROP",
+      "sound": "pattern"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "from": 80,
+      "to": 88,
+      "badge": "PLAY",
+      "sound": "pattern"
+    }
+  ],
+  "speed": [
+    {
+      "from": 0,
+      "to": 4,
+      "cpb": 0.5
+    },
+    {
+      "from": 4,
+      "to": 8,
+      "cpb": 0.5,
+      "cpbTo": 0
+    },
+    {
+      "from": 8,
+      "to": 24,
+      "cpb": 0.0625
+    },
+    {
+      "from": 24,
+      "to": 32,
+      "cpb": 0.125
+    },
+    {
+      "from": 32,
+      "to": 40,
+      "cpb": 0.25
+    },
+    {
+      "from": 40,
+      "to": 48,
+      "cpb": 0.5
+    },
+    {
+      "from": 48,
+      "to": 80,
+      "cpb": 0.5
+    },
+    {
+      "from": 80,
+      "to": 88,
+      "cpb": 0.5
+    }
+  ],
+  "parts": [
+    {
+      "id": "needle",
+      "name": "NEEDLE",
+      "instrument": "kick",
+      "phases": [
+        0
+      ],
+      "pattern": {
+        "every": 1,
+        "offset": 0
+      },
+      "trigger": {
+        "event": "needle point pierces the fabric",
+        "reaction": [
+          "outline-flash",
+          "fabric-dent",
+          "burst:fiber"
+        ],
+        "onomatopoeia": "TOK!"
+      },
+      "closeup": {
+        "target": [
+          -2.4,
+          0.95,
+          0.35
+        ],
+        "distance": 5,
+        "yaw": 25,
+        "pitch": 10
+      }
+    },
+    {
+      "id": "hook",
+      "name": "ROTARY HOOK",
+      "instrument": "hats",
+      "phases": [
+        0.25,
+        0.75
+      ],
+      "pattern": {
+        "every": 1,
+        "offset": 0
+      },
+      "trigger": {
+        "event": "hook point sweeps past the needle (catches the loop on the first pass)",
+        "reaction": [
+          "outline-flash",
+          "loop-stretch",
+          "burst:spark"
+        ],
+        "onomatopoeia": "TSK"
+      },
+      "closeup": {
+        "target": [
+          -2.15,
+          0.34,
+          0.4
+        ],
+        "distance": 3.8,
+        "yaw": -32,
+        "pitch": 2
+      }
+    },
+    {
+      "id": "takeup",
+      "name": "TAKE-UP LEVER",
+      "instrument": "clap",
+      "phases": [
+        0.5
+      ],
+      "pattern": {
+        "every": 1,
+        "offset": 0
+      },
+      "trigger": {
+        "event": "take-up lever snaps to the top and pulls the thread tight",
+        "reaction": [
+          "outline-flash",
+          "squash",
+          "thread-snap"
+        ],
+        "onomatopoeia": "CLAP!"
+      },
+      "closeup": {
+        "target": [
+          -2.5,
+          2.85,
+          0.6
+        ],
+        "distance": 4.6,
+        "yaw": 20,
+        "pitch": 5
+      }
+    },
+    {
+      "id": "feed",
+      "name": "FEED DOG",
+      "instrument": "bass",
+      "phases": [
+        0.625
+      ],
+      "pattern": {
+        "every": 1,
+        "offset": 0
+      },
+      "trigger": {
+        "event": "feed dog teeth rise through the plate and bite the fabric",
+        "reaction": [
+          "outline-flash",
+          "fabric-shift",
+          "burst:dust"
+        ],
+        "onomatopoeia": "DUM"
+      },
+      "closeup": {
+        "target": [
+          -2.55,
+          0.6,
+          0.3
+        ],
+        "distance": 3,
+        "yaw": 60,
+        "pitch": 24
+      }
+    },
+    {
+      "id": "lock",
+      "name": "LOCKSTITCH",
+      "instrument": "stab",
+      "phases": [
+        0.875
+      ],
+      "pattern": {
+        "every": 4,
+        "offset": 3
+      },
+      "trigger": {
+        "event": "upper and bobbin threads lock inside the fabric",
+        "reaction": [
+          "knot-glow",
+          "shock-ring"
+        ],
+        "onomatopoeia": "ZING!"
+      },
+      "closeup": {
+        "target": [
+          -2.4,
+          0.64,
+          -0.35
+        ],
+        "distance": 3.2,
+        "yaw": 160,
+        "pitch": 32
+      }
+    }
+  ],
+  "shots": [
+    {
+      "kind": "hero",
+      "from": 0,
+      "to": 6,
+      "target": "wide"
+    },
+    {
+      "kind": "glide",
+      "from": 6,
+      "to": 11,
+      "target": "needle",
+      "ease": 2
+    },
+    {
+      "kind": "glide",
+      "from": 11,
+      "to": 15,
+      "target": "hook",
+      "ease": 1
+    },
+    {
+      "kind": "glide",
+      "from": 15,
+      "to": 17,
+      "target": "takeup",
+      "ease": 0.75
+    },
+    {
+      "kind": "glide",
+      "from": 17,
+      "to": 19,
+      "target": "feed",
+      "ease": 0.75
+    },
+    {
+      "kind": "glide",
+      "from": 19,
+      "to": 21,
+      "target": "hook",
+      "ease": 0.75
+    },
+    {
+      "kind": "glide",
+      "from": 21,
+      "to": 24,
+      "target": "lock",
+      "ease": 0.75
+    },
+    {
+      "kind": "hero",
+      "from": 24,
+      "to": 28,
+      "target": "wide",
+      "ease": 1
+    },
+    {
+      "kind": "glide",
+      "from": 28,
+      "to": 32,
+      "target": "takeup",
+      "ease": 1
+    },
+    {
+      "kind": "glide",
+      "from": 32,
+      "to": 36,
+      "target": "hook",
+      "ease": 1
+    },
+    {
+      "kind": "glide",
+      "from": 36,
+      "to": 40,
+      "target": "feed",
+      "ease": 1
+    },
+    {
+      "kind": "hero",
+      "from": 40,
+      "to": 46,
+      "target": "wide",
+      "ease": 1
+    },
+    {
+      "kind": "glide",
+      "from": 46,
+      "to": 48,
+      "target": "needle",
+      "ease": 1.5
+    },
+    {
+      "kind": "hero",
+      "from": 48,
+      "to": 50,
+      "target": "wide",
+      "ease": 0
+    },
+    {
+      "kind": "cut",
+      "from": 50,
+      "to": 51,
+      "target": "needle"
+    },
+    {
+      "kind": "cut",
+      "from": 51,
+      "to": 52,
+      "target": "takeup"
+    },
+    {
+      "kind": "hero",
+      "from": 52,
+      "to": 53.25,
+      "target": "wide",
+      "ease": 0
+    },
+    {
+      "kind": "cut",
+      "from": 53.25,
+      "to": 54.5,
+      "target": "feed"
+    },
+    {
+      "kind": "cut",
+      "from": 54.5,
+      "to": 56,
+      "target": "hook"
+    },
+    {
+      "kind": "hero",
+      "from": 56,
+      "to": 57.75,
+      "target": "wide",
+      "ease": 0
+    },
+    {
+      "kind": "cut",
+      "from": 57.75,
+      "to": 60,
+      "target": "lock"
+    },
+    {
+      "kind": "hero",
+      "from": 60,
+      "to": 64,
+      "target": "wide",
+      "ease": 0
+    },
+    {
+      "kind": "cut",
+      "from": 64,
+      "to": 65,
+      "target": "needle"
+    },
+    {
+      "kind": "cut",
+      "from": 65,
+      "to": 66,
+      "target": "takeup"
+    },
+    {
+      "kind": "hero",
+      "from": 66,
+      "to": 67.25,
+      "target": "wide",
+      "ease": 0
+    },
+    {
+      "kind": "cut",
+      "from": 67.25,
+      "to": 68.5,
+      "target": "feed"
+    },
+    {
+      "kind": "cut",
+      "from": 68.5,
+      "to": 70,
+      "target": "hook"
+    },
+    {
+      "kind": "hero",
+      "from": 70,
+      "to": 73.75,
+      "target": "wide",
+      "ease": 0
+    },
+    {
+      "kind": "cut",
+      "from": 73.75,
+      "to": 76,
+      "target": "lock"
+    },
+    {
+      "kind": "hero",
+      "from": 76,
+      "to": 88,
+      "target": "wide",
+      "ease": 0
+    }
+  ],
+  "texts": [
+    {
+      "id": "q",
+      "from": 0,
+      "to": 8,
+      "text": "HOW DOES A NEEDLE TIE A KNOT IT CAN'T REACH?",
+      "style": "question",
+      "claim": "C1"
+    },
+    {
+      "id": "l-needle",
+      "from": 8,
+      "to": 11,
+      "text": "NEEDLE DOWN",
+      "style": "label",
+      "part": "needle",
+      "claim": "C2"
+    },
+    {
+      "id": "l-hook",
+      "from": 12,
+      "to": 15,
+      "text": "HOOK GRABS THE THREAD",
+      "style": "label",
+      "part": "hook",
+      "claim": "C3"
+    },
+    {
+      "id": "l-takeup",
+      "from": 16,
+      "to": 17,
+      "text": "TAKE-UP LEVER PULLS",
+      "style": "label",
+      "part": "takeup",
+      "claim": "C4"
+    },
+    {
+      "id": "l-feed",
+      "from": 18,
+      "to": 19,
+      "text": "FEED DOG MOVES THE FABRIC",
+      "style": "label",
+      "part": "feed",
+      "claim": "C5"
+    },
+    {
+      "id": "l-twice",
+      "from": 20,
+      "to": 21,
+      "text": "IT SPINS TWICE",
+      "style": "label",
+      "part": "hook",
+      "claim": "C6"
+    },
+    {
+      "id": "l-lock",
+      "from": 22,
+      "to": 24,
+      "text": "LOCKED",
+      "style": "label",
+      "part": "lock",
+      "claim": "C7"
+    },
+    {
+      "id": "n-twice",
+      "from": 24,
+      "to": 32,
+      "text": "THE ROTARY HOOK SPINS TWICE PER STITCH",
+      "style": "note",
+      "claim": "C6"
+    },
+    {
+      "id": "b-speed",
+      "from": 80,
+      "to": 88,
+      "text": "SOME HOME MACHINES DO 1,100 STITCHES A MINUTE",
+      "style": "big",
+      "claim": "C8"
+    }
+  ],
+  "particles": [
+    {
+      "id": "pierce-fiber",
+      "preset": "fiber",
+      "mode": "burst",
+      "part": "needle",
+      "count": 14
+    },
+    {
+      "id": "hook-spark",
+      "preset": "spark",
+      "mode": "burst",
+      "part": "hook",
+      "count": 10
+    },
+    {
+      "id": "feed-dust",
+      "preset": "dust",
+      "mode": "burst",
+      "part": "feed",
+      "count": 12
+    },
+    {
+      "id": "thread-flow",
+      "preset": "fiber",
+      "mode": "path",
+      "path": "upper-thread",
+      "count": 24
+    }
+  ],
+  "camera": {
+    "wide": {
+      "target": [
+        0.1,
+        2.1,
+        0
+      ],
+      "distance": 17.5,
+      "yaw": 30,
+      "pitch": 11,
+      "fov": 40
+    }
+  },
+  "model": {
+    "parts": [
+      {
+        "id": "bed",
+        "name": "bed (cutaway)",
+        "moving": false
+      },
+      {
+        "id": "pillar",
+        "name": "pillar",
+        "moving": false
+      },
+      {
+        "id": "arm",
+        "name": "arm",
+        "moving": false
+      },
+      {
+        "id": "head",
+        "name": "head",
+        "moving": false
+      },
+      {
+        "id": "handwheel",
+        "name": "handwheel",
+        "moving": true
+      },
+      {
+        "id": "spool",
+        "name": "spool pin + spool",
+        "moving": false
+      },
+      {
+        "id": "tension",
+        "name": "tension discs",
+        "moving": false
+      },
+      {
+        "id": "guides",
+        "name": "thread guides",
+        "moving": false
+      },
+      {
+        "id": "takeup",
+        "name": "take-up lever",
+        "moving": true
+      },
+      {
+        "id": "needle",
+        "name": "needle bar + needle",
+        "moving": true
+      },
+      {
+        "id": "presser",
+        "name": "presser foot",
+        "moving": false
+      },
+      {
+        "id": "plate",
+        "name": "needle plate",
+        "moving": false
+      },
+      {
+        "id": "feed",
+        "name": "feed dog",
+        "moving": true
+      },
+      {
+        "id": "hook",
+        "name": "rotary hook",
+        "moving": true
+      },
+      {
+        "id": "bobbin",
+        "name": "bobbin case + bobbin",
+        "moving": false
+      },
+      {
+        "id": "fabric",
+        "name": "fabric",
+        "moving": true
+      },
+      {
+        "id": "threads",
+        "name": "upper + bobbin thread",
+        "moving": true
+      },
+      {
+        "id": "lock",
+        "name": "stitch line + lock",
+        "moving": true
+      }
+    ],
+    "views": {
+      "front": {
+        "target": [
+          0.1,
+          2.0,
+          0
+        ],
+        "distance": 21,
+        "yaw": 0,
+        "pitch": 6,
+        "fov": 40
+      },
+      "threeq": {
+        "target": [
+          0.1,
+          2,
+          0
+        ],
+        "distance": 16,
+        "yaw": 35,
+        "pitch": 14,
+        "fov": 40
+      },
+      "cutaway": {
+        "target": [
+          -2.3,
+          0.7,
+          0.4
+        ],
+        "distance": 7.5,
+        "yaw": -28,
+        "pitch": 10,
+        "fov": 40
+      }
+    }
+  }
+}
