@@ -84,6 +84,11 @@ Kullanıcı revizyon isterse scriptwriter `script.v(N+1).md` yazar.
 ## Yayın (22)
 Kurallar ve akış: [docs/publishing.md](../../../docs/publishing.md) (ayrı `publishing` skill'i yok, açık karar 3). Uploader Faz 6'da yazılır. Kurallar şimdiden geçerli: her yükleme `privacyStatus: private`; görünürlük yalnız geçerli G5 sonrası ayrı adımda (CLAUDE.md "Yayın gizlilik kuralı").
 
+Metadata `approved` olmadan önce EP şunları yapar:
+- `cs keywords <id>` çalıştırır ([docs/publishing.md § Arama sinyali](../../../docs/publishing.md)). Uç nokta resmi değildir; bir prodüksiyonda ilk canlı çalıştırmadan önce kullanıcıya sorulur.
+- `keywords/report.md`'deki başlık × terim tablosunu "Arama uyumu" puanına kanıt olarak kullanır.
+- Önerilen etiketlerden seçtiklerini `tags` alanına kendisi taşır. Komut `tags` alanını değiştirmez.
+
 ## Durum ve kayıt
 - `state.json`'a yalnız `cs` yazar; EP elle düzenlemez.
 - Her anlamlı adımdan sonra vault Daily satırı ve proje notu (global CLAUDE.md).

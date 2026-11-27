@@ -61,5 +61,14 @@ Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/
 - Kurulum (kullanıcı): Google Cloud'da "YouTube Analytics API"yi etkinleştir → OAuth onay ekranı → Data Access'e `yt-analytics.readonly` ekle → `npm run cs -- youtube auth` (tüm kutuları işaretle).
 - Vault fikir notuna özeti EP elle yazar; komut vault'a yazmaz.
 
+## Arama sinyali (`cs keywords`, 2026-11-27)
+- `npm run cs -- keywords <id> [--seed "<q>"]… [--max-seeds 8] [--max-requests 250] [--hl en] [--gl US]`: YouTube otomatik tamamlama önerilerini toplar. Aşama 22'de, metadata onaylanmadan önce çalışır.
+- Uç nokta `suggestqueries.google.com/complete/search?client=firefox&ds=yt` **resmi değildir** ve belgesi yoktur [belirsiz]. Biçim değişirse komut hata verir, hiçbir şey uydurmaz. Yetkilendirme başlığı gönderilmez; istekler sıralıdır ve aralarında 300 ms bekleme vardır.
+- Tohumlar şunlardan gelir: fikir başlığı (vault), `title-options.md` adayları ve `--seed` değerleri. Her tohum 31 sorguya genişletilir (tohum, a–z, vs / is it / how, how <tohum>). İstek sayısı `--max-requests` değerini aşarsa komut ağa çıkmadan durur.
+- Önbellek `keywords/<İstanbul-tarihi>.json` dosyasıdır ve her başarılı istekten sonra yazılır. Aynı gün yeniden çalıştırınca ağa gidilmez; yarıda kalan çalıştırma kaldığı yerden sürer. HTTP 200 dışı yanıt ya da biçim hatası rapor yazdırmaz.
+- Çıktılar: `keywords/report.md` (kümeler, başlık × terim tablosu, etiket önerisi ≤500 karakter, ölçülen / ölçülmeyen) ve `keywords/summary.json` (hedeflenen terimler; `cs analytics` bunu okur).
+- **Ölçülmeyenler:** arama hacmi, sıra, CTR ve izlenme tahmini. Öneri sırası sıklık sinyali değildir. Başlıkların "Arama uyumu" puanını komut vermez, EP verir.
+- `publishing-metadata.md` `approved` değilse yalnız `## Önerilen etiketler (cs keywords, <tarih>)` bölümü yazılır ya da yenilenir. Frontmatter'daki `tags` ve Description değişmez. `approved` dosyaya dokunulmaz, çünkü sha256'sı G5 paketine bağlıdır.
+
 ## Henüz yapılmayanlar
 - Zamanlı yayının `publishAt` aşamasında video public olduğunda aşama 23'e geçiş (vault `published`) elle `cs publish` yeniden çalıştırılarak doğrulanmalı; otomatik izleme yok.

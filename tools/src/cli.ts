@@ -24,6 +24,7 @@ import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statu
 import { DEFAULT_REPO, isChannel, loadConfig } from './paths.ts';
 import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
 import { publishPreview, publishRun } from './publish/upload.ts';
+import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
 import { captureYoutubeEnv } from './publish/env.ts';
 import { type GateId } from './stages.ts';
@@ -78,6 +79,8 @@ const HELP = `cs — Creator Studio
   youtube check                                      (token yenileme + kanal/kategori okuma testi; video yüklemez)
   publish <id> --preview                             (aşama 22; hash'e bağlı publish-package.md + paket kodu; yüklemez)
   publish <id>                                       (geçerli G5 şart; her zaman private yükler, doğrular, hedefe G5 ile alır)
+  keywords <id> [--seed "<q>"]… [--max-seeds 8] [--max-requests 250] [--hl en] [--gl US]
+                                                     (YouTube otomatik tamamlama; gün önbelleği → keywords/report.md + summary.json; hacim yok)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
 
 G5'i yalnız kullanıcı çalıştırır; Claude ve alt ajanlar çalıştıramaz (guard hook).`;
@@ -151,6 +154,11 @@ export function main(argv: string[]): number | Promise<number> {
       thumbnails: { type: 'boolean' },
       sheets: { type: 'boolean' },
       concurrency: { type: 'string' },
+      seed: { type: 'string', multiple: true },
+      'max-seeds': { type: 'string' },
+      'max-requests': { type: 'string' },
+      hl: { type: 'string' },
+      gl: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -454,6 +462,22 @@ export function main(argv: string[]): number | Promise<number> {
       if (sub === 'auth') return youtubeAuth(cfg, ytEnv, realDeps(o.browser));
       if (sub === 'check') return youtubeCheck(cfg, ytEnv, realDeps());
       return fail('Kullanım: youtube auth | youtube check');
+    }
+    case 'keywords': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: keywords <id> [--seed "<q>"]…');
+      const int = (v: string | undefined, name: string): number | undefined => {
+        if (v === undefined) return undefined;
+        const n = Number(v);
+        if (!Number.isInteger(n) || n < 1) fail(`${name} geçersiz: ${v}`);
+        return n;
+      };
+      return keywordsRun(
+        cfg,
+        id,
+        { seeds: o.seed ?? [], maxSeeds: int(o['max-seeds'], '--max-seeds'), maxRequests: int(o['max-requests'], '--max-requests'), hl: o.hl, gl: o.gl },
+        { transport: realDeps().transport, log: (l: string) => console.log(l) },
+      );
     }
     case 'analytics': {
       const id = need(sub, '<id>');
