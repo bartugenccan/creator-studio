@@ -44,6 +44,11 @@ Faz 4 sözleşmeleri ve komut akışı: [docs/edit-plan.md](../../../docs/edit-p
 
 Geçiş: `npm run cs -- advance <id>`; koşullar sağlanmıyorsa komut reddeder, EP koşulu atlamaz.
 
+## Fikir değerlendirme (2)
+- idea-evaluator isteminde fikir notunun yolu ve kanal bulunur.
+- Aynı kanalda yüklenmiş her prodüksiyonun (`upload_id` dolu) `analytics/report.md` yolu da isteme eklenir. Rapor yoksa istemde "analitik çekilmedi" yazılır.
+- `cs analytics` değerlendirme için kendiliğinden çalıştırılmaz.
+
 ## Her alt ajan çalıştırması
 ```
 npm run cs -- snapshot --agent <ajan> --production <id>     # (fikir için --idea <id>)

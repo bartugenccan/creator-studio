@@ -59,6 +59,12 @@ Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/
 - Önerilen zamanlar: yayından ~48 saat, 7 gün, 28 gün sonra. Veri 48–72 saat gecikir; boşsa hata değil, rapor "Henüz veri yok" der.
 - Gösterim (impressions) ve CTR bu API'de yok; şimdilik YouTube Studio'dan okunur. Reporting API sonraya bırakıldı.
 - Kurulum (kullanıcı): Google Cloud'da "YouTube Analytics API"yi etkinleştir → OAuth onay ekranı → Data Access'e `yt-analytics.readonly` ekle → `npm run cs -- youtube auth` (tüm kutuları işaretle).
+- Arama terimleri (2026-11-27): `insightTrafficSourceDetail` + `insightTrafficSourceType==YT_SEARCH`, `sort=-views`, `maxResults=25` [resmi]. Bu terimler raporda "Arama terimleri: hedeflenen ↔ gelen" bölümüne yazılır.
+  - `keywords/summary.json` varsa bölümde üç liste olur: hedeflenip gelen, hedeflenip gelmeyen, hedeflenmeden gelen.
+  - Görünmeyen YouTube araması izlenmesi ayrıca yazılır.
+  - Bu rapor hata verirse diğer raporlar yine yazılır; hata nota düşer.
+  - Anlık görüntüde `search_terms` ve `keywords_targeted` alanları isteğe bağlıdır; eski `analytics@1` dosyaları okunmaya devam eder.
+- idea-evaluator yayınlanmış videoların `analytics/report.md` dosyalarını "Geçmiş videolardan sinyal" olarak okur. Bu dosyalardan tahmin üretmez.
 - Vault fikir notuna özeti EP elle yazar; komut vault'a yazmaz.
 
 ## Arama sinyali (`cs keywords`, 2026-11-27)

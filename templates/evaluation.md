@@ -21,6 +21,10 @@ verdict: DEVELOP FURTHER   # ACCEPT | DEVELOP FURTHER | REFRAME | DEFER | REJECT
 | Zamanlama / güncellik | | |
 | Üretim maliyeti | | |
 
+## Geçmiş videolardan sinyal
+<!-- Aynı kanalın analytics/report.md dosyalarından, tarihli [çalıştırıldı] alıntı. Tahmin yok. Veri yoksa: "yayınlanmış video yok / analitik çekilmedi". -->
+- …
+
 ## Riskler
 - …
 

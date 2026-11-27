@@ -8,12 +8,19 @@
  * - developers.google.com/youtube/analytics/data_model → veri 48–72 saat gecikir; endDate son tam işlenmiş güne kırpılır.
  * - İzin: https://www.googleapis.com/auth/yt-analytics.readonly
  * - Gösterim ve küçük resim CTR'ı Analytics API'de yok; yalnız Reporting API (channel_reach_basic_a1) ya da Studio. Bu komut çekmez.
+ * - [resmi, 2026-11-27 okundu] channel_reports "Traffic source detail": boyut insightTrafficSourceDetail; filtre
+ *   insightTrafficSourceType zorunlu, video isteğe bağlı; metrikler engagedViews/views/estimatedMinutesWatched; sıralama
+ *   zorunlu (-views | -estimatedMinutesWatched); "This report requires you to set the maxResults parameter to an integer
+ *   value of 25 or less." dimensions: YT_SEARCH filtresinde insightTrafficSourceDetail arama terimini verir.
+ *   Düşük hacimli terimlerin gizlenme eşiği belgede bulunamadı [belirsiz]; rapor görünmeyen izlenmeyi ayrıca yazar.
  *
  * Çıktı: productions/<kanal>/<id>/analytics/<YYYY-MM-DD>.json (anlık görüntü) + analytics/report.md (son durum).
  * Tutma eğrisi edit-plan.json sahnelerine eşlenir: hangi sahnede izleyici kaybediliyor.
  */
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadEditPlan, loadWords, round3, sceneTimings } from '../editplan.ts';
+import { KEYWORDS_DIR, containsPhrase } from '../keywords.ts';
 import { type Config, productionDir } from '../paths.ts';
 import { addEvent, loadState, saveState } from '../state.ts';
 import { fail, nowIso, writeFileAtomic, writeJson } from '../util.ts';
@@ -91,6 +98,30 @@ export interface AnalyticsSnapshot {
   retention: RetentionPoint[];
   scenes: SceneRetention[];
   notes: string[];
+  /** YouTube aramasından gelen terimler (en çok 25). Eski analytics@1 dosyalarında yok. */
+  search_terms?: SearchTerm[];
+  /** keywords/summary.json targeted_terms; null = cs keywords çalıştırılmamış. Eski dosyalarda yok. */
+  keywords_targeted?: string[] | null;
+}
+
+export interface SearchTerm {
+  term: string;
+  views: number;
+  minutes: number;
+}
+
+export const SEARCH_TERMS_MAX = 25;
+
+/** Hedeflenen ↔ gelen: biri diğerini tam kelime dizisi olarak içeriyorsa eşleşir. */
+export function compareSearchTerms(targeted: string[], terms: SearchTerm[]) {
+  const hit = (t: string, s: SearchTerm): boolean => containsPhrase(s.term, t) || containsPhrase(t, s.term);
+  const matched = targeted
+    .map((t) => ({ target: t, terms: terms.filter((s) => hit(t, s)) }))
+    .filter((m) => m.terms.length)
+    .map((m) => ({ target: m.target, terms: m.terms.map((s) => s.term), views: m.terms.reduce((n, s) => n + s.views, 0) }));
+  const missed = targeted.filter((t) => !terms.some((s) => hit(t, s)));
+  const unexpected = terms.filter((s) => !targeted.some((t) => hit(t, s)));
+  return { matched, missed, unexpected };
 }
 
 /** ISO 8601 süre (PT1H2M3S) → saniye. */
@@ -206,6 +237,30 @@ export function renderReport(a: AnalyticsSnapshot): string {
     for (const s of worst) L.push(`| ${s.id} | ${mmss(s.start)}–${mmss(s.end)} | ${pct(s.ret_start)} → ${pct(s.ret_end)} | ${pct(s.drop)} | ${s.text.replace(/\|/g, '/')} |`);
     L.push('', 'Tüm sahneler anlık görüntü JSON dosyasında (`scenes`).', '');
   }
+  if (a.search_terms) {
+    L.push('## Arama terimleri: hedeflenen ↔ gelen', '');
+    const st = a.search_terms;
+    if (!st.length) L.push('YouTube aramasından gelen terim satırı yok (az izlenme ya da veri işlenmedi).', '');
+    else {
+      L.push('| Gelen terim | İzlenme | İzlenme süresi (dk) |', '|---|---|---|');
+      for (const s of st) L.push(`| \`${s.term.replace(/\|/g, '/')}\` | ${s.views} | ${s.minutes} |`);
+      L.push('');
+    }
+    const ytSearch = a.traffic.find((r) => r.source === 'YT_SEARCH')?.views ?? 0;
+    const shown = st.reduce((n, s) => n + s.views, 0);
+    if (ytSearch > shown)
+      L.push(`YouTube araması ${ytSearch} izlenme, terim satırları ${shown}: ${ytSearch - shown} izlenmenin terimi görünmüyor (en çok ${SEARCH_TERMS_MAX} satır; düşük hacimli terimler gizlenebilir [belirsiz]).`, '');
+    if (a.keywords_targeted === undefined) {
+      // eski anlık görüntü: karşılaştırma bilgisi yok
+    } else if (a.keywords_targeted === null) L.push('`cs keywords` çalıştırılmamış; hedeflenen terimlerle karşılaştırma yok.', '');
+    else {
+      const c = compareSearchTerms(a.keywords_targeted, st);
+      L.push(`Hedeflenen terimler: \`keywords/summary.json\` (${a.keywords_targeted.length} terim).`, '');
+      L.push(`- **Hedeflenip gelen:** ${c.matched.map((m) => `\`${m.target}\` (${m.views}; ${m.terms.map((t) => `\`${t}\``).join(', ')})`).join(' · ') || '—'}`);
+      L.push(`- **Hedeflenip gelmeyen:** ${c.missed.map((t) => `\`${t}\``).join(', ') || '—'}`);
+      L.push(`- **Hedeflenmeden gelen:** ${c.unexpected.map((s) => `\`${s.term}\` (${s.views})`).join(', ') || '—'}`, '');
+    }
+  }
   L.push('## Burada olmayanlar', '', '- Gösterim sayısı ve küçük resim tıklama oranı (CTR): Analytics API vermiyor. Studio → Analitik → Erişim.');
   for (const n of a.notes) L.push(`- ${n}`);
   L.push('');
@@ -266,6 +321,22 @@ export async function analyticsRun(cfg: Config, id: string, env: YoutubeEnv, dep
       relative: typeof r.relativeRetentionPerformance === 'number' ? r.relativeRetentionPerformance : null,
     }))
     .filter((p) => Number.isFinite(p.ratio) && Number.isFinite(p.watch));
+  // Arama terimleri: bu rapor hata verirse diğerleri yine yazılır, hata nota düşer.
+  let searchTerms: SearchTerm[] | undefined;
+  try {
+    searchTerms = rowsOf(
+      await report(deps.transport, tok.access_token, {
+        ...base,
+        filters: `${base.filters};insightTrafficSourceType==YT_SEARCH`,
+        metrics: 'views,estimatedMinutesWatched',
+        dimensions: 'insightTrafficSourceDetail',
+        sort: '-views',
+        maxResults: String(SEARCH_TERMS_MAX),
+      }),
+    ).map((r) => ({ term: String(r.insightTrafficSourceDetail), views: Number(r.views ?? 0), minutes: Number(r.estimatedMinutesWatched ?? 0) }));
+  } catch (e) {
+    notes.push(`Arama terimleri çekilemedi: ${(e as Error).message.split('\n')[0]}`);
+  }
 
   // Sahnelere eşleme: edit-plan.json + words.json (yerel; ağ yok).
   let scenes: SceneRetention[] = [];
@@ -290,6 +361,18 @@ export async function analyticsRun(cfg: Config, id: string, env: YoutubeEnv, dep
     } else notes.push(`Sahne eşlemesi yapılamadı: ${[...pp, ...wp][0] ?? 'edit-plan.json / words.json yok'}`);
   } else if (!retention.length) notes.push('Tutma eğrisi henüz yok (az izlenme ya da veri işlenmedi).');
 
+  let targeted: string[] | null = null;
+  const kpath = join(dir, KEYWORDS_DIR, 'summary.json');
+  if (existsSync(kpath)) {
+    try {
+      const k = JSON.parse(readFileSync(kpath, 'utf8')) as { targeted_terms?: unknown };
+      if (Array.isArray(k.targeted_terms) && k.targeted_terms.every((t) => typeof t === 'string')) targeted = k.targeted_terms;
+      else notes.push('keywords/summary.json geçersiz (targeted_terms yok); karşılaştırma yapılmadı.');
+    } catch {
+      notes.push('keywords/summary.json okunamadı; karşılaştırma yapılmadı.');
+    }
+  }
+
   const snap: AnalyticsSnapshot = {
     schema: ANALYTICS_SCHEMA,
     production: id,
@@ -304,6 +387,7 @@ export async function analyticsRun(cfg: Config, id: string, env: YoutubeEnv, dep
     retention,
     scenes,
     notes,
+    ...(searchTerms ? { search_terms: searchTerms, keywords_targeted: targeted } : {}),
   };
   const outDir = join(dir, 'analytics');
   const snapPath = join(outDir, `${istanbulDate(now)}.json`);
@@ -317,6 +401,7 @@ export async function analyticsRun(cfg: Config, id: string, env: YoutubeEnv, dep
   deps.log(totals ? `OK   ${totals.views} izlenme · ${totals.estimatedMinutesWatched} dk · ort. izlenen %${totals.averageViewPercentage}` : 'Veri henüz yok (48–72 saat gecikme).');
   if (traffic.length) deps.log(`OK   trafik: ${traffic.slice(0, 3).map((r) => `${TRAFFIC_LABELS[r.source] ?? r.source} ${r.views}`).join(' · ')}`);
   if (scenes.length) deps.log(`OK   tutma eğrisi ${scenes.length} sahneye eşlendi`);
+  if (searchTerms?.length) deps.log(`OK   arama terimleri: ${searchTerms.slice(0, 3).map((s) => `${s.term} ${s.views}`).join(' · ')}`);
   for (const n of notes) deps.log(`NOT  ${n}`);
   deps.log(`Yazıldı: analytics/${istanbulDate(now)}.json, analytics/report.md (YouTube'da hiçbir şey değiştirilmedi)`);
   return 0;
