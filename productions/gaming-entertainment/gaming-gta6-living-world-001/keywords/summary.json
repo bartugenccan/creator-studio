@@ -1,0 +1,90 @@
+{
+  "schema": "creator-studio/keywords-summary@1",
+  "production": "gaming-gta6-living-world-001",
+  "date": "2026-11-27",
+  "params": {
+    "client": "firefox",
+    "ds": "yt",
+    "hl": "en",
+    "gl": "US"
+  },
+  "seeds": [
+    {
+      "q": "gta 6",
+      "source": "fikir başlığı"
+    },
+    {
+      "q": "gta 6 world",
+      "source": "fikir başlığı"
+    },
+    {
+      "q": "gta 6 trailer",
+      "source": "title-options T1"
+    },
+    {
+      "q": "gta 6 npcs",
+      "source": "title-options T2"
+    },
+    {
+      "q": "living world",
+      "source": "title-options T3"
+    },
+    {
+      "q": "living world rockstar",
+      "source": "title-options T3"
+    },
+    {
+      "q": "gta 6 npc",
+      "source": "title-options T7"
+    }
+  ],
+  "targeted_terms": [
+    "gta 6 how",
+    "living world one",
+    "gta 6 trailer but",
+    "gta 6 trailer vs",
+    "gta 6 vs",
+    "gta 6 xbox",
+    "living world classification",
+    "living world season",
+    "gta 6 trailer reaction",
+    "gta 6 trailer with",
+    "living world vipin",
+    "gta 6 trailer xbox",
+    "gta 6 chapter",
+    "gta 6 gameplay",
+    "gta 6 npc ai"
+  ],
+  "suggested_tags": [
+    "gta 6",
+    "living world",
+    "gta 6 world",
+    "gta 6 how",
+    "living world one",
+    "gta 6 vs",
+    "gta 6 xbox",
+    "gta 6 trailer vs",
+    "gta 6 trailer but",
+    "living world season",
+    "living world classification",
+    "gta 6 trailer with",
+    "living world vipin",
+    "gta 6 trailer reaction",
+    "gta 6 npcs",
+    "gta 6 trailer xbox",
+    "gta 6 npc ai",
+    "gta 6 zombie",
+    "gta 6 chapter",
+    "gta 6 trailer",
+    "gta 6 gameplay",
+    "gta 6 trailer 3",
+    "living world ai",
+    "living world by",
+    "living world neet",
+    "living world class",
+    "living world question",
+    "gta 6 money"
+  ],
+  "tags_length": 495,
+  "queries": 217
+}

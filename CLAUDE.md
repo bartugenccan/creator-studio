@@ -10,9 +10,10 @@
 Claude çelişkide sessizce seçim yapmaz; çelişkiyi raporlar ve karar ister.
 
 ## Proje
-İki İngilizce YouTube kanalı için çok ajanlı, onay kapılı video üretim sistemi:
+Üç İngilizce YouTube kanalı için çok ajanlı, onay kapılı video üretim sistemi:
 - `ai-product-building` — AI & Product Building
 - `gaming-entertainment` — Gaming & Entertainment (görsel sistem: Retro Cinematic)
+- `beat-explainers` — How Things Groove (`@howthingsgroove`): yalnız dikey "her parça bir enstrüman" Short'ları (kullanıcı kararı, 2026-11-27; [açık karar 24](docs/architecture.md#açık-kararlar))
 
 Akış: fikir → araştırma → senaryo → eleştiri → yönetmenlik → kayıt → kurgu → QC → yayın. Son kararı her zaman kullanıcı verir. 23 aşamalı hat ve kapılar: [docs/architecture.md](docs/architecture.md).
 
@@ -53,6 +54,8 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 ## Ses ve ücretli servisler
 - Anlatım kullanıcının kendi sesidir (Audacity). Sentetik anlatım yoktur.
 - **İstisna (kullanıcı kararı, 2026-11-26; [açık karar 22](docs/architecture.md#açık-kararlar)):** GTA 6 pilotunda anlatım şimdilik kullanıcının ElevenLabs'te kendi ürettiği, kendi sesinin klonuyla (Instant Voice Clone) okunmuş kayıttır. Claude ElevenLabs'i çağırmaz; dosyayı kullanıcı üretir. Kullanıcı kendi kaydını yaparsa o kayıt yerine geçer (yeni G3).
+- **Shorts istisnası (kullanıcı onaylı plan, 2026-11-27; [açık karar 23](docs/architecture.md#açık-kararlar)):** dikey Shorts'ta anlatım sesi yoktur, bilgi ekran yazısıyla verilir. Müzik ve SFX kendi üretimimiz ya da lisanslıdır; dış içerik varsa Short ≤60 sn. Her ekran yazısının iddia defterinde kanıt satırı olur.
+- **Tanıtım Short'u istisnası (kullanıcı kararı, 2026-11-27; [açık karar 25](docs/architecture.md#açık-kararlar)):** uzun videodan `cs derive` ile türetilen dikey tanıtım Short'unda (`promo-short`) ebeveynin onaylı anlatım dilimi ve gömülü altyazı kullanılır; karar 23'ün "anlatım yok" kuralı yalnız beat-explainer formatı içindir. ≤60 sn; G2/G3 ebeveynden feragatle, G4 + kullanıcının G5'i; yükleme private.
 - ElevenLabs yalnız gerektiğinde SFX ve Voice Isolator içindir. Ücretli her ElevenLabs çağrısı önce kullanıcının açık onayını ister.
 - OBS: AI kanalında ekran kaydı ve Gaming'de kendi oyun kaydı (açık karar 18).
 
@@ -62,6 +65,7 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 - `D:\creator-studio-media` yoluna ve altına hiçbir komut erişmez.
 - Medya yazan her komut iki yolu gerçek yola çevirir ve şu durumlarda durur: MEDIA_DIR tanımsız; MEDIA_DIR = repo; biri diğerinin içinde; MEDIA_DIR vault içinde; MEDIA_DIR `D:\creator-studio-media` ya da altı.
 - Kanal kütüphanesi (videolar arası tekrar kullanılan müzik, SFX, karakter): `MEDIA_DIR\library\<channel>\`; dizini `channels/<channel>/library.json` (yol, sha256, rol, lisans). Prodüksiyon kendi klasörüne kopya alır; sha256 kütüphaneyle aynı olmalı. Masaüstü kaynak klasörü değildir.
+- Elle paylaşılacak son dosyalar (kullanıcının kendisi yüklediği Shorts/Reels): `MEDIA_DIR\paylasilacak\<channel>\<id>\` — video + `paylasim-metni.md` (başlık, açıklama, hashtag). Kullanıcı kararı, 2026-11-27.
 - Fikir kuyruğu vault'ta `C:\Users\bartu\Desktop\personal\workflowsetup\icerik\fikirler\`. Fikir durumunun tek kaynağı vault'tur. Şema: [docs/idea-schema.md](docs/idea-schema.md).
 - Üretim durumunun tek kaynağı `productions/<channel>/<id>/state.json`.
 

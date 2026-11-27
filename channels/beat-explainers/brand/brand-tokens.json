@@ -1,0 +1,49 @@
+{
+  "channel": "beat-explainers",
+  "name": "How Things Groove",
+  "handle": "@howthingsgroove",
+  "color": {
+    "night": "#0B1030",
+    "cream": "#F4F1E8",
+    "spectrum": {
+      "yellow": "#FFE45C",
+      "orange": "#FF7A2F",
+      "coral": "#FF5D73",
+      "magenta": "#FF4FD8",
+      "purple": "#A47BEA",
+      "sky": "#7EC8FF",
+      "cyan": "#3DE3FF",
+      "teal": "#2EC4B6"
+    },
+    "stems": {
+      "kick": "#3DE3FF",
+      "hats": "#2EC4B6",
+      "clap": "#FF7A2F",
+      "bass": "#A47BEA",
+      "stab": "#FFE45C"
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Press Start 2P",
+      "file": "remotion/public/fonts/pressstart2p/PressStart2P-Regular.ttf",
+      "license": "OFL",
+      "case": "upper",
+      "tracking_em": 0.05
+    },
+    "text": {
+      "family": "Inter",
+      "file": "remotion/public/fonts/inter/Inter[opsz,wght].ttf",
+      "license": "OFL"
+    }
+  },
+  "logo": {
+    "min_size_px": {
+      "symbol": 16,
+      "symbol_regular_cut_from": 48,
+      "mark": 96,
+      "lockup_horizontal_height": 40
+    },
+    "clear_space": "halka kalınlığı (t) kadar her yönde"
+  }
+}
