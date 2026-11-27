@@ -81,6 +81,14 @@ test('QC değerlendirme: doğru export temiz; siyah, loudness, true peak, fastst
   assert.deepEqual(sev(evaluate({ ...good, black: [black] }, [{ start: 2.9, end: 4, duration: 1.1 }]), 'black-intended'), ['INFO']);
   assert.deepEqual(sev(evaluate({ ...good, loudness: { integrated: -17, lra: 3, true_peak: -3 } }, []), 'loudness'), ['CRITICAL']);
   assert.deepEqual(sev(evaluate({ ...good, loudness: { integrated: -15.5, lra: 3, true_peak: -3 } }, []), 'loudness'), ['HIGH']);
+  // Sınırlar: tam 1 LU geçer, tam 2 LU HIGH, 2'nin üstü CRITICAL; mesaj eşiği ve sapmayı doğru söyler.
+  const loud = (i: number) => evaluate({ ...good, loudness: { integrated: i, lra: 3, true_peak: -3 } }, []).filter((x) => x.code === 'loudness');
+  assert.deepEqual(loud(-13), []);
+  assert.deepEqual(loud(-15).map((x) => x.severity), []);
+  assert.deepEqual(loud(-16).map((x) => x.severity), ['HIGH']);
+  assert.deepEqual(loud(-16.1).map((x) => x.severity), ['CRITICAL']);
+  assert.equal(loud(-15.5)[0]!.message, 'tümleşik loudness -15.5 LUFS, hedeften 1.5 LU uzak (hedef -14 ±1; 1–2 LU sapma HIGH)');
+  assert.equal(loud(-17)[0]!.message, "tümleşik loudness -17 LUFS, hedeften 3 LU uzak (hedef -14 ±1; 2 LU'dan fazla sapma CRITICAL)");
   assert.deepEqual(sev(evaluate({ ...good, loudness: { integrated: -14, lra: 3, true_peak: -0.4 } }, []), 'true-peak'), ['CRITICAL']);
   assert.deepEqual(sev(evaluate({ ...good, loudness: { integrated: -Infinity, lra: 0, true_peak: -Infinity } }, []), 'loudness'), ['CRITICAL']);
   assert.deepEqual(sev(evaluate({ ...good, faststart: false }, []), 'faststart'), ['CRITICAL']);

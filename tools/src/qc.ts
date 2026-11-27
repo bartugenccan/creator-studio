@@ -113,8 +113,9 @@ export function evaluate(m: Omit<Measurements, 'findings' | 'open_critical'>, da
   if (!m.loudness || !Number.isFinite(m.loudness.integrated)) crit('loudness', 'tümleşik loudness ölçülemedi (sessiz ya da ses yok)');
   else {
     const d = Math.abs(m.loudness.integrated - TARGET.lufs);
-    if (d > 2) crit('loudness', `tümleşik loudness ${m.loudness.integrated} LUFS (hedef ${TARGET.lufs} ±1)`);
-    else if (d > 1) f.push({ severity: 'HIGH', code: 'loudness', message: `tümleşik loudness ${m.loudness.integrated} LUFS (hedef ${TARGET.lufs} ±1)` });
+    const off = `tümleşik loudness ${m.loudness.integrated} LUFS, hedeften ${Math.round(d * 10) / 10} LU uzak (hedef ${TARGET.lufs} ±1`;
+    if (d > 2) crit('loudness', `${off}; 2 LU'dan fazla sapma CRITICAL)`);
+    else if (d > 1) f.push({ severity: 'HIGH', code: 'loudness', message: `${off}; 1–2 LU sapma HIGH)` });
     if (!(m.loudness.true_peak <= TARGET.maxTruePeak)) crit('true-peak', `true peak ${m.loudness.true_peak} dBTP (en fazla ${TARGET.maxTruePeak})`);
   }
   for (const b of m.black) {
