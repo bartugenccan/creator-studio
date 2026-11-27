@@ -12,7 +12,7 @@
 import { constants, copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, isAbsolute, join } from 'node:path';
 import { parseCsv, toCsv } from './csv.ts';
-import { DERIVED_CLIP_METHOD, MANIFEST_FILE, readManifest } from './manifest.ts';
+import { DERIVED_CLIP_METHOD, MANIFEST_FILE, OWN_CAPTURE_METHOD, readManifest } from './manifest.ts';
 import { type Config, FORBIDDEN_MEDIA, isForbidden, isWithinOrEqual, mediaProductionDir, productionDir, realpathLoose, requireMediaDir } from './paths.ts';
 import { addEvent, saveState, type State } from './state.ts';
 import { fail, fileExists, sha256FileSync, writeFileAtomic } from './util.ts';
@@ -29,6 +29,10 @@ export const ACQUISITION_METHODS = [
   // Açık karar 21 (2026-11-25): kullanıcının hazırlayıp verdiği dosya; hak sorumluluğu kullanıcıda.
   // Claude ve cs yine indirmez. Kanıt: kullanıcının dosyayı nereden aldığına dair kısa not.
   'user-provided',
+  // Açık karar 18 (2026-11-25): kullanıcının kendi oynadığı oyunun kaydı (OBS, docs/setup-windows.md § OBS).
+  // Yayıncının video politikası yine geçerlidir; hak durumu kuralı user-provided ile aynıdır (açık karar 21).
+  // Kanıt: `oyun: <ad, platform>` + `kayıt: <tarih, araç>`.
+  OWN_CAPTURE_METHOD,
 ] as const;
 export type AcquisitionMethod = (typeof ACQUISITION_METHODS)[number];
 
@@ -67,6 +71,11 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
     }
   }
 
+  if (method === OWN_CAPTURE_METHOD) {
+    if (!/(oyun|game)\s*:/i.test(evidence)) fail('own-capture: --evidence oyunu ve platformu içermeli ("oyun: <ad, platform>").');
+    if (!/(kayıt|kayit|recorded)\s*:/i.test(evidence)) fail('own-capture: --evidence kayıt tarihini ve aracını içermeli ("kayıt: <tarih, araç>").');
+  }
+
   // Kaynak: önce sözcüksel, sonra gerçek yol denetimi. Yasak yol fs'e dokunulmadan reddedilir.
   if (!isAbsolute(opts.from)) fail(`--from mutlak yol olmalı: ${opts.from}`);
   if (isForbidden(opts.from)) fail(`Kaynak yasak yolda: ${FORBIDDEN_MEDIA} ve altı kullanılamaz.`);
@@ -85,6 +94,9 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
   if (!row) fail(`${asset} manifest'te yok.`);
   if (row.rights_status === 'REJECTED') fail(`${asset} REJECTED; dosya eklenmez.`);
   if (row.acquisition_method === DERIVED_CLIP_METHOD) fail(`${asset} cs footage cut ile türetilmiş; dosyası değiştirilmez (yeni kesim yeni satır).`);
+  if (method === OWN_CAPTURE_METHOD && row.source_type !== 'user_provided') {
+    fail(`own-capture: ${asset} satırının source_type'ı user_provided olmalı (şu an '${row.source_type}'; açık karar 18 ve 21).`);
+  }
   if (row.rights_status === 'VERIFIED') {
     fail(`${asset} VERIFIED; onaylı satırın dosyası değiştirilemez. Yeni dosya yeni bir satır ve yeni onay ister.`);
   }

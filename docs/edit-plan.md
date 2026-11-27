@@ -73,7 +73,7 @@ Doğrulama [çalıştırıldı, 2026-11-25]:
 
 ## Görüntü dosyası edinme (`cs asset add`)
 
-YouTube'dan doğrudan indirme yoktur. YouTube Hizmet Şartları, YouTube'un açıkça izin verdiği yollar ya da hak sahibinin yazılı izni dışında indirmeyi yasaklar [resmi]. Bu, açık karar 14 ve 4'ün sonucudur. YouTube CC filtresi bir **keşif** yoludur; dosya şu yollardan biriyle edinilir (beşincisi açık karar 19'daki kullanıcı istisnası):
+YouTube'dan doğrudan indirme yoktur. YouTube Hizmet Şartları, YouTube'un açıkça izin verdiği yollar ya da hak sahibinin yazılı izni dışında indirmeyi yasaklar [resmi]. Bu, açık karar 14 ve 4'ün sonucudur. YouTube CC filtresi bir **keşif** yoludur; dosya şu yollardan biriyle edinilir (son üçü kullanıcının kendi edindiği dosyalardır: açık karar 19, 21, 18):
 
 | `acquisition_method` | Ne |
 |---|---|
@@ -82,6 +82,8 @@ YouTube'dan doğrudan indirme yoktur. YouTube Hizmet Şartları, YouTube'un aç�
 | `rights-holder-provided` | hak sahibinin yazılı izinle verdiği dosya |
 | `stock-license-download` | lisanslı stok sitesinden indirilen dosya |
 | `user-downloaded-youtube-cc` | yükleyicinin CC / "free to use" lisansı verdiği YouTube kaydı, **kullanıcının kendisi** indirdi (açık karar 19). Kanıtta video URL'si ve `lisans: …` zorunlu |
+| `user-provided` | kullanıcının hazırlayıp verdiği dosya (açık karar 21) |
+| `own-capture` | kullanıcının kendi oyun kaydı (açık karar 18; OBS ayarı `setup-windows.md` § OBS). Kanıtta `oyun: …` ve `kayıt: …` zorunlu; satırın `source_type`'ı `user_provided` olmalı |
 
 Akış:
 1. gameplay-researcher satırı `PENDING RIGHTS REVIEW` olarak yazar.

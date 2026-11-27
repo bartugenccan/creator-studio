@@ -105,6 +105,33 @@ test('asset add: yöntem, kanıt ve asset_id denetimi; YouTube indirme yöntem d
   assert.throws(() => add(id, { from: src, asset: 'missing' }), /manifest'te yok/);
 });
 
+test('asset add: own-capture (açık karar 18) oyun + kayıt kanıtı ve user_provided kaynak türü ister', () => {
+  sb = sandbox();
+  const id = GAMING_ID;
+  approvedProduction(sb.cfg, id);
+  setStage(sb.cfg, id, 14);
+  writeManifest(sb.cfg, id, [row(id, { ...PENDING, asset_id: 'cap1', source_type: 'user_provided' }), row(id, { ...PENDING, asset_id: 'cap2' })]);
+  const dl = join(sb.root, 'captures');
+  mkdirSync(dl, { recursive: true });
+  const src = join(dl, '2026-12-01 20-15-03.mp4');
+  writeFileSync(src, 'capture-bytes');
+  const m = 'own-capture';
+  assert.ok((ACQUISITION_METHODS as readonly string[]).includes(m));
+  const cap = (asset: string, evidence: string) => addAsset(sb!.cfg, loadState(sb!.cfg, id), { asset, from: src, method: m, evidence });
+  assert.throws(() => cap('cap1', 'kayıt: 2026-12-01, OBS'), /oyunu ve platformu/);
+  assert.throws(() => cap('cap1', 'oyun: Example Game, PC'), /kayıt tarihini/);
+  const ev = 'oyun: Example Game, PC · kayıt: 2026-12-01, OBS (H.264 1080p30 CFR)';
+  assert.throws(() => cap('cap2', ev), /user_provided olmalı/);
+  const r = cap('cap1', ev);
+  const rows = readManifest(productionDir(sb.cfg, CH, id))!.rows;
+  assert.equal(rows.get('cap1')!.acquisition_method, m);
+  assert.equal(rows.get('cap1')!.rights_status, 'PENDING RIGHTS REVIEW', 'own-capture da hak durumunu değiştirmez');
+  assert.equal(r.sha256, sha256FileSync(src));
+  // Elle yazılmış tutarsız satır manifest denetiminden geçmez.
+  writeManifest(sb.cfg, id, [row(id, { ...PENDING, asset_id: 'cap3', acquisition_method: m })]);
+  assert.match(readManifest(productionDir(sb.cfg, CH, id))!.problems.join('\n'), /own-capture.*user_provided/);
+});
+
 test('asset add: yasak, göreli, repo içi, vault içi ve assets/ içi kaynak reddedilir', () => {
   const { id } = setup();
   assert.throws(() => add(id, { from: `${FORBIDDEN_MEDIA}\\clip.mp4` }), /yasak yolda/);

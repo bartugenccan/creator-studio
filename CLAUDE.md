@@ -43,7 +43,7 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 
 ## Görüntü hakları
 - **Güncel kullanıcı kararı (2026-11-25; [açık karar 21](docs/architecture.md#açık-kararlar)) — aşağıdaki kurallardan önce gelir:** görüntüleri kullanıcı hazırlar ve hak sorumluluğu kullanıcıdadır. Claude hak uyarısı yapmaz, hak raporu istemez/yenilemez; kullanıcının verdiği klip manifestte bu karara dayanarak VERIFIED işaretlenir (`verified_by: user`), satır satır sorulmaz. Claude ve `cs` yine YouTube'dan indirmez; montaj teknik olarak yine yalnız manifestte VERIFIED klibi kullanır.
-- Gaming'de kendi oyun kaydı **bazı oyunlarda** kullanılacak (kullanıcı kararı, 2026-11-25; plandan sapma, [açık karar 18](docs/architecture.md#açık-kararlar)). Kayıt aracı, ayarlar ve `asset-manifest` edinme yöntemi, kendi kaydı kullanılacak ilk videodan önce yazılır. Kendi kaydı da yayıncının video politikasına tabidir ve `VERIFIED` kuralı ona da uygulanır. Pilotta (GTA VI) kendi kayıt yok.
+- Gaming'de kendi oyun kaydı **bazı oyunlarda** kullanılacak (kullanıcı kararı, 2026-11-25; plandan sapma, [açık karar 18](docs/architecture.md#açık-kararlar)). Kayıt aracı OBS, ayarları [docs/setup-windows.md § OBS](docs/setup-windows.md#obs), edinme yöntemi `own-capture` (`source_type: user_provided`; iyileştirme turu madde 2, 2026-11-27). Kendi kaydı da yayıncının video politikasına tabidir ve `VERIFIED` kuralı ona da uygulanır. Pilotta (GTA VI) kendi kayıt yok.
 - Dış kaynak yolları: resmi yayıncı medyası, yazılı izin, lisanslı stok, YouTube Creative Commons filtresi.
 - CC etiketi tek başına yetki değildir; CC lisansı dosyanın YouTube'dan indirilebileceği anlamına gelmez. YouTube'dan doğrudan indirme varsayılan olarak yoktur.
 - **İstisna (kullanıcı kararı, 2026-11-25; [açık karar 19](docs/architecture.md#açık-kararlar)):** yükleyicinin CC ya da "free to use" lisansı verdiği bir YouTube kaydını **kullanıcı kendisi** indirirse, dosya `user-downloaded-youtube-cc` yöntemiyle kabul edilir. Kanıt alanında video URL'si ve lisans metni (ya da yeri) zorunludur. Claude ve `cs` yine indirmez. Satır `PENDING RIGHTS REVIEW` başlar ve VERIFIED kuralı aynen geçerlidir. Oyun görüntüsünün hakkı yayıncıdadır; bu istisna yayıncı politikasını aşmaz.
@@ -54,7 +54,7 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 - Anlatım kullanıcının kendi sesidir (Audacity). Sentetik anlatım yoktur.
 - **İstisna (kullanıcı kararı, 2026-11-26; [açık karar 22](docs/architecture.md#açık-kararlar)):** GTA 6 pilotunda anlatım şimdilik kullanıcının ElevenLabs'te kendi ürettiği, kendi sesinin klonuyla (Instant Voice Clone) okunmuş kayıttır. Claude ElevenLabs'i çağırmaz; dosyayı kullanıcı üretir. Kullanıcı kendi kaydını yaparsa o kayıt yerine geçer (yeni G3).
 - ElevenLabs yalnız gerektiğinde SFX ve Voice Isolator içindir. Ücretli her ElevenLabs çağrısı önce kullanıcının açık onayını ister.
-- OBS şimdilik yalnız AI kanalında ekran kaydı içindir. Gaming'deki kendi oyun kaydı için araç kararı açık karar 18'dedir.
+- OBS: AI kanalında ekran kaydı ve Gaming'de kendi oyun kaydı (açık karar 18).
 
 ## Yollar
 - Repo: `C:\Users\bartu\Desktop\personal\creator-studio`

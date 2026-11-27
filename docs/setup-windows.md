@@ -15,7 +15,7 @@ Etiketler: [çalıştırıldı] bu kurulumda komutla görüldü (2026-11-24) · 
 | D: 477 GB (~345 GB boş) | [envanter] |
 | Audacity 4.0.2 (`C:\Program Files\Audacity 4\bin\Audacity4.exe`, winget `Audacity.Audacity`, 2026-11-25) | [çalıştırıldı] |
 | faster-whisper 1.2.1 · ctranslate2 4.9.1 (`tools/transcribe/.venv`), model `small.en` HF önbelleğinde | [çalıştırıldı, 2026-11-25] |
-| OBS | Kurulu değil (pilotta gerekmiyor) |
+| OBS | Kurulu değil [çalıştırıldı, 2026-11-27]; kendi oyun kaydı kullanılacak ilk videodan önce kullanıcı kurar |
 
 ## Yollar
 - Repo: `C:\Users\bartu\Desktop\personal\creator-studio`
@@ -50,7 +50,23 @@ Kayıt ayarları:
 - Senaryo dışına çıkılırsa sorun değil: farklar G3'te `narration-deviations.md`'ye yazılır, `script.vN.md` değişmez.
 
 ## OBS
-Yalnız AI kanalının ekran kaydı için. Pilotta kurulmaz.
+İki kullanım: AI kanalının ekran kaydı ve Gaming'de kullanıcının kendi oyun kaydı (açık karar 18). Pilotta kullanılmadı. Kurulu değil; aşağıdaki ayar adları OBS'nin kendi arayüzünden ilk kayıtta kullanıcıyla doğrulanır [belirsiz].
+
+**Oyun kaydı ayarları** (amaç: `cs footage` ve `cs render`'ın sorunsuz okuduğu, sabit kare hızlı, hızlı aranabilen dosya):
+- Çözünürlük: taban ve çıkış **1920×1080**. Oyun 1080p'den yüksekse çıkış yine 1080p.
+- Kare hızı: **30 fps sabit (CFR)**. Ağır çekim gerekecek oyunda 60 fps; o zaman tüm kayıt 60.
+- Kodlayıcı: **H.264**. Tercih donanım kodlayıcı (NVIDIA NVENC H.264; makinedeki GTX 1080 Ti bunu destekler), yoksa x264. HEVC ve AV1 kullanılmaz: 1080 Ti AV1 çözemez, HEVC/AV1 kesimi yavaşlatır.
+- Profil **High**, renk **NV12 / Rec. 709**, aralık **Limited (partial)**.
+- Hız denetimi: kalite tabanlı (NVENC'te CQP/CQ, x264'te CRF) yaklaşık **18–20**. Hedef görsel kayıpsız; dosya boyutu ikinci önceliktir.
+- **Anahtar kare aralığı: 1 sn** (0 = otomatik bırakılmaz). Pilotun YouTube kaydında ortalama ~4.4 sn idi; kısa aralık önizleme ve ince ayarı hızlandırır.
+- B-kare: en çok 2.
+- Kapsayıcı: **MKV** (çökmede dosya kurtulur), kayıttan sonra MP4'e **remux** (OBS'nin otomatik remux seçeneği). `cs asset add`'e MP4 verilir.
+- Ses: oyun sesi tek iz, 48 kHz. Render klip sesini kullanmaz (`concat a=0`), ses yalnız referanstır. Mikrofon kayda alınmaz.
+- Dosya adı: OBS'nin tarih-saat adı kalabilir; kayıt doğrudan repo, vault ve `MEDIA_DIR` dışına (ör. `D:\captures\`) yazılır, `cs asset add` kopyasını alır.
+
+**Oyun içi ayar (kayıttan önce):** mümkünse HUD, mini harita, görev metni ve bildirimler kapatılır; fotoğraf modu ya da sinematik kamera tercih edilir. Temiz kare montajda birinci önceliktir; `cs footage` HUD'lu adayı cezalandırır.
+
+**Manifest:** satır `source_type: user_provided`, edinme `cs asset add --method own-capture --evidence "oyun: <ad, platform> · kayıt: <tarih, araç ve ayar>"`. Hak durumu açık karar 21'e göre (VERIFIED, `verified_by: user`). Yayıncının video politikası kendi kayda da uygulanır; bu not değişmez. Uzun kayıttan klip çıkarma: `.claude/skills/footage-matching/SKILL.md`.
 
 ## Lisans notları
 **Remotion Free License** [resmi, LICENSE.md, Copyright 2026; Türkçe özet]:

@@ -27,6 +27,8 @@ export const RIGHTS_STATUSES = ['VERIFIED', 'PENDING RIGHTS REVIEW', 'REJECTED']
 
 /** cs footage cut ile bir kaynak satırdan kesilmiş klip; kanıt `parent=<asset_id> …` taşır. cs asset add bu yöntemi kabul etmez. */
 export const DERIVED_CLIP_METHOD = 'derived-clip';
+/** Kullanıcının kendi oyun kaydı (açık karar 18). Kaynak türü her zaman `user_provided`'dır (açık karar 21). */
+export const OWN_CAPTURE_METHOD = 'own-capture';
 
 export type ManifestRow = Record<(typeof MANIFEST_FIELDS)[number], string>;
 
@@ -65,6 +67,9 @@ export function readManifest(prodDir: string): ManifestRead | undefined {
     }
     if (row.source_type === 'user_provided' && row.rights_status === 'VERIFIED' && row.verified_by !== 'user') {
       problems.push(`${MANIFEST_FILE}:${line} (${row.asset_id}): user_provided satır yalnız verified_by=user ile VERIFIED olur (açık karar 21)`);
+    }
+    if (row.acquisition_method === OWN_CAPTURE_METHOD && row.source_type !== 'user_provided') {
+      problems.push(`${MANIFEST_FILE}:${line} (${row.asset_id}): own-capture satırın source_type'ı user_provided olmalı (açık karar 18 ve 21)`);
     }
     if (!rows.has(row.asset_id)) rows.set(row.asset_id, row);
   });

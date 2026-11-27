@@ -15,7 +15,7 @@ Sahibi: **gameplay-researcher**. Kural: emin değilsen kullanılmaz.
 | `licensed_stock` | lisanslı stok | lisans adı, lisans sayfası, kullanım kapsamı |
 | `youtube_cc` | YouTube "Creative Commons" filtresi | aşağıdaki CC kontrolleri |
 
-Kendi oyun kaydı bazı oyunlarda kullanılır (açık karar 18); aracı ve edinme yöntemi o videodan önce yazılır. Fragman/gameplay'i Claude ya da `cs` ile YouTube'dan indirmek **yoktur**: YouTube Hizmet Şartları, Hizmet tarafından açıkça izin verilmedikçe ya da hak sahiplerinin önceden yazılı izni olmadıkça indirmeyi yasaklar [resmi] (açık karar 14, 2026-11-25). `youtube_cc` bir **bulma** yoludur, edinme yolu değildir: CC videoyu bulunca dosya aşağıdaki edinme yöntemlerinden biriyle alınır.
+Kendi oyun kaydı bazı oyunlarda kullanılır (açık karar 18): araç OBS, ayarlar `docs/setup-windows.md` § OBS, edinme yöntemi `own-capture`. Kendi kayıt da yayıncının video politikasına tabidir; hak durumu kuralı aynıdır. Fragman/gameplay'i Claude ya da `cs` ile YouTube'dan indirmek **yoktur**: YouTube Hizmet Şartları, Hizmet tarafından açıkça izin verilmedikçe ya da hak sahiplerinin önceden yazılı izni olmadıkça indirmeyi yasaklar [resmi] (açık karar 14, 2026-11-25). `youtube_cc` bir **bulma** yoludur, edinme yolu değildir: CC videoyu bulunca dosya aşağıdaki edinme yöntemlerinden biriyle alınır.
 
 ## Edinme yöntemleri (`acquisition_method`)
 Dosyayı her zaman **kullanıcı kendisi** edinir; EP `cs asset add` ile prodüksiyona bağlar. Değerler (`tools/src/assets.ts` → `ACQUISITION_METHODS`):
@@ -26,8 +26,10 @@ Dosyayı her zaman **kullanıcı kendisi** edinir; EP `cs asset add` ile prodük
 | `rights-holder-provided` | hak sahibinin yazılı izinle verdiği dosya | izin metni özeti `rights/` altında |
 | `stock-license-download` | lisanslı stok sitesinden, lisans alındıktan sonra | lisans numarası / fatura tarihi (sır değil) |
 | `user-downloaded-youtube-cc` | yükleyicinin CC / "free to use" lisansı verdiği YouTube kaydı; **kullanıcı kendisi** indirir (açık karar 19, kullanıcı kararı 2026-11-25) | video URL'si + `lisans: <metin ya da yeri>` |
+| `user-provided` | kullanıcının hazırlayıp verdiği dosya; hak sorumluluğu kullanıcıda (açık karar 21) | dosyanın nereden geldiğine dair kısa not |
+| `own-capture` | kullanıcının kendi oynadığı oyunun kaydı (açık karar 18); satırın `source_type`'ı `user_provided` olmalı | `oyun: <ad, platform> · kayıt: <tarih, araç ve ayar>` |
 
-Bu beşinin dışında bir yol önerme. `user-downloaded-youtube-cc` yalnız yükleyicinin lisansı açıkça okunabiliyorsa önerilir; uploader yetkisi ve yayıncı politikası kontrolleri (aşağıda) yine gerekir. Uygun yol yoksa satır `REJECTED` ya da footage-plan'da "yedeğe düşer".
+gameplay-researcher bu tablonun ilk beşinden birini önerir; `user-provided` ve `own-capture` satırlarını EP kullanıcının verdiği dosya için yazar. Bunların dışında bir yol önerme. `user-downloaded-youtube-cc` yalnız yükleyicinin lisansı açıkça okunabiliyorsa önerilir; uploader yetkisi ve yayıncı politikası kontrolleri (aşağıda) yine gerekir. Uygun yol yoksa satır `REJECTED` ya da footage-plan'da "yedeğe düşer".
 
 ## CC kontrolleri (hepsi gerekli)
 1. CC etiketi tek başına yetki değildir: yükleyen kişinin o görüntü üzerinde hakkı var mı (`uploader_authority`)? Başkasının fragmanını yeniden yükleyen kanal → `REJECTED`.
