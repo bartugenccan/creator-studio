@@ -1,0 +1,3 @@
+# Kapı sha256 kayıtları dosyanın baytına bağlıdır (G2–G5). core.autocrlf checkout'ta CRLF yazınca
+# onaylı dosyalar "değişti" görünür. productions/ altı dönüştürülmeden, index'teki baytla çıkar.
+productions/** -text
