@@ -17,7 +17,7 @@ Plan §1 tablosunda video-editor'ün çıktısı "audio-post, önizleme/final re
 | 13 | `cs narration-diff <id>` | G2'deki `script.vN.md` + `words.json` | `transcript.md`, `narration-deviations.md` |
 | 13→ | `cs gate approve G3 <id>` (kullanıcı onayıyla) | yukarıdakiler + kayıt | G3 kaydı |
 | 13+ | `cs captions <id>` | `words.json` | `captions.srt` |
-| 14 | `cs asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>"` | kullanıcının edindiği dosya + PENDING manifest satırı | `media:assets/<asset_id>.<uzantı>`; satıra `file`, `sha256`, `acquisition_*` (aşağıya bakın) |
+| 14 | `cs asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>"` | kullanıcının edindiği dosya + PENDING manifest satırı (user-provided / own-capture: satır gerekmez) | `media:assets/<asset_id>.<uzantı>`; satıra `file`, `sha256`, `acquisition_*` (aşağıya bakın) |
 | 16 | video-editor ajanı | `words.json`, storyboard, shot-list, manifest | `edit-plan.json` |
 | 16+ | `cs manifest validate <id>` | `edit-plan.json` + `asset-manifest.csv` | rapor (yazmaz) |
 | 17 | `cs audio-post <id> [--denoise]` | `words.json`'daki ham kayıt | `media:audio/post/narration.wav` + `narration.json` |
@@ -85,7 +85,9 @@ YouTube'dan doğrudan indirme yoktur. YouTube Hizmet Şartları, YouTube'un aç�
 | `user-provided` | kullanıcının hazırlayıp verdiği dosya (açık karar 21) |
 | `own-capture` | kullanıcının kendi oyun kaydı (açık karar 18; OBS ayarı `setup-windows.md` § OBS). Kanıtta `oyun: …` ve `kayıt: …` zorunlu; satırın `source_type`'ı `user_provided` olmalı |
 
-Akış:
+**Kullanıcının verdiği dosya** (`--method user-provided` ya da `own-capture`; açık karar 18 ve 21): gameplay-researcher satır yazmaz. `cs asset add` satır yoksa açar (`source_type: user_provided`, `source_title` = `--title` ya da dosya adı). Dosyayı aşağıdaki denetimlerle kopyalar ve `user_provided` satırı `VERIFIED`, `verified_by: user`, `verified_at` ile yazar; boşsa `reviewer_note: açık karar 21` olur. Satır satır onay sorulmaz.
+
+Akış (dış kaynak):
 1. gameplay-researcher satırı `PENDING RIGHTS REVIEW` olarak yazar.
 2. Kullanıcı dosyayı kendisi edinir.
 3. EP `cs asset add` çalıştırır. Komut şunları yapar:
@@ -94,7 +96,7 @@ Akış:
    - satırda yalnız `file`, `sha256`, `acquisition_method`, `acquisition_evidence` alanlarını doldurur.
 4. Kullanıcı o satır için açık onay verir; EP `VERIFIED`'a geçirir (`verified_by`, `verified_at`). Hash onaydan **önce** bağlanmış olur.
 
-Komut şu durumlarda reddeder: `REJECTED` ya da `VERIFIED` satır; hedefte farklı içerikli dosya. `rights_status` alanına dokunmaz.
+Komut şu durumlarda reddeder: `REJECTED` ya da `VERIFIED` satır; hedefte farklı içerikli dosya; dış kaynak yönteminde satır ya da manifest yok. Dış kaynak yöntemlerinde `rights_status` alanına dokunmaz.
 
 ## narration-deviations.md
 

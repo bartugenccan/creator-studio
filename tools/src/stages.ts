@@ -49,7 +49,7 @@ export const STAGES: Stage[] = [
   { n: 9, key: 'creative-direction', name: 'CREATIVE DIRECTION', owner: 'creative-director', outputs: ['director-notes.md'], requires: [{ kind: 'gate', gate: 'G2' }] },
   { n: 10, key: 'storyboard', name: 'STORYBOARD', owner: 'creative-director', outputs: ['storyboard.md'], requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'files', paths: ['repo:{prod}/director-notes.md'] }] },
   {
-    n: 11, key: 'shot-list', name: 'SHOT LIST', owner: 'creative-director + gameplay-researcher', outputs: ['shot-list.csv', 'footage-plan.md'],
+    n: 11, key: 'shot-list', name: 'SHOT LIST', owner: 'creative-director (+ gameplay-researcher yalnız dış kaynak; açık karar 21)', outputs: ['shot-list.csv', 'footage-plan.md'],
     requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'files', paths: ['repo:{prod}/storyboard.md'] }],
   },
   {
@@ -62,7 +62,7 @@ export const STAGES: Stage[] = [
   },
   { n: 13, key: 'transcription', name: 'TRANSCRIPTION & TIMING', owner: 'EP (cs narration-diff)', outputs: ['transcript.md', 'words.json', 'narration-deviations.md'], requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'glob', pattern: 'media:{prod}/audio/raw/*.wav' }] },
   {
-    n: 14, key: 'asset-collection', name: 'ASSET COLLECTION', owner: 'gameplay-researcher / sound-designer', outputs: ['asset-manifest.csv', 'sound-design-plan.md', 'audio-cue-sheet.csv'],
+    n: 14, key: 'asset-collection', name: 'ASSET COLLECTION', owner: 'EP cs asset add (kullanıcının dosyası) / gameplay-researcher (dış kaynak) / sound-designer', outputs: ['asset-manifest.csv', 'sound-design-plan.md', 'audio-cue-sheet.csv'],
     requires: [{ kind: 'gate', gate: 'G3' }],
   },
   {

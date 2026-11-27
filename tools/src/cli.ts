@@ -50,8 +50,9 @@ const HELP = `cs — Creator Studio
                                                      (aşama ≥13, G3 öncesi; faster-whisper CPU int8 → words.json)
   narration-diff <id>                           (G2 senaryosu ↔ words.json → transcript.md, narration-deviations.md)
   manifest validate|attribution <id>                 (yalnız VERIFIED klip; atıf yalnız geçerli manifestten)
-  asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>"
-                                                     (aşama ≥14; kullanıcının edindiği dosya → assets/, sha256; rights_status'a dokunmaz)
+  asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>" [--title "<ad>"]
+                                                     (aşama ≥14; dosya → assets/, sha256. user-provided / own-capture: satırı açar,
+                                                      VERIFIED verified_by=user (açık karar 21); diğer yöntemler rights_status'a dokunmaz)
   footage index <id> <asset_id> [--step 2] [--start <sn> --end <sn>] [--force]
                                                      (aşama ≥14; uzun kayıt → 3×3 kontakt sayfası, sahne kesmeleri, mini harita skoru)
   footage match <id> <asset_id> [--key <anahtar>]    (footage/scout/<anahtar>.json → footage/candidates.md; öneri)
@@ -312,9 +313,12 @@ export function main(argv: string[]): number | Promise<number> {
         from: need(o.from, '--from'),
         method: need(o.method, '--method'),
         evidence: need(o.evidence, '--evidence'),
+        title: o.title,
       });
-      console.log(`${r.asset_id} → ${r.file} · sha256 ${r.sha256}${r.unchanged ? ' (dosya zaten vardı)' : ''}`);
-      console.log('rights_status değişmedi; VERIFIED için kullanıcının bu satır için açık onayı gerekir.');
+      console.log(`${r.asset_id} → ${r.file} · sha256 ${r.sha256}${r.created ? ' · satır açıldı' : ''}${r.unchanged ? ' (dosya zaten vardı)' : ''}`);
+      console.log(r.rights_status === 'VERIFIED'
+        ? 'rights_status VERIFIED (verified_by=user): kullanıcının verdiği dosya, açık karar 21.'
+        : `rights_status değişmedi (${r.rights_status}); VERIFIED için kullanıcının bu satır için açık onayı gerekir.`);
       return 0;
     }
     case 'footage': {

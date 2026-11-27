@@ -125,11 +125,66 @@ test('asset add: own-capture (açık karar 18) oyun + kayıt kanıtı ve user_pr
   const r = cap('cap1', ev);
   const rows = readManifest(productionDir(sb.cfg, CH, id))!.rows;
   assert.equal(rows.get('cap1')!.acquisition_method, m);
-  assert.equal(rows.get('cap1')!.rights_status, 'PENDING RIGHTS REVIEW', 'own-capture da hak durumunu değiştirmez');
+  assert.equal(rows.get('cap1')!.rights_status, 'VERIFIED', 'own-capture user_provided satırı açık karar 21 ile VERIFIED olur');
+  assert.equal(rows.get('cap1')!.verified_by, 'user');
   assert.equal(r.sha256, sha256FileSync(src));
+  assert.equal(r.created, false);
   // Elle yazılmış tutarsız satır manifest denetiminden geçmez.
   writeManifest(sb.cfg, id, [row(id, { ...PENDING, asset_id: 'cap3', acquisition_method: m })]);
   assert.match(readManifest(productionDir(sb.cfg, CH, id))!.problems.join('\n'), /own-capture.*user_provided/);
+});
+
+test('asset add: kullanıcının verdiği dosya (açık karar 21) satırı açar ve VERIFIED verified_by=user yazar', () => {
+  sb = sandbox();
+  const id = GAMING_ID;
+  approvedProduction(sb.cfg, id);
+  setStage(sb.cfg, id, 14);
+  const dl = join(sb.root, 'from-user');
+  mkdirSync(dl, { recursive: true });
+  const src = join(dl, 'random-npc-interaction.mp4');
+  writeFileSync(src, 'user-bytes');
+  const ev = 'kullanıcı verdi, 2026-11-27';
+  const up = (asset: string, from = src, title?: string) =>
+    addAsset(sb!.cfg, loadState(sb!.cfg, id), { asset, from, method: 'user-provided', evidence: ev, title });
+
+  // Manifest yokken: dosya oluşur, satır açılır. Diğer yöntem manifest yokken yine durur.
+  assert.throws(() => addAsset(sb!.cfg, loadState(sb!.cfg, id), { asset: 'x', from: src, ...OK }), /gameplay-researcher.*user-provided \| own-capture/);
+  const r = up('N1');
+  assert.equal(r.created, true);
+  assert.equal(r.rights_status, 'VERIFIED');
+  const m1 = readManifest(productionDir(sb.cfg, CH, id))!;
+  assert.deepEqual(m1.problems, []);
+  const n1 = m1.rows.get('N1')!;
+  assert.equal(n1.source_type, 'user_provided');
+  assert.equal(n1.source_title, 'random-npc-interaction.mp4');
+  assert.equal(n1.acquisition_method, 'user-provided');
+  assert.equal(n1.acquisition_evidence, ev);
+  assert.equal(n1.verified_by, 'user');
+  assert.match(n1.verified_at, /^\d{4}-\d{2}-\d{2}T/);
+  assert.equal(n1.reviewer_note, 'açık karar 21');
+  assert.equal(n1.sha256, sha256FileSync(src));
+  assert.match(loadState(sb.cfg, id).events.at(-1)!.detail!, /satır açıldı; VERIFIED, verified_by=user/);
+
+  // Var olan manifeste ikinci satır eklenir; ilk satır değişmez. --title source_title'a yazılır.
+  const src2 = join(dl, 'scope.mp4');
+  writeFileSync(src2, 'scope-bytes');
+  up('SCOPE', src2, 'Scope zoom clip');
+  const m2 = readManifest(productionDir(sb.cfg, CH, id))!;
+  assert.deepEqual(m2.problems, []);
+  assert.deepEqual(m2.rows.get('N1'), n1);
+  assert.equal(m2.rows.get('SCOPE')!.source_title, 'Scope zoom clip');
+  assert.equal(m2.rows.get('SCOPE')!.rights_status, 'VERIFIED');
+
+  // VERIFIED satırın dosyası değiştirilemez (yeni dosya yeni satır).
+  assert.throws(() => up('N1', src2), /VERIFIED; onaylı satırın dosyası değiştirilemez/);
+
+  // gameplay-researcher'ın yazdığı user_provided PENDING satır da VERIFIED olur; başka kaynak türü PENDING kalır.
+  writeManifest(sb.cfg, id, [row(id, { ...PENDING, asset_id: 'u1', source_type: 'user_provided', reviewer_note: 'HUD aralığı riskli' }), row(id, { ...PENDING, asset_id: 'o1' })]);
+  assert.equal(up('u1').rights_status, 'VERIFIED');
+  assert.equal(up('o1', src2).rights_status, 'PENDING RIGHTS REVIEW');
+  const m3 = readManifest(productionDir(sb.cfg, CH, id))!;
+  assert.equal(m3.rows.get('u1')!.reviewer_note, 'HUD aralığı riskli', 'var olan not korunur');
+  assert.equal(m3.rows.get('o1')!.verified_by, '');
 });
 
 test('asset add: yasak, göreli, repo içi, vault içi ve assets/ içi kaynak reddedilir', () => {

@@ -29,7 +29,7 @@ Dosyayı her zaman **kullanıcı kendisi** edinir; EP `cs asset add` ile prodük
 | `user-provided` | kullanıcının hazırlayıp verdiği dosya; hak sorumluluğu kullanıcıda (açık karar 21) | dosyanın nereden geldiğine dair kısa not |
 | `own-capture` | kullanıcının kendi oynadığı oyunun kaydı (açık karar 18); satırın `source_type`'ı `user_provided` olmalı | `oyun: <ad, platform> · kayıt: <tarih, araç ve ayar>` |
 
-gameplay-researcher bu tablonun ilk beşinden birini önerir; `user-provided` ve `own-capture` satırlarını EP kullanıcının verdiği dosya için yazar. Bunların dışında bir yol önerme. `user-downloaded-youtube-cc` yalnız yükleyicinin lisansı açıkça okunabiliyorsa önerilir; uploader yetkisi ve yayıncı politikası kontrolleri (aşağıda) yine gerekir. Uygun yol yoksa satır `REJECTED` ya da footage-plan'da "yedeğe düşer".
+gameplay-researcher bu tablonun ilk beşinden birini önerir; `user-provided` ve `own-capture` satırlarını `cs asset add` (EP) kullanıcının verdiği dosya için açar. Bunların dışında bir yol önerme. `user-downloaded-youtube-cc` yalnız yükleyicinin lisansı açıkça okunabiliyorsa önerilir; uploader yetkisi ve yayıncı politikası kontrolleri (aşağıda) yine gerekir. Uygun yol yoksa satır `REJECTED` ya da footage-plan'da "yedeğe düşer".
 
 ## CC kontrolleri (hepsi gerekli)
 1. CC etiketi tek başına yetki değildir: yükleyen kişinin o görüntü üzerinde hakkı var mı (`uploader_authority`)? Başkasının fragmanını yeniden yükleyen kanal → `REJECTED`.
@@ -42,12 +42,14 @@ Sütun listesi `tools/src/manifest.ts` → `MANIFEST_FIELDS`; doğrulama kuralla
 
 **Boş bırakılan alanlar:** `file`, `sha256`, `acquisition_evidence` (kullanıcı dosyayı edinince EP `cs asset add` ile doldurur), `verified_by`, `verified_at`. Ajan `acquisition_method`'a yalnız **önerilen** yöntemi yazar.
 
-**Sıra:** ajan satırı PENDING yazar → kullanıcı dosyayı önerilen yöntemle edinir → EP `cs asset add` (dosya `assets/` altına kopyalanır, sha256 satıra bağlanır; `rights_status` değişmez) → kullanıcı satırı ve dosyayı inceler, **o satır için** açık onay verir → EP `VERIFIED` + `verified_by`/`verified_at` yazar. Hash onaydan önce bağlanır; kullanıcı belirli bir dosyayı onaylar. VERIFIED satırın dosyası `cs asset add` ile değiştirilemez.
+**Kullanıcının verdiği dosya (açık karar 21; kendi kaydı: açık karar 18):** ajan satır yazmaz, değerlendirme yapmaz. EP `cs asset add --method user-provided|own-capture` çalıştırır; komut satırı yoksa açar (`source_type: user_provided`), dosyayı bağlar ve `VERIFIED` + `verified_by: user` + `verified_at` yazar. Satır satır onay sorulmaz.
+
+**Sıra (dış kaynak):** ajan satırı PENDING yazar → kullanıcı dosyayı önerilen yöntemle edinir → EP `cs asset add` (dosya `assets/` altına kopyalanır, sha256 satıra bağlanır; `rights_status` değişmez) → kullanıcı satırı ve dosyayı inceler, **o satır için** açık onay verir → EP `VERIFIED` + `verified_by`/`verified_at` yazar. Hash onaydan önce bağlanır; kullanıcı belirli bir dosyayı onaylar. VERIFIED satırın dosyası `cs asset add` ile değiştirilemez.
 
 ## Hak durumları
 - `PENDING RIGHTS REVIEW`: varsayılan; kanıt toplandı, kullanıcı kararı bekliyor.
 - `REJECTED`: kullanılamaz; `reviewer_note` nedenini söyler.
-- `VERIFIED`: **yalnız EP**, kullanıcının o satır için açık onayıyla yazar. Ajan yazamaz.
+- `VERIFIED`: **yalnız EP**, kullanıcının o satır için açık onayıyla yazar; kullanıcının verdiği `user_provided` dosyada `cs asset add` açık karar 21'e göre yazar (`verified_by: user`). Ajan yazamaz.
 
 Montajda yalnız VERIFIED klip kullanılır; `cs render` ve G4 bunu zorlar.
 

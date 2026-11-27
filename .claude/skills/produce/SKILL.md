@@ -24,10 +24,10 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 | 5–6 | scriptwriter | story-analysis.md, outline.md → script.vN.md |
 | 7 SCRIPT REVIEW | eleştirmenler → EP | review-*.md → script-review.md |
 | 8 | kullanıcı | **G2** `cs gate approve G2 <id>` |
-| 9–11 | creative-director (+ gameplay-researcher) | director-notes, storyboard, shot-list (Faz 4) |
+| 9–11 | creative-director (+ gameplay-researcher; görüntüyü kullanıcı veriyorsa yok) | director-notes, storyboard, shot-list (Faz 4) |
 | 12 | kullanıcı (Audacity) | ham kayıt `MEDIA_DIR` altına |
 | 13 | EP (`cs`) | `cs transcribe` → words.json → `cs narration-diff` → transcript + narration-deviations → **G3** |
-| 14 | gameplay-researcher · sound-designer · footage-scout | asset-manifest (yalnız PENDING/REJECTED), footage-plan, ses planı; uzun kayıttan klip: `footage/scout/<anahtar>.json` |
+| 14 | gameplay-researcher (yalnız dış kaynak) · sound-designer · footage-scout | asset-manifest (ajan yalnız PENDING/REJECTED; kullanıcının dosyası `cs asset add` ile VERIFIED), footage-plan, ses planı; uzun kayıttan klip: `footage/scout/<anahtar>.json` |
 | 15 | motion-graphics | `remotion/src/{productions/<id>,shared,gaming,ai}/` — sonra EP: `npx tsc -p remotion/tsconfig.json`, `Root.tsx` kaydı, render (creator-motion-system → Teslim) |
 | 16 | video-editor | edit-plan.json (yalnız bu dosya) |
 | 17–19 | EP (`cs`) | `cs audio-post` → (aşama 18 girişi: `cs manifest validate`) `cs render` → `cs qc`; quality-control ajanı → qc-report.md |
@@ -37,7 +37,8 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 
 Faz 4 sözleşmeleri ve komut akışı: [docs/edit-plan.md](../../../docs/edit-plan.md).
 - Render, audio-post, QC ölçümü ve transkript farkı ajan işi değildir; EP çalıştırır. Bu `cs` komutları snapshot/audit döngüsü gerektirmez (EP yazar).
-- Manifest'te bir satırı `VERIFIED`'a yalnız EP geçirir; bunun için kullanıcının **o satır için** açık onayı gerekir. Aynı anda `verified_by` ve `verified_at` doldurulur. Dosyayı kullanıcı edinir (YouTube'dan indirme yok); EP onaydan **önce** `npm run cs -- asset add <id> --asset <asset_id> --from <yol> --method <yöntem> --evidence "<kanıt>"` ile dosyayı `assets/` altına kopyalar ve `file`/`sha256`'yı bağlar. Kullanıcı böylece belirli bir dosyayı onaylar. Sıra ve yöntemler: media-sourcing skill'i.
+- **Kullanıcının verdiği görüntü (açık karar 21; kendi kaydı: açık karar 18):** gameplay-researcher çağrılmaz, kaynak/hak değerlendirmesi yazılmaz, satır satır sorulmaz. EP `npm run cs -- asset add <id> --asset <asset_id> --from <yol> --method user-provided|own-capture --evidence "<kısa not>" [--title "<ad>"]` çalıştırır. Komut satırı yoksa açar (`source_type: user_provided`) ve `VERIFIED`, `verified_by: user` yazar. Shot-list'teki bütün dış görüntüyü kullanıcı veriyorsa 11 ve 14'te gameplay-researcher hiç çalışmaz; eşleştirme EP'nin `footage-plan.md`'si ya da uzun kayıtta `cs footage` ile yapılır.
+- Diğer kaynak türlerinde manifest'te bir satırı `VERIFIED`'a yalnız EP geçirir; bunun için kullanıcının **o satır için** açık onayı gerekir. Aynı anda `verified_by` ve `verified_at` doldurulur. Dosyayı kullanıcı edinir (YouTube'dan indirme yok); EP onaydan **önce** `npm run cs -- asset add <id> --asset <asset_id> --from <yol> --method <yöntem> --evidence "<kanıt>"` ile dosyayı `assets/` altına kopyalar ve `file`/`sha256`'yı bağlar. Kullanıcı böylece belirli bir dosyayı onaylar. Sıra ve yöntemler: media-sourcing skill'i.
 - Uzun oyun kaydı (kullanıcının verdiği tek dosya, ör. 1 saatlik çekim) varsa klipler `cs footage index → footage-scout → match → cut` ile çıkarılır (footage-matching skill'i). Kesilen klip türetilmiş satır olarak manifeste kod tarafından yazılır; hak durumu kaynağınınkini aşamaz.
 - `cs qc` CRITICAL bulursa çıkış kodu 1 olur. G4 istenmez; sorun kullanıcıya gösterilir.
 
@@ -77,7 +78,7 @@ Kullanıcı revizyon isterse scriptwriter `script.v(N+1).md` yazar.
 - `cs gate approve G5` çalıştırma, önerme, komut olarak hazırlayıp çalıştırma. Kullanıcı kendisi yazar.
 - Kullanıcının açık onayı olmadan G1–G4, `cs start`, `cs gate waive`.
 - Ücretli ElevenLabs çağrısı (önce açık onay), sentetik anlatım.
-- Montajda `VERIFIED` olmayan klip; `VERIFIED`'a yalnız kullanıcının o satır için açık onayıyla geçiş.
+- Montajda `VERIFIED` olmayan klip; `VERIFIED`'a kullanıcının o satır için açık onayı olmadan geçiş (istisna: kullanıcının verdiği `user_provided` dosya, açık karar 21).
 - `D:\creator-studio-media` erişimi. Hermes'e yazma.
 
 ## Yayın (22)

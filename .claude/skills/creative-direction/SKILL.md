@@ -38,7 +38,7 @@ Her sahne bir başlık (`## S01`) ve şu alanlar:
 ## shot-list.csv
 Sütunlar: `shot_id,scene,narration_ref,visual_type,description,needs_external,fallback,notes`
 - `visual_type`: `own` | `color` | `clip`
-- `needs_external`: `yes` ise gameplay-researcher kaynak arar.
+- `needs_external`: `yes` ise gameplay-researcher kaynak arar. Kullanıcının verdiği görüntüyle (ve kendi kaydıyla) karşılanan `clip` çekimi `no` olur; `notes` kaynak asset_id'yi söyler (açık karar 21: o görüntü için kaynak/hak değerlendirmesi yapılmaz).
 - `narration_ref`: senaryodaki ilk 4–6 kelime (kayıttan sonra kelime indeksine çevrilir).
 
 ## Kurallar

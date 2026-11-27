@@ -6,16 +6,22 @@
  * acquisition_method / acquisition_evidence alanlarını doldurur. İndirme yapmaz. Claude ve cs YouTube'dan
  * indirmez (YouTube ToS [resmi]). Tek istisna `user-downloaded-youtube-cc`: kullanıcının kendisinin
  * indirdiği, yükleyicinin serbest kullanım lisansı verdiği kayıt (kullanıcı kararı, 2026-11-25; açık
- * karar 19). Kanıtta video URL'si ve lisans metni zorunlu. rights_status'a hiçbir zaman dokunmaz:
- * VERIFIED'a geçiş ayrıdır ve kullanıcının o satır için açık onayını ister.
+ * karar 19). Kanıtta video URL'si ve lisans metni zorunlu.
+ *
+ * Hak durumu:
+ * - Kullanıcının verdiği dosya (`user-provided`, `own-capture`; açık karar 18 ve 21): satır yoksa cs onu
+ *   kendisi açar (gameplay-researcher kaynak/hak değerlendirmesi yazmaz). `user_provided` satır
+ *   `VERIFIED`, `verified_by=user` olur; satır satır sorulmaz.
+ * - Diğer her yöntem: rights_status'a dokunulmaz. VERIFIED'a geçiş ayrıdır ve kullanıcının o satır için
+ *   açık onayını ister.
  */
 import { constants, copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
-import { extname, isAbsolute, join } from 'node:path';
+import { basename, extname, isAbsolute, join } from 'node:path';
 import { parseCsv, toCsv } from './csv.ts';
-import { DERIVED_CLIP_METHOD, MANIFEST_FILE, OWN_CAPTURE_METHOD, readManifest } from './manifest.ts';
+import { DERIVED_CLIP_METHOD, MANIFEST_FIELDS, MANIFEST_FILE, type ManifestRow, OWN_CAPTURE_METHOD, readManifest } from './manifest.ts';
 import { type Config, FORBIDDEN_MEDIA, isForbidden, isWithinOrEqual, mediaProductionDir, productionDir, realpathLoose, requireMediaDir } from './paths.ts';
 import { addEvent, saveState, type State } from './state.ts';
-import { fail, fileExists, sha256FileSync, writeFileAtomic } from './util.ts';
+import { fail, fileExists, nowIso, sha256FileSync, writeFileAtomic } from './util.ts';
 
 /** İzinli edinme yolları. Hepsi dosyanın hak sahibinden ya da lisans veren kaynaktan doğrudan geldiğini anlatır. */
 export const ACQUISITION_METHODS = [
@@ -36,6 +42,9 @@ export const ACQUISITION_METHODS = [
 ] as const;
 export type AcquisitionMethod = (typeof ACQUISITION_METHODS)[number];
 
+/** Kullanıcının verdiği dosya (açık karar 18 ve 21): satırı cs açar, `user_provided` satır VERIFIED (verified_by=user) olur. */
+export const USER_METHODS: readonly string[] = ['user-provided', OWN_CAPTURE_METHOD];
+
 const ASSET_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 const EXT_RE = /^\.[a-z0-9]{1,5}$/;
 
@@ -44,6 +53,8 @@ export interface AssetAddOptions {
   from: string;
   method: string;
   evidence: string;
+  /** Yeni satırın source_title'ı (yalnız user-provided / own-capture satırı cs açarken); varsayılan kaynak dosya adı. */
+  title?: string;
 }
 
 export interface AssetAddResult {
@@ -52,6 +63,9 @@ export interface AssetAddResult {
   sha256: string;
   /** Hedef dosya aynı içerikle zaten vardı; kopyalanmadı. */
   unchanged: boolean;
+  /** Satırı bu komut açtı (user-provided / own-capture). */
+  created: boolean;
+  rights_status: string;
 }
 
 export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAddResult {
@@ -86,12 +100,22 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
   if (isWithinOrEqual(src, realpathLoose(cfg.repoRoot))) fail('Kaynak repo içinde olamaz (medya repoya girmez).');
   if (isWithinOrEqual(src, realpathLoose(cfg.vaultDir))) fail('Kaynak vault içinde olamaz.');
 
+  const userMethod = USER_METHODS.includes(method);
+  const noRow = `satırı önce gameplay-researcher PENDING RIGHTS REVIEW olarak yazmalı (kullanıcının verdiği dosyada --method ${USER_METHODS.join(' | ')} satırı kendisi açar)`;
   const prodDir = productionDir(cfg, s.channel, s.id);
   const m = readManifest(prodDir);
-  if (!m) fail(`${MANIFEST_FILE} yok; satırı önce gameplay-researcher PENDING RIGHTS REVIEW olarak yazmalı.`);
-  if (m.problems.length) fail(`${MANIFEST_FILE} geçersiz:\n  - ${m.problems.join('\n  - ')}`);
-  const row = m.rows.get(asset);
-  if (!row) fail(`${asset} manifest'te yok.`);
+  if (!m && !userMethod) fail(`${MANIFEST_FILE} yok; ${noRow}.`);
+  if (m?.problems.length) fail(`${MANIFEST_FILE} geçersiz:\n  - ${m.problems.join('\n  - ')}`);
+  const existing = m?.rows.get(asset);
+  if (!existing && !userMethod) fail(`${asset} manifest'te yok; ${noRow}.`);
+  const created = !existing;
+  const row: ManifestRow = existing ?? {
+    ...(Object.fromEntries(MANIFEST_FIELDS.map((f) => [f, ''])) as ManifestRow),
+    asset_id: asset,
+    source_type: 'user_provided',
+    source_title: (opts.title ?? '').trim() || basename(opts.from),
+    rights_status: 'PENDING RIGHTS REVIEW',
+  };
   if (row.rights_status === 'REJECTED') fail(`${asset} REJECTED; dosya eklenmez.`);
   if (row.acquisition_method === DERIVED_CLIP_METHOD) fail(`${asset} cs footage cut ile türetilmiş; dosyası değiştirilmez (yeni kesim yeni satır).`);
   if (method === OWN_CAPTURE_METHOD && row.source_type !== 'user_provided') {
@@ -120,27 +144,40 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
   const destSha = sha256FileSync(dest);
   if (destSha !== srcSha) fail(`Kopya doğrulanamadı (sha256 farklı): ${rel}`);
 
-  // Manifest: yalnız bu satırın dört alanı değişir; başlık sırası ve diğer hücreler korunur.
-  const p = join(prodDir, MANIFEST_FILE);
-  const table = parseCsv(readFileSync(p, 'utf8'));
-  const header = table[0]!.map((h) => h.trim());
+  // Manifest: yalnız bu satırın edinme alanları (açık karar 21'de hak alanları da) değişir; başlık sırası ve
+  // diğer hücreler korunur. Satır yoksa (user-provided / own-capture) sona eklenir.
   const set: Record<string, string> = { file: rel, sha256: destSha, acquisition_method: method, acquisition_evidence: evidence };
-  let hit = 0;
-  for (const r of table.slice(1)) {
-    if ((r[header.indexOf('asset_id')] ?? '').trim() !== asset) continue;
-    hit++;
-    while (r.length < header.length) r.push('');
-    for (const [f, v] of Object.entries(set)) r[header.indexOf(f)] = v;
+  const verify = userMethod && row.source_type === 'user_provided';
+  if (verify) {
+    Object.assign(set, { rights_status: 'VERIFIED', verified_by: 'user', verified_at: nowIso() });
+    if (!row.reviewer_note) set.reviewer_note = 'açık karar 21';
   }
-  if (hit !== 1) fail(`${asset} için ${hit} satır bulundu (1 olmalı).`);
+  const p = join(prodDir, MANIFEST_FILE);
+  const table = m ? parseCsv(readFileSync(p, 'utf8')) : [[...MANIFEST_FIELDS] as string[]];
+  const header = table[0]!.map((h) => h.trim());
+  if (created) {
+    const full: Record<string, string> = { ...row, ...set };
+    table.push(header.map((h) => full[h] ?? ''));
+  } else {
+    let hit = 0;
+    for (const r of table.slice(1)) {
+      if ((r[header.indexOf('asset_id')] ?? '').trim() !== asset) continue;
+      hit++;
+      while (r.length < header.length) r.push('');
+      for (const [f, v] of Object.entries(set)) r[header.indexOf(f)] = v;
+    }
+    if (hit !== 1) fail(`${asset} için ${hit} satır bulundu (1 olmalı).`);
+  }
   writeFileAtomic(p, toCsv(table));
 
+  const want = verify ? 'VERIFIED' : row.rights_status;
   const after = readManifest(prodDir);
   const a = after?.rows.get(asset);
-  if (!after || after.problems.length || !a || a.sha256 !== destSha || a.file !== rel || a.rights_status !== row.rights_status) {
+  if (!after || after.problems.length || !a || a.sha256 !== destSha || a.file !== rel || a.rights_status !== want) {
     fail(`${MANIFEST_FILE} yazıldıktan sonra doğrulanamadı.`);
   }
-  addEvent(s, 'asset-add', `${asset} ← ${method} · ${rel} · sha256 ${destSha.slice(0, 12)}${unchanged ? ' (dosya zaten vardı)' : ''}`);
+  const note = [created ? 'satır açıldı' : '', verify ? 'VERIFIED, verified_by=user, açık karar 21' : '', unchanged ? 'dosya zaten vardı' : ''].filter(Boolean).join('; ');
+  addEvent(s, 'asset-add', `${asset} ← ${method} · ${rel} · sha256 ${destSha.slice(0, 12)}${note ? ` (${note})` : ''}`);
   saveState(cfg, s);
-  return { asset_id: asset, file: rel, sha256: destSha, unchanged };
+  return { asset_id: asset, file: rel, sha256: destSha, unchanged, created, rights_status: want };
 }

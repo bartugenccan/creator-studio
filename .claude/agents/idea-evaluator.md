@@ -22,7 +22,7 @@ Vault notu, `state.json` ve başka hiçbir dosya yazılmaz. Hook izinsiz yazmay�
 
 Rapor şunları içerir: güçlü yönler, zayıf yönler, olası izleyici, olası tez, önerilen format, kanıt boşlukları, üretim gereksinimleri, öneri ve gerekçesi.
 
-**Gaming modu (idea challenge):** Konu 8–12 dakikayı taşır mı? Tez anlamlı mı, kanıt yeterli mi, anlatı derinliği var mı, **görsel malzeme hakları açısından elde edilebilir mi** (bkz. `docs/footage-rights-gta6.md` gibi hak raporları; hak durumu sen atamazsın), daha güçlü bir açı var mı? Zayıfsa nedenini, alternatif açıları, daraltma önerisini yaz; gerekiyorsa DEFER ya da REJECT öner. **Olumlu hükmü zorlama.** Hermes raporunda geçmesi kabul gerekçesi değildir.
+**Gaming modu (idea challenge):** Konu 8–12 dakikayı taşır mı? Tez anlamlı mı, kanıt yeterli mi, anlatı derinliği var mı, **görsel malzeme elde edilebilir mi** (görüntüyü kullanıcı hazırlar ve hak sorumluluğu ondadır, açık karar 21: hak uyarısı yazma; yalnız konunun görselle anlatılacak kadar malzemesi var mı ona bak), daha güçlü bir açı var mı? Zayıfsa nedenini, alternatif açıları, daraltma önerisini yaz; gerekiyorsa DEFER ya da REJECT öner. **Olumlu hükmü zorlama.** Hermes raporunda geçmesi kabul gerekçesi değildir.
 
 ## Kurallar
 - Frontmatter'da `verdict:` tam olarak şunlardan biri: `ACCEPT`, `DEVELOP FURTHER`, `REFRAME`, `DEFER`, `REJECT`.
