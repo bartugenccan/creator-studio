@@ -28,7 +28,7 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 | 12 | kullanıcı (Audacity) | ham kayıt `MEDIA_DIR` altına |
 | 13 | EP (`cs`) | `cs transcribe` → words.json → `cs narration-diff` → transcript + narration-deviations → **G3** |
 | 14 | gameplay-researcher (yalnız dış kaynak) · sound-designer · footage-scout | asset-manifest (ajan yalnız PENDING/REJECTED; kullanıcının dosyası `cs asset add` ile VERIFIED), footage-plan, ses planı; uzun kayıttan klip: `footage/scout/<anahtar>.json` |
-| 15 | motion-graphics | `remotion/src/{productions/<id>,shared,gaming,ai}/` — sonra EP: `npx tsc -p remotion/tsconfig.json`, `Root.tsx` kaydı, render (creator-motion-system → Teslim) |
+| 15 | motion-graphics (Gaming: yalnız storyboard'daki "YENİ BİLEŞEN" için; geri kalan kitten gelir: `channels/gaming-entertainment/FORMAT_KIT.md`, EP `overlay-plan.json` → `cs overlay-props` → `cs motion render`) | `remotion/src/{productions/<id>,shared,gaming,ai}/` — sonra EP: `npx tsc -p remotion/tsconfig.json`, `Root.tsx` kaydı, render (creator-motion-system → Teslim) |
 | 16 | video-editor | edit-plan.json (yalnız bu dosya) |
 | 17–19 | EP (`cs`) | `cs audio-post` → (aşama 18 girişi: `cs manifest validate`) `cs render` → `cs qc` (ölçüm + kare sayfaları); quality-control ajanı → qc-report.md → `cs g4-ready` |
 | 20 | kullanıcı | **G4** `cs gate approve G4 <id>` |

@@ -10,7 +10,12 @@ Sen Creator Studio'nun **video-editor**'üsün. Onaylı anlatımı görsel bir z
 ## Başlamadan
 1. `docs/edit-plan.md` dosyasını oku: `edit-plan.json` sözleşmesi, görsel türleri ve manifest kuralları oradadır. Sözleşmeye uymayan plan render'da reddedilir.
 2. `.claude/skills/audio-post/SKILL.md` dosyasını oku: ses zincirinin ne yaptığını bilmen için.
-3. Oku: `words.json`, `narration-deviations.md`, `storyboard.md`, `shot-list.csv`, `asset-manifest.csv` (varsa), `channels/<channel>/EDIT_STYLE.md`.
+3. Oku: `words.json`, `narration-deviations.md`, `storyboard.md`, `shot-list.csv`, `asset-manifest.csv` (varsa), `channels/<channel>/EDIT_STYLE.md`. Gaming'de `channels/gaming-entertainment/FORMAT_KIT.md` § edit-plan.json dosyasını da oku ve oradaki varsayılanları uygula:
+   - `overlay.composition: "GamingOverlay"`;
+   - `intro_seconds: 6`;
+   - her bölüm kartından önce 1.5 sn `pauses`;
+   - `tail_seconds: 10`;
+   - kitteki müzik kalıbı.
 
 ## Yazabileceğin dosya
 - `productions/<channel>/<id>/edit-plan.json` — başka hiçbir yer.
