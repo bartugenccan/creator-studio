@@ -96,6 +96,11 @@ export interface MusicCue {
    * doğrusal (dB) olarak `gain_db`'ye gider. Başlangıç kazancı `gain_db`'dir. Adımlar sıralı ve örtüşmesiz olmalı.
    */
   gain_ramps?: GainRamp[];
+  /**
+   * Otomatik ducking: anlatım konuşurken müzik yaklaşık bu kadar dB kısılır (sidechaincompress, anlatım yan zincir).
+   * 6..40; verilmezse ducking yok. gain_db ve gain_ramps ile birlikte çalışır (önce kazanç, sonra ducking).
+   */
+  duck_db?: number;
 }
 
 export interface GainRamp {
@@ -106,6 +111,8 @@ export interface GainRamp {
 }
 
 export const MUSIC_DIRS = ['audio/music/', 'audio/sfx/'];
+export const DUCK_MIN_DB = 6;
+export const DUCK_MAX_DB = 40;
 
 export interface Scene {
   id: string;
@@ -245,6 +252,7 @@ function musicProblems(cues: MusicCue[]): string[] {
     if (c?.duration !== undefined && (!num(c.duration) || c.duration <= 0)) p.push(`${w}: duration geçersiz`);
     if (c?.gain_db !== undefined && (!num(c.gain_db) || c.gain_db < -40 || c.gain_db > 6)) p.push(`${w}: gain_db -40..6 olmalı`);
     for (const k of ['fade_in_ms', 'fade_out_ms'] as const) if (c?.[k] !== undefined && (!num(c[k]) || c[k]! < 0)) p.push(`${w}: ${k} geçersiz`);
+    if (c?.duck_db !== undefined && (!num(c.duck_db) || c.duck_db < DUCK_MIN_DB || c.duck_db > DUCK_MAX_DB)) p.push(`${w}: duck_db ${DUCK_MIN_DB}..${DUCK_MAX_DB} olmalı`);
     if (c?.gain_ramps !== undefined) {
       if (!Array.isArray(c.gain_ramps)) p.push(`${w}: gain_ramps dizi olmalı`);
       else
@@ -380,6 +388,8 @@ export interface MusicTiming {
   fade_out: number;
   /** kazanç adımları; `at` ipucu başlangıcına göre saniye */
   ramps?: { at: number; dur: number; gain_db: number }[];
+  /** anlatım altında kısma (dB); yoksa ducking yok */
+  duck_db?: number;
 }
 
 /** Müzik ipuçlarını video zamanına çevirir (words.json zamanı verilir; intro + es burada uygulanır); süre video sonunda kırpılır. */
@@ -426,7 +436,7 @@ export function musicTimings(plan: EditPlan, words: Word[], total: number): { cu
         ramps.push({ at, dur, gain_db: r.gain_db });
       }
     }
-    cues.push({ id: c.id, file: c.file, start, in: c.in ?? 0, duration, gain_db: c.gain_db ?? 0, fade_in, fade_out, ...(ramps ? { ramps } : {}) });
+    cues.push({ id: c.id, file: c.file, start, in: c.in ?? 0, duration, gain_db: c.gain_db ?? 0, fade_in, fade_out, ...(ramps ? { ramps } : {}), ...(c.duck_db !== undefined ? { duck_db: c.duck_db } : {}) });
   }
   return { cues, problems };
 }

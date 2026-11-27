@@ -201,8 +201,9 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
 | `gain_db` | −40…6 | Kazanç. |
 | `fade_in_ms`, `fade_out_ms` | ≥0 | Toplamı ipucu süresini aşamaz. |
 | `gain_ramps` | `[{ at_word, anchor?, gain_db, ms }]` | İpucu içinde kazanç basamakları: `at_word` anında (`anchor` start/end) `ms` boyunca önceki düzeyden `gain_db`'ye doğrusal geçiş (`volume=…:eval=frame`). Adımlar örtüşemez, ipucu başından önce ya da sonundan sonra olamaz. Aynı dosyadan iki üst üste ipucu yerine bunu kullan (faz/comb riski). |
+| `duck_db` | 6…40 | Otomatik ducking: anlatım konuşurken ipucu yaklaşık bu kadar dB kısılır, konuşma bitince ~0.5 sn'de geri açılır (`sidechaincompress`, yan zincir = anlatım). Verilmezse ducking yok. `gain_db`/`gain_ramps`'ten sonra uygulanır; ikisi birlikte kullanılabilir. Müzik yatağı için varsayılan öneri 18 (sound-design: anlatım altında −18 dB). SFX'te genelde verilmez. |
 
-- Anlatım stereo'ya çevrilir ve ipuçlarıyla `amix normalize=0` ile toplanır; anlatımın seviyesi değişmez. Ducking yoktur: ipucunu anlatımın üstüne koyacaksan `gain_db` ile düşür.
+- Anlatım stereo'ya çevrilir ve ipuçlarıyla `amix normalize=0` ile toplanır; anlatımın seviyesi değişmez. Ducking ipucu başına `duck_db` ile açılır; kısma miktarı müziğin kendi seviyesinden bağımsızdır (anlatım audio-post'ta −14 LUFS'a sabitlendiği için eşik `duck_db`'den hesaplanır; ayar ve ölçüm `render.ts` `DUCK`). Ölçüm [çalıştırıldı, 2026-11-27]: `duck_db` 18 → sentetik konuşma fikstüründe 18.9 dB, pilot anlatımında 20.4 dB kısma (100 ms pencere medyanı). QC loudness kapısı (−14 LUFS, TP −1.0) değişmedi; ducking son karışımdan önce olduğu için ölçüm yine son dosyada yapılır.
 - Dosya `in + süre`'den kısaysa render durur.
 - Müzik ve SFX dosyaları manifeste girmez (görüntü manifestidir); lisans kaydı `sound-design-plan.md`'dedir.
 
@@ -251,7 +252,7 @@ Render iki adımlıdır: (1) sahneler en çok 24'lük parçalar hâlinde `render
 
 Önce `render/.preview.partial.mp4` dosyasına yazılır, sonra yeniden adlandırılır. `preview.json` sahne başına kare sayısını ve sha256'yı kaydeder. x264 `ultrafast` ön ayarı izinli değildir: High profil üretemez ve QC'de CRITICAL olur.
 
-Müzik/SFX ipuçları son birleştirme adımında anlatıma eklenir (`music`). **Henüz yok:** ducking, geçişler (E4-a düz kesme). Remotion overlay'i EP `cs overlay-props` → `npx remotion render … --props <dosya> --sequence --image-format=png` ile `motion/overlay/` altına üretir.
+Müzik/SFX ipuçları son birleştirme adımında anlatıma eklenir (`music`). Ducking ipucu başına `duck_db` ile. **Henüz yok:** geçişler (E4-a düz kesme). Remotion overlay'i EP `cs overlay-props` → `npx remotion render … --props <dosya> --sequence --image-format=png` ile `motion/overlay/` altına üretir.
 
 ## QC ölçümleri (`qc/measurements.json`)
 

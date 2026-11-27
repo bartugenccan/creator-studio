@@ -11,7 +11,7 @@ Sahibi: **sound-designer**. Anlatım öndedir; ses tasarımı onu taşır, onunl
 Varsayılan **az**: müzik yalnız bölüm geçişlerinde ve vurgu anlarında. Sessizlik bir araçtır; kritik iddiadan önce 0.5–1 sn boşluk müzikten etkilidir. Her ipucunun bir gerekçesi olur ("çünkü...").
 
 ## sound-design-plan.md
-Bölümler: **Yaklaşım** (2–3 cümle) · **Müzik** (parça, lisans, kaynak sayfası, ticari kullanım, atıf) · **SFX** (aynı alanlar) · **Ducking** (müzik anlatım altında kaç dB; varsayılan −18 dB altı) · **Ücretli öneriler** · **Kullanıcıya sorular**.
+Bölümler: **Yaklaşım** (2–3 cümle) · **Müzik** (parça, lisans, kaynak sayfası, ticari kullanım, atıf) · **SFX** (aynı alanlar) · **Ducking** (müzik anlatım altında kaç dB; varsayılan −18 dB altı. Render'da `edit-plan.json` ipucunun `duck_db` alanıyla uygulanır: anlatım konuşurken ipucu o kadar dB kısılır, konuşma bitince geri açılır. Planda her müzik ipucu için `duck_db` önerisini yaz; elle seviye için `gain_db`/`gain_ramps` hâlâ geçerli) · **Ücretli öneriler** · **Kullanıcıya sorular**.
 
 ## audio-cue-sheet.csv
 Sütunlar: `cue_id,type,word_start,word_end,asset,license,source_url,commercial_use,attribution_text,gain_db,fade_in_ms,fade_out_ms,paid,notes`

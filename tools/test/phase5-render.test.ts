@@ -8,7 +8,7 @@ import { type EditPlan, loadEditPlan, musicTimings, sceneTimings, timeline, time
 import { ffmpegOk, hasFfmpeg } from '../src/media.ts';
 import { runAudioPost } from '../src/audiopost.ts';
 import { cutProblems, snapCuts } from '../src/pauses.ts';
-import { LETTERBOX_BAR, countSequence, gainExpr, musicChain, narrationChain, renderPreview, sceneFilter } from '../src/render.ts';
+import { DUCK, LETTERBOX_BAR, countSequence, duckFilter, gainExpr, musicChain, narrationChain, renderPreview, sceneFilter } from '../src/render.ts';
 import { loadState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
 import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
@@ -68,6 +68,32 @@ test('edit-plan: müzik ipuçları doğrulanır, zamana çevrilir ve ses zinciri
   );
   assert.match(musicTimings({ ...ok.plan!, music: [{ ...theme, at_word: 10 }] }, words, 14.9).problems.join(), /words\.json dışında/);
   assert.match(musicTimings({ ...ok.plan!, music: [{ ...theme, duration: 1 }] }, words, 14.9).problems.join(), /fade süreleri/);
+});
+
+test('müzik: duck_db doğrulanır, zamana taşınır ve sidechaincompress eşiği kısmadan hesaplanır', () => {
+  const words = Array.from({ length: 10 }, (_, i) => ({ w: `w${i}`, start: i * 0.5, end: i * 0.5 + 0.4 }));
+  const cue = { id: 'bed', file: 'audio/music/bed.wav', at_seconds: 0, gain_db: -6, duck_db: 18 };
+  const mt = musicTimings({ scenes: [], music: [cue] } as unknown as EditPlan, words, 6);
+  assert.deepEqual(mt.problems, []);
+  assert.equal(mt.cues[0]!.duck_db, 18);
+  assert.equal(musicTimings({ scenes: [], music: [{ ...cue, duck_db: undefined }] } as unknown as EditPlan, words, 6).cues[0]!.duck_db, undefined);
+  // eşik_dB = −13.6 − 18·20/19 = −32.55 dB → 0.02358
+  assert.equal(duckFilter(18), `sidechaincompress=threshold=0.02358:ratio=${DUCK.ratio}:attack=10:release=500:knee=1:detection=rms:link=average`);
+  const thr = (d: number) => Number(/threshold=([\d.e-]+)/.exec(duckFilter(d))![1]);
+  assert.ok(thr(6) > thr(18) && thr(18) > thr(40) && thr(40) >= 0.000977, 'daha derin kısma = daha düşük eşik, ffmpeg alt sınırı içinde');
+});
+
+test('edit-plan: duck_db 6..40 dışı reddedilir', () => {
+  sb = sandbox();
+  const id = GAMING_ID;
+  approvedProduction(sb.cfg, id);
+  const dir = `${sb.cfg.repoRoot}/productions/${CH}/${id}`;
+  const scenes = [{ id: 's1', words: [0, 9] as [number, number], visual: { type: 'color', color: '#0A0A0A' } }];
+  const bed = { id: 'bed', file: 'audio/music/bed.wav', at_seconds: 0, duck_db: 18 };
+  writePlan(sb.cfg, id, scenes, { music: [bed] });
+  assert.deepEqual(loadEditPlan(dir).problems, []);
+  writePlan(sb.cfg, id, scenes, { music: [{ ...bed, duck_db: 3 }, { ...bed, id: 'b2', duck_db: 41 }, { ...bed, id: 'b3', duck_db: 'yes' }] });
+  assert.equal(loadEditPlan(dir).problems.filter((x) => /duck_db 6\.\.40/.test(x)).length, 3);
 });
 
 test('sceneFilter: freeze + push tek kareyi push öncesi çoğaltır (hareket kaybolmaz)', () => {
@@ -297,4 +323,32 @@ test('render: letterbox + zoom + freeze + saydam PNG overlay', { skip, timeout: 
   };
   const [before, after] = [rms(1.2), rms(4.4)];
   assert.ok(after > before + 20, `müzik girişten sonra duyulur (önce ${before} dB, sonra ${after} dB)`);
+});
+
+test('render: duck_db müziği anlatım altında kısar, anlatım bitince geri açar', { skip, timeout: 240_000 }, () => {
+  sb = sandbox();
+  const id = GAMING_ID;
+  approvedProduction(sb.cfg, id);
+  const m = (rel: string) => media(sb!.cfg, id, rel);
+  // Anlatım: 0–3 sn 440 Hz, 3–6 sn sessiz. Müzik: 4 kHz sabit ton, gain 0, duck_db 18.
+  fx(['-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=6', '-af', "volume='if(lt(t,3),1,0)':eval=frame,volume=-12dB", '-c:a', 'pcm_s16le', m('audio/raw/take1.wav')]);
+  writeWords(sb.cfg, id);
+  writePlan(sb.cfg, id, [{ id: 's1', words: [0, 9], visual: { type: 'color', color: '#0A0A0A' } }], {
+    music: [{ id: 'bed', file: 'audio/music/bed.wav', at_seconds: 0, in: 0, duck_db: 18 }],
+  });
+  mkdirSync(m('audio/music'), { recursive: true });
+  fx(['-f', 'lavfi', '-i', 'sine=frequency=4000:sample_rate=48000:duration=10', '-af', 'volume=-20dB', '-ac', '2', '-c:a', 'pcm_s16le', m('audio/music/bed.wav')]);
+  setStage(sb.cfg, id, 18);
+  runAudioPost(sb.cfg, loadState(sb.cfg, id));
+  renderPreview(sb.cfg, loadState(sb.cfg, id), { preset: 'veryfast' });
+  const out = m('render/preview.mp4');
+  const rms = (ss: number, t: number): number => {
+    const log = spawnSync('ffmpeg', ['-v', 'info', '-ss', String(ss), '-t', String(t), '-i', out, '-vn', '-af', 'highpass=f=2500,highpass=f=2500,highpass=f=2500,astats=measure_overall=RMS_level:measure_perchannel=none', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const hit = /RMS level dB:\s*(-?[\d.]+|-inf)/.exec(log);
+    assert.ok(hit, 'astats RMS okunamadı');
+    return hit[1] === '-inf' ? -200 : Number(hit[1]);
+  };
+  const [under, free] = [rms(1.0, 1.6), rms(4.2, 1.5)];
+  const depth = free - under;
+  assert.ok(depth >= 16 && depth <= 24, `anlatım altında ~18 dB kısma (sinüs yan zincirde ölçülen 17.8 dB, 2026-11-27) (açık ${free} dB, altında ${under} dB, fark ${depth.toFixed(1)})`);
 });

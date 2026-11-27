@@ -235,18 +235,26 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
     // Müzik/SFX ipuçları: overlay girişinden sonra; anlatımla birlikte normalize=0 karışır (anlatım seviyesi değişmez).
     let next = m + 1 + (plan.overlay ? 1 : 0);
     const mixIn: string[] = [];
+    const ducks = mu.cues.filter((c) => c.duck_db !== undefined).length;
+    let sc = 0;
     for (const c of mu.cues) {
       const f = join(prodMedia, c.file);
       if (!fileExists(f)) fail(`müzik dosyası yok: ${c.file}`);
       requireLength(f, c.in + c.duration, `müzik ${c.id} (${c.file})`);
       args.push('-ss', String(c.in), '-t', c.duration.toFixed(3), '-i', f);
-      chains.push(musicChain(c, next, `m${mixIn.length}`));
-      mixIn.push(`[m${mixIn.length}]`);
+      const label = `m${mixIn.length}`;
+      if (c.duck_db === undefined) chains.push(musicChain(c, next, label));
+      else chains.push(musicChain(c, next, `${label}r`), `[${label}r][sc${sc++}]${duckFilter(c.duck_db)}[${label}]`);
+      mixIn.push(`[${label}]`);
       next++;
     }
     const tl = timeline(plan, wr.words.words).tl;
     if (mixIn.length) {
-      chains.push(narrationChain(m, tl, total, 'an', true));
+      // Ducking: anlatım bölünür; bir kopya karışıma, diğerleri yan zincir olarak kısılan ipuçlarına gider.
+      if (ducks) {
+        chains.push(narrationChain(m, tl, total, 'anr', true));
+        chains.push(`[anr]asplit=${ducks + 1}[an]${Array.from({ length: ducks }, (_, i) => `[sc${i}]`).join('')}`);
+      } else chains.push(narrationChain(m, tl, total, 'an', true));
       chains.push(`[an]${mixIn.join('')}amix=inputs=${mixIn.length + 1}:normalize=0:duration=first:dropout_transition=0[a]`);
     } else chains.push(narrationChain(m, tl, total, 'a', false));
     args.push(
@@ -307,6 +315,24 @@ export function musicChain(c: MusicTiming, input: number, label: string): string
   else if (c.gain_db !== 0) f.push(`volume=${c.gain_db}dB`);
   f.push(`adelay=${Math.round(c.start * 1000)}:all=1`);
   return `${f.join(',')}[${label}]`;
+}
+
+/**
+ * Otomatik ducking ayarı (iyileştirme turu madde 4, 2026-11-27). Anlatım audio-post'ta −14 LUFS'a çekildiği için yan zincir
+ * seviyesi sabittir; kısma miktarı müziğin kendi seviyesinden bağımsız olarak eşikten gelir:
+ * kısma ≈ (L_sc − eşik_dB)·(1 − 1/ratio)  →  eşik_dB = L_sc − duck_db·ratio/(ratio − 1).
+ * L_sc = −13.6 dBFS ölçümle bulundu [çalıştırıldı, 2026-11-27]: konuşma benzeri sentetik fikstürde (pembe gürültü, 5 Hz hece
+ * zarfı, −14 LUFS) ve pilot anlatımının 60 sn'lik kesitinde (100 ms pencere medyanı) duck_db 12/18/24 için ölçülen kısma
+ * sırasıyla 12.9/18.9/24.9 dB (sentetik) ve 14.4/20.4/26.4 dB (gerçek ses). Konuşma bitince müzik ~0.5 sn'de geri gelir
+ * (release; sessiz pencerelerde kısma 0.0–0.2 dB). Hata yönü fazla kısmadır, eksik değil.
+ */
+export const DUCK = { sc_level_db: -13.6, ratio: 20, attack_ms: 10, release_ms: 500, knee: 1 } as const;
+
+/** duck_db kısma için sidechaincompress filtresi: [müzik][anlatım] → [kısılmış müzik]. */
+export function duckFilter(duckDb: number): string {
+  const thrDb = DUCK.sc_level_db - (duckDb * DUCK.ratio) / (DUCK.ratio - 1);
+  const thr = Math.max(10 ** (thrDb / 20), 0.000977);
+  return `sidechaincompress=threshold=${thr.toPrecision(4)}:ratio=${DUCK.ratio}:attack=${DUCK.attack_ms}:release=${DUCK.release_ms}:knee=${DUCK.knee}:detection=rms:link=average`;
 }
 
 /**
