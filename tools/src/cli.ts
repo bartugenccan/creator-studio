@@ -27,7 +27,7 @@ import { publishPreview, publishRun } from './publish/upload.ts';
 import { chaptersRun } from './chapters.ts';
 import { timingRun } from './timing.ts';
 import { claimsRun } from './claims.ts';
-import { shortsCheck, shortsCheckText, shortsNew, shortsStills } from './shorts.ts';
+import { shortsAudio, shortsCheck, shortsCheckText, shortsNew, shortsQc, shortsRender, shortsStills } from './shorts.ts';
 import { g4ReadyRun } from './g4ready.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
@@ -530,7 +530,7 @@ export function main(argv: string[]): number | Promise<number> {
     }
     case 'shorts': {
       const id = need(a1, '<id>');
-      if (a2) fail('Kullanım: shorts new|check|stills <id>');
+      if (a2) fail('Kullanım: shorts new|check|stills|audio|render|qc <id>');
       if (sub === 'new') {
         for (const f of shortsNew(cfg, id, o.title)) console.log(`yazıldı: ${f}`);
         console.log(`Sahne kaydı: remotion/src/shorts/topics/index.ts içine TOPICS['${id}'] satırını ekle.`);
@@ -547,7 +547,30 @@ export function main(argv: string[]): number | Promise<number> {
         console.log(`kare sayfası: ${r.sheet}`);
         return 0;
       }
-      return fail('Kullanım: shorts new|check|stills <id>');
+      if (sub === 'audio') {
+        const r = shortsAudio(cfg, id);
+        console.log(`mix: ${r.mix}`);
+        console.log(`I=${r.loudness.integrated} LUFS · TP=${r.loudness.true_peak} dBTP · kazanç ${r.gain_db} dB · ${r.rounds} tur`);
+        return 0;
+      }
+      if (sub === 'render') {
+        const conc = o.concurrency === undefined ? undefined : Number(o.concurrency);
+        if (conc !== undefined && (!Number.isInteger(conc) || conc < 1)) fail(`--concurrency geçersiz: ${o.concurrency}`);
+        const r = shortsRender(cfg, id, { concurrency: conc });
+        console.log(`${r.file} · ${r.frames} kare · sha256 ${r.sha256}`);
+        return 0;
+      }
+      if (sub === 'qc') {
+        const r = shortsQc(cfg, id);
+        console.log(JSON.stringify(r.measurements));
+        console.log(`onset ↔ tetik (stem): ${r.stems.within}/${r.stems.checked} ±1 kare içinde (en kötü ${r.stems.worst}, bulunamayan ${r.stems.missing})`);
+        console.log(`onset ↔ tetik (mp4): ${r.onsets.within}/${r.onsets.checked - r.onsets.missing} bulunan ±1 kare içinde (maskelenen ${r.onsets.missing})`);
+        console.log(`yakın plan sayfası: ${r.sheet}\nrapor: ${r.report}`);
+        for (const p of r.problems) console.log(`  - ${p}`);
+        console.log(r.ok ? 'QC temiz.' : `QC: ${r.problems.length} sorun.`);
+        return r.ok ? 0 : 1;
+      }
+      return fail('Kullanım: shorts new|check|stills|audio|render|qc <id>');
     }
     case 'publish': {
       const id = need(sub, '<id>');

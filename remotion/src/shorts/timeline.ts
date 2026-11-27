@@ -230,6 +230,9 @@ export function expandEvents(s: ShortSpec): ShortEvent[] {
   const end = totalBeats(s);
   const pEnd = phaseAt(s, end);
   const out: ShortEvent[] = [];
+  // Drop öncesi sessizlikte hiçbir enstrüman çalmaz (ses maskelenir, tetik flaşı da yanmaz).
+  const hush = cues(s).filter((c) => c.kind === 'silence');
+  const inHush = (b: number): boolean => hush.some((c) => b >= c.from - 1e-9 && b < c.to - 1e-9);
   for (const part of s.parts) {
     part.phases.forEach((ph, phaseIndex) => {
       for (let cycle = 0; cycle <= Math.ceil(pEnd); cycle++) {
@@ -237,8 +240,9 @@ export function expandEvents(s: ShortSpec): ShortEvent[] {
         if (b === null || b >= end - 1e-9) continue;
         const sec = sectionAt(s, b);
         const sounded =
-          sec.sound === 'all' ||
-          (sec.sound === 'pattern' && ((cycle % part.pattern.every) + part.pattern.every) % part.pattern.every === part.pattern.offset);
+          !inHush(b) &&
+          (sec.sound === 'all' ||
+            (sec.sound === 'pattern' && ((cycle % part.pattern.every) + part.pattern.every) % part.pattern.every === part.pattern.offset));
         const time = beatToSec(s, b);
         out.push({ part: part.id, instrument: part.instrument, phaseIndex, cycle, beat: b, time, frame: secToFrame(s, time), section: sec.id, sounded });
       }
@@ -262,6 +266,74 @@ export function shotAt(s: Pick<ShortSpec, 'shots'>, beat: number): { shot: Shot;
   }
   const i = s.shots.length - 1;
   return { shot: s.shots[i]!, index: i };
+}
+
+// ---------- geçiş ipuçları (ses + görüntü aynı kaynaktan) ----------
+
+/** Drop öncesi sessizlik süresi ve hız basamağı riser'ı (vuruş). */
+export const DROP_SILENCE_BEATS = 0.5;
+export const RISER_BEATS = 2;
+
+export interface Cue {
+  kind: 'riser' | 'silence' | 'impact';
+  /** Hedef bölüm (x2 basamağı ya da drop). */
+  section: string;
+  from: number;
+  to: number;
+}
+
+/**
+ * Geçiş ipuçları: her `x2` ve `drop` bölümünden önce riser (drop'ta sessizlikle biter), drop öncesi sessizlik,
+ * drop karesinde vuruş (impact: from = to = drop başlangıcı). Drop.tsx ve beatengine.py (events.json) bunu okur.
+ */
+export function cues(s: Pick<ShortSpec, 'sections'>): Cue[] {
+  const out: Cue[] = [];
+  for (const sec of s.sections) {
+    if (sec.kind !== 'x2' && sec.kind !== 'drop') continue;
+    const end = sec.kind === 'drop' ? sec.from - DROP_SILENCE_BEATS : sec.from;
+    out.push({ kind: 'riser', section: sec.id, from: Math.max(0, sec.from - RISER_BEATS), to: end });
+    if (sec.kind === 'drop') {
+      out.push({ kind: 'silence', section: sec.id, from: end, to: sec.from });
+      out.push({ kind: 'impact', section: sec.id, from: sec.from, to: sec.from });
+    }
+  }
+  return out;
+}
+
+/** Ses motoru girdisi (tools/shorts/beatengine.py). Zaman saniye; Python zaman çizelgesi hesabı yapmaz. */
+export interface AudioTimeline {
+  schema: 'short-events/1';
+  id: string;
+  bpm: number;
+  fps: number;
+  duration: number;
+  sections: (Pick<Section, 'id' | 'kind' | 'sound'> & { from: number; to: number })[];
+  cues: (Cue & { fromSec: number; toSec: number })[];
+  events: (Pick<ShortEvent, 'part' | 'instrument' | 'cycle' | 'phaseIndex' | 'section' | 'sounded' | 'time' | 'frame'> & { rate: number })[];
+}
+
+export function audioTimeline(s: ShortSpec): AudioTimeline {
+  const sec = (b: number): number => beatToSec(s, b);
+  return {
+    schema: 'short-events/1',
+    id: s.id,
+    bpm: s.bpm,
+    fps: s.fps,
+    duration: totalFrames(s) / s.fps,
+    sections: s.sections.map((x) => ({ id: x.id, kind: x.kind, sound: x.sound, from: sec(x.from), to: sec(x.to) })),
+    cues: cues(s).map((c) => ({ ...c, fromSec: sec(c.from), toSec: sec(c.to) })),
+    events: expandEvents(s).map((e) => ({
+      part: e.part,
+      instrument: e.instrument,
+      cycle: e.cycle,
+      phaseIndex: e.phaseIndex,
+      section: e.section,
+      sounded: e.sounded,
+      time: e.time,
+      frame: e.frame,
+      rate: rateAt(s, e.beat),
+    })),
+  };
 }
 
 // ---------- doğrulama ----------

@@ -9,6 +9,15 @@
  *   ayrıca hook karesi (kare 0, HUD'lu) → MEDIA_DIR/productions/beat-explainers/<id>/stills/*.png + sheet.png +
  *   stills.json (sha256). Render bayrağı --gl=angle (WebGL; genel Remotion ayarı değişmez).
  *
+ * - `audio <id>`: timeline.ts `audioTimeline()` → audio/events.json; tools/shorts/beatengine.py (uv) → stem'ler + mix.wav.
+ *   Kazanç ebur128 ölçümüyle −14 LUFS'a yaklaştırılır (en çok 4 tur); TP > −1 dBTP ise durur. audio/audio.json (sha256).
+ * - `render <id>`: Remotion sessiz render (--gl=angle, --muted) + mix.wav mux → MEDIA_DIR/…/<id>/short.mp4, render/render.json.
+ *   audio.json'daki events sha256'sı güncel short.json ile tutmazsa durur (önce yeniden audio).
+ * - `qc <id>`: short.mp4 ölçümleri (1080×1920, 30 fps, ≤60 sn, 48 kHz, −14 ±1 LUFS, TP ≤ −1 dBTP), check (şema/K2/iddia),
+ *   onset ↔ tetik karesi tablosu (mp4'ten çözülen ses, ±1 kare) ve yakın plan kare sayfası → qc/. Drop öncesi kasıtlı
+ *   sessizlik nedeniyle sessizlik denetimi yapılmaz.
+ * Yükleme yok: Short'u kullanıcı elle paylaşır; paylaşım klasörü kullanıcı render'ı izledikten sonra EP'nin işidir.
+ *
  * Zaman çizelgesi kodu tek kaynaktır: remotion/src/shorts/timeline.ts (Remotion ile aynı dosya).
  * Kanal kimliği CHANNELS listesinde değildir (uzun video hattının kapıları Short'lara uygulanmaz); yollar burada kurulur.
  */
@@ -16,9 +25,19 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, join } from 'node:path';
 import { type Config, requireMediaDir } from './paths.ts';
 import { type MotionDeps, realMotionDeps } from './motion.ts';
-import type { RunResult } from './media.ts';
-import { fail, nowIso, sha256FileSync, toPosix, writeJson } from './util.ts';
-import { type CloseUp, type ShortSpec, checkK2, validateShort } from '../../remotion/src/shorts/timeline.ts';
+import { type Probe, type RunResult, frameRate, parseEbur128 } from './media.ts';
+import { fail, nowIso, sha256FileSync, sha256Text, toPosix, writeJson } from './util.ts';
+import {
+  type CloseUp,
+  type ShortSpec,
+  audioTimeline,
+  beatToFrame,
+  checkK2,
+  expandEvents,
+  introEvents,
+  totalFrames,
+  validateShort,
+} from '../../remotion/src/shorts/timeline.ts';
 
 export const SHORTS_CHANNEL = 'beat-explainers';
 export const STILL_VIEWS = ['front', 'threeq', 'cutaway'] as const;
@@ -238,4 +257,305 @@ export function shortsStills(cfg: Config, id: string, deps?: MotionDeps): Stills
   if (r.code !== 0) fail(`ffmpeg (kare sayfası) başarısız (çıkış ${r.code}):\n${tail(r)}`);
   writeJson(join(out, 'stills.json'), { schema: 'short-stills/1', id, rendered_at: nowIso(), files, sheet: toPosix(sheet) });
   return { dir: toPosix(out), files, sheet: toPosix(sheet) };
+}
+
+// ---------- audio ----------
+
+export const LOUD_TARGET = { I: -14, tol: 1, tp: -1 } as const;
+
+function runFfmpeg(d: MotionDeps, args: string[], what: string): RunResult {
+  const r = d.exec('ffmpeg', ['-hide_banner', '-nostdin', ...args]);
+  if (r.code !== 0) fail(`ffmpeg (${what}) başarısız (çıkış ${r.code}):\n${tail(r)}`);
+  return r;
+}
+
+function measure(d: MotionDeps, file: string): { integrated: number; true_peak: number; lra: number } {
+  return parseEbur128(runFfmpeg(d, ['-nostats', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], 'ebur128').stderr);
+}
+
+function validSpec(cfg: Config, id: string): ShortSpec {
+  const { spec, claimsMd } = loadShort(cfg, id);
+  const r = checkShort(spec, claimsMd);
+  if (!r.ok) fail(`cs shorts check temiz değil:\n${shortsCheckText(r)}`);
+  return spec as ShortSpec;
+}
+
+function eventsText(s: ShortSpec): string {
+  return JSON.stringify(audioTimeline(s), null, 2) + '\n';
+}
+
+export interface AudioResult {
+  dir: string;
+  mix: string;
+  gain_db: number;
+  loudness: { integrated: number; true_peak: number; lra: number };
+  rounds: number;
+}
+
+export function shortsAudio(cfg: Config, id: string, deps?: MotionDeps): AudioResult {
+  const s = validSpec(cfg, id);
+  const media = requireMediaDir(cfg);
+  const dir = join(shortMediaDir(media, id), 'audio');
+  mkdirSync(dir, { recursive: true });
+  const ev = join(dir, 'events.json');
+  const evText = eventsText(s);
+  writeFileSync(ev, evText, 'utf8');
+  const d = deps ?? realMotionDeps(cfg);
+  const project = join(cfg.repoRoot, 'tools', 'shorts');
+  const script = join(project, 'beatengine.py');
+  if (!existsSync(script)) fail(`ses motoru yok: ${toPosix(script)}`);
+  const mix = join(dir, 'mix.wav');
+
+  let gain = 0;
+  let engine: Record<string, unknown> = {};
+  let loud = { integrated: NaN, true_peak: NaN, lra: NaN };
+  let rounds = 0;
+  while (rounds < 4) {
+    rounds++;
+    const r = d.exec('uv', ['run', '--frozen', '--project', project, 'python', script, '--events', ev, '--out-dir', dir, '--gain-db', gain.toFixed(2)]);
+    if (r.code !== 0) fail(`beatengine başarısız (çıkış ${r.code}):\n${tail(r)}`);
+    try {
+      engine = JSON.parse(r.stdout.trim().split('\n').pop() ?? '') as Record<string, unknown>;
+    } catch {
+      fail(`beatengine çıktısı JSON değil:\n${r.stdout.slice(-400)}`);
+    }
+    loud = measure(d, mix);
+    if (!Number.isFinite(loud.integrated)) fail(`mix.wav ölçülemedi (I=${loud.integrated})`);
+    const err = LOUD_TARGET.I - loud.integrated;
+    if (Math.abs(err) <= 0.3) break;
+    gain = Math.round((gain + err) * 100) / 100;
+  }
+  if (Math.abs(loud.integrated - LOUD_TARGET.I) > LOUD_TARGET.tol) fail(`ses yüksekliği hedefe oturmadı: I=${loud.integrated} LUFS (${rounds} tur)`);
+  if (!(loud.true_peak <= LOUD_TARGET.tp)) fail(`gerçek tepe ${loud.true_peak} dBTP > ${LOUD_TARGET.tp}`);
+
+  const files = (engine.files ?? {}) as Record<string, string>;
+  if (!files.mix) fail('beatengine özetinde mix yok');
+  writeJson(join(dir, 'audio.json'), {
+    schema: 'short-audio/1',
+    id,
+    made_at: nowIso(),
+    events_sha256: sha256Text(evText),
+    engine_sha256: sha256FileSync(script),
+    lock_sha256: sha256FileSync(join(project, 'uv.lock')),
+    gain_db: gain,
+    rounds,
+    loudness: loud,
+    engine: { ...engine, files: undefined },
+    files: Object.fromEntries(Object.entries(files).map(([k, f]) => [k, { file: toPosix(f), sha256: sha256FileSync(f) }])),
+  });
+  return { dir: toPosix(dir), mix: toPosix(mix), gain_db: gain, loudness: loud, rounds };
+}
+
+// ---------- render ----------
+
+interface AudioJson {
+  events_sha256: string;
+  files: Record<string, { file: string; sha256: string }>;
+}
+
+function readAudioJson(s: ShortSpec, dir: string): AudioJson & { mix: string } {
+  const f = join(dir, 'audio.json');
+  if (!existsSync(f)) fail(`audio.json yok: önce cs shorts audio ${s.id}`);
+  const a = JSON.parse(readFileSync(f, 'utf8')) as AudioJson;
+  if (a.events_sha256 !== sha256Text(eventsText(s))) fail('audio.json eski: short.json zaman çizelgesi değişmiş (yeniden cs shorts audio).');
+  const mix = a.files.mix;
+  if (!mix || !existsSync(mix.file) || sha256FileSync(mix.file) !== mix.sha256) fail('mix.wav yok ya da audio.json sha256 ile tutmuyor (yeniden cs shorts audio).');
+  return { ...a, mix: mix.file };
+}
+
+export interface RenderResult {
+  file: string;
+  sha256: string;
+  frames: number;
+}
+
+export function shortsRender(cfg: Config, id: string, opts: { concurrency?: number } = {}, deps?: MotionDeps): RenderResult {
+  const s = validSpec(cfg, id);
+  const media = requireMediaDir(cfg);
+  const mdir = shortMediaDir(media, id);
+  const a = readAudioJson(s, join(mdir, 'audio'));
+  const d = deps ?? realMotionDeps(cfg);
+  const rdir = join(mdir, 'render');
+  mkdirSync(rdir, { recursive: true });
+  const props = join(rdir, 'props.json');
+  writeFileSync(props, JSON.stringify({ spec: s, view: null, hud: true }), 'utf8');
+  const silent = join(rdir, 'silent.mp4');
+  const b = join(d.remotionDir, 'out', `.cs-bundle-${process.pid}`);
+  rmSync(b, { recursive: true, force: true });
+  const run = (args: string[], what: string): void => {
+    const r = d.exec(process.execPath, [d.remotionCli, ...args, '--log=error'], { cwd: d.remotionDir });
+    if (r.code !== 0) fail(`remotion (${what}) başarısız (çıkış ${r.code}):\n${tail(r)}`);
+  };
+  try {
+    run(['bundle', 'src/index.ts', '--out-dir', b], 'bundle');
+    const args = ['render', b, 'BeatShort', silent, `--props=${props}`, '--gl=angle', '--muted', '--codec=h264', '--crf=16', '--pixel-format=yuv420p', '--overwrite'];
+    if (opts.concurrency) args.push(`--concurrency=${opts.concurrency}`);
+    run(args, 'render');
+  } finally {
+    rmSync(b, { recursive: true, force: true });
+    rmSync(props, { force: true });
+  }
+  if (!existsSync(silent)) fail(`sessiz render yazılmadı: ${toPosix(silent)}`);
+  const out = join(mdir, 'short.mp4');
+  runFfmpeg(d, ['-loglevel', 'error', '-y', '-i', silent, '-i', a.mix, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
+    '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', out], 'mux');
+  if (!existsSync(out)) fail(`short.mp4 yazılmadı: ${toPosix(out)}`);
+  const sha = sha256FileSync(out);
+  const frames = totalFrames(s);
+  writeJson(join(rdir, 'render.json'), {
+    schema: 'short-render/1',
+    id,
+    rendered_at: nowIso(),
+    frames,
+    silent: { file: toPosix(silent), sha256: sha256FileSync(silent) },
+    mix_sha256: a.files.mix!.sha256,
+    events_sha256: a.events_sha256,
+    file: toPosix(out),
+    sha256: sha,
+  });
+  return { file: toPosix(out), sha256: sha, frames };
+}
+
+// ---------- qc ----------
+
+export interface OnsetRow {
+  part: string;
+  instrument: string;
+  section: string;
+  frame: number;
+  onset_frame: number | null;
+  delta_frames: number | null;
+}
+
+/**
+ * Onset: olay zamanı çevresinde (−40 … +60 ms) 1 ms'lik tepe zarfı; taban = [−40, −10) ms medyanı;
+ * onset = −10 ms'den sonra zarfın taban + %50 · (tepe − taban) eşiğini ilk aştığı blok. Saf fonksiyon.
+ */
+export function detectOnsets(
+  pcm: Int16Array,
+  sr: number,
+  fps: number,
+  events: { time: number; frame: number; part: string; instrument: string; section: string }[],
+): OnsetRow[] {
+  const blk = Math.round(sr / 1000);
+  const env = (i: number): number => {
+    let m = 0;
+    for (let j = Math.max(0, i); j < Math.min(i + blk, pcm.length); j++) m = Math.max(m, Math.abs(pcm[j]!));
+    return m;
+  };
+  return events.map((e) => {
+    const c = Math.round(e.time * sr);
+    const win: number[] = [];
+    for (let ms = -40; ms <= 60; ms++) win.push(env(c + ms * blk));
+    const pre = win.slice(0, 30).sort((x, y) => x - y);
+    const base = pre[15] ?? 0;
+    const peak = Math.max(...win.slice(30));
+    let onset: number | null = null;
+    if (peak > base * 1.5 + 50) {
+      const th = base + 0.5 * (peak - base);
+      const k = win.findIndex((v, i) => i >= 30 && v >= th);
+      if (k >= 0) onset = (c + (k - 40) * blk) / sr;
+    }
+    const of = onset === null ? null : Math.round(onset * fps);
+    return { part: e.part, instrument: e.instrument, section: e.section, frame: e.frame, onset_frame: of, delta_frames: of === null ? null : of - e.frame };
+  });
+}
+
+export interface QcResult {
+  ok: boolean;
+  problems: string[];
+  measurements: Record<string, unknown>;
+  onsets: { checked: number; within: number; missing: number; worst: number };
+  stems: { checked: number; within: number; missing: number; worst: number };
+  sheet: string;
+  report: string;
+}
+
+export function shortsQc(cfg: Config, id: string, deps?: MotionDeps): QcResult {
+  const { spec, claimsMd } = loadShort(cfg, id);
+  const chk = checkShort(spec, claimsMd);
+  if (chk.schema.length) fail(`short.json geçersiz:\n${shortsCheckText(chk)}`);
+  const problems: string[] = [];
+  if (!chk.ok) problems.push(`check: ${shortsCheckText(chk).replace(/\n/g, ' | ')}`);
+  const s = spec as ShortSpec;
+  const media = requireMediaDir(cfg);
+  const mdir = shortMediaDir(media, id);
+  const file = join(mdir, 'short.mp4');
+  if (!existsSync(file)) fail(`short.mp4 yok: önce cs shorts render ${id}`);
+  const d = deps ?? realMotionDeps(cfg);
+  const qdir = join(mdir, 'qc');
+  mkdirSync(qdir, { recursive: true });
+
+  const pr = d.exec('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]);
+  if (pr.code !== 0) fail(`ffprobe başarısız: ${tail(pr)}`);
+  const probe = JSON.parse(pr.stdout) as Probe;
+  const v = probe.streams.find((x) => x.codec_type === 'video');
+  const au = probe.streams.find((x) => x.codec_type === 'audio');
+  const duration = Number(probe.format.duration);
+  const fps = frameRate(v?.avg_frame_rate);
+  if (!v || v.width !== 1080 || v.height !== 1920) problems.push(`çözünürlük ${v?.width}×${v?.height} (1080×1920 olmalı)`);
+  if (!(Math.abs(fps - s.fps) <= 0.01)) problems.push(`kare hızı ${fps} (${s.fps} olmalı)`);
+  if (!(duration <= 60)) problems.push(`süre ${duration} sn (≤60 olmalı)`);
+  if (!au) problems.push('ses akışı yok');
+  else if (Number(au.sample_rate) !== 48000) problems.push(`ses örnekleme ${au.sample_rate} (48000 olmalı)`);
+  const loud = measure(d, file);
+  if (!(Math.abs(loud.integrated - LOUD_TARGET.I) <= LOUD_TARGET.tol)) problems.push(`ses yüksekliği ${loud.integrated} LUFS (−14 ±1)`);
+  if (!(loud.true_peak <= LOUD_TARGET.tp)) problems.push(`gerçek tepe ${loud.true_peak} dBTP (≤ −1)`);
+
+  // Onset ↔ tetik karesi, iki ölçüm:
+  // (1) stem: her enstrümanın kendi stem'inde her çalan olayı ±1 kare içinde (enstrüman başına zamanlama; yoğun
+  //     karışımda maskelenme yok). (2) mp4: ses mp4'ten çözülür (AAC gecikmesi dahil); bulunan her onset ±1 kare
+  //     içinde olmalı (mux/hizalama) ve olayların ≥%90'ı bulunmalı. Karışımda hats ve makine bölümleri sayılmaz.
+  const decode = (src: string, what: string): Int16Array => {
+    const out = join(qdir, 'decoded.s16le');
+    runFfmpeg(d, ['-loglevel', 'error', '-y', '-i', src, '-vn', '-ac', '1', '-ar', '48000', '-f', 's16le', out], what);
+    const buf = existsSync(out) ? readFileSync(out) : Buffer.alloc(0);
+    rmSync(out, { force: true });
+    return new Int16Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + Math.floor(buf.length / 2) * 2));
+  };
+  const stat = (rows: OnsetRow[]) => ({
+    checked: rows.length,
+    within: rows.filter((r) => r.delta_frames !== null && Math.abs(r.delta_frames) <= 1).length,
+    missing: rows.filter((r) => r.delta_frames === null).length,
+    worst: rows.reduce((m, r) => Math.max(m, r.delta_frames === null ? 0 : Math.abs(r.delta_frames)), 0),
+  });
+  const all = expandEvents(s);
+  const sounded = all.filter((e) => e.sounded);
+  const audio = readAudioJson(s, join(mdir, 'audio'));
+  const stemRows: OnsetRow[] = [];
+  for (const inst of [...new Set(sounded.map((e) => e.instrument))].sort()) {
+    const stem = audio.files[inst];
+    if (!stem) {
+      problems.push(`stem yok: ${inst}`);
+      continue;
+    }
+    stemRows.push(...detectOnsets(decode(stem.file, `stem ${inst}`), 48000, s.fps, sounded.filter((e) => e.instrument === inst)));
+  }
+  const rows = detectOnsets(decode(file, 'ses çözme'), 48000, s.fps, sounded.filter((e) => e.instrument !== 'hats'));
+  const st = stat(stemRows);
+  const mx = stat(rows);
+  if (st.within !== st.checked) problems.push(`stem onset: ${st.checked - st.within}/${st.checked} olay ±1 kare dışında ya da bulunamadı (en kötü ${st.worst} kare, bulunamayan ${st.missing})`);
+  if (mx.within !== mx.checked - mx.missing) problems.push(`mp4 onset: bulunan ${mx.checked - mx.missing - mx.within} olay ±1 kare dışında (en kötü ${mx.worst} kare)`);
+  if (mx.checked && (mx.checked - mx.missing) / mx.checked < 0.9) problems.push(`mp4 onset: olayların yalnız ${mx.checked - mx.missing}/${mx.checked}'i bulundu (≥%90 olmalı)`);
+
+  // Yakın plan kare sayfası: her parçanın tanıtım vuruşu (üst sıra) + drop'taki ilk kesmesi (alt sıra).
+  const intro = introEvents(s, all);
+  const drop = s.sections.find((x) => x.kind === 'drop');
+  const shots: { label: string; frame: number }[] = [];
+  for (const p of s.parts) {
+    const ie = intro.get(p.id);
+    if (ie) shots.push({ label: `${p.id}-intro`, frame: ie.frame });
+  }
+  for (const p of s.parts) {
+    const cut = drop && s.shots.find((sh) => sh.kind === 'cut' && sh.target === p.id && sh.from >= drop.from && sh.from < drop.to);
+    if (cut) shots.push({ label: `${p.id}-drop`, frame: beatToFrame(s, cut.from) });
+  }
+  const sheet = join(qdir, 'closeups.png');
+  const sel = [...new Set(shots.map((x) => x.frame))].sort((x, y) => x - y).map((f) => `eq(n\\,${f})`).join('+');
+  runFfmpeg(d, ['-loglevel', 'error', '-y', '-i', file, '-vf', `select=${sel},scale=270:-1,tile=${s.parts.length}x2`, '-fps_mode', 'passthrough', '-frames:v', '1', sheet], 'kare sayfası');
+
+  const measurements = { width: v?.width, height: v?.height, fps, duration, audio_sample_rate: au?.sample_rate, loudness: loud, sha256: sha256FileSync(file) };
+  const report = join(qdir, 'qc.json');
+  writeJson(report, { schema: 'short-qc/1', id, measured_at: nowIso(), ok: problems.length === 0, problems, measurements, closeups: shots, onsets: rows, stem_onsets: stemRows });
+  return { ok: problems.length === 0, problems, measurements, onsets: mx, stems: st, sheet: toPosix(sheet), report: toPosix(report) };
 }

@@ -7,6 +7,7 @@ import { useCurrentFrame } from 'remotion';
 import { useThree } from '@react-three/fiber';
 import type { PerspectiveCamera } from 'three';
 import { PixelPost } from './PixelPost';
+import { DropOverlay, dropFrames, dropShake } from './Drop';
 import { Hud } from './Hud';
 import { useShortFonts } from './fonts';
 import { HTG } from './tokens';
@@ -62,10 +63,21 @@ export const BeatShort: React.FC<BeatShortProps> = ({ spec, view = null, hud = t
     return best;
   };
   const Scene = topic.Scene;
+  const drop = React.useMemo(() => dropFrames(spec), [spec]);
+  const kicks = React.useMemo(() => sounded.filter((e) => e.instrument === 'kick'), [sounded]);
+  const shake = view ? ([0, 0] as [number, number]) : dropShake(drop, frame, kicks);
   return (
     <PixelPost
       background={HTG.night}
-      hud={hud ? <Hud spec={spec} frame={frame} beat={beat} phase={phase} section={section} cam={cam} anchors={topic.anchors(phase)} sounded={sounded} focus={focus} flash={flash} /> : null}
+      shake={shake}
+      hud={
+        hud ? (
+          <>
+            <DropOverlay d={drop} frame={frame} />
+            <Hud spec={spec} frame={frame} beat={beat} phase={phase} section={section} cam={cam} anchors={topic.anchors(phase)} sounded={sounded} focus={focus} flash={flash} />
+          </>
+        ) : null
+      }
     >
       <CameraRig cam={cam} />
       <DimContext.Provider value={dim}>
