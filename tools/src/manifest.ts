@@ -25,6 +25,9 @@ export const MANIFEST_FIELDS = [
 export const SOURCE_TYPES = ['official_media', 'written_permission', 'licensed_stock', 'youtube_cc', 'user_provided'] as const;
 export const RIGHTS_STATUSES = ['VERIFIED', 'PENDING RIGHTS REVIEW', 'REJECTED'] as const;
 
+/** cs footage cut ile bir kaynak satırdan kesilmiş klip; kanıt `parent=<asset_id> …` taşır. cs asset add bu yöntemi kabul etmez. */
+export const DERIVED_CLIP_METHOD = 'derived-clip';
+
 export type ManifestRow = Record<(typeof MANIFEST_FIELDS)[number], string>;
 
 export interface ManifestRead {
@@ -65,6 +68,20 @@ export function readManifest(prodDir: string): ManifestRead | undefined {
     }
     if (!rows.has(row.asset_id)) rows.set(row.asset_id, row);
   });
+  // Türetilmiş klip: kaynağı manifestte olmalı, kaynak türü aynı, hak durumu kaynağınınkini aşamaz.
+  for (const row of rows.values()) {
+    if (row.acquisition_method !== DERIVED_CLIP_METHOD) continue;
+    const pid = /(?:^|\s)parent=([A-Za-z0-9_-]+)/.exec(row.acquisition_evidence)?.[1];
+    const parent = pid ? rows.get(pid) : undefined;
+    const at = `${MANIFEST_FILE} (${row.asset_id})`;
+    if (!pid) problems.push(`${at}: ${DERIVED_CLIP_METHOD} satırının acquisition_evidence alanında parent=<asset_id> yok`);
+    else if (!parent) problems.push(`${at}: kaynak satır ${pid} manifestte yok`);
+    else {
+      if (parent.acquisition_method === DERIVED_CLIP_METHOD) problems.push(`${at}: kaynak ${pid} de türetilmiş; kesim özgün kaynaktan yapılır`);
+      if (parent.source_type !== row.source_type) problems.push(`${at}: source_type kaynağınınkiyle (${pid}: ${parent.source_type}) aynı olmalı`);
+      if (row.rights_status === 'VERIFIED' && parent.rights_status !== 'VERIFIED') problems.push(`${at}: kaynak ${pid} VERIFIED değilken türetilmiş klip VERIFIED olamaz`);
+    }
+  }
   return { rows, problems };
 }
 

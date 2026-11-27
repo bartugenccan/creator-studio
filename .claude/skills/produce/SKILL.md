@@ -27,7 +27,7 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 | 9–11 | creative-director (+ gameplay-researcher) | director-notes, storyboard, shot-list (Faz 4) |
 | 12 | kullanıcı (Audacity) | ham kayıt `MEDIA_DIR` altına |
 | 13 | EP (`cs`) | `cs transcribe` → words.json → `cs narration-diff` → transcript + narration-deviations → **G3** |
-| 14 | gameplay-researcher · sound-designer | asset-manifest (yalnız PENDING/REJECTED), footage-plan, ses planı |
+| 14 | gameplay-researcher · sound-designer · footage-scout | asset-manifest (yalnız PENDING/REJECTED), footage-plan, ses planı; uzun kayıttan klip: `footage/scout/<anahtar>.json` |
 | 15 | motion-graphics | `remotion/src/{productions/<id>,shared,gaming,ai}/` — sonra EP: `npx tsc -p remotion/tsconfig.json`, `Root.tsx` kaydı, render (creator-motion-system → Teslim) |
 | 16 | video-editor | edit-plan.json (yalnız bu dosya) |
 | 17–19 | EP (`cs`) | `cs audio-post` → (aşama 18 girişi: `cs manifest validate`) `cs render` → `cs qc`; quality-control ajanı → qc-report.md |
@@ -38,6 +38,7 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 Faz 4 sözleşmeleri ve komut akışı: [docs/edit-plan.md](../../../docs/edit-plan.md).
 - Render, audio-post, QC ölçümü ve transkript farkı ajan işi değildir; EP çalıştırır. Bu `cs` komutları snapshot/audit döngüsü gerektirmez (EP yazar).
 - Manifest'te bir satırı `VERIFIED`'a yalnız EP geçirir; bunun için kullanıcının **o satır için** açık onayı gerekir. Aynı anda `verified_by` ve `verified_at` doldurulur. Dosyayı kullanıcı edinir (YouTube'dan indirme yok); EP onaydan **önce** `npm run cs -- asset add <id> --asset <asset_id> --from <yol> --method <yöntem> --evidence "<kanıt>"` ile dosyayı `assets/` altına kopyalar ve `file`/`sha256`'yı bağlar. Kullanıcı böylece belirli bir dosyayı onaylar. Sıra ve yöntemler: media-sourcing skill'i.
+- Uzun oyun kaydı (kullanıcının verdiği tek dosya, ör. 1 saatlik çekim) varsa klipler `cs footage index → footage-scout → match → cut` ile çıkarılır (footage-matching skill'i). Kesilen klip türetilmiş satır olarak manifeste kod tarafından yazılır; hak durumu kaynağınınkini aşamaz.
 - `cs qc` CRITICAL bulursa çıkış kodu 1 olur. G4 istenmez; sorun kullanıcıya gösterilir.
 
 Geçiş: `npm run cs -- advance <id>`; koşullar sağlanmıyorsa komut reddeder, EP koşulu atlamaz.

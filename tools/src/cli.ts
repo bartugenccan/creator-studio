@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { footageCut, footageIndex, footageMatch, footageSheets, indexSummary } from './footage.ts';
 import { addAsset } from './assets.ts';
 import { resolveTarget, runAudit, takeSnapshot } from './audit.ts';
 import { pendingPath, startBoard } from './board.ts';
@@ -51,6 +52,12 @@ const HELP = `cs — Creator Studio
   manifest validate|attribution <id>                 (yalnız VERIFIED klip; atıf yalnız geçerli manifestten)
   asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>"
                                                      (aşama ≥14; kullanıcının edindiği dosya → assets/, sha256; rights_status'a dokunmaz)
+  footage index <id> <asset_id> [--step 2] [--start <sn> --end <sn>] [--force]
+                                                     (aşama ≥14; uzun kayıt → 3×3 kontakt sayfası, sahne kesmeleri, mini harita skoru)
+  footage match <id> <asset_id> [--key <anahtar>]    (footage/scout/<anahtar>.json → footage/candidates.md; öneri)
+  footage sheets <id> <asset_id> --at <sn> [--span 6] [--fps 4]   (giriş/çıkış ince ayarı)
+  footage cut <id> <asset_id> --in <sn> --out <sn> --as <yeni_id> [--fps 30|60] [--note "..."]
+                                                     (H.264 CFR → assets/<yeni_id>.mp4 + türetilmiş manifest satırı)
   audio-post <id> [--denoise]                        (aşama ≥17; ham kayıt → audio/post/narration.wav, −14 LUFS)
   pauses snap <id>                                   (aşama ≥16; es kesimlerini ölçülen sessizliğe oturtur → edit-plan cut_at)
   render <id>                                        (aşama ≥18; edit-plan → render/preview.mp4)
@@ -123,6 +130,16 @@ export function main(argv: string[]): number | Promise<number> {
       port: { type: 'string' },
       browser: { type: 'string' },
       preview: { type: 'boolean' },
+      step: { type: 'string' },
+      start: { type: 'string' },
+      end: { type: 'string' },
+      force: { type: 'boolean' },
+      key: { type: 'string' },
+      at: { type: 'string' },
+      span: { type: 'string' },
+      fps: { type: 'string' },
+      in: { type: 'string' },
+      as: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -299,6 +316,48 @@ export function main(argv: string[]): number | Promise<number> {
       console.log(`${r.asset_id} → ${r.file} · sha256 ${r.sha256}${r.unchanged ? ' (dosya zaten vardı)' : ''}`);
       console.log('rights_status değişmedi; VERIFIED için kullanıcının bu satır için açık onayı gerekir.');
       return 0;
+    }
+    case 'footage': {
+      const num = (v: string | undefined, name: string): number | undefined => {
+        if (v === undefined) return undefined;
+        const n = Number(v);
+        if (!Number.isFinite(n)) return fail(`${name} sayı olmalı: '${v}'`);
+        return n;
+      };
+      const s = atStage(cfg, need(a1, '<id>'), 14, `footage ${sub ?? ''}`.trim());
+      const asset = need(a2, '<asset_id>');
+      if (sub === 'index') {
+        const r = footageIndex(cfg, s, asset, { step: num(o.step, '--step'), start: num(o.start, '--start'), end: num(o.end, '--end') ?? null, force: !!o.force });
+        console.log(`${r.reused ? 'mevcut dizin' : 'dizin yazıldı'}: ${r.dir}`);
+        console.log(indexSummary(r.index));
+        console.log(`footage-scout: ${r.index.sheets.length} sayfa → productions/${s.channel}/${s.id}/footage/scout/${r.index.key}.json (index: "${r.index.key}")`);
+        return 0;
+      }
+      if (sub === 'match') {
+        const r = footageMatch(cfg, s, asset, o.key);
+        const tops = r.candidates.filter((c) => c.rank === 1);
+        for (const c of tops) console.log(`${c.row}: ${c.in.toFixed(2)}–${c.out.toFixed(2)} · puan ${c.score}${c.hud_fraction ? ` · mini harita %${Math.round(c.hud_fraction * 100)}` : ''}${c.overlaps.length ? ` · çakışma: ${c.overlaps.join(', ')}` : ''}`);
+        console.log(`→ ${r.md}`);
+        return 0;
+      }
+      if (sub === 'sheets') {
+        console.log(footageSheets(cfg, s, asset, num(need(o.at, '--at'), '--at')!, num(o.span, '--span'), num(o.fps, '--fps')));
+        return 0;
+      }
+      if (sub === 'cut') {
+        const fps = num(o.fps, '--fps');
+        const r = footageCut(cfg, s, asset, {
+          in: num(need(o.in, '--in'), '--in')!,
+          out: num(need(o.out, '--out'), '--out')!,
+          as: need(o.as, '--as'),
+          fps: fps === undefined ? undefined : (fps as 30 | 60),
+          note: o.note,
+        });
+        console.log(`${r.asset_id} → ${r.file} · ${r.duration} sn · sha256 ${r.sha256.slice(0, 12)} · ${r.rights_status}`);
+        if (r.overlaps.length) console.log(`UYARI: aynı kaynak aralığı şu kesimlerle çakışıyor: ${r.overlaps.join(', ')}`);
+        return 0;
+      }
+      return fail('footage alt komutu: index | match | sheets | cut');
     }
     case 'audio-post': {
       const s = atStage(cfg, need(sub, '<id>'), 17, cmd);

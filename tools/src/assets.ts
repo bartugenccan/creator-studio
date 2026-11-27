@@ -12,7 +12,7 @@
 import { constants, copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, isAbsolute, join } from 'node:path';
 import { parseCsv, toCsv } from './csv.ts';
-import { MANIFEST_FILE, readManifest } from './manifest.ts';
+import { DERIVED_CLIP_METHOD, MANIFEST_FILE, readManifest } from './manifest.ts';
 import { type Config, FORBIDDEN_MEDIA, isForbidden, isWithinOrEqual, mediaProductionDir, productionDir, realpathLoose, requireMediaDir } from './paths.ts';
 import { addEvent, saveState, type State } from './state.ts';
 import { fail, fileExists, sha256FileSync, writeFileAtomic } from './util.ts';
@@ -84,6 +84,7 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
   const row = m.rows.get(asset);
   if (!row) fail(`${asset} manifest'te yok.`);
   if (row.rights_status === 'REJECTED') fail(`${asset} REJECTED; dosya eklenmez.`);
+  if (row.acquisition_method === DERIVED_CLIP_METHOD) fail(`${asset} cs footage cut ile türetilmiş; dosyası değiştirilmez (yeni kesim yeni satır).`);
   if (row.rights_status === 'VERIFIED') {
     fail(`${asset} VERIFIED; onaylı satırın dosyası değiştirilemez. Yeni dosya yeni bir satır ve yeni onay ister.`);
   }

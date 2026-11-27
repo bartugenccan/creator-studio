@@ -105,6 +105,9 @@ export const AGENT_WRITES: Record<string, string[]> = {
   'creative-director': ['repo:{prod}/director-notes.md', 'repo:{prod}/storyboard.md', 'repo:{prod}/shot-list.csv'],
   'gameplay-researcher': ['repo:{prod}/footage-plan.md', 'repo:{prod}/asset-manifest.csv', 'repo:{prod}/rights/**'], // indirme yok: medya dosyasını EP, kullanıcı onayıyla edinir (açık karar 4)
   'sound-designer': ['repo:{prod}/sound-design-plan.md', 'repo:{prod}/audio-cue-sheet.csv'],
+  // İyileştirme turu 1: kontakt sayfalarını kare kimliğiyle etiketler ve çekim satırlarına aday önerir.
+  // Saniye hesabı, kesim ve manifest satırı `cs footage` (EP) işidir; ajan medya yazmaz.
+  'footage-scout': ['repo:{prod}/footage/scout/**'],
   'motion-graphics': ['repo:remotion/src/productions/{id}/**', 'repo:remotion/src/shared/**', 'repo:remotion/src/gaming/**', 'repo:remotion/src/ai/**'],
   // EP modeli: transcript.md, narration-deviations.md, captions.srt, audio/post, render ve
   // qc/measurements.json yalnız EP'nin çalıştırdığı `cs` komutlarıyla üretilir. Ajan bunları

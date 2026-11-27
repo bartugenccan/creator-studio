@@ -25,6 +25,7 @@ Her alt ajan yalnız kendi çıktı yollarına yazar (`tools/src/stages.ts` → 
 | creative-director | Onaylı senaryoyu sahne sahne görsel plana ve çekim listesine çevirir; her dış klip için yedek yazar. | `script.vN.md` (G2), kanal belgeleri | `director-notes.md`, `storyboard.md`, `shot-list.csv` | creative-direction |
 | gameplay-researcher | Dış görüntü adaylarını bulur, hak değerlendirmesi yazar; manifest'e yalnız PENDING/REJECTED satır ekler (yalnız Gaming). | `shot-list.csv`, `storyboard.md` | `footage-plan.md`, `asset-manifest.csv`, `rights/**` | media-sourcing |
 | sound-designer | Müzik/SFX/sessizlik planını ve kelime indeksine bağlı ses ipuçlarını yazar; ücretli öneriyi işaretler. | storyboard, `words.json` | `sound-design-plan.md`, `audio-cue-sheet.csv` | sound-design |
+| footage-scout | Uzun oyun kaydının 3×3 kontakt sayfalarını okur, kareleri parçalara ayırıp etiketler, çekim satırlarına kare kimliğiyle aday önerir; saniye, kesim, manifest ve hak yazmaz (yalnız Gaming). | `cs footage index` sayfaları, çekim satırları | `footage/scout/<anahtar>.json` | footage-matching |
 | video-editor | Kelime aralıklarına bağlı `edit-plan.json` yazar. | `words.json`, storyboard, shot-list, manifest | `edit-plan.json` | audio-post (okur) |
 | quality-control | EP'nin ölçümlerini değerlendirir, G4'e bağlı QC raporunu yazar. | `qc/measurements.json`, edit-plan | `qc-report.md` | video-quality-control |
 | motion-graphics | Storyboard'daki `own` grafik sahneleri için Remotion bileşen/kompozisyon kodu yazar; typecheck, `Root.tsx` kaydı ve render EP'nindir (Bash yok). | storyboard, director-notes, `words.json` | `remotion/src/{productions/<id>,shared,gaming,ai}/**` | creator-motion-system, gaming-retro-cinematic |
@@ -43,6 +44,7 @@ Her alt ajan yalnız kendi çıktı yollarına yazar (`tools/src/stages.ts` → 
 | creative-direction | director-notes / storyboard / shot-list biçimi, own·color·clip türleri, yedek kuralı. | creative-director | creative-director, EP |
 | media-sourcing | 4 kaynak yolu, CC kontrolleri, manifest alanları, 3 hak durumu, atıf. | gameplay-researcher | gameplay-researcher, EP |
 | sound-design | Müdahale düzeyi, lisans, ducking, `audio-cue-sheet.csv` biçimi, ücretli öneri işareti. | sound-designer | sound-designer, EP |
+| footage-matching | `cs footage` akışı, kare kimliği kuralı, scout şeması, HUD önceliği, kesim ayarları, türetilmiş manifest satırı. | footage-scout | footage-scout, EP |
 | audio-post | Audacity kayıt ayarları, `cs audio-post` zinciri, `narration.json` okuma. | EP | video-editor, EP |
 | video-quality-control | Ölçümler, eşikler, `qc-report.md` frontmatter'ı, elle kontrol listesi. | quality-control | quality-control, EP |
 | creator-motion-system | `remotion/` düzeni, klasör sahipliği, kompozisyon sözleşmesi (1920×1080, 30 fps, `round(t·30)`), deterministik render, EP kabul listesi. | motion-graphics | motion-graphics, EP |
