@@ -10,6 +10,7 @@ import { resolveTarget, runAudit, takeSnapshot } from './audit.ts';
 import { pendingPath, startBoard } from './board.ts';
 import { writeCaptions } from './captions.ts';
 import { writeOverlayProps } from './overlayprops.ts';
+import { motionRenderOverlay, motionRenderThumbnails } from './motion.ts';
 import { runAudioPost } from './audiopost.ts';
 import { doctor } from './doctor.ts';
 import { attributionBlock, validateManifest } from './manifest.ts';
@@ -65,6 +66,9 @@ const HELP = `cs — Creator Studio
   qc <id> [--file render/<dosya>]                    (aşama ≥19; ölçüm → qc/measurements.json)
   captions <id> [--script]                           (words.json → captions.srt + captions.json; --script: metin onaylı senaryodan)
   overlay-props <id> --out <dosya.json>              (aşama ≥15; Remotion overlay props, render ile aynı zaman çizelgesi)
+  motion render <id> [--composition <Id>] [--replace] [--concurrency N]
+                                                     (aşama ≥15; overlay kompozisyonu → motion/ PNG dizisi + sha256 kaydı)
+  motion render <id> --thumbnails                    (thumbnail.json adayları: VERIFIED arka plan + Remotion Still → JPG, sha256)
   export-final <id>                                  (aşama ≥21, geçerli G4; final.mp4 = onaylı önizleme)
   snapshot --agent <ajan> (--production <id> | --idea <id>)
   audit
@@ -141,6 +145,10 @@ export function main(argv: string[]): number | Promise<number> {
       fps: { type: 'string' },
       in: { type: 'string' },
       as: { type: 'string' },
+      composition: { type: 'string' },
+      replace: { type: 'boolean' },
+      thumbnails: { type: 'boolean' },
+      concurrency: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -399,6 +407,22 @@ export function main(argv: string[]): number | Promise<number> {
       const out = resolve(need(o.out, '--out <dosya.json>'));
       const r = writeOverlayProps(cfg, s, out);
       console.log(`${out}: ${r.frames} kare · ${r.scenes} sahne · ${r.elements} öğe · ${r.captions} altyazı (${r.hidden} gizlendi)`);
+      return 0;
+    }
+    case 'motion': {
+      if (sub !== 'render') fail('Kullanım: cs motion render <id> [--thumbnails]');
+      const s = atStage(cfg, need(a1, '<id>'), 15, cmd);
+      if (o.thumbnails) {
+        const r = motionRenderThumbnails(cfg, s);
+        console.log(`küçük resim: ${r.rendered.length ? `render edildi ${r.rendered.join(', ')}` : 'render edilecek aday yok'}`);
+        for (const k of r.kept) console.log(`  korundu ${k.variant}: ${k.why}`);
+        for (const w of r.warnings) console.log(`  uyarı: ${w}`);
+        return 0;
+      }
+      const conc = o.concurrency === undefined ? undefined : Number(o.concurrency);
+      if (conc !== undefined && (!Number.isInteger(conc) || conc < 1)) fail(`--concurrency geçersiz: ${o.concurrency}`);
+      const r = motionRenderOverlay(cfg, s, { composition: o.composition, replace: !!o.replace, concurrency: conc });
+      console.log(`${r.file}: ${r.composition} · ${r.frames} kare · dizi sha256 ${r.sequence_sha256.slice(0, 12)} · kayıt ${r.record}`);
       return 0;
     }
     case 'export-final': {

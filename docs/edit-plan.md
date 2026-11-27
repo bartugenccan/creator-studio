@@ -175,13 +175,14 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
 ### Overlay (`overlay`)
 
 ```json
-"overlay": { "file": "motion/overlay/element-%05d.png" }
+"overlay": { "file": "motion/overlay/element-%05d.png", "composition": "GTA6Overlay" }
 ```
 
 - Tüm video boyunca saydam katman (Remotion PNG dizisi, RGBA). Altyazı (CaptionTrack), kartlar, alt bantlar ve atıf satırları buradadır.
 - Yol medya klasörüne göreli, `motion/` altında; PNG dizisi deseni `%0Nd.png` ya da `.mov/.webm` (alfa).
 - PNG dizisinde Remotion tam opak kareleri rgb24, diğerlerini rgba yazar. `cs render` diziyi önce tek biçimli kayıpsız ara videoya (ffv1, bgra) çevirir; biçimi değişen giriş, son geçişte ffmpeg grafiğini yeniden kurdurup çok girişli ses karışımını kilitliyordu (2026-11-26).
-- Overlay video toplam kare sayısından kısa ise render durur. Overlay'i yeniden render etmeden önce klasör boşaltılır (eski kareler kalmasın).
+- `composition` (isteğe bağlı): `cs motion render`'ın kullanacağı Remotion kompozisyon kimliği (`^[A-Za-z][A-Za-z0-9-]*$`). Yoksa komut `--composition` ister. `cs render` bu alanı okumaz.
+- Overlay video toplam kare sayısından kısa ise render durur. Overlay'i yeniden render etmeden önce klasör boşaltılır (eski kareler kalmasın); `cs motion render` bunu geçici klasörde render edip yer değiştirerek yapar.
 - Tam ekran kart, overlay'de opak çizilir; altındaki sahne yalnız zaman tutucudur (`color #0A0A0A`).
 
 ### Müzik (`music`)
@@ -252,7 +253,13 @@ Render iki adımlıdır: (1) sahneler en çok 24'lük parçalar hâlinde `render
 
 Önce `render/.preview.partial.mp4` dosyasına yazılır, sonra yeniden adlandırılır. `preview.json` sahne başına kare sayısını ve sha256'yı kaydeder. x264 `ultrafast` ön ayarı izinli değildir: High profil üretemez ve QC'de CRITICAL olur.
 
-Müzik/SFX ipuçları son birleştirme adımında anlatıma eklenir (`music`). Ducking ipucu başına `duck_db` ile. **Henüz yok:** geçişler (E4-a düz kesme). Remotion overlay'i EP `cs overlay-props` → `npx remotion render … --props <dosya> --sequence --image-format=png` ile `motion/overlay/` altına üretir.
+Müzik/SFX ipuçları son birleştirme adımında anlatıma eklenir (`music`). Ducking ipucu başına `duck_db` ile. **Henüz yok:** geçişler (E4-a düz kesme). Remotion overlay'i EP `cs motion render <id>` ile üretir (aşağıda).
+
+### Motion render (`cs motion render <id>`)
+
+- Overlay: `cs overlay-props` girdisini `<hedef>.props.json`'a yazar, Remotion'u bir kez bundle eder, `render --sequence --image-format=png` ile kardeş geçici klasöre render eder, kare sayısını (props ile) ve 0..n-1 sürekliliğini denetler, dosyaları `overlay.file` desenine göre adlandırır ve hedefle yer değiştirir. Başarısız render eski diziye dokunmaz. Dolu hedef `--replace` olmadan durur. Kayıt: `<hedef>.render.json` (kompozisyon, kare, props sha256, dizi sha256 = sıralı `ad sha` satırlarının sha256'sı).
+- `--thumbnails`: `thumbnail.json` adaylarından `composition`'ı olan, `file_sha256`'sı olmayan ve seçili olmayanları render eder. Arka plan karesi manifestte VERIFIED `background.asset_id` klibinden (`time_seconds`, `ffmpeg_filter`, `size`) alınır; VERIFIED değilse durur. Remotion `still` saydam PNG yazar, ffmpeg arka plana bindirip JPG yazar; adaya `png`, `png_sha256`, `png_bytes`, `file_sha256`, `file_bytes` yazılır. Diskte zaten olan dosyanın üzerine yazılmaz (yeni varyant adıyla render edilir); seçili aday G5 paketine bağlı olduğu için hiç render edilmez.
+- Aşama 15 ve sonrası. Remotion CLI `remotion/node_modules/@remotion/cli/remotion-cli.js` (Windows'ta `npx.cmd` kabuksuz çalışmadığı için).
 
 ## QC ölçümleri (`qc/measurements.json`)
 

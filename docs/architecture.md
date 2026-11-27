@@ -73,9 +73,8 @@ Faz 4'te yazılanlar [diskte, 2026-11-25] — **kısmi**:
 - **Testler** [çalıştırıldı, 2026-11-25]: 72 test; 70 geçiyor, 2 atlanıyor. `remotion.test.ts`: snapshot/audit `remotion/node_modules` ve `remotion/out`'u hash'lemez, `remotion/.env*` yok, Remotion paketleri tek ve tam sabit sürüm, video sözleşmesi, token dosyasında sabit renk yok. Atlananlar gerçek faster-whisper testleridir (kütüphane ve CLI). İkisi de `CS_TEST_WHISPER_WAV` verilince çalışır; verildiğinde ikisi de geçti. `cli.test.ts` ayrıca `cs transcribe` ve `cs asset add` için aşama alt sınırı ile başarılı yolu sınar. Yeni dosyalar: `assets.test.ts`, `transcribe.test.ts`. `cli.test.ts`, gerçek `cli.ts` sürecini sandbox'a karşı çalıştırır: aşama alt sınırları (çıkış 2), `--denoise`/`--file` ayrıştırma, narration-diff → `gate approve G3`, yanlış aşamada G4 reddi ve CRITICAL bulguda `cs qc` çıkış 1. Bunlardan `phase4-media.test.ts` gerçek ffmpeg ile şu zinciri çalıştırır: test tonu → narration-diff → G3 → audio-post → render → QC → G4 → export-final. Ayrıca kasıtlı bozuk bir dosyada QC'nin siyah kare, loudness, 25 fps ve faststart eksikliğini yakaladığını sınar.
 - **Yazılmayanlar**:
   - Pilot Remotion bileşenleri (`RetroTitleCard`, `CaptionTrack`, `EvidenceLabel`, `FootageFrame`, `GrainOverlay`): storyboard'dan sonra yazılır.
-  - Remotion çıktısını MEDIA_DIR `motion/` altına alan `cs` adımı ve `cs render` ile bağlantısı.
   - Yazı tipi dosyaları ve `OFL.txt` (henüz repoda yok).
-  - Render'da geçişler. (Müzik/SFX katmanı ve ipucu başına `duck_db` ducking 2026-11-27'de eklendi.)
+  - Render'da geçişler. (Müzik/SFX katmanı ve ipucu başına `duck_db` ducking 2026-11-27'de eklendi; Remotion çıktısını `motion/` altına alan adım da aynı gün `cs motion render` oldu.)
 - **Doğrulanmayanlar** [belirsiz]:
   - Gerçek bir insan kaydıyla audio-post sonucu.
   - Gerçek klip ve grafiklerle render.

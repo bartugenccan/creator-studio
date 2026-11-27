@@ -71,6 +71,8 @@ export type Anchor = keyof typeof ANCHORS;
  */
 export interface Overlay {
   file: string;
+  /** Remotion kompozisyon kimliği (ör. GTA6Overlay); `cs motion render` bunu PNG dizisi olarak `file`'a render eder. */
+  composition?: string;
 }
 
 /**
@@ -228,6 +230,7 @@ function overlayProblems(o: Overlay): string[] {
   if (!flatRel(f)) return [`file göreli ve düz olmalı: ${f}`];
   if (!f.startsWith('motion/')) return [`file yalnız motion/ altında olabilir: ${f}`];
   if (!OVERLAY_SEQ_RE.test(f) && !/\.(mov|webm)$/i.test(f)) return [`file PNG dizisi deseni (…%05d.png) ya da .mov/.webm olmalı: ${f}`];
+  if (o.composition !== undefined && (typeof o.composition !== 'string' || !/^[A-Za-z][A-Za-z0-9-]*$/.test(o.composition))) return [`composition Remotion kimliği olmalı (harf, rakam, -): ${String(o.composition)}`];
   return [];
 }
 

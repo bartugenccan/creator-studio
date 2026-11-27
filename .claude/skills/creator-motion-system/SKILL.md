@@ -39,8 +39,8 @@ Hook bu sınırı uygular (`tools/src/stages.ts` → `AGENT_WRITES['motion-graph
 ## Teslim (EP kabul listesi)
 1. Yalnız izinli yollara yazıldı (`cs audit` temiz).
 2. EP `npx tsc -p remotion/tsconfig.json` çalıştırır: hata yok.
-3. EP kaydı `Root.tsx`'e ekler ve `npx remotion render` (ya da `still`) ile her kompozisyonu bir kez render eder; çıktı ve süre storyboard'la karşılaştırılır.
+3. EP kaydı `Root.tsx`'e ekler ve her kompozisyonu bir kez render eder: overlay `cs motion render <id>` (edit-plan `overlay.composition`), küçük resim `cs motion render <id> --thumbnails` (`thumbnail.json` `candidates[].composition`); diğerleri `remotion still`. Çıktı ve süre storyboard'la karşılaştırılır.
 4. Kodda sabit renk/yazı tipi yok; zaman words.json'dan.
 5. Belirli bir oyun/konsol arayüzünün kopyası yok.
 
-Ajanın Bash aracı yoktur. Typecheck, render ve medya klasörüne kopyalama EP'nindir. Remotion çıktısını MEDIA_DIR `motion/` altına alan `cs` komutu henüz yok; pilot storyboard'dan sonra yazılır.
+Ajanın Bash aracı yoktur. Typecheck, render ve medya klasörüne kopyalama EP'nindir. Remotion çıktısını MEDIA_DIR `motion/` altına `cs motion render` alır (ayrıntı: [docs/edit-plan.md § Motion render](../../../docs/edit-plan.md)).
