@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:f
 import { join } from 'node:path';
 import { checkAll, gateValid, latestScript, reviewsComplete } from './checks.ts';
 import { type Config, type Channel, CHANNELS, evaluationsDir, mediaProductionDir, productionDir, productionRel, requireMediaDir } from './paths.ts';
-import { FIRST_PRODUCTION_STAGE, type GateId, REVIEWS, STAGES, stageByNumber } from './stages.ts';
+import { FIRST_PRODUCTION_STAGE, type GateId, INTERIM_REVIEWS, REVIEWS, STAGES, stageByNumber } from './stages.ts';
 import { type State, addEvent, listProductions, loadState, newState, saveState } from './state.ts';
 import { loadWords } from './editplan.ts';
 import { MANIFEST_FILE, validateManifest } from './manifest.ts';
@@ -311,12 +311,13 @@ export function statusText(cfg: Config, id: string): string {
  * EP yardımcısı: güncel senaryo + sha256 (incelemecilere istemde verilir) ve mevcut inceleme
  * dosyalarının hash'leri (script-review.md frontmatter'ındaki `reviews` haritası). Hiçbir şey yazmaz.
  */
-export function reviewInfo(cfg: Config, id: string): { script?: string; sha?: string; reviews: { file: string; agent: string; role: string; sha: string | null }[] } {
+export function reviewInfo(cfg: Config, id: string): { script?: string; sha?: string; interim: string[]; reviews: { file: string; agent: string; role: string; sha: string | null }[] } {
   const s = loadState(cfg, id);
   const dir = productionDir(cfg, s.channel, s.id);
   const latest = latestScript(dir);
   return {
     ...(latest ? { script: latest.file, sha: sha256FileSync(join(dir, latest.file)) } : {}),
+    interim: INTERIM_REVIEWS[s.channel],
     reviews: REVIEWS[s.channel].map((r) => {
       const p = join(dir, r.file);
       return { ...r, sha: existsSync(p) ? sha256FileSync(p) : null };

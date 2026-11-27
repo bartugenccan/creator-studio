@@ -26,6 +26,8 @@ import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
 import { publishPreview, publishRun } from './publish/upload.ts';
 import { chaptersRun } from './chapters.ts';
 import { timingRun } from './timing.ts';
+import { claimsRun } from './claims.ts';
+import { g4ReadyRun } from './g4ready.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
 import { captureYoutubeEnv } from './publish/env.ts';
@@ -50,7 +52,7 @@ const HELP = `cs — Creator Studio
   advance <id>
   status [<id>]
   state <id>
-  review-info <id>                                   (senaryo sha256 + inceleme hash'leri; yazmaz)
+  review-info <id>                                   (senaryo sha256 + inceleme hash'leri + ara / son taslak paneli; yazmaz)
   transcribe <id> [--file audio/raw/<dosya>] [--model small.en]
                                                      (aşama ≥13, G3 öncesi; faster-whisper CPU int8 → words.json)
   narration-diff <id>                           (G2 senaryosu ↔ words.json → transcript.md, narration-deviations.md)
@@ -67,7 +69,9 @@ const HELP = `cs — Creator Studio
   audio-post <id> [--denoise]                        (aşama ≥17; ham kayıt → audio/post/narration.wav, −14 LUFS)
   pauses snap <id>                                   (aşama ≥16; es kesimlerini ölçülen sessizliğe oturtur → edit-plan cut_at)
   render <id>                                        (aşama ≥18; edit-plan → render/preview.mp4)
-  qc <id> [--file render/<dosya>] [--sheets]         (aşama ≥19; ölçüm → qc/measurements.json; --sheets: sahne başına kare sayfaları → qc/sheets/)
+  qc <id> [--file render/<dosya>] [--no-sheets]      (aşama ≥19; ölçüm → qc/measurements.json + sahne başına kare sayfaları → qc/sheets/)
+  g4-ready <id>                                      (G4 paketi öncesi: ölçüm + kare sayfası önizlemeye bağlı, CRITICAL 0,
+                                                      her HIGH düzeltilmiş ya da qc-report accepted_high'ta; salt okunur)
   captions <id> [--script]                           (words.json → captions.srt + captions.json; --script: metin onaylı senaryodan)
   overlay-props <id> --out <dosya.json>              (aşama ≥15; Remotion overlay props, render ile aynı zaman çizelgesi)
   motion render <id> [--composition <Id>] [--replace] [--concurrency N]
@@ -84,6 +88,7 @@ const HELP = `cs — Creator Studio
   keywords <id> [--seed "<q>"]… [--max-seeds 8] [--max-requests 250] [--hl en] [--gl US]
                                                      (YouTube otomatik tamamlama; gün önbelleği → keywords/report.md + summary.json; hacim yok)
   chapters <id> [--intro-label "Intro"]              (overlay RetroTitleCard / senaryo ## → chapters.suggested.md; approved metadata'ya dokunmaz)
+  claims <id>                                        (senaryonun <!-- claims --> iddiaları ledger'da destekli mi; araştırma turu / 3; salt okunur)
   timing <id>                                       (state.json olaylarından aşama / kapı / tur süreleri → timing.md; salt okunur)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
 
@@ -157,6 +162,7 @@ export function main(argv: string[]): number | Promise<number> {
       replace: { type: 'boolean' },
       thumbnails: { type: 'boolean' },
       sheets: { type: 'boolean' },
+      'no-sheets': { type: 'boolean' },
       concurrency: { type: 'string' },
       seed: { type: 'string', multiple: true },
       'max-seeds': { type: 'string' },
@@ -269,6 +275,7 @@ export function main(argv: string[]): number | Promise<number> {
       const r = reviewInfo(cfg, need(sub, '<id>'));
       if (!r.script) fail('script.vN.md yok.');
       console.log(`# incelemeci istemine: script + script_sha256\nscript: ${r.script}\nscript_sha256: ${r.sha}`);
+      console.log(`# ara taslak: ${r.interim.join(' → ')} · son taslak (G2 öncesi, bir kez): ${r.reviews.map((v) => v.agent).join(' → ')}`);
       console.log('# script-review.md frontmatter (yalnız mevcut incelemeler):');
       console.log(`script_sha256: ${r.sha}\nreviews:`);
       for (const v of r.reviews) console.log(v.sha ? `  ${v.file}: ${v.sha}` : `  # ${v.file}: YOK (${v.agent} · ${v.role})`);
@@ -402,11 +409,19 @@ export function main(argv: string[]): number | Promise<number> {
       const s = atStage(cfg, need(sub, '<id>'), 19, cmd);
       const m = runQc(cfg, s, o.file ?? 'render/preview.mp4');
       console.log(qcSummary(m));
-      if (o.sheets) {
-        const r = previewSheets(cfg, s, m.file, Math.round(m.duration * 30));
-        console.log(`kare sayfaları: ${r.record.sheets.length} sayfa, ${r.record.cells.length} hücre → ${r.dir.replaceAll('\\', '/')}/sheets.md`);
+      // madde 13: kare sayfaları varsayılan (G4 paketi öncesi); --sheets eski çağrılar için kalır
+      let sheetsFailed = false;
+      if (!o['no-sheets']) {
+        try {
+          const r = previewSheets(cfg, s, m.file, Math.round(m.duration * 30));
+          console.log(`kare sayfaları: ${r.record.sheets.length} sayfa, ${r.record.cells.length} hücre → ${r.dir.replaceAll('\\', '/')}/sheets.md`);
+        } catch (e) {
+          if (!(e instanceof CsError)) throw e;
+          sheetsFailed = true;
+          console.log(`kare sayfaları üretilemedi (ölçüm yazıldı): ${e.message}`);
+        }
       }
-      return m.open_critical ? 1 : 0;
+      return m.open_critical || sheetsFailed ? 1 : 0;
     }
     case 'pauses': {
       if (sub !== 'snap') fail('Kullanım: cs pauses snap <id>');
@@ -488,6 +503,16 @@ export function main(argv: string[]): number | Promise<number> {
       const id = need(sub, '<id>');
       if (a1) fail('Kullanım: chapters <id> [--intro-label "Intro"]');
       return chaptersRun(cfg, id, { introLabel: o['intro-label'] }, (l: string) => console.log(l));
+    }
+    case 'claims': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: claims <id>');
+      return claimsRun(cfg, id, (l: string) => console.log(l));
+    }
+    case 'g4-ready': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: g4-ready <id>');
+      return g4ReadyRun(cfg, id, (l: string) => console.log(l));
     }
     case 'timing': {
       const id = need(sub, '<id>');

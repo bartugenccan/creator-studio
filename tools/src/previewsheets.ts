@@ -1,5 +1,5 @@
 /**
- * cs qc <id> --sheets: önizlemenin sahne başına kare sayfaları (G4 incelemesi için).
+ * cs qc <id> (varsayılan; --no-sheets kapatır): önizlemenin sahne başına kare sayfaları (G4 incelemesi için).
  *
  * Her sahnenin orta karesi (`floor(orta·30)`) tek ffmpeg geçişinde `select` ile seçilir, hücre numarası ve
  * önizleme zamanıyla etiketlenir, 4×4 sayfalara dizilir. Hücre → sahne tablosu `sheets.md`'de, makine okur

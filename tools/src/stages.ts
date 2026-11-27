@@ -133,6 +133,16 @@ export const REVIEWS: Record<Channel, { agent: string; file: string; role: strin
   ],
 };
 
+/**
+ * Ara taslak incelemesi (kullanıcı, 2026-11-27; iyileştirme turu madde 13): ara sürümlerde yalnız bu eleştirmenler.
+ * Tam panel (REVIEWS) G2'den önceki son taslakta bir kez çalışır; G2 denetimi (reviewsComplete) yine tam paneli
+ * güncel senaryo hash'iyle ister, bu liste kapıyı gevşetmez.
+ */
+export const INTERIM_REVIEWS: Record<Channel, string[]> = {
+  'gaming-entertainment': ['retention-critic', 'skeptic'],
+  'ai-product-building': ['script-doctor', 'viewer-critic'],
+};
+
 export const ALL_REVIEW_FILES = [...new Set(Object.values(REVIEWS).flat().map((r) => r.file))];
 
 export function expandPattern(pattern: string, channel: string, id: string): string {

@@ -41,7 +41,8 @@ EP istemde kullanıcının verdiği kararları "kapalı kararlar" listesi olarak
 
 ## Kalibrasyon (amaç optimal, mükemmel değil)
 - **HIGH testi:** "Düzeltilmezse izleyici videoyu bırakır, bir olguyu yanlış anlar ya da tezi kaçırır." Bunu somut referansla gösteremiyorsan HIGH değildir. Zevk, üslup tercihi ve "daha iyi olabilirdi" en fazla MEDIUM'dur.
-- **Üst sınır:** en fazla 4 MEDIUM ve 3 LOW. Fazlası varsa en etkili olanları seç, gerisini yazma.
+- **Üst sınır (iyileştirme turu madde 13):** en fazla 3 MEDIUM; LOW yazılmaz (cila senaryo yazarının işidir). Fazlası varsa en etkili olanları seç, gerisini yazma.
+- **Ara taslak paneli** (EP istemde "ara taslak" derse; Gaming: retention-critic, skeptic): yalnız CRITICAL ve HIGH yaz, MEDIUM en fazla 2. Tam panel son taslakta bir kez çalışır.
 - **READY geçerli bir hükümdür.** CRITICAL/HIGH yoksa hüküm READY'dir. Bölümleri doldurmak için bulgu üretme; "bu açıdan sorun yok" yazmak yeterlidir.
 - **Revizyon turlarında** (EP "değişen bölümler" verirse) asıl incelemeyi o bölümlere yap. Değişmeyen bölümlerde yalnız CRITICAL ya da yeni bir HIGH yazılır. Bir önceki turda uygulanmış bir düzeltmenin tersini öneriyorsan bunu açıkça söyle ve ödünleşimi yaz.
 - Zıt yönde iki öneri (ör. "kısalt" ve "açıkla") aynı bulguda verilmez; birini seç.

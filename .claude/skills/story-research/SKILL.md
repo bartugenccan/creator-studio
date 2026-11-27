@@ -65,6 +65,12 @@ Bölümler: Özet (5 madde) · Merkez soru · Bilinenler (iddia kimlikleriyle) �
 
 `open_critical_gaps` = "Kanıt boşlukları" altındaki CRITICAL sayısı. EP teslimde ikisini karşılaştırır; uyuşmazlık = ret.
 
+## Senaryoya bağlı araştırma (iyileştirme turu madde 13)
+- Bitiş ölçütü, senaryonun `<!-- claims: … -->` satırlarında kullandığı iddiaların **hepsinin** destekli olmasıdır; ledger'daki kullanılmayan iddialar için ek tur açılmaz.
+- Destekli: CONFIRMED / STRONGLY SUPPORTED / OBSERVED / INTERPRETATION, `sources:` dolu ve her kaynak `sources.csv`'de. SPECULATION senaryoda olgu olarak kullanılamaz.
+- EP taslaktan sonra `npm run cs -- claims <id>` çalıştırır. Hedefli turda istem yalnız boşluktaki iddiaları verir; ajan yalnız onları araştırır, diğer blokları değiştirmez (yeni kaynak eklenebilir).
+- Tur sınırı 3 research-agent çalıştırması; sınırda boşluk sürerse EP kullanıcıya sorar.
+
 ## EP kabul listesi
 - [ ] Üç dosya var; `open_critical_gaps` tam sayı ve boşluk listesiyle tutarlı
 - [ ] Her iddianın en az bir `sources` girdisi var ve kaynak `sources.csv`'de

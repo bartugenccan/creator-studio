@@ -61,7 +61,8 @@ Faz 4'te yazılanlar [diskte, 2026-11-25] — **kısmi**:
   - `manifest.ts`: `cs manifest validate|attribution`.
   - `audiopost.ts`: `cs audio-post`.
   - `render.ts`: `cs render`, `cs export-final`.
-  - `qc.ts`: `cs qc`. `previewsheets.ts`: `cs qc --sheets` kare sayfaları (G4'e bağlı değil).
+  - `qc.ts`: `cs qc`. `previewsheets.ts`: `cs qc` kare sayfaları (varsayılan, `--no-sheets` kapatır; G4'e bağlı değil).
+  - `g4ready.ts`: `cs g4-ready` G4 paketi öncesi denetim (CRITICAL + kabul edilmemiş HIGH + eski ölçüm/sayfa; salt okunur). `claims.ts`: `cs claims` senaryonun kullandığı iddialar ↔ ledger, araştırma tur sınırı 3 (salt okunur). İkisi de G1–G5 sha bağlarını değiştirmez (iyileştirme turu madde 13).
   - `captions.ts`: `cs captions`.
   - `transcribe.ts`: `cs transcribe` (faster-whisper → `words.json`).
   - `assets.ts`: `cs asset add` (kullanıcının edindiği dosyayı manifest satırına hash'iyle bağlar).
