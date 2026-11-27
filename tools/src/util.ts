@@ -28,12 +28,31 @@ export function readJson<T>(path: string): T {
   return JSON.parse(readFileSync(path, 'utf8')) as T;
 }
 
+const RENAME_RETRY_CODES = new Set(['EPERM', 'EACCES', 'EBUSY']);
+
+/**
+ * Windows'ta hedef dosya o an başka bir süreçte açıksa (dosya izleyici, antivirüs) rename EPERM/EACCES/EBUSY verir.
+ * Kısa beklemeyle yeniden dener (toplam ≤ ~0.9 sn); başka hata ya da son deneme olduğu gibi fırlatılır.
+ */
+export function renameWithRetry(from: string, to: string, rename: (a: string, b: string) => void = renameSync, tries = 10): void {
+  for (let i = 0; ; i++) {
+    try {
+      rename(from, to);
+      return;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (!code || !RENAME_RETRY_CODES.has(code) || i >= tries - 1) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20 * (i + 1));
+    }
+  }
+}
+
 /** Atomic-ish write: temp file + rename. */
 export function writeFileAtomic(path: string, content: string): void {
   mkdirSync(dirname(path), { recursive: true });
   const tmp = `${path}.tmp-${process.pid}`;
   writeFileSync(tmp, content, 'utf8');
-  renameSync(tmp, path);
+  renameWithRetry(tmp, path);
 }
 
 export function writeJson(path: string, data: unknown): void {
