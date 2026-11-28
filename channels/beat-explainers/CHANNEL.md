@@ -15,3 +15,11 @@ Mekanik (jet motoru, dikiş makinesi, helikopter eğik plakası), gündelik tekn
 
 ## Bitmiş örnek
 Jet motoru (spike, 2026-11-27, 41.27 sn). İddia defteri: [docs/shorts/jet-engine-claims.md](../../docs/shorts/jet-engine-claims.md).
+
+## Üretim kuralları (2026-11-28, jet geri bildirimi)
+Ayrıntı ve akış: [FORMAT_KIT.md](FORMAT_KIT.md).
+- **K1:** Her enstrümanın görünür bir tetiği vardır (temas/çarpma/yakalama). Ses, tepkiyle aynı karede çalar.
+- **K2:** Yavaş çekimde kamera her parçaya kayarak yaklaşır ve parçanın ilk vuruşu yakın planda görünür. Drop'ta vuruş karesinde sert kesmeyle o parçanın planına geçilir.
+- **K3:** Nesne ilk karede tanınır: kesit gövde, bağlam parçaları ve en az 12 adlandırılmış alt parça. Ses işinden önce model onayı alınır.
+- **K4:** Partiküller low-poly'dir, akış yolunu izler, hacim içinde kalır ve tema rengini taşır. Rastgele yağan nokta kullanılmaz.
+- Hat creator-studio içindedir (`cs shorts`); spike dalı silindi (kullanıcı, 2026-11-28).
