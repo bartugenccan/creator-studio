@@ -1,7 +1,7 @@
 /**
  * cs chapters <id>: açıklama bölümleri (YouTube chapters) önerisi.
  * Bölüm noktaları:
- *  1. overlay-plan.json'daki RetroTitleCard öğeleri (`from` = kelime indeksi). Kart bir es ile açılıyorsa (`leadIn: "pause"`
+ *  1. overlay-plan.json'daki bölüm kartı öğeleri (`kind` = CHAPTER_CARD) (`from` = kelime indeksi). Kart bir es ile açılıyorsa (`leadIn: "pause"`
  *     ya da o kelimede es varsa) bölüm es başlangıcındadır = önceki kelimenin video bitişi (intro + cut_at + önceki es'ler);
  *     yoksa kartın ilk kelimesinin video başlangıcı. Zaman çizelgesi editplan.ts `timelineWords` (render ile aynı tanım).
  *  2. Kart yoksa onaylı senaryonun (G2) `##` başlıkları: her başlığın gövdesindeki ilk ~6 kelime words.json'da sırayla aranır;
@@ -20,7 +20,7 @@ import { fail, readJson, writeFileAtomic } from './util.ts';
 import { parseFrontmatter } from './vault.ts';
 
 export const CHAPTERS_FILE = 'chapters.suggested.md';
-export const CHAPTER_CARD = 'RetroTitleCard';
+export const CHAPTER_CARD = 'ChapterCard';
 const MATCH_WORDS = 6;
 const SECTION_PREFIX = '## Önerilen bölümler (cs chapters';
 
@@ -50,7 +50,7 @@ interface OverlayElement {
   data?: { title?: string };
 }
 
-/** overlay-plan RetroTitleCard öğelerinden bölüm noktaları (video zamanı). */
+/** overlay-plan bölüm kartı öğelerinden bölüm noktaları (video zamanı). */
 export function cardChapters(plan: Parameters<typeof timeline>[0], words: Word[], elements: OverlayElement[]): ChapterPoint[] {
   const cards = elements.filter((e) => e?.kind === CHAPTER_CARD);
   if (!cards.length) return [];

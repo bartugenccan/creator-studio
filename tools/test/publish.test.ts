@@ -18,7 +18,7 @@ import { assertPrivateInsert, guardedInsert, journalPath, publishPreview, publis
 import { loadState, saveState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
 import { readIdea } from '../src/vault.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, approvedProduction, writeMediaFile, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -27,7 +27,7 @@ afterEach(() => {
   sb = undefined;
 });
 
-const ID = GAMING_ID;
+const ID = CC_ID;
 const RT = '1//0test-refresh-token-abcdefghijklmnopqrstuvwxyz';
 const AT = 'ya29.test-access-token-abcdefghijklmnop';
 const SESSION_SECRET = 'SESSIONSECRET-9f8e7d6c5b4a';
@@ -110,7 +110,7 @@ function stage22(opts: { fixture?: boolean; target?: string; publishAt?: string 
 function mkBrand(): void {
   const d = join(sb!.cfg.repoRoot, 'channels', CH);
   mkdirSync(d, { recursive: true });
-  writeFileSync(join(d, 'brand-tokens.json'), JSON.stringify({ channel: { handle: '@pressstarttheory' } }));
+  writeFileSync(join(d, 'brand-tokens.json'), JSON.stringify({ channel: { handle: '@costandculture' } }));
 }
 
 function setMetadata(over: Parameters<typeof metadataMd>[0]): void {
@@ -163,7 +163,7 @@ function fakeYouTube(opts: FakeOpts = {}) {
     const path = `${u.origin}${u.pathname}`;
     if (req.url === TOKEN_URL) return json(200, { access_token: AT, expires_in: 3599, scope: SCOPES.join(' '), token_type: 'Bearer' });
     if (req.headers?.Authorization !== `Bearer ${AT}`) return json(401, { error: { message: 'no auth' } });
-    if (path === `${API}/channels`) return json(200, { items: [{ id: 'UC123', snippet: { title: 'Press Start Theory', customUrl: '@pressstarttheory' }, status: {} }] });
+    if (path === `${API}/channels`) return json(200, { items: [{ id: 'UC123', snippet: { title: 'Cost & Culture', customUrl: '@costandculture' }, status: {} }] });
 
     // resumable oturum
     if (path === `${UPLOAD}/videos` && u.searchParams.get('upload_id')) {

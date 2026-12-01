@@ -5,12 +5,19 @@ description: Creator Studio anlatım senaryosu yazımı — konuşma İngilizces
 
 # scriptwriting
 
-Sahibi: **scriptwriter**. Kanala özgü format kuralları ayrı skill'lerdedir (Gaming: `gaming-video-essay`; AI: `ai-tool-tutorial` — AI pilotunda yazılacak).
+Sahibi: **scriptwriter**. Kanala özgü format kuralları kanal belgelerindedir (`channels/<channel>/CHANNEL.md`; C&C ayrıca `FORMAT_KIT.md`).
 
 ## Sıra
 1. **story-analysis.md** — merkez tez (tek cümle, savunulabilir, `claim-ledger`'a dayanır) · izleyicinin başlangıçtaki varsayımı · videonun onu nasıl değiştireceği · en güçlü 3 kanıt · en zayıf nokta ve nasıl dürüstçe ele alınacağı · 2 alternatif açı (neden seçilmedi).
 2. **outline.md** — bölümler; her bölüm için: amaç, açılan/kapanan merak döngüsü, kullanılan iddia kimlikleri, tahmini saniye.
 3. **script.vN.md** — anlatım metni.
+
+## Short (≤60 sn; narrated-short)
+Aynı kurallar, daha küçük ölçek. Kelime çerçevesi kanal belgesinden (`CHANNEL.md`) gelir.
+- **story-analysis.md (≤10 satır):** tez (tek cümle) · izleyicinin varsayımı → yeni bakış · kullanılan iddia kimlikleri · en zayıf nokta ve dili. Alternatif açılar yazılmaz.
+- **outline.md (≤10 satır):** bölüm başına tek satır — `§n · amaç · iddialar · ~sn`.
+- **script.vN.md:** tek geçişte yazılır; her bölüm sonunda `<!-- claims: … -->`. Frontmatter aynı.
+- Revizyon: yalnız istemdeki bulgular, yalnız ilgili bölümler; değişmeyen bölümler aynen kalır.
 
 ## Konuşma İngilizcesi
 - Sesli okunmak için yazılır: kısa cümleler, aktif fiil, "you" ile doğrudan hitap, kısaltmalar doğal (it's, doesn't).

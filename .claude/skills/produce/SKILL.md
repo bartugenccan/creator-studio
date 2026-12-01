@@ -7,6 +7,8 @@ description: Executive Producer (ana oturum) üretim yönetimi — /produce ile 
 
 Sahibi: **EP** (bu ana oturum). Alt ajanlar bu skill'i kullanmaz.
 
+> **Portföy (2026-12-01, [açık karar 27](../../../docs/architecture.md#açık-kararlar)):** aktif kanallar `ai-product-building` ve `cost-culture`. Gaming ve beat-explainers kanalları 2026-12-01'de repodan tamamen kaldırıldı (açık karar 28). Kapılar ve üretim hızı kuralları değişmedi.
+
 ## /produce çağrıldığında
 1. `npm run cs -- status` → prodüksiyonları listele.
 2. `in-production` bir prodüksiyon varsa: `npm run cs -- status <id>` çıktısını kullanıcıya göster, sıradaki aşamayı ve eksikleri söyle, **devam için onay iste**.
@@ -24,11 +26,11 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 | 5–6 | scriptwriter | story-analysis.md, outline.md → script.vN.md |
 | 7 SCRIPT REVIEW | eleştirmenler → EP | review-*.md → script-review.md |
 | 8 | kullanıcı | **G2** `cs gate approve G2 <id>` |
-| 9–11 | creative-director (+ gameplay-researcher; görüntüyü kullanıcı veriyorsa yok) | director-notes, storyboard, shot-list (Faz 4) |
+| 9–11 | creative-director | director-notes, storyboard, shot-list (Faz 4) |
 | 12 | kullanıcı (Audacity) | ham kayıt `MEDIA_DIR` altına |
 | 13 | EP (`cs`) | `cs transcribe` → words.json → `cs narration-diff` → transcript + narration-deviations → **G3** |
-| 14 | gameplay-researcher (yalnız dış kaynak) · sound-designer · footage-scout | asset-manifest (ajan yalnız PENDING/REJECTED; kullanıcının dosyası `cs asset add` ile VERIFIED), footage-plan, ses planı; uzun kayıttan klip: `footage/scout/<anahtar>.json` |
-| 15 | motion-graphics (Gaming: yalnız storyboard'daki "YENİ BİLEŞEN" için; geri kalan kitten gelir: `channels/gaming-entertainment/FORMAT_KIT.md`, EP `overlay-plan.json` → `cs overlay-props` → `cs motion render`) | `remotion/src/{productions/<id>,shared,gaming,ai}/` — sonra EP: `npx tsc -p remotion/tsconfig.json`, `Root.tsx` kaydı, render (creator-motion-system → Teslim) |
+| 14 | sound-designer (dış görüntü kaydını EP tutar) | asset-manifest (kullanıcının dosyası `cs asset add` ile VERIFIED), footage-plan, ses planı |
+| 15 | motion-graphics (C&C: yalnız kitte olmayan sahne için; kit: `channels/cost-culture/FORMAT_KIT.md`, `SCENE_KIT.md`) | `remotion/src/{productions/<id>,shared,cost-culture,ai}/` — sonra EP: `npx tsc -p remotion/tsconfig.json`, `Root.tsx` kaydı, render (creator-motion-system → Teslim) |
 | 16 | video-editor | edit-plan.json (yalnız bu dosya) |
 | 17–19 | EP (`cs`) | `cs audio-post` → (aşama 18 girişi: `cs manifest validate`) `cs render` → `cs qc` (ölçüm + kare sayfaları); quality-control ajanı → qc-report.md → `cs g4-ready` |
 | 20 | kullanıcı | **G4** `cs gate approve G4 <id>` |
@@ -37,26 +39,49 @@ Tam liste: [docs/architecture.md](../../../docs/architecture.md). Kısa hâli:
 
 Faz 4 sözleşmeleri ve komut akışı: [docs/edit-plan.md](../../../docs/edit-plan.md).
 - Render, audio-post, QC ölçümü ve transkript farkı ajan işi değildir; EP çalıştırır. Bu `cs` komutları snapshot/audit döngüsü gerektirmez (EP yazar).
-- **Kullanıcının verdiği görüntü (açık karar 21; kendi kaydı: açık karar 18):** gameplay-researcher çağrılmaz, kaynak/hak değerlendirmesi yazılmaz, satır satır sorulmaz. EP `npm run cs -- asset add <id> --asset <asset_id> --from <yol> --method user-provided|own-capture --evidence "<kısa not>" [--title "<ad>"]` çalıştırır. Komut satırı yoksa açar (`source_type: user_provided`) ve `VERIFIED`, `verified_by: user` yazar. Shot-list'teki bütün dış görüntüyü kullanıcı veriyorsa 11 ve 14'te gameplay-researcher hiç çalışmaz; eşleştirme EP'nin `footage-plan.md`'si ya da uzun kayıtta `cs footage` ile yapılır.
+- **Kullanıcının verdiği görüntü (açık karar 21; kendi ekran kaydı: `own-capture`):** kaynak/hak değerlendirmesi yazılmaz, satır satır sorulmaz. EP `npm run cs -- asset add <id> --asset <asset_id> --from <yol> --method user-provided|own-capture --evidence "<kısa not>" [--title "<ad>"]` çalıştırır. Komut satırı yoksa açar (`source_type: user_provided`) ve `VERIFIED`, `verified_by: user` yazar. Eşleştirme EP'nin `footage-plan.md`'si ile yapılır.
 - Diğer kaynak türlerinde manifest'te bir satırı `VERIFIED`'a yalnız EP geçirir; bunun için kullanıcının **o satır için** açık onayı gerekir. Aynı anda `verified_by` ve `verified_at` doldurulur. Dosyayı kullanıcı edinir (YouTube'dan indirme yok); EP onaydan **önce** `npm run cs -- asset add <id> --asset <asset_id> --from <yol> --method <yöntem> --evidence "<kanıt>"` ile dosyayı `assets/` altına kopyalar ve `file`/`sha256`'yı bağlar. Kullanıcı böylece belirli bir dosyayı onaylar. Sıra ve yöntemler: media-sourcing skill'i.
-- Uzun oyun kaydı (kullanıcının verdiği tek dosya, ör. 1 saatlik çekim) varsa klipler `cs footage index → footage-scout → match → cut` ile çıkarılır (footage-matching skill'i). Kesilen klip türetilmiş satır olarak manifeste kod tarafından yazılır; hak durumu kaynağınınkini aşamaz.
 - `cs qc` CRITICAL bulursa çıkış kodu 1 olur. G4 istenmez; sorun kullanıcıya gösterilir.
-- **G4 paketi öncesi (iyileştirme turu madde 13; kullanıcı: "High da kapasın"):** EP kare sayfalarını (`qc/sheets/sheet-*.jpg`) okur, sonra `npm run cs -- g4-ready <id>` çalıştırır. Çıkış 1 ise G4 paketi kullanıcıya **gösterilmez**; önce düzeltilir (yeniden `cs render` → `cs qc` → qc-report). Ölçümdeki bir HIGH düzeltilemiyorsa ya da bilerek bırakılıyorsa EP kullanıcıya **o bulguyu** sorar. Kullanıcı açıkça kabul ederse EP `qc-report.md` frontmatter'ına `accepted_high: [<kod>]` yazar (`at` varsa `<kod>@<at>`), yeniden `g4-ready`. Örnek: pilotta loudness −15.5 LUFS. `cs gate approve G4` bu listeye bakmaz; değişmedi.
+- **G4 paketi öncesi (iyileştirme turu madde 13; kullanıcı: "High da kapasın"):** EP kare sayfalarını (`qc/sheets/sheet-*.jpg`) okur, sonra `npm run cs -- g4-ready <id>` çalıştırır. Çıkış 1 ise G4 paketi kullanıcıya **gösterilmez**; önce düzeltilir (yeniden `cs render` → `cs qc` → qc-report). Ölçümdeki bir HIGH düzeltilemiyorsa ya da bilerek bırakılıyorsa EP kullanıcıya **o bulguyu** sorar. Kullanıcı açıkça kabul ederse EP `qc-report.md` frontmatter'ına `accepted_high: [<kod>]` yazar (`at` varsa `<kod>@<at>`), yeniden `g4-ready`. `cs gate approve G4` bu listeye bakmaz; değişmedi.
 - `cs qc` G4'ten sonra yeniden çalıştırılmaz: ölçüm dosyası G4'e bağlıdır.
 
 Geçiş: `npm run cs -- advance <id>`; koşullar sağlanmıyorsa komut reddeder, EP koşulu atlamaz.
 
 ## Araştırma (4) ve iddia bağı
 - Araştırma, senaryonun kullandığı iddialara bağlıdır (iyileştirme turu madde 13). İlk tur genel araştırmadır; taslak yazıldıktan sonra EP `npm run cs -- claims <id>` çalıştırır.
-- Komut en son `script.vN.md`'deki `<!-- claims: … -->` kimliklerini ledger ve `sources.csv` ile karşılaştırır. Boşluk: ledger'da yok, kaynak yok, bilinmeyen kaynak, SPECULATION. INTERPRETATION + kaynak destekli sayılır ve "yorum dili" olarak listelenir; dili skeptic denetler (EP varsayılanı, kullanıcı "emin değilim" dedi; değiştirilebilir).
+- research-agent istemine devralınan kanıt **yol olarak** verilir: değerlendirme raporu (kanıt tablosu, açılan / açılamayan URL'ler, devredilen liste) ve varsa mevcut iddia defterleri. "Genel araştırma" yalnız açık kalan iddiaları ve senaryonun ihtiyaç duyacağı boşlukları kapsar.
+- Komut en son `script.vN.md`'deki `<!-- claims: … -->` kimliklerini ledger ve `sources.csv` ile karşılaştırır. Boşluk: ledger'da yok, kaynak yok, bilinmeyen kaynak, SPECULATION. INTERPRETATION + kaynak destekli sayılır ve "yorum dili" olarak listelenir; dili script-doctor ve EP denetler (EP varsayılanı, kullanıcı "emin değilim" dedi; değiştirilebilir).
 - Boşluk varsa: hedefli araştırma turu (istemde **yalnız** boşluktaki iddialar) ya da iddia senaryodan çıkar / yumuşar. Genel yeni tur açılmaz.
 - **Tur sınırı 3** (`RESEARCH_ROUND_LIMIT`, kullanıcı: "3 yeterli"): research-agent çalıştırması sayılır. Sınıra ulaşıldıysa ve boşluk sürüyorsa EP yeni tur açmadan kullanıcıya sorar: iddiayı çıkar, yumuşat ya da bir tur daha.
 - Bitiş ölçütü: `cs claims` çıkış 0 ve `research.md` `open_critical_gaps: 0`.
 
+## Üretim hızı
+Yerleşik kanal ve formatta varsayılan hızlı üretimdir. Doğrulama ve kapılar hız için atlanmaz.
+- Doğrulanmış kanıt ve alınmış kararlar yeniden kullanılır; `[resmi]` ve kullanıcı kararlı iddia yeniden araştırılmaz.
+- Ajanlar arasında yapılandırılmış çıktı devredilir (kanıt tablosu, claim-ledger, dosya yolu); bağlam isteme yeniden anlatılmaz.
+- Her aşama yalnız kendi işini yapar: karar aşaması araştırma yaptırmaz.
+- Playbook'un yalnız ilgili bölümü verilir ya da okunur.
+- Deterministik iş `cs` ya da betikle yapılır; basit karar için ek model çağrısı yapılmaz.
+- Bağımsız okuma ve komutlar paralel çalışır; alt ajanlar tek snapshot kuralı yüzünden sırayla kalır.
+- İç raporlar kısadır; EP bir teslimi bir kez okur, ajanın işini yeniden yapmaz.
+
+### Short senaryo döngüsü (narrated-short; kullanıcı kararı 2026-11-30)
+Hedef: araştırması hazır bir Short'ta yazım + inceleme + revizyon toplam 2–4 dk. Ölçülen neden (Costco, 17 dk 24 sn): süre okumada değil, her ajanın tek dev düşünme turundaydı (draft 337 sn, revizyon 323 sn); ardından ikinci revizyon ve yeniden inceleme geldi. Uzun video bu bölümden etkilenmez.
+- **Çaba:** scriptwriter, script-doctor ve viewer-critic Agent çağrılarında `effort: "medium"` verilir (kullanıcının açık kararı). Frontmatter'a yazılmaz; uzun video varsayılan çabada kalır.
+- **İstem yalnız yol + kısa liste:** `claim-ledger.md`, `channels/<channel>/CHANNEL.md`, hedef saniye/kelime, kapalı kararlar (madde başı tek satır). Değerlendirme raporu, `research.md` içeriği, Playbook ve proje geçmişi isteme konmaz; claim-ledger'daki doğrulanmış iddialar yeniden araştırılmaz.
+- **Akış:** v1 → script-doctor → viewer-critic (sırayla; tek snapshot) → iki hüküm READY ise sentez → G2. Değilse **tek revizyon** (v2) → iki inceleme yalnız **değişen bölümler** modunda (§ numaraları istemde) → sentez → G2. G2 hash kuralı değişmez; feragat yalnız kullanıcıya seçenek olarak söylenir.
+- **İkinci revizyon yalnız CRITICAL için** (yanlış olgu, ledger dışı iddia, savunulamayan tez). HIGH/MEDIUM artığı sentezde kullanıcıya liste olarak gider. EP küçük düzeltme için SendMessage ile ara sürüm açmaz.
+- **Revizyon istemi:** güncel `script.vN.md` yolu + EP'nin süzdüğü somut bulgu listesi (`§ref · sorun · öneri`, madde başı 1–2 satır) + kapalı kararlar + claim-ledger yolu (yalnız yeni iddia gerekirse bakılır). İnceleme dosyaları, CHANGELOG geçmişi ve diğer prodüksiyonlar verilmez.
+- **Teslim biçimi (≤10 satır):** yazılan dosyalar · kelime/saniye · uygulanan/uygulanmayan bulgu (+tek satır neden) · araştırma boşluğu. EP teslimi tek okumada kabul eder; `cs claims` + `cs audit` yeterli kontroldür.
+- **Bütçe:** draft ≤90 sn, her inceleme ≤45 sn, revizyon ≤60 sn. Aşım tekrarlanırsa EP tur-aralığı ölçümüyle kullanıcıya bildirir.
+
 ## Fikir değerlendirme (2)
-- idea-evaluator isteminde fikir notunun yolu ve kanal bulunur.
+- idea-evaluator istemi **yalnız** girdileri verir: fikir notunun yolu, kanal, varsa önceki rapor ve analitik yolları. EP isteme kaynak doğrulama, URL açtırma, finansal rakam ya da araştırma görevi **eklemez** (4. aşamanın işi).
 - Aynı kanalda yüklenmiş her prodüksiyonun (`upload_id` dolu) `analytics/report.md` yolu da isteme eklenir. Rapor yoksa istemde "analitik çekilmedi" yazılır.
 - `cs analytics` değerlendirme için kendiliğinden çalıştırılmaz.
+- Kabul: `cs audit` + raporu **tek okumada** kontrol (hüküm, açı, kanıt tablosu, sınır). EP ek arama yapmaz.
+- Hedef süre 30–90 sn (mevcut kanıtlı sıradan fikir).
+- **Tırmandırma:** teslimde `escalate:` listesi varsa EP kullanıcıya bildirir ve yalnız o iddialarla ikinci tur açar (`effort: high`; yeni snapshot → audit). Liste yoksa ikinci tur yok.
 
 ## Her alt ajan çalıştırması
 ```
@@ -69,19 +94,22 @@ npm run cs -- audit
 - Teslimi ilgili skill'in kabul listesine göre kontrol et (ör. `story-research` → EP kabul listesi). Ret gerekçesiyle ajan yeniden çalıştırılabilir; yine snapshot → audit.
 - Alt ajan izin genişletme isterse verilmez; kullanıcıya iletilir.
 
+## Motion Playbook (EP)
+- Okuma haritası: [docs/motion-playbook.md](../../../docs/motion-playbook.md) §0, §15, §16 (gerektiğinde tamamı). Her alt ajana yalnız kendi bölümlerini ver (Playbook § Okuma haritası); belgenin tamamını isteme koyma.
+- **G4 öncesi inceleme sırası (R15.1):** `cs qc` → C&C narrated-short'ta `cs qc visual` → quality-control → **taze göz**: videoyu bilmeyen ayrı bir alt ajana (general-purpose, taze bağlam) yalnız storyboard ve kare sayfalarını ver, "yabancı tarifi" yazdır, storyboard niyetiyle karşılaştır (Short'ta isteğe bağlı) → kullanıcı normal hızda izler. Rapor, kullanıcı izleyene kadar "normal hızda izlenmedi" der.
+- creative-director tesliminde C&C için `motion-intents.json` şemasını kabul öncesi denetle (`cs qc visual` aynı doğrulamayı yapar; erken hata için EP okur). Kullanıcı geri bildirimini R15.2 sözlüğüyle somut değişikliğe çevir; yalnız işaretlenen sahne değişir. Tekrar eden üretim hatası §16 sürecine gider (`docs/motion-lessons.md`).
+
 ## İnceleme aşaması (7)
 1. `npm run cs -- review-info <id>` → `script` ve `script_sha256` değerlerini al; komut ara ve son taslak panelini de yazar.
 2. **Ara taslak (iyileştirme turu madde 13, kullanıcı 2026-11-27):** ilk taslak ve ara revizyonlarda yalnız `INTERIM_REVIEWS` (`stages.ts`) çalışır:
-   - Gaming: retention-critic → skeptic
-   - AI: script-doctor → viewer-critic (panel zaten iki kişi)
+   - AI ve C&C: script-doctor → viewer-critic (panel zaten iki kişi)
 3. **Son taslak (G2'den önce, bir kez):** EP ve kullanıcı taslağın G2'ye gideceğine karar verince tam panel **bu sırayla, birer birer** çalışır (`stages.ts` REVIEWS):
-   - Gaming: viewer-critic (Target Viewer) → retention-critic → script-doctor (Story Editor) → gaming-enthusiast → skeptic
-   - AI: script-doctor (Script Doctor) → viewer-critic (Viewer Critic)
+   - AI ve C&C: script-doctor (Script Doctor) → viewer-critic (Viewer Critic)
    G2 denetimi (`reviewsComplete`) tam paneli güncel senaryo hash'iyle ister; ara panel kapıyı gevşetmez. Son taslaktan sonra yalnız küçük düzeltme gerekiyorsa yeni sürüm yerine kullanıcıya feragat seçeneği söylenir (aşağıda).
-4. Her istemde yalnız: senaryo yolu, `claim-ledger.md` yolu, kanal belgesi yolu, `script` ve `script_sha256` değerleri, rol adı, **kapalı kararlar** listesi (EP'nin `editorial-decisions.md`'den süzdüğü kullanıcı kararları; madde başına tek satır) ve revizyon turundaysa **değişen bölümler** (§ numaraları). **Önceki incelemelerin içeriği ya da özeti verilmez.**
+4. Her istemde yalnız: senaryo yolu, `claim-ledger.md` yolu, kanal belgesi yolu, `script` ve `script_sha256` değerleri, rol adı, **kapalı kararlar** listesi (EP'nin `editorial-decisions.md`'den süzdüğü kullanıcı kararları; madde başına tek satır) ve revizyon turundaysa **değişen bölümler** (§ numaraları). **Önceki incelemelerin içeriği ya da özeti verilmez.** Short'ta istem bundan ibarettir ve çağrı `effort: "medium"` ile yapılır (§ Short senaryo döngüsü).
 5. Hepsi bitince yeniden `review-info` → `reviews:` haritasını sentez frontmatter'ına kopyala.
 6. `script-review.md` sentezini yaz (şablon `templates/script-review.md`):
-   - Uzlaşılan bulgular · **anlaşmazlıklar korunur** (kim ne dedi, silinmez, EP taraf seçmez; önerisini ayrı yazar) · CRITICAL listesi · Gaming için G2 ölçütlerinin dördü (`gaming-video-essay`).
+   - Uzlaşılan bulgular · **anlaşmazlıklar korunur** (kim ne dedi, silinmez, EP taraf seçmez; önerisini ayrı yazar) · CRITICAL listesi.
    - Bağımsızlık kontrolü: hiçbir inceleme başka inceleme dosya adını içermemeli (`cs gate check` / `advance` denetler).
 7. `cs advance <id>` → aşama 8. Kullanıcıya sentezi ve açık CRITICAL'ları göster; G2 kararı kullanıcınındır.
 
@@ -102,7 +130,7 @@ Kullanıcı revizyon isterse scriptwriter `script.v(N+1).md` yazar.
 ## Yayın (22)
 Kurallar ve akış: [docs/publishing.md](../../../docs/publishing.md) (ayrı `publishing` skill'i yok, açık karar 3). Uploader Faz 6'da yazılır. Kurallar şimdiden geçerli: her yükleme `privacyStatus: private`; görünürlük yalnız geçerli G5 sonrası ayrı adımda (CLAUDE.md "Yayın gizlilik kuralı").
 
-- **Hedef görünürlük ilk seferde (iyileştirme turu madde 13):** G5 paketi kurulmadan **önce** EP kullanıcıya bir kez sorar: `target_privacy` (public / unlisted / private) ve zamanlı ise `publish_at` (Europe/Istanbul). Cevap `publishing-metadata.md`'ye yazılır, sonra `cs publish --preview`. Pilotta görünürlük paket sonrası değişti ve G5 iki kez yeniden onaylandı (`timing.md`: 2 sa 9 dk).
+- **Hedef görünürlük ilk seferde (iyileştirme turu madde 13):** G5 paketi kurulmadan **önce** EP kullanıcıya bir kez sorar: `target_privacy` (public / unlisted / private) ve zamanlı ise `publish_at` (Europe/Istanbul). Cevap `publishing-metadata.md`'ye yazılır, sonra `cs publish --preview`. Gerekçe: görünürlük paket sonrası değişirse G5 yeniden onaylanmak zorunda kalır.
 
 Metadata `approved` olmadan önce EP şunları yapar:
 - `cs keywords <id>` çalıştırır ([docs/publishing.md § Arama sinyali](../../../docs/publishing.md)). Uç nokta resmi değildir; bir prodüksiyonda ilk canlı çalıştırmadan önce kullanıcıya sorulur.

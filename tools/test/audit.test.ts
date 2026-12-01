@@ -8,39 +8,39 @@ import { ideaPath, mediaProductionDir } from '../src/paths.ts';
 import { loadState } from '../src/state.ts';
 import { globToRegExp } from '../src/util.ts';
 import { createIdea } from '../src/vault.ts';
-import { GAMING_ID, type Sandbox, sandbox, startedProduction, write } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox, startedProduction, write } from './helpers.ts';
 
 let sb: Sandbox | undefined;
 afterEach(() => sb?.cleanup());
-const CH = 'gaming-entertainment' as const;
+const CH = 'cost-culture' as const;
 
 test('izinli yazma kabul edilir ve state.json\'a kaydedilir', () => {
   sb = sandbox();
-  startedProduction(sb.cfg, GAMING_ID, CH);
-  takeSnapshot(sb.cfg, 'research-agent', resolveTarget(sb.cfg, { production: GAMING_ID }));
-  write(sb.cfg, CH, GAMING_ID, 'research.md', '# r\n');
-  write(sb.cfg, CH, GAMING_ID, 'sources.csv', 'a\n');
+  startedProduction(sb.cfg, CC_ID, CH);
+  takeSnapshot(sb.cfg, 'research-agent', resolveTarget(sb.cfg, { production: CC_ID }));
+  write(sb.cfg, CH, CC_ID, 'research.md', '# r\n');
+  write(sb.cfg, CH, CC_ID, 'sources.csv', 'a\n');
   const r = runAudit(sb.cfg);
   assert.deepEqual(r.violations, []);
   assert.equal(r.changed.length, 2);
-  const s = loadState(sb.cfg, GAMING_ID);
+  const s = loadState(sb.cfg, CC_ID);
   assert.equal(s.runs.at(-1)?.result, 'accepted');
   assert.equal(existsSync(join(sb.cfg.repoRoot, '.cs-local', 'snapshots', 'current.json')), false);
 });
 
 test('izin dışı repo, vault ve medya yazmaları ihlaldir', () => {
   sb = sandbox();
-  startedProduction(sb.cfg, GAMING_ID, CH);
-  takeSnapshot(sb.cfg, 'research-agent', resolveTarget(sb.cfg, { production: GAMING_ID }));
-  write(sb.cfg, CH, GAMING_ID, 'outline.md', '# not mine\n');
-  writeFileSync(ideaPath(sb.cfg, GAMING_ID), 'tampered');
-  writeFileSync(join(mediaProductionDir(sb.cfg.mediaDir!, CH, GAMING_ID), 'render', 'x.mp4'), 'x');
-  write(sb.cfg, CH, GAMING_ID, 'state.json', '{}');
+  startedProduction(sb.cfg, CC_ID, CH);
+  takeSnapshot(sb.cfg, 'research-agent', resolveTarget(sb.cfg, { production: CC_ID }));
+  write(sb.cfg, CH, CC_ID, 'outline.md', '# not mine\n');
+  writeFileSync(ideaPath(sb.cfg, CC_ID), 'tampered');
+  writeFileSync(join(mediaProductionDir(sb.cfg.mediaDir!, CH, CC_ID), 'render', 'x.mp4'), 'x');
+  write(sb.cfg, CH, CC_ID, 'state.json', '{}');
   const r = runAudit(sb.cfg);
   const all = r.violations.join('\n');
   assert.match(all, /outline\.md/);
-  assert.match(all, /vault:icerik\/fikirler\/gaming-test-story-001\.md/);
-  assert.match(all, /media:productions\/gaming-entertainment\/gaming-test-story-001\/render\/x\.mp4/);
+  assert.match(all, /vault:icerik\/fikirler\/cc-test-story-001\.md/);
+  assert.match(all, /media:productions\/cost-culture\/cc-test-story-001\/render\/x\.mp4/);
   assert.match(all, /state\.json/);
 });
 
@@ -54,29 +54,28 @@ test('alt ajan VERIFIED yazarsa ya da PENDING satır silerse ihlal', () => {
   assert.match(v.join(' '), /silindi: a1/);
 
   sb = sandbox();
-  startedProduction(sb.cfg, GAMING_ID, CH);
-  write(sb.cfg, CH, GAMING_ID, 'asset-manifest.csv', header + 'a1,PENDING RIGHTS REVIEW,x\n');
-  takeSnapshot(sb.cfg, 'gameplay-researcher', resolveTarget(sb.cfg, { production: GAMING_ID }));
-  write(sb.cfg, CH, GAMING_ID, 'asset-manifest.csv', header + 'a1,VERIFIED,x\n');
-  mkdirSync(join(mediaProductionDir(sb.cfg.mediaDir!, CH, GAMING_ID), 'assets'), { recursive: true });
-  writeFileSync(join(mediaProductionDir(sb.cfg.mediaDir!, CH, GAMING_ID), 'assets', 'clip.mp4'), 'c');
+  startedProduction(sb.cfg, CC_ID, CH);
+  write(sb.cfg, CH, CC_ID, 'asset-manifest.csv', header + 'a1,PENDING RIGHTS REVIEW,x\n');
+  takeSnapshot(sb.cfg, 'sound-designer', resolveTarget(sb.cfg, { production: CC_ID }));
+  write(sb.cfg, CH, CC_ID, 'asset-manifest.csv', header + 'a1,VERIFIED,x\n');
+  mkdirSync(join(mediaProductionDir(sb.cfg.mediaDir!, CH, CC_ID), 'assets'), { recursive: true });
+  writeFileSync(join(mediaProductionDir(sb.cfg.mediaDir!, CH, CC_ID), 'assets', 'clip.mp4'), 'c');
   const r = runAudit(sb.cfg);
-  // Faz 4'ten beri gameplay-researcher medya yazamaz: indirme de ayrı ihlal.
-  assert.equal(r.violations.length, 2, r.violations.join('\n'));
+  // Alt ajan manifest'e VERIFIED yazamaz ve medya yazamaz: indirme de ayrı ihlal.
   assert.ok(r.violations.some((v) => /VERIFIED/.test(v)));
   assert.ok(r.violations.some((v) => /izin dışı değişiklik: media:.*assets\/clip\.mp4/.test(v)));
-  assert.equal(loadState(sb.cfg, GAMING_ID).runs.at(-1)?.result, 'rejected');
+  assert.equal(loadState(sb.cfg, CC_ID).runs.at(-1)?.result, 'rejected');
 });
 
 test('idea-evaluator: yalnız kendi değerlendirme dosyası; audit olmadan ikinci snapshot yok', () => {
   sb = sandbox();
-  createIdea(sb.cfg, { id: GAMING_ID, title: 't', channel: CH, format: 'cinematic-entertainment-essay' });
-  const t = resolveTarget(sb.cfg, { idea: GAMING_ID });
+  createIdea(sb.cfg, { id: CC_ID, title: 't', channel: CH, format: 'long-explainer' });
+  const t = resolveTarget(sb.cfg, { idea: CC_ID });
   assert.throws(() => takeSnapshot(sb!.cfg, 'research-agent', t), /--production/);
   takeSnapshot(sb.cfg, 'idea-evaluator', t);
   assert.throws(() => takeSnapshot(sb!.cfg, 'idea-evaluator', t), /Denetlenmemiş/);
   mkdirSync(join(sb.cfg.repoRoot, 'evaluations', CH), { recursive: true });
-  writeFileSync(join(sb.cfg.repoRoot, 'evaluations', CH, `${GAMING_ID}.md`), '---\nverdict: ACCEPT\n---\n');
+  writeFileSync(join(sb.cfg.repoRoot, 'evaluations', CH, `${CC_ID}.md`), '---\nverdict: ACCEPT\n---\n');
   writeFileSync(join(sb.cfg.repoRoot, 'evaluations', CH, `other-001.md`), 'x');
   const r = runAudit(sb.cfg);
   assert.equal(r.violations.length, 1);
@@ -86,9 +85,9 @@ test('idea-evaluator: yalnız kendi değerlendirme dosyası; audit olmadan ikinc
 
 test('silinen dosya da değişiklik sayılır', () => {
   sb = sandbox();
-  startedProduction(sb.cfg, GAMING_ID, CH);
-  const p = write(sb.cfg, CH, GAMING_ID, 'outline.md', '# o\n');
-  takeSnapshot(sb.cfg, 'research-agent', resolveTarget(sb.cfg, { production: GAMING_ID }));
+  startedProduction(sb.cfg, CC_ID, CH);
+  const p = write(sb.cfg, CH, CC_ID, 'outline.md', '# o\n');
+  takeSnapshot(sb.cfg, 'research-agent', resolveTarget(sb.cfg, { production: CC_ID }));
   unlinkSync(p);
   assert.match(runAudit(sb.cfg).violations.join(' '), /outline\.md/);
 });

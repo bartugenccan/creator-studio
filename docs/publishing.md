@@ -47,7 +47,7 @@ Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/
   - Access token yalnız bellekte tutulur. Hiçbir değer terminale ya da günlüğe yazılmaz; hata metinleri temizlenir.
 - **Komutlar:**
   - `npm run cs -- youtube auth`: tarayıcıda Google girişi açar → token `.env`'e yazılır → ardından `check` çalışır.
-  - `npm run cs -- youtube check`: token yenilemeyi, kapsamları, `channels.list mine` (handle `@pressstarttheory` ile karşılaştırılır) ve kategori 20'nin atanabilir olup olmadığını dener. İkisi de video yüklemez.
+  - `npm run cs -- youtube check`: token yenilemeyi, kapsamları, `channels.list mine` (handle, kanalın `brand-tokens.json` → `channel.handle` değeriyle karşılaştırılır; ör. `@costandculture`) ve kategori 20'nin atanabilir olup olmadığını dener. İkisi de video yüklemez.
 - **Süre:** OAuth uygulaması *External + Testing* durumundaysa refresh token 7 gün sonra geçersiz olur [resmi]; `auth` bunu uyarır. Kalıcı token için uygulama *In production*'a alınmalıdır. `invalid_grant` hatası alırsan `youtube auth` komutunu yeniden çalıştır.
 
 ## Yayın sonrası analitik (`cs analytics`, 2026-11-27)
@@ -77,7 +77,7 @@ Kurulum 2026-11-26'da yapıldı. Kod: [tools/src/publish/](../tools/src/publish/
 - `publishing-metadata.md` `approved` değilse yalnız `## Önerilen etiketler (cs keywords, <tarih>)` bölümü yazılır ya da yenilenir. Frontmatter'daki `tags` ve Description değişmez. `approved` dosyaya dokunulmaz, çünkü sha256'sı G5 paketine bağlıdır.
 
 ## Bölümler (`cs chapters`, 2026-11-27)
-- `npm run cs -- chapters <id> [--intro-label "Intro"]` ağa çıkmaz. Bölüm noktalarını şuradan alır: `overlay-plan.json` içindeki `RetroTitleCard` öğeleri. Zamanı, intro ve es'ler uygulanmış zaman çizelgesinden alır: es'le başlayan kart için es başlangıcı, öbür kartlar için kelimenin başlangıcı.
+- `npm run cs -- chapters <id> [--intro-label "Intro"]` ağa çıkmaz. Bölüm noktalarını şuradan alır: `overlay-plan.json` içindeki `ChapterCard` öğeleri. Zamanı, intro ve es'ler uygulanmış zaman çizelgesinden alır: es'le başlayan kart için es başlangıcı, öbür kartlar için kelimenin başlangıcı.
 - Kart yoksa G2'de onaylı `script.vN.md` dosyasının `##` başlıklarına düşer. Her başlığın gövdesindeki ilk 6 kelime `words.json`'da sırayla aranır. Aramada sayı okunuşu farkı (19th / nineteen) ve en fazla 2 kelimelik kayma tolere edilir. Bulunamazsa açık hata verir.
 - Damgalar **aşağı yuvarlanır**. Biçim `M:SS`, bir saatten uzun videoda `H:MM:SS`. 0:00 satırının adı `--intro-label` ile verilir. İlk nokta 10 sn'den erkense o nokta 0:00'a çekilir ve intro satırı eklenmez.
 - Çıktı `chapters.suggested.md` dosyasıdır (tablo, ham saniye, kaynak, denetim). `publishing-metadata.md` `approved` değilse ona yalnız `## Önerilen bölümler (cs chapters)` bölümü yazılır; Description bloğu değişmez. `approved` dosyaya dokunulmaz. Description'a alma kararı kullanıcınındır.

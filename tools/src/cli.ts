@@ -4,12 +4,12 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { footageCut, footageIndex, footageMatch, footageSheets, indexSummary } from './footage.ts';
 import { addAsset } from './assets.ts';
 import { resolveTarget, runAudit, takeSnapshot } from './audit.ts';
 import { pendingPath, startBoard } from './board.ts';
 import { writeCaptions } from './captions.ts';
 import { writeOverlayProps } from './overlayprops.ts';
+import { writeSceneProps } from './sceneprops.ts';
 import { motionRenderOverlay, motionRenderThumbnails } from './motion.ts';
 import { previewSheets } from './previewsheets.ts';
 import { runAudioPost } from './audiopost.ts';
@@ -27,15 +27,16 @@ import { publishPreview, publishRun } from './publish/upload.ts';
 import { chaptersRun } from './chapters.ts';
 import { timingRun } from './timing.ts';
 import { claimsRun } from './claims.ts';
-import { shortsAudio, shortsCheck, shortsCheckText, shortsNew, shortsQc, shortsRender, shortsStills } from './shorts.ts';
+import { formatProfile, toFrame } from './formats.ts';
 import { g4ReadyRun } from './g4ready.ts';
+import { runVisualQc, VISUAL_FILE, visualSummary } from './visualqc.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
 import { captureYoutubeEnv } from './publish/env.ts';
 import { type GateId } from './stages.ts';
-import { listProductions, loadState } from './state.ts';
+import { findProduction, listProductions, loadState } from './state.ts';
 import { CsError, fail } from './util.ts';
-import { VERDICTS, type Verdict, createIdea, deferIdea, listIdeas, recordEvaluation, rejectIdea, reopenIdea } from './vault.ts';
+import { VERDICTS, type Verdict, createIdea, deferIdea, listIdeas, readIdea, recordEvaluation, rejectIdea, reopenIdea } from './vault.ts';
 
 const HELP = `cs — Creator Studio
 
@@ -61,20 +62,17 @@ const HELP = `cs — Creator Studio
   asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>" [--title "<ad>"]
                                                      (aşama ≥14; dosya → assets/, sha256. user-provided / own-capture: satırı açar,
                                                       VERIFIED verified_by=user (açık karar 21); diğer yöntemler rights_status'a dokunmaz)
-  footage index <id> <asset_id> [--step 2] [--start <sn> --end <sn>] [--force]
-                                                     (aşama ≥14; uzun kayıt → 3×3 kontakt sayfası, sahne kesmeleri, mini harita skoru)
-  footage match <id> <asset_id> [--key <anahtar>]    (footage/scout/<anahtar>.json → footage/candidates.md; öneri)
-  footage sheets <id> <asset_id> --at <sn> [--span 6] [--fps 4]   (giriş/çıkış ince ayarı)
-  footage cut <id> <asset_id> --in <sn> --out <sn> --as <yeni_id> [--fps 30|60] [--note "..."]
-                                                     (H.264 CFR → assets/<yeni_id>.mp4 + türetilmiş manifest satırı)
   audio-post <id> [--denoise]                        (aşama ≥17; ham kayıt → audio/post/narration.wav, −14 LUFS)
   pauses snap <id>                                   (aşama ≥16; es kesimlerini ölçülen sessizliğe oturtur → edit-plan cut_at)
   render <id>                                        (aşama ≥18; edit-plan → render/preview.mp4)
   qc <id> [--file render/<dosya>] [--no-sheets]      (aşama ≥19; ölçüm → qc/measurements.json + sahne başına kare sayfaları → qc/sheets/)
+  qc visual <id>                                    (aşama ≥19; cost-culture: bütün kareler probe → qc/visual.json; CRITICAL/HIGH/ADVISORY,
+                                                      motion-intents.json doğrulaması; ADVISORY G4'ü durdurmaz)
   g4-ready <id>                                      (G4 paketi öncesi: ölçüm + kare sayfası önizlemeye bağlı, CRITICAL 0,
                                                       her HIGH düzeltilmiş ya da qc-report accepted_high'ta; salt okunur)
   captions <id> [--script]                           (words.json → captions.srt + captions.json; --script: metin onaylı senaryodan)
   overlay-props <id> --out <dosya.json>              (aşama ≥15; Remotion overlay props, render ile aynı zaman çizelgesi)
+  scene-props <id> --out <dosya.json>                (aşama ≥16; cost-culture scene-list.json + words.json → SceneStack props)
   motion render <id> [--composition <Id>] [--replace] [--concurrency N]
                                                      (aşama ≥15; overlay kompozisyonu → motion/ PNG dizisi + sha256 kaydı)
   motion render <id> --thumbnails                    (thumbnail.json adayları: VERIFIED arka plan + Remotion Still → JPG, sha256)
@@ -88,13 +86,10 @@ const HELP = `cs — Creator Studio
   publish <id>                                       (geçerli G5 şart; her zaman private yükler, doğrular, hedefe G5 ile alır)
   keywords <id> [--seed "<q>"]… [--max-seeds 8] [--max-requests 250] [--hl en] [--gl US]
                                                      (YouTube otomatik tamamlama; gün önbelleği → keywords/report.md + summary.json; hacim yok)
-  chapters <id> [--intro-label "Intro"]              (overlay RetroTitleCard / senaryo ## → chapters.suggested.md; approved metadata'ya dokunmaz)
+  chapters <id> [--intro-label "Intro"]              (overlay bölüm kartı / senaryo ## → chapters.suggested.md; approved metadata'ya dokunmaz)
   claims <id>                                        (senaryonun <!-- claims --> iddiaları ledger'da destekli mi; araştırma turu / 3; salt okunur)
   timing <id>                                       (state.json olaylarından aşama / kapı / tur süreleri → timing.md; salt okunur)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
-  shorts new <id> [--title "<ad>"]                   (beat-explainers Short iskeleti: short.json + claims.md + topics/<id>/Scene.tsx)
-  shorts check <id>                                  (şema + K2 yakın çekim + her ekran yazısının claims.md satırı; salt okunur)
-  shorts stills <id>                                 (K3 model onayı: ön, 3/4, kesit + hook karesi → MEDIA_DIR/…/stills/)
 
 G5'i yalnız kullanıcı çalıştırır; Claude ve alt ajanlar çalıştıramaz (guard hook).`;
 
@@ -152,16 +147,6 @@ export function main(argv: string[]): number | Promise<number> {
       port: { type: 'string' },
       browser: { type: 'string' },
       preview: { type: 'boolean' },
-      step: { type: 'string' },
-      start: { type: 'string' },
-      end: { type: 'string' },
-      force: { type: 'boolean' },
-      key: { type: 'string' },
-      at: { type: 'string' },
-      span: { type: 'string' },
-      fps: { type: 'string' },
-      in: { type: 'string' },
-      as: { type: 'string' },
       composition: { type: 'string' },
       replace: { type: 'boolean' },
       thumbnails: { type: 'boolean' },
@@ -355,48 +340,6 @@ export function main(argv: string[]): number | Promise<number> {
         : `rights_status değişmedi (${r.rights_status}); VERIFIED için kullanıcının bu satır için açık onayı gerekir.`);
       return 0;
     }
-    case 'footage': {
-      const num = (v: string | undefined, name: string): number | undefined => {
-        if (v === undefined) return undefined;
-        const n = Number(v);
-        if (!Number.isFinite(n)) return fail(`${name} sayı olmalı: '${v}'`);
-        return n;
-      };
-      const s = atStage(cfg, need(a1, '<id>'), 14, `footage ${sub ?? ''}`.trim());
-      const asset = need(a2, '<asset_id>');
-      if (sub === 'index') {
-        const r = footageIndex(cfg, s, asset, { step: num(o.step, '--step'), start: num(o.start, '--start'), end: num(o.end, '--end') ?? null, force: !!o.force });
-        console.log(`${r.reused ? 'mevcut dizin' : 'dizin yazıldı'}: ${r.dir}`);
-        console.log(indexSummary(r.index));
-        console.log(`footage-scout: ${r.index.sheets.length} sayfa → productions/${s.channel}/${s.id}/footage/scout/${r.index.key}.json (index: "${r.index.key}")`);
-        return 0;
-      }
-      if (sub === 'match') {
-        const r = footageMatch(cfg, s, asset, o.key);
-        const tops = r.candidates.filter((c) => c.rank === 1);
-        for (const c of tops) console.log(`${c.row}: ${c.in.toFixed(2)}–${c.out.toFixed(2)} · puan ${c.score}${c.hud_fraction ? ` · mini harita %${Math.round(c.hud_fraction * 100)}` : ''}${c.overlaps.length ? ` · çakışma: ${c.overlaps.join(', ')}` : ''}`);
-        console.log(`→ ${r.md}`);
-        return 0;
-      }
-      if (sub === 'sheets') {
-        console.log(footageSheets(cfg, s, asset, num(need(o.at, '--at'), '--at')!, num(o.span, '--span'), num(o.fps, '--fps')));
-        return 0;
-      }
-      if (sub === 'cut') {
-        const fps = num(o.fps, '--fps');
-        const r = footageCut(cfg, s, asset, {
-          in: num(need(o.in, '--in'), '--in')!,
-          out: num(need(o.out, '--out'), '--out')!,
-          as: need(o.as, '--as'),
-          fps: fps === undefined ? undefined : (fps as 30 | 60),
-          note: o.note,
-        });
-        console.log(`${r.asset_id} → ${r.file} · ${r.duration} sn · sha256 ${r.sha256.slice(0, 12)} · ${r.rights_status}`);
-        if (r.overlaps.length) console.log(`UYARI: aynı kaynak aralığı şu kesimlerle çakışıyor: ${r.overlaps.join(', ')}`);
-        return 0;
-      }
-      return fail('footage alt komutu: index | match | sheets | cut');
-    }
     case 'audio-post': {
       const s = atStage(cfg, need(sub, '<id>'), 17, cmd);
       const r = runAudioPost(cfg, s, { denoise: !!o.denoise });
@@ -410,6 +353,13 @@ export function main(argv: string[]): number | Promise<number> {
       return 0;
     }
     case 'qc': {
+      if (sub === 'visual') {
+        const s = atStage(cfg, need(a1, '<id>'), 19, cmd);
+        const r = runVisualQc(cfg, s);
+        console.log(visualSummary(r));
+        console.log(`→ ${VISUAL_FILE} (önizleme ${r.preview_sha256 ? r.preview_sha256.slice(0, 12) : 'YOK — render sonrası yeniden çalıştır'})`);
+        return r.open_critical ? 1 : 0;
+      }
       const s = atStage(cfg, need(sub, '<id>'), 19, cmd);
       const m = runQc(cfg, s, o.file ?? 'render/preview.mp4');
       console.log(qcSummary(m));
@@ -417,7 +367,7 @@ export function main(argv: string[]): number | Promise<number> {
       let sheetsFailed = false;
       if (!o['no-sheets']) {
         try {
-          const r = previewSheets(cfg, s, m.file, Math.round(m.duration * 30));
+          const r = previewSheets(cfg, s, m.file, toFrame(m.duration, formatProfile(s.channel, s.format).fps));
           console.log(`kare sayfaları: ${r.record.sheets.length} sayfa, ${r.record.cells.length} hücre → ${r.dir.replaceAll('\\', '/')}/sheets.md`);
         } catch (e) {
           if (!(e instanceof CsError)) throw e;
@@ -445,6 +395,13 @@ export function main(argv: string[]): number | Promise<number> {
       const out = resolve(need(o.out, '--out <dosya.json>'));
       const r = writeOverlayProps(cfg, s, out);
       console.log(`${out}: ${r.frames} kare · ${r.scenes} sahne · ${r.elements} öğe · ${r.captions} altyazı (${r.hidden} gizlendi)`);
+      return 0;
+    }
+    case 'scene-props': {
+      const s = atStage(cfg, need(sub, '<id>'), 16, cmd);
+      const out = resolve(need(o.out, '--out <dosya.json>'));
+      const r = writeSceneProps(cfg, s, out);
+      console.log(`${out}: ${r.frames} kare (${r.seconds.toFixed(2)} sn) · ${r.blocks} blok · ${r.words} kelime`);
       return 0;
     }
     case 'motion': {
@@ -527,50 +484,6 @@ export function main(argv: string[]): number | Promise<number> {
       const id = need(sub, '<id>');
       if (a1) fail('Kullanım: analytics <id>');
       return analyticsRun(cfg, id, ytEnv, { transport: realDeps().transport, log: (l: string) => console.log(l) });
-    }
-    case 'shorts': {
-      const id = need(a1, '<id>');
-      if (a2) fail('Kullanım: shorts new|check|stills|audio|render|qc <id>');
-      if (sub === 'new') {
-        for (const f of shortsNew(cfg, id, o.title)) console.log(`yazıldı: ${f}`);
-        console.log(`Sahne kaydı: remotion/src/shorts/topics/index.ts içine TOPICS['${id}'] satırını ekle.`);
-        return 0;
-      }
-      if (sub === 'check') {
-        const r = shortsCheck(cfg, id);
-        console.log(shortsCheckText(r));
-        return r.ok ? 0 : 1;
-      }
-      if (sub === 'stills') {
-        const r = shortsStills(cfg, id);
-        for (const f of r.files) console.log(`${f.name}: ${f.file}`);
-        console.log(`kare sayfası: ${r.sheet}`);
-        return 0;
-      }
-      if (sub === 'audio') {
-        const r = shortsAudio(cfg, id);
-        console.log(`mix: ${r.mix}`);
-        console.log(`I=${r.loudness.integrated} LUFS · TP=${r.loudness.true_peak} dBTP · kazanç ${r.gain_db} dB · ${r.rounds} tur`);
-        return 0;
-      }
-      if (sub === 'render') {
-        const conc = o.concurrency === undefined ? undefined : Number(o.concurrency);
-        if (conc !== undefined && (!Number.isInteger(conc) || conc < 1)) fail(`--concurrency geçersiz: ${o.concurrency}`);
-        const r = shortsRender(cfg, id, { concurrency: conc });
-        console.log(`${r.file} · ${r.frames} kare · sha256 ${r.sha256}`);
-        return 0;
-      }
-      if (sub === 'qc') {
-        const r = shortsQc(cfg, id);
-        console.log(JSON.stringify(r.measurements));
-        console.log(`onset ↔ tetik (stem): ${r.stems.within}/${r.stems.checked} ±1 kare içinde (en kötü ${r.stems.worst}, bulunamayan ${r.stems.missing})`);
-        console.log(`onset ↔ tetik (mp4): ${r.onsets.within}/${r.onsets.checked - r.onsets.missing} bulunan ±1 kare içinde (maskelenen ${r.onsets.missing})`);
-        console.log(`yakın plan sayfası: ${r.sheet}\nrapor: ${r.report}`);
-        for (const p of r.problems) console.log(`  - ${p}`);
-        console.log(r.ok ? 'QC temiz.' : `QC: ${r.problems.length} sorun.`);
-        return r.ok ? 0 : 1;
-      }
-      return fail('Kullanım: shorts new|check|stills|audio|render|qc <id>');
     }
     case 'publish': {
       const id = need(sub, '<id>');

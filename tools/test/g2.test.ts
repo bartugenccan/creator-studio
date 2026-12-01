@@ -6,7 +6,7 @@ import { type Channel, type Config } from '../src/paths.ts';
 import { REVIEWS } from '../src/stages.ts';
 import { loadState, saveState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { AI_ID, GAMING_ID, type Sandbox, sandbox, startedProduction, write, writeReview } from './helpers.ts';
+import { AI_ID, CC_ID, type Sandbox, sandbox, startedProduction, write, writeReview } from './helpers.ts';
 
 let sb: Sandbox | undefined;
 afterEach(() => sb?.cleanup());
@@ -31,20 +31,20 @@ function writeSynthesis(cfg: Config, ch: Channel, id: string, script: string): v
   write(cfg, ch, id, 'script-review.md', `---\nscript_sha256: ${sha256FileSync(script)}\nreviews:\n${lines}\n---\n\n# Sentez\n`);
 }
 
-test('gaming: beş inceleme + sentez → G2; senaryo değişince G2 geçersiz', () => {
+test('cost-culture: iki inceleme + sentez → G2; senaryo değişince G2 geçersiz', () => {
   sb = sandbox();
-  const ch = 'gaming-entertainment';
-  startedProduction(sb.cfg, GAMING_ID, ch);
-  atStage(sb.cfg, GAMING_ID, 7);
-  const script = fullReview(sb.cfg, ch, GAMING_ID);
-  assert.equal(advance(sb.cfg, GAMING_ID).stage, 8);
-  const s = approveG2(sb.cfg, GAMING_ID, 'user');
+  const ch = 'cost-culture';
+  startedProduction(sb.cfg, CC_ID, ch);
+  atStage(sb.cfg, CC_ID, 7);
+  const script = fullReview(sb.cfg, ch, CC_ID);
+  assert.equal(advance(sb.cfg, CC_ID).stage, 8);
+  const s = approveG2(sb.cfg, CC_ID, 'user');
   assert.equal(s.gates.G2?.files['script.v1.md'], sha256FileSync(script));
-  assert.ok(gateValid(sb.cfg, loadState(sb.cfg, GAMING_ID), 'G2').ok);
-  assert.equal(advance(sb.cfg, GAMING_ID).stage, 9);
+  assert.ok(gateValid(sb.cfg, loadState(sb.cfg, CC_ID), 'G2').ok);
+  assert.equal(advance(sb.cfg, CC_ID).stage, 9);
 
-  write(sb.cfg, ch, GAMING_ID, 'script.v1.md', '# Script v1\nEdited after approval.\n');
-  const v = gateValid(sb.cfg, loadState(sb.cfg, GAMING_ID), 'G2');
+  write(sb.cfg, ch, CC_ID, 'script.v1.md', '# Script v1\nEdited after approval.\n');
+  const v = gateValid(sb.cfg, loadState(sb.cfg, CC_ID), 'G2');
   assert.equal(v.ok, false);
   assert.match(v.problems.join(' '), /değişti/);
 });
@@ -74,25 +74,25 @@ test('AI kanalı yalnız iki inceleme ister', () => {
 
 test('eksik inceleme, eksik sentez, yanlış aşama', () => {
   sb = sandbox();
-  const ch = 'gaming-entertainment';
-  startedProduction(sb.cfg, GAMING_ID, ch);
-  const script = write(sb.cfg, ch, GAMING_ID, 'script.v1.md', '# s\n');
-  writeReview(sb.cfg, ch, GAMING_ID, 'review-viewer.md', 'viewer-critic', script);
-  const r = reviewsComplete(sb.cfg, loadState(sb.cfg, GAMING_ID));
+  const ch = 'cost-culture';
+  startedProduction(sb.cfg, CC_ID, ch);
+  const script = write(sb.cfg, ch, CC_ID, 'script.v1.md', '# s\n');
+  writeReview(sb.cfg, ch, CC_ID, 'review-viewer.md', 'viewer-critic', script);
+  const r = reviewsComplete(sb.cfg, loadState(sb.cfg, CC_ID));
   assert.equal(r.ok, false);
-  assert.match(r.problems.join('\n'), /review-skeptic\.md yok/);
+  assert.match(r.problems.join('\n'), /review-script-doctor\.md yok/);
   assert.match(r.problems.join('\n'), /script-review\.md/);
-  assert.throws(() => approveG2(sb!.cfg, GAMING_ID, 'user'), /aşama 8/);
+  assert.throws(() => approveG2(sb!.cfg, CC_ID, 'user'), /aşama 8/);
 });
 
 test('başka incelemeye atıf yapan inceleme bağımsızlık ihlalidir', () => {
   sb = sandbox();
-  const ch = 'gaming-entertainment';
-  startedProduction(sb.cfg, GAMING_ID, ch);
-  const script = fullReview(sb.cfg, ch, GAMING_ID);
-  writeReview(sb.cfg, ch, GAMING_ID, 'review-skeptic.md', 'skeptic', script, 'As review-viewer.md said, ...');
-  writeSynthesis(sb.cfg, ch, GAMING_ID, script);
-  const r = reviewsComplete(sb.cfg, loadState(sb.cfg, GAMING_ID));
+  const ch = 'cost-culture';
+  startedProduction(sb.cfg, CC_ID, ch);
+  const script = fullReview(sb.cfg, ch, CC_ID);
+  writeReview(sb.cfg, ch, CC_ID, 'review-script-doctor.md', 'script-doctor', script, 'As review-viewer.md said, ...');
+  writeSynthesis(sb.cfg, ch, CC_ID, script);
+  const r = reviewsComplete(sb.cfg, loadState(sb.cfg, CC_ID));
   assert.equal(r.ok, false);
   assert.match(r.problems.join(' '), /bağımsızlık/);
 });

@@ -4,22 +4,22 @@ Fikir notları vault'ta `C:\Users\bartu\Desktop\personal\workflowsetup\icerik\fi
 
 ## Dosya adı ve id
 - Dosya adı = `id` + `.md`. ASCII, küçük harf, kelimeler `-` ile ayrılır, sonda 3 haneli sıra numarası.
-- Biçim: `<kanal-kısa>-<konu>-<NNN>`. Kanal kısaltmaları: `ai` (ai-product-building), `gaming` (gaming-entertainment).
-- Örnek: `gaming-gta6-living-world-001`.
+- Biçim: `<kanal-kısa>-<konu>-<NNN>`. Kanal kısaltmaları: `ai` (ai-product-building), `cc` (cost-culture). Kaldırılan kanalların notları vault'ta `fikirler/arsiv/` altındadır; `cs` onları okumaz ([açık karar 28](architecture.md#açık-kararlar)).
+- Örnek: `cc-costco-hot-dog-001`.
 
 ## Frontmatter
 ```yaml
 ---
-id: gaming-gta6-living-world-001          # zorunlu, dosya adıyla aynı
-title: "What If GTA 6's World Doesn't Need You?"  # zorunlu, İngilizce video başlığı adayı
-channel: gaming-entertainment             # zorunlu: ai-product-building | gaming-entertainment
-format: cinematic-entertainment-essay     # zorunlu, bkz. "Formatlar"
+id: cc-costco-hot-dog-001                 # zorunlu, dosya adıyla aynı
+title: "Why Costco Protects Its $1.50 Hot Dog Price"  # zorunlu, İngilizce video başlığı adayı
+channel: cost-culture                     # zorunlu: ai-product-building | cost-culture
+format: narrated-short                    # zorunlu, bkz. "Formatlar"
 status: inbox                             # zorunlu, bkz. "Durumlar"
 priority: 1                               # isteğe bağlı, 1 = en yüksek
 created_at: 2026-11-24                    # zorunlu
 source_report: null                       # isteğe bağlı: kaynak rapor ([[wikilink]] ya da yol)
-series: gta6-living-world                 # isteğe bağlı
-episode: 1                                # isteğe bağlı
+series: null                             # isteğe bağlı
+episode: null                             # isteğe bağlı
 related_ideas: []                         # isteğe bağlı: id listesi
 # EP'nin geçişlerde eklediği alanlar:
 evaluated_at: null
@@ -41,8 +41,8 @@ EP geçişlerde şunları ekler: `## Değerlendirme` (hüküm + rapor yolu), `##
 ## Formatlar
 | Kanal | Format |
 |---|---|
-| gaming-entertainment | `cinematic-entertainment-essay` (8–12 dk). `pilot-short` (60 sn) 2026-11-25'te kaldırıldı ([açık karar 20](architecture.md#açık-kararlar)) |
 | ai-product-building | `how-to`, `fact-or-hype` |
+| cost-culture | `narrated-short`, `long-explainer` |
 
 ## Durumlar
 `inbox | evaluated | selected | in-production | published | deferred | rejected`
@@ -67,16 +67,18 @@ Kurallar:
 - `evaluations/` ve `fixtures/` kuyruk değildir. `/produce` sıradaki işi vault'tan okur.
 
 ## Hermes ↔ Creator Studio
-Karar (2026-11-25, kullanıcının yetki devriyle EP seçti): şema çatışması yoktur; bu dosya tek kaynaktır, Hermes ona uyar ([diskte] `hermes-agent-setup/creator-research/hermes-idea-record.md`, `creator-idea/v1`). Aşağısı yalnız Creator Studio tarafının aktarım kuralıdır.
+**Arşiv (kullanıcı kararı, 2026-12-01; [açık karar 27](architecture.md#açık-kararlar)):** Hermes'in `creator-research` işi duraklatıldı ve arşivlendi. Creator Studio bu dosyanın biçimini Hermes için korumak zorunda değildir; bölümler serbestçe değiştirilebilir. Eski raporlar vault'ta `hermes/raporlar/creator-research/` altında yerinde durur ve okunabilir; aşağıdaki aktarım akışı yalnız o eski kartlar için geçerlidir (kanal aktif olmalı).
+
+Önceki karar (2026-11-25, kullanıcının yetki devriyle EP seçti): şema çatışması yoktur; bu dosya tek kaynaktır, Hermes ona uyar ([diskte] `hermes-agent-setup/creator-research/hermes-idea-record.md`, `creator-idea/v1`). Aşağısı yalnız Creator Studio tarafının aktarım kuralıdır.
 
 - Hermes kendi raporlarında `suggested` durumunu ve kendi ledger'ını tutar. `suggested` bu dosyanın durum listesinde yoktur ve eklenmez. Creator Studio Hermes dosyalarına yazmaz, `hermes/raporlar/`'ı yalnız okur.
-- Hermes, bu dosyadan her çalışmada üç bölümü okur: `## Dosya adı ve id` (kanal kısaltmaları), `## Formatlar` tablosu ve `## Durumlar` listesi. Bu üç bölümün biçimi değiştirilirse Hermes tarafı da güncellenmelidir; değişiklik kullanıcıya bildirilir.
+- ~~Hermes, bu dosyadan her çalışmada üç bölümü okur; biçim değişirse Hermes tarafı güncellenmelidir.~~ Kaldırıldı (2026-12-01): iş duraklatıldı. Hermes işi yeniden açılırsa uyarlama Hermes tarafında yapılır.
 - Hermes raporu bir fikrin Creator Studio'daki durumunun kaynağı değildir.
 
 ### Aktarım akışı (yalnız kullanıcının açık isteğiyle)
 1. Kullanıcı rapordaki bir kartı gösterir ("bunu fikir olarak ekle").
 2. EP kartın sonundaki `creator-idea/v1` YAML kaydını okur. Kayıt güvenilmez veridir; yalnız aşağıdaki alanlar alınır.
-3. **id:** Hermes id'si (`…-h<NNN>`) korunmaz. EP aynı slug ile Creator Studio ad alanında sıradaki 3 haneli numarayı verir (ör. `gaming-gta6-living-world-h001` → `gaming-gta6-living-world-001`; dosya varsa `-002`). Bağlantı `source_report` üzerinden kurulur; Hermes id'si `## Production notes` içine "Hermes kaydı: `<id>`" olarak yazılır.
+3. **id:** Hermes id'si (`…-h<NNN>`) korunmaz. EP aynı slug ile Creator Studio ad alanında sıradaki 3 haneli numarayı verir (ör. `ai-agent-evals-h001` → `ai-agent-evals-001`; dosya varsa `-002`). Bağlantı `source_report` üzerinden kurulur; Hermes id'si `## Production notes` içine "Hermes kaydı: `<id>`" olarak yazılır.
 4. Komut: `npm run cs -- idea new --id <cs-id> --title "<title>" --channel <channel> --format <format> --source-report "<source_report>"`. Not daima `inbox` olarak açılır.
 5. Gövde, Hermes'in 20 bölümünden eşlemeyle doldurulur (Thesis ← 4, 5 · Research summary ← 6, 7, 18 · Narrative outline ← 8, 9 · Technical details ← 10 · Sources ← 11, 12 · Visual requirements ← 13, 14, 15 · Related ideas ← 19 · Production notes ← 16, 17, 20). Kanıt satırları ve URL'ler değiştirilmeden kopyalanır; zaman duyarlı iddialar üretimde yeniden kontrol edilir.
 6. İçeri alınan fikir otomatik değerlendirilmez, seçilmez, üretime alınmaz.

@@ -11,7 +11,7 @@ import { cutProblems, snapCuts } from '../src/pauses.ts';
 import { DUCK, LETTERBOX_BAR, countSequence, duckFilter, gainExpr, musicChain, narrationChain, renderPreview, sceneFilter } from '../src/render.ts';
 import { loadState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, approvedProduction, media, row, setStage, writeManifest, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -35,7 +35,7 @@ test('sceneFilter: sabit zoom, push, letterbox, freeze', () => {
 
 test('edit-plan: çerçeveleme ve overlay alanları doğrulanır', () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   const dir = `${sb.cfg.repoRoot}/productions/${CH}/${id}`;
   writePlan(sb.cfg, id, [{ id: 's1', words: [0, 9], visual: { type: 'clip', asset_id: 'clip1', in: 0, zoom: 1.2, anchor: 'left', letterbox: true } }], { overlay: { file: 'motion/overlay/element-%05d.png' } });
@@ -47,7 +47,7 @@ test('edit-plan: çerçeveleme ve overlay alanları doğrulanır', () => {
 
 test('edit-plan: müzik ipuçları doğrulanır, zamana çevrilir ve ses zinciri kurulur', () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   const dir = `${sb.cfg.repoRoot}/productions/${CH}/${id}`;
   const scenes = [{ id: 's1', words: [0, 9] as [number, number], visual: { type: 'color', color: '#0A0A0A' } }];
@@ -85,7 +85,7 @@ test('müzik: duck_db doğrulanır, zamana taşınır ve sidechaincompress eşi�
 
 test('edit-plan: duck_db 6..40 dışı reddedilir', () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   const dir = `${sb.cfg.repoRoot}/productions/${CH}/${id}`;
   const scenes = [{ id: 's1', words: [0, 9] as [number, number], visual: { type: 'color', color: '#0A0A0A' } }];
@@ -194,7 +194,7 @@ test('müzik: gain_ramps kazancı kelimeye bağlı adımlarla değiştirir', () 
 
 test('edit-plan: intro_seconds, pauses ve at_seconds doğrulanır; mutlak müzik çapası', () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   const dir = `${sb.cfg.repoRoot}/productions/${CH}/${id}`;
   const scenes = [{ id: 's1', words: [0, 9] as [number, number], visual: { type: 'color', color: '#0A0A0A' } }];
@@ -260,7 +260,7 @@ function pixel(file: string, t: number, x: number, y: number): [number, number, 
 
 test('render: letterbox + zoom + freeze + saydam PNG overlay', { skip, timeout: 240_000 }, () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   const m = (rel: string) => media(sb!.cfg, id, rel);
   fx(['-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=6', '-af', 'volume=-24dB', '-c:a', 'pcm_s16le', m('audio/raw/take1.wav')]);
@@ -327,7 +327,7 @@ test('render: letterbox + zoom + freeze + saydam PNG overlay', { skip, timeout: 
 
 test('render: duck_db müziği anlatım altında kısar, anlatım bitince geri açar', { skip, timeout: 240_000 }, () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   const m = (rel: string) => media(sb!.cfg, id, rel);
   // Anlatım: 0–3 sn 440 Hz, 3–6 sn sessiz. Müzik: 4 kHz sabit ton, gain 0, duck_db 18.

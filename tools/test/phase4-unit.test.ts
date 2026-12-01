@@ -13,7 +13,7 @@ import { approveG3, approveG4 } from '../src/ops.ts';
 import { stageByNumber } from '../src/stages.ts';
 import { loadState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, SCRIPT, WORDS, approvedProduction, row, setStage, writeManifest, writeMediaFile, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -112,7 +112,7 @@ test('render: sahne sınırları kareye yuvarlanır, toplam kayma yok', () => {
 
 function manifestSetup(): { id: string } {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   writeMediaFile(sb.cfg, id, 'audio/raw/take1.wav', 'fake-wav');
   writeWords(sb.cfg, id);
@@ -185,12 +185,12 @@ test('edit-plan: assets/ dosyası own olarak kullanılamaz; bilinmeyen tür dı�
   const { id } = manifestSetup();
   writePlan(sb!.cfg, id, [
     { id: 's1', words: [0, 4], visual: { type: 'own', file: 'assets/clip1.mp4' } },
-    { id: 's2', words: [5, 9], visual: { type: 'gameplay' } },
+    { id: 's2', words: [5, 9], visual: { type: 'broll' } },
   ]);
   const p = loadEditPlan(`${sb!.cfg.repoRoot}/productions/${CH}/${id}`);
   assert.equal(p.plan, undefined);
   assert.match(p.problems.join('\n'), /own\.file yalnız motion\/ ya da graphics\//);
-  assert.match(p.problems.join('\n'), /bilinmeyen görsel türü 'gameplay'/);
+  assert.match(p.problems.join('\n'), /bilinmeyen görsel türü 'broll'/);
   assert.match(p.problems.join('\n'), /asset_id olmadan/);
 });
 

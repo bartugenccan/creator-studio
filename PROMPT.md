@@ -1,5 +1,7 @@
 # CREATOR STUDIO — MASTER PROMPT
 
+> **Not (2026-12-01, [açık karar 28](docs/architecture.md#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` kanalları repodan kaldırıldı. Bu belgede geçen Gaming / Short / GTA 6 bölümleri ve örnekleri tarihseldir, uygulanmaz. Aktif kanallar: `ai-product-building`, `cost-culture`.
+
 **Version:** 1.0  
 **Project:** Creator Studio  
 **Primary role:** AI-powered, multi-agent content research and video production system  

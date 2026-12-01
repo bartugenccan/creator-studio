@@ -1,6 +1,6 @@
 ---
 name: script-review
-description: Creator Studio senaryo incelemesi ortak biçimi — frontmatter (reviewer, script, script_sha256), CRITICAL/HIGH/MEDIUM/LOW şiddet ölçeği, bulgu yapısı, bağımsızlık kuralları. Tüm eleştirmenler (viewer-critic, retention-critic, script-doctor, gaming-enthusiast, skeptic) kullanır. Yalnız biçim ve ölçek verir; her rolün bakış açısı kendi ajan dosyasındadır.
+description: Creator Studio senaryo incelemesi ortak biçimi — frontmatter (reviewer, script, script_sha256), CRITICAL/HIGH/MEDIUM/LOW şiddet ölçeği, bulgu yapısı, bağımsızlık kuralları. Tüm eleştirmenler (script-doctor, viewer-critic) kullanır. Yalnız biçim ve ölçek verir; her rolün bakış açısı kendi ajan dosyasındadır.
 ---
 
 # script-review
@@ -15,8 +15,8 @@ Sahibi: **tüm eleştirmenler**. Bu skill rol tanımlamaz; yalnız biçim ve öl
 ## Frontmatter (zorunlu)
 ```yaml
 ---
-reviewer: <ajan adı, ör. skeptic>       # ajan dosyasındaki name ile birebir
-role: <Target Viewer | Retention Critic | Story Editor | Gaming Enthusiast | Skeptic | Script Doctor | Viewer Critic>
+reviewer: <ajan adı, ör. script-doctor>       # ajan dosyasındaki name ile birebir
+role: <Script Doctor | Viewer Critic>
 script: script.v1.md                   # EP'nin verdiği
 script_sha256: <EP'nin verdiği 64 karakter>
 reviewed_at: YYYY-MM-DD
@@ -42,9 +42,10 @@ EP istemde kullanıcının verdiği kararları "kapalı kararlar" listesi olarak
 ## Kalibrasyon (amaç optimal, mükemmel değil)
 - **HIGH testi:** "Düzeltilmezse izleyici videoyu bırakır, bir olguyu yanlış anlar ya da tezi kaçırır." Bunu somut referansla gösteremiyorsan HIGH değildir. Zevk, üslup tercihi ve "daha iyi olabilirdi" en fazla MEDIUM'dur.
 - **Üst sınır (iyileştirme turu madde 13):** en fazla 3 MEDIUM; LOW yazılmaz (cila senaryo yazarının işidir). Fazlası varsa en etkili olanları seç, gerisini yazma.
-- **Ara taslak paneli** (EP istemde "ara taslak" derse; Gaming: retention-critic, skeptic): yalnız CRITICAL ve HIGH yaz, MEDIUM en fazla 2. Tam panel son taslakta bir kez çalışır.
+- **Ara taslak paneli** (EP istemde "ara taslak" derse): yalnız CRITICAL ve HIGH yaz, MEDIUM en fazla 2. Tam panel son taslakta bir kez çalışır.
 - **READY geçerli bir hükümdür.** CRITICAL/HIGH yoksa hüküm READY'dir. Bölümleri doldurmak için bulgu üretme; "bu açıdan sorun yok" yazmak yeterlidir.
 - **Revizyon turlarında** (EP "değişen bölümler" verirse) asıl incelemeyi o bölümlere yap. Değişmeyen bölümlerde yalnız CRITICAL ya da yeni bir HIGH yazılır. Bir önceki turda uygulanmış bir düzeltmenin tersini öneriyorsan bunu açıkça söyle ve ödünleşimi yaz.
+- **Short sınırı (narrated-short; kullanıcı kararı 2026-11-30):** yalnız CRITICAL ve HIGH, en fazla 2 MEDIUM. Gövde yalnız 1 (genel hüküm) ve 4 (bulgular); diğer bölümler yazılmaz. İnceleme ≤2.500 karakter. Okunacaklar yalnız istemdeki dosyalar; `templates/review.md` okunmaz (biçim bu skill'de). Frontmatter sözleşmesi aynıdır.
 - Zıt yönde iki öneri (ör. "kısalt" ve "açıkla") aynı bulguda verilmez; birini seç.
 
 ## Bulgu biçimi

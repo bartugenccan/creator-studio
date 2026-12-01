@@ -11,7 +11,7 @@ import { ANALYTICS_API, type AnalyticsSnapshot, analyticsRun, compareSearchTerms
 import type { HttpRequest, HttpResponse } from '../src/publish/http.ts';
 import { ANALYTICS_SCOPE, AUTH_SCOPES, SCOPES, TOKEN_URL, buildAuthUrl, makePkce } from '../src/publish/oauth.ts';
 import { loadState, saveState } from '../src/state.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, approvedProduction, writeMediaFile, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -20,7 +20,7 @@ afterEach(() => {
   sb = undefined;
 });
 
-const ID = GAMING_ID;
+const ID = CC_ID;
 const AT = 'ya29.test-access-token-abcdefghijklmnop';
 const ENV = {
   YOUTUBE_CLIENT_ID: 'cid-123.apps.googleusercontent.com',

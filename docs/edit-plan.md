@@ -83,12 +83,12 @@ YouTube'dan doğrudan indirme yoktur. YouTube Hizmet Şartları, YouTube'un aç�
 | `stock-license-download` | lisanslı stok sitesinden indirilen dosya |
 | `user-downloaded-youtube-cc` | yükleyicinin CC / "free to use" lisansı verdiği YouTube kaydı, **kullanıcının kendisi** indirdi (açık karar 19). Kanıtta video URL'si ve `lisans: …` zorunlu |
 | `user-provided` | kullanıcının hazırlayıp verdiği dosya (açık karar 21) |
-| `own-capture` | kullanıcının kendi oyun kaydı (açık karar 18; OBS ayarı `setup-windows.md` § OBS). Kanıtta `oyun: …` ve `kayıt: …` zorunlu; satırın `source_type`'ı `user_provided` olmalı |
+| `own-capture` | kullanıcının kendi ekran kaydı (OBS ayarı `setup-windows.md` § OBS). Kanıtta `kayıt: …` zorunlu; satırın `source_type`'ı `user_provided` olmalı |
 
-**Kullanıcının verdiği dosya** (`--method user-provided` ya da `own-capture`; açık karar 18 ve 21): gameplay-researcher satır yazmaz. `cs asset add` satır yoksa açar (`source_type: user_provided`, `source_title` = `--title` ya da dosya adı). Dosyayı aşağıdaki denetimlerle kopyalar ve `user_provided` satırı `VERIFIED`, `verified_by: user`, `verified_at` ile yazar; boşsa `reviewer_note: açık karar 21` olur. Satır satır onay sorulmaz.
+**Kullanıcının verdiği dosya** (`--method user-provided` ya da `own-capture`; açık karar 21): ajan satır yazmaz. `cs asset add` satır yoksa açar (`source_type: user_provided`, `source_title` = `--title` ya da dosya adı). Dosyayı aşağıdaki denetimlerle kopyalar ve `user_provided` satırı `VERIFIED`, `verified_by: user`, `verified_at` ile yazar; boşsa `reviewer_note: açık karar 21` olur. Satır satır onay sorulmaz.
 
 Akış (dış kaynak):
-1. gameplay-researcher satırı `PENDING RIGHTS REVIEW` olarak yazar.
+1. EP satırı `PENDING RIGHTS REVIEW` olarak yazar (media-sourcing skill'i).
 2. Kullanıcı dosyayı kendisi edinir.
 3. EP `cs asset add` çalıştırır. Komut şunları yapar:
    - kaynak yolu denetler: mutlak olmalı; repo, vault, `assets/` ya da yasak medya yolu altında olamaz;
@@ -137,7 +137,7 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
   - Sahne sonu = bir sonraki sahnenin başlangıcı.
   - Toplam süre = son kelimenin `end` değeri + `tail_seconds` (0–10, varsayılan 0.5).
   - Intro ve es varsa bu üç kural **video zamanında** (aşağıda) uygulanır.
-- Kare bölme 30 fps'tir. Sınırlar `round(t·30)` ile kareye yuvarlanır, böylece toplamda kayma birikmez.
+- Kare bölme formatın fps'iyle yapılır (uzun video 30 fps). Sınırlar `toFrame(t, fps)` = `round(t·fps)` ile kareye yuvarlanır, böylece toplamda kayma birikmez.
 - Görsel türleri:
   - `color`: düz renk (`#RRGGBB`).
   - `own`: kendi ürettiğimiz dosya. Yalnız medya klasöründe `motion/` ya da `graphics/` altında olabilir; `assets/` altındaki dosya `own` olarak kullanılamaz. Göreli ve düz yol olmalı (`..`, mutlak yol, `\` yok). İsteğe bağlı `in` alır.
@@ -167,7 +167,7 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
 | `zoom` | 1–3 | Sabit yakınlaştırma: tuvale sığdırıldıktan sonra `W/zoom × H/zoom` kırpılır, 1920×1080'e ölçeklenir. Kenardaki arayüzü (minimap, HUD) kadraj dışına itmek için. |
 | `anchor` | `center` (varsayılan) · `left` · `right` · `top` · `bottom` · `top-left` · `top-right` · `bottom-left` · `bottom-right` | Kırpma/push'un hangi kenara yaslanacağı. |
 | `push` | `[z0, z1]`, 1–3 | Sahne boyunca z0'dan z1'e doğrusal yakınlaştırma. 2026-11-26'dan beri `perspective` (cubic, `eval=frame`) 2× tuvalde (3840×2160) alt piksel bükme + `scale=1920:1080`; zoompan tam piksele yuvarladığı için titretiyordu. Durağan görsellerde tek kare + `tpad`. `zoom` ile birlikte kullanılamaz. Her sahne baştan başlar: aynı görüntüde ardışık sahneler değerleri zincirlemelidir (`[1,1.05]` → `[1.05,1.1]`). |
-| `letterbox` | `true/false` | Üstte ve altta 138 px siyah çubuk (2.39:1). Yakınlaştırmadan **sonra** çizilir. **Gaming pilotunda kullanılmaz** (kullanıcı kararı 2026-11-26: bantlar görüntüyü kesiyordu; altyazı ve atıf görüntünün içinde). |
+| `letterbox` | `true/false` | Üstte ve altta 138 px siyah çubuk (2.39:1). Yakınlaştırmadan **sonra** çizilir. |
 | `freeze` | `true/false` | `in` anındaki tek kare sahne boyunca dondurulur. `push` ile birlikte kare önce çoğaltılır, sonra push uygulanır (donmuş karede kamera hareketi). |
 | `blur` | 1–40 | `gblur` sigma; arka plan (defocus) için. |
 | `blur_in_ms`, `blur_out_ms` | >0, yalnız `blur` ile | Sahne başında netten bulanığa / sonunda bulanıktan nete yumuşak geçiş (`split → gblur → alpha fade → overlay`). Toplamı sahne süresini aşarsa render durur. |
@@ -175,7 +175,7 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
 ### Overlay (`overlay`)
 
 ```json
-"overlay": { "file": "motion/overlay/element-%05d.png", "composition": "GTA6Overlay" }
+"overlay": { "file": "motion/overlay/element-%05d.png", "composition": "<OverlayKompozisyonu>" }
 ```
 
 - Tüm video boyunca saydam katman (Remotion PNG dizisi, RGBA). Altyazı (CaptionTrack), kartlar, alt bantlar ve atıf satırları buradadır.
@@ -214,7 +214,7 @@ Zamanlama yalnız kelime zaman damgalarından gelir. Sahne saniye vermez, kelime
 
 ### Overlay props (`cs overlay-props <id> --out <dosya.json>`)
 
-Remotion overlay'inin girdisi: video zamanındaki kelimeler, altyazılar (`overlay-plan.json` `hide_captions` aralıklarıyla örtüşenler düşer; `burn_captions: false` ise hiç altyazı geçmez — Gaming varsayılanı, 2026-11-26), sahne başına `start`/`end` saniyesi, `introSeconds`, `tailSeconds`, atıflar ve öğeler. `captions.json`'daki `timeline` edit-plan ile aynı değilse ya da `tail_seconds` iki planda farklıysa durur.
+Remotion overlay'inin girdisi: video zamanındaki kelimeler, altyazılar (`overlay-plan.json` `hide_captions` aralıklarıyla örtüşenler düşer; altyazı yalnız `burn_captions: true` ise geçer; anahtar yoksa ya da `false` ise hiç geçmez — E3-a varsayılanı, 2026-11-30; açık `true` yalnız bilinçli istisnalarda), sahne başına `start`/`end` saniyesi, `introSeconds`, `tailSeconds`, atıflar ve öğeler. `captions.json`'daki `timeline` edit-plan ile aynı değilse ya da `tail_seconds` iki planda farklıysa durur.
 
 ## asset-manifest.csv
 

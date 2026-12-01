@@ -47,17 +47,16 @@ function fakeGoogle(opts: { refreshStatus?: number; refreshBody?: object; tokenB
       if (b.get('grant_type') === 'refresh_token') return json(opts.refreshStatus ?? 200, opts.refreshBody ?? { access_token: AT, expires_in: 3599, scope: SCOPE, token_type: 'Bearer' });
     }
     if (req.url.startsWith('https://www.googleapis.com/youtube/v3/channels'))
-      return json(200, { items: [{ id: 'UC123', snippet: { title: 'Press Start Theory', customUrl: opts.customUrl ?? '@pressstarttheory' }, status: { privacyStatus: 'public', longUploadsStatus: 'allowed' } }] });
-    if (req.url.startsWith('https://www.googleapis.com/youtube/v3/videoCategories')) return json(200, { items: [{ id: '20', snippet: { title: 'Gaming', assignable: true } }] });
+      return json(200, { items: [{ id: 'UC123', snippet: { title: 'Cost & Culture', customUrl: opts.customUrl ?? '@costandculture' }, status: { privacyStatus: 'public', longUploadsStatus: 'allowed' } }] });
     return json(404, { error: { message: 'unexpected' } });
   };
   return { t, calls };
 }
 
 function brand(cfg: Sandbox['cfg']): void {
-  const d = join(cfg.repoRoot, 'channels', 'gaming-entertainment');
+  const d = join(cfg.repoRoot, 'channels', 'cost-culture');
   mkdirSync(d, { recursive: true });
-  writeFileSync(join(d, 'brand-tokens.json'), JSON.stringify({ channel: { handle: '@pressstarttheory' } }));
+  writeFileSync(join(d, 'brand-tokens.json'), JSON.stringify({ channel: { handle: '@costandculture' } }));
 }
 
 /** Tarayıcıyı taklit eder: Google'ın loopback'e yönlendirmesini yapar. */
@@ -190,8 +189,7 @@ test('youtube auth: token .env içine yazılır, çıktıda sır yok; ardından 
   assert.equal(readFileSync(join(sb.cfg.repoRoot, '.env'), 'utf8'), `MEDIA_DIR=D:\\x\nYOUTUBE_REFRESH_TOKEN=${RT}\n`);
   const all = out.join('\n');
   for (const s of [SECRET, RT, AT, '4/test-code']) assert.ok(!all.includes(s), 'çıktıda sır var');
-  assert.match(all, /kanal: Press Start Theory · UC123 · @pressstarttheory/);
-  assert.match(all, /kategori 20 \(Gaming\) atanabilir/);
+  assert.match(all, /kanal: Cost & Culture · UC123 · @costandculture/);
   // Hiçbir istek video yükleme uç noktasına gitmedi.
   assert.ok(g.calls.every((c) => !c.url.includes('/upload/') && !c.url.includes('/videos')));
 });
@@ -204,5 +202,5 @@ test('youtube check: yer tutucu token → 1; yanlış kanal → 1', async () => 
   assert.match(out.join('\n'), /youtube auth/);
   const out2: string[] = [];
   assert.equal(await youtubeCheck(sb.cfg, env({ YOUTUBE_REFRESH_TOKEN: RT }), { transport: fakeGoogle({ customUrl: '@someoneelse' }).t, open: () => false, log: (l) => out2.push(l) }), 1);
-  assert.match(out2.join('\n'), /beklenen @pressstarttheory/);
+  assert.match(out2.join('\n'), /beklenen @costandculture/);
 });

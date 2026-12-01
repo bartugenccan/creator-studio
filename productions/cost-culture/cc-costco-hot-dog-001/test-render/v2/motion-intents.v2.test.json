@@ -1,0 +1,56 @@
+{
+ "kind": "V2 test render intents - not the approved motion-intents.json, no gate record",
+ "intents": [
+  {
+   "id": "v01",
+   "beat_id": "b01",
+   "block": "KineticCaption",
+   "nth": 0,
+   "at_word": 0,
+   "region": "lower",
+   "statement": "first caption group starts at w0 in the lower band"
+  },
+  {
+   "id": "v02",
+   "beat_id": "b01",
+   "block": "V2Year",
+   "at_word": 0,
+   "hold_s": 0.8,
+   "statement": "year group mounts with S1 (w0); 'since 1985' reveals by opacity at w11"
+  },
+  {
+   "id": "v03",
+   "beat_id": "b03",
+   "block": "V2Why",
+   "at_word": 21,
+   "stable": true,
+   "hold_s": 0.7,
+   "statement": "Why? lands at w21 and does not move"
+  },
+  {
+   "id": "v04",
+   "beat_id": "b06",
+   "block": "DocumentHighlight",
+   "at_word": 53,
+   "hold_s": 4.5,
+   "statement": "10-K page arrives at w53 and holds through the highlight"
+  },
+  {
+   "id": "v05",
+   "beat_id": "b10",
+   "block": "V2Figure",
+   "at_word": 105,
+   "hold_s": 1.5,
+   "statement": "figure group mounts with S10 (w105); 'figure it out.' reveals at w114 after the lock at w109"
+  },
+  {
+   "id": "v06",
+   "beat_id": "b11",
+   "block": "V2BriefEnd",
+   "at_word": 117,
+   "stable": true,
+   "hold_s": 1.8,
+   "statement": "brief group mounts with S11 (w117); 'The price is the brief.' reveals at w123 and holds to the body end"
+  }
+ ]
+}

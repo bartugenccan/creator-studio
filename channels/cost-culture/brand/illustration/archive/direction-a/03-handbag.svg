@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Luxury handbag">
+<title>Luxury handbag — Cost &amp; Culture illustration test (experimental)</title>
+<defs>
+  <pattern id="cc-hb-ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5" cy="5" r="2.7" fill="#141414"/>
+  </pattern>
+  <pattern id="cc-hb-htf" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="4" cy="4" r="1.5" fill="#141414"/>
+  </pattern>
+  <filter id="cc-hb-print" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="12" dy="12" result="off"/>
+    <feFlood flood-color="#141414" style="flood-color:var(--cc-shadow,#141414)" result="sc"/>
+    <feComposite in="sc" in2="off" operator="in" result="shadow"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.08  2.2 0 0 0 -1.15" result="specks"/>
+    <feComposite in="specks" in2="SourceAlpha" operator="in" result="grain"/>
+    <feComponentTransfer in="grain" result="grainSoft"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grainSoft"/></feMerge>
+  </filter>
+</defs>
+<g filter="url(#cc-hb-print)">
+<path d="M214,262 C214,112 386,112 386,262" fill="none" stroke="#141414" stroke-width="34" stroke-linecap="round"/>
+<path d="M214,262 C214,112 386,112 386,262" fill="none" stroke="#8A4A2E" stroke-width="20" stroke-linecap="round"/>
+<path d="M232,206 C238,166 262,146 290,140" fill="none" stroke="#F4F1E8" stroke-width="5" stroke-linecap="round"/>
+<rect x="204" y="244" width="24" height="30" rx="5" fill="#C9B48C" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="372" y="244" width="24" height="30" rx="5" fill="#C9B48C" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84,486 H516 L512,512 C510,522 502,528 490,528 H110 C98,528 90,522 88,512 Z" fill="#8A4A2E" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M146,262 H454 C468,262 476,270 478,282 L516,486 C518,498 510,506 498,506 H102 C90,506 82,498 84,486 L122,282 C124,270 132,262 146,262 Z" fill="#B86B45" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cc-hb-c1"><path d="M400,0 H600 V600 H400 Z M0,452 H600 V600 H0 Z"/></clipPath><path d="M146,262 H454 C468,262 476,270 478,282 L516,486 C518,498 510,506 498,506 H102 C90,506 82,498 84,486 L122,282 C124,270 132,262 146,262 Z" fill="url(#cc-hb-ht)" opacity="0.5" clip-path="url(#cc-hb-c1)"/>
+<path d="M130,262 H470 L486,346 C430,388 368,402 300,402 C232,402 170,388 114,346 Z" fill="#8A4A2E" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cc-hb-c2"><path d="M420,0 H600 V600 H420 Z"/></clipPath><path d="M130,262 H470 L486,346 C430,388 368,402 300,402 C232,402 170,388 114,346 Z" fill="url(#cc-hb-htf)" opacity="0.55" clip-path="url(#cc-hb-c2)"/>
+<path d="M140,282 H460 L470,338 C420,372 362,384 300,384 C238,384 180,372 130,338 Z" fill="none" stroke="#F4F1E8" stroke-width="2.5" stroke-dasharray="8 7" opacity="0.75"/>
+<path d="M150,284 H262" fill="none" stroke="#F4F1E8" stroke-width="6" stroke-linecap="round"/>
+<path d="M150,420 Q300,436 450,420" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.55"/>
+<path d="M272,380 H328 C334,380 338,384 338,390 V430 C338,436 334,440 328,440 H272 C266,440 262,436 262,430 V390 C262,384 266,380 272,380 Z" fill="#C5F04A" transform="translate(5,-4)"/>
+<path d="M272,380 H328 C334,380 338,384 338,390 V430 C338,436 334,440 328,440 H272 C266,440 262,436 262,430 V390 C262,384 266,380 272,380 Z" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="288" y="398" width="24" height="24" rx="12" fill="#141414"/>
+</g>
+</svg>

@@ -71,7 +71,7 @@ export type Anchor = keyof typeof ANCHORS;
  */
 export interface Overlay {
   file: string;
-  /** Remotion kompozisyon kimliği (ör. GTA6Overlay); `cs motion render` bunu PNG dizisi olarak `file`'a render eder. */
+  /** Remotion kompozisyon kimliği (ör. CostCultureOverlay); `cs motion render` bunu PNG dizisi olarak `file`'a render eder. */
   composition?: string;
 }
 

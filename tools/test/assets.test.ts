@@ -9,7 +9,7 @@ import { readManifest, validateManifest } from '../src/manifest.ts';
 import { FORBIDDEN_MEDIA, productionDir } from '../src/paths.ts';
 import { loadState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, approvedProduction, media, row, setStage, writeManifest, writeMediaFile, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -21,7 +21,7 @@ const OK = { method: 'publisher-press-kit', evidence: 'Press kit page, downloade
 /** Aşama 14'te bir prodüksiyon + PENDING satırı + kullanıcının edindiği dosya (repo, vault ve MEDIA_DIR dışında). */
 function setup(): { id: string; src: string } {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   setStage(sb.cfg, id, 14);
   writeManifest(sb.cfg, id, [row(id, { ...PENDING, restrictions: 'no logo crop, "as is"' }), row(id, { ...PENDING, asset_id: 'other' })]);
@@ -105,9 +105,9 @@ test('asset add: yöntem, kanıt ve asset_id denetimi; YouTube indirme yöntem d
   assert.throws(() => add(id, { from: src, asset: 'missing' }), /manifest'te yok/);
 });
 
-test('asset add: own-capture (açık karar 18) oyun + kayıt kanıtı ve user_provided kaynak türü ister', () => {
+test('asset add: own-capture kayıt kanıtı ve user_provided kaynak türü ister', () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   setStage(sb.cfg, id, 14);
   writeManifest(sb.cfg, id, [row(id, { ...PENDING, asset_id: 'cap1', source_type: 'user_provided' }), row(id, { ...PENDING, asset_id: 'cap2' })]);
@@ -118,9 +118,8 @@ test('asset add: own-capture (açık karar 18) oyun + kayıt kanıtı ve user_pr
   const m = 'own-capture';
   assert.ok((ACQUISITION_METHODS as readonly string[]).includes(m));
   const cap = (asset: string, evidence: string) => addAsset(sb!.cfg, loadState(sb!.cfg, id), { asset, from: src, method: m, evidence });
-  assert.throws(() => cap('cap1', 'kayıt: 2026-12-01, OBS'), /oyunu ve platformu/);
-  assert.throws(() => cap('cap1', 'oyun: Example Game, PC'), /kayıt tarihini/);
-  const ev = 'oyun: Example Game, PC · kayıt: 2026-12-01, OBS (H.264 1080p30 CFR)';
+  assert.throws(() => cap('cap1', 'ekran: Lantern Notes demo'), /kayıt tarihini/);
+  const ev = 'ekran: Lantern Notes demo · kayıt: 2026-12-01, OBS (H.264 1080p30 CFR)';
   assert.throws(() => cap('cap2', ev), /user_provided olmalı/);
   const r = cap('cap1', ev);
   const rows = readManifest(productionDir(sb.cfg, CH, id))!.rows;
@@ -136,7 +135,7 @@ test('asset add: own-capture (açık karar 18) oyun + kayıt kanıtı ve user_pr
 
 test('asset add: kullanıcının verdiği dosya (açık karar 21) satırı açar ve VERIFIED verified_by=user yazar', () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   setStage(sb.cfg, id, 14);
   const dl = join(sb.root, 'from-user');
@@ -148,7 +147,7 @@ test('asset add: kullanıcının verdiği dosya (açık karar 21) satırı açar
     addAsset(sb!.cfg, loadState(sb!.cfg, id), { asset, from, method: 'user-provided', evidence: ev, title });
 
   // Manifest yokken: dosya oluşur, satır açılır. Diğer yöntem manifest yokken yine durur.
-  assert.throws(() => addAsset(sb!.cfg, loadState(sb!.cfg, id), { asset: 'x', from: src, ...OK }), /gameplay-researcher.*user-provided \| own-capture/);
+  assert.throws(() => addAsset(sb!.cfg, loadState(sb!.cfg, id), { asset: 'x', from: src, ...OK }), /PENDING RIGHTS REVIEW.*user-provided \| own-capture/);
   const r = up('N1');
   assert.equal(r.created, true);
   assert.equal(r.rights_status, 'VERIFIED');
@@ -178,7 +177,7 @@ test('asset add: kullanıcının verdiği dosya (açık karar 21) satırı açar
   // VERIFIED satırın dosyası değiştirilemez (yeni dosya yeni satır).
   assert.throws(() => up('N1', src2), /VERIFIED; onaylı satırın dosyası değiştirilemez/);
 
-  // gameplay-researcher'ın yazdığı user_provided PENDING satır da VERIFIED olur; başka kaynak türü PENDING kalır.
+  // Elle yazılmış user_provided PENDING satır da VERIFIED olur; başka kaynak türü PENDING kalır.
   writeManifest(sb.cfg, id, [row(id, { ...PENDING, asset_id: 'u1', source_type: 'user_provided', reviewer_note: 'HUD aralığı riskli' }), row(id, { ...PENDING, asset_id: 'o1' })]);
   assert.equal(up('u1').rights_status, 'VERIFIED');
   assert.equal(up('o1', src2).rights_status, 'PENDING RIGHTS REVIEW');

@@ -1,0 +1,35 @@
+{
+ "kind": "TEST RENDER MEASUREMENT - not cs qc, no gate record",
+ "file": "D:/creator-studio/review/cost-culture/cc-costco-hot-dog-001-test/costco-hot-dog-TEST-anlatimsiz.mp4",
+ "sha256": "4225c6f89a7f978ca6822bca8086a0d7bdf75a1f84899241193b2045ef507189",
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "1680",
+    "side_data_list": [
+     {}
+    ]
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "r_frame_rate": "0/0",
+    "nb_frames": "2626"
+   }
+  ],
+  "format": {
+   "duration": "56.000000",
+   "size": "8276773"
+  }
+ },
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -1.8,
+ "black_segments": []
+}

@@ -9,7 +9,7 @@ import { approveG3, reviewInfo } from '../src/ops.ts';
 import { INTERIM_REVIEWS, REVIEWS } from '../src/stages.ts';
 import { loadState, saveState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox, write } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox, write } from './helpers.ts';
 import { CH, approvedProduction, row, setStage, writeManifest, writeMediaFile, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -18,15 +18,15 @@ afterEach(() => {
   sb = undefined;
 });
 
-test('INTERIM_REVIEWS: her kanalda tam panelin alt kümesi; Gaming ara taslakta retention-critic + skeptic', () => {
-  assert.deepEqual(INTERIM_REVIEWS['gaming-entertainment'], ['retention-critic', 'skeptic']);
+test('INTERIM_REVIEWS: her kanalda tam panelin alt kümesi; Cost & Culture ara taslakta script-doctor + viewer-critic', () => {
+  assert.deepEqual(INTERIM_REVIEWS['cost-culture'], ['script-doctor', 'viewer-critic']);
   for (const ch of Object.keys(REVIEWS) as (keyof typeof REVIEWS)[]) {
     const full = REVIEWS[ch].map((r) => r.agent);
     assert.ok(INTERIM_REVIEWS[ch].every((a) => full.includes(a)), ch);
   }
   sb = sandbox();
-  approvedProduction(sb.cfg, GAMING_ID);
-  assert.deepEqual(reviewInfo(sb.cfg, GAMING_ID).interim, ['retention-critic', 'skeptic']);
+  approvedProduction(sb.cfg, CC_ID);
+  assert.deepEqual(reviewInfo(sb.cfg, CC_ID).interim, ['script-doctor', 'viewer-critic']);
 });
 
 const LEDGER = `# Claim ledger
@@ -81,46 +81,46 @@ test('citedClaims: yalnız <!-- claims: --> satırları; aralık ledger kimlikle
 
 function claimsProd(script: string): void {
   sb = sandbox();
-  approvedProduction(sb.cfg, GAMING_ID);
-  write(sb.cfg, CH, GAMING_ID, 'claim-ledger.md', LEDGER);
-  write(sb.cfg, CH, GAMING_ID, 'sources.csv', SOURCES);
-  write(sb.cfg, CH, GAMING_ID, 'script.v2.md', script);
+  approvedProduction(sb.cfg, CC_ID);
+  write(sb.cfg, CH, CC_ID, 'claim-ledger.md', LEDGER);
+  write(sb.cfg, CH, CC_ID, 'sources.csv', SOURCES);
+  write(sb.cfg, CH, CC_ID, 'script.v2.md', script);
 }
 
 test('claimsReport: destekli iddialar geçer; INTERPRETATION listelenir', () => {
   claimsProd('# S\n\nLine.\n<!-- claims: C1, C2 -->\n');
-  const r = claimsReport(sb!.cfg, loadState(sb!.cfg, GAMING_ID));
+  const r = claimsReport(sb!.cfg, loadState(sb!.cfg, CC_ID));
   assert.equal(r.script, 'script.v2.md');
   assert.deepEqual(r.gaps, []);
   assert.deepEqual(r.interpretation, ['C2']);
   const logs: string[] = [];
-  assert.equal(claimsRun(sb!.cfg, GAMING_ID, (l) => logs.push(l)), 0);
+  assert.equal(claimsRun(sb!.cfg, CC_ID, (l) => logs.push(l)), 0);
   assert.match(logs.join('\n'), /hepsi destekli/);
 });
 
 test('claimsReport: ledger\'da yok, SPECULATION, kaynaksız, bilinmeyen kaynak → boşluk, çıkış 1', () => {
   claimsProd('<!-- claims: C3, C4, C5a, C42 -->\n');
-  const r = claimsReport(sb!.cfg, loadState(sb!.cfg, GAMING_ID));
+  const r = claimsReport(sb!.cfg, loadState(sb!.cfg, CC_ID));
   const by = Object.fromEntries(r.gaps.map((g) => [g.id, g.problem]));
   assert.match(by.C3!, /SPECULATION/);
   assert.match(by.C4!, /kaynak yok/);
   assert.match(by.C5a!, /S9/);
   assert.match(by.C42!, /claim-ledger'da yok/);
-  assert.equal(claimsRun(sb!.cfg, GAMING_ID, () => {}), 1);
+  assert.equal(claimsRun(sb!.cfg, CC_ID, () => {}), 1);
 });
 
 test('claimsReport: claims satırı yoksa boşluk; tur sınırı aşılınca kullanıcıya sor', () => {
   claimsProd('# no claims\n');
-  const s = loadState(sb!.cfg, GAMING_ID);
+  const s = loadState(sb!.cfg, CC_ID);
   const run = { agent: 'research-agent', snapshot_id: 'x', started_at: '2026-11-25T09:00:00Z', ended_at: '2026-11-25T09:10:00Z', result: 'accepted' as const, changed: [], violations: [] };
   s.runs = Array.from({ length: RESEARCH_ROUND_LIMIT }, () => ({ ...run }));
   saveState(sb!.cfg, s);
-  const r = claimsReport(sb!.cfg, loadState(sb!.cfg, GAMING_ID));
+  const r = claimsReport(sb!.cfg, loadState(sb!.cfg, CC_ID));
   assert.match(r.gaps.map((g) => g.problem).join(' '), /claims: … -->` satırı yok/);
   assert.equal(r.researchRounds, 3);
   assert.equal(r.overLimit, false);
   const logs: string[] = [];
-  claimsRun(sb!.cfg, GAMING_ID, (l) => logs.push(l));
+  claimsRun(sb!.cfg, CC_ID, (l) => logs.push(l));
   assert.match(logs.join('\n'), /kullanıcıya sor/);
 });
 
@@ -140,7 +140,7 @@ test('unacceptedHigh: code ya da code@at ile kabul; MEDIUM sayılmaz', () => {
 /** Aşama 20, G2 + G3 geçerli, VERIFIED manifest, önizleme + ölçüm + kare sayfası + qc-report hepsi eşleşir. */
 function g4Prod(findings: unknown[], fmExtra = ''): { id: string; prev: string } {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   writeMediaFile(sb.cfg, id, 'audio/raw/take1.wav', 'fake-wav');
   writeWords(sb.cfg, id);

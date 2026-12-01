@@ -11,13 +11,14 @@ export const STATUSES = ['inbox', 'evaluated', 'selected', 'in-production', 'pub
 export type IdeaStatus = (typeof STATUSES)[number];
 
 export const FORMATS: Record<Channel, string[]> = {
-  'gaming-entertainment': ['cinematic-entertainment-essay'],
   'ai-product-building': ['how-to', 'fact-or-hype'],
+  // Cost & Culture (2026-11-30): anlatımlı 9:16 Short (kullanıcının sesi) ve uzun açıklayıcı video. Carousel video hattı değildir.
+  'cost-culture': ['narrated-short', 'long-explainer'],
 };
 
 export const CHANNEL_PREFIX: Record<Channel, string> = {
-  'gaming-entertainment': 'gaming',
   'ai-product-building': 'ai',
+  'cost-culture': 'cc',
 };
 
 export const VERDICTS = ['ACCEPT', 'DEVELOP FURTHER', 'REFRAME', 'DEFER', 'REJECT'] as const;
@@ -34,7 +35,7 @@ export const TRANSITIONS: Record<IdeaStatus, IdeaStatus[]> = {
   rejected: [],
 };
 
-export const ID_RE = /^(ai|gaming)-[a-z0-9]+(-[a-z0-9]+)*-\d{3}$/;
+export const ID_RE = /^(ai|cc)-[a-z0-9]+(-[a-z0-9]+)*-\d{3}$/;
 
 const BODY_SECTIONS = [
   'Thesis',

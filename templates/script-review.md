@@ -26,14 +26,6 @@ synthesized_by: EP
 <!-- Kim ne dedi; silinmez, EP taraf seçmez. -->
 - <konu>: <rol A> … / <rol B> …
 
-## Gaming G2 ölçütleri (yalnız Gaming)
-| Ölçüt | Durum | Not |
-|---|---|---|
-| Tez savunulabilir, açılış güçlü, ilerleme tutarlı | | |
-| Kanıt yeterli, çözülmemiş CRITICAL olgu sorunu yok | | |
-| Görsel anlatım anlamlı | | |
-| Sonuç tatmin edici, çözülmemiş CRITICAL anlatı zayıflığı yok | | |
-
 ## Bağımsızlık kontrolü
 - Hiçbir inceleme başka inceleme dosyasının adını içermiyor: <evet/hayır>
 

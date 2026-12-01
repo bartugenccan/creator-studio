@@ -1,7 +1,7 @@
 /**
- * Faz 2 uçtan uca: fixtures/gaming-toy-fixture-001 ile
+ * Faz 2 uçtan uca: fixtures/ai-toy-fixture-001 ile
  * inbox → evaluated → selected (G1) → cs start --fixture → RESEARCH → STORY → SCRIPT
- * → 5 sıralı inceleme (her biri snapshot → yazma → audit) → EP sentezi → G2 → aşama 9.
+ * → kanal paneli sıralı inceleme (her biri snapshot → yazma → audit) → EP sentezi → G2 → aşama 9.
  * Geçici sandbox; gerçek vault'a dokunmaz.
  */
 import assert from 'node:assert/strict';
@@ -18,7 +18,7 @@ import { createIdea, readIdea, readVerdict, recordEvaluation } from '../src/vaul
 import { type Sandbox, sandbox } from './helpers.ts';
 
 const REPO = join(import.meta.dirname, '..', '..');
-const FX = join(REPO, 'fixtures', 'gaming-toy-fixture-001');
+const FX = join(REPO, 'fixtures', 'ai-toy-fixture-001');
 const fx = (f: string) => readFileSync(join(FX, f), 'utf8');
 
 let sb: Sandbox | undefined;
@@ -36,7 +36,7 @@ function agentRun(cfg: Config, agent: string, target: { production?: string; ide
 test('e2e Faz 2: fixture fikirden G2 ve aşama 9a', () => {
   sb = sandbox();
   const cfg = sb.cfg;
-  const idea = JSON.parse(fx('idea.json')) as { id: string; title: string; channel: 'gaming-entertainment'; format: string };
+  const idea = JSON.parse(fx('idea.json')) as { id: string; title: string; channel: 'ai-product-building'; format: string };
   const { id, channel } = idea;
   const prod = productionDir(cfg, channel, id);
   const copy = (...files: string[]) => () => {
@@ -116,7 +116,7 @@ test('e2e Faz 2: fixture fikirden G2 ve aşama 9a', () => {
 test('e2e Faz 2: eleştirmen başka bir incelemeyi düzenlerse audit ihlal verir', () => {
   sb = sandbox();
   const cfg = sb.cfg;
-  const idea = JSON.parse(fx('idea.json')) as { id: string; title: string; channel: 'gaming-entertainment'; format: string };
+  const idea = JSON.parse(fx('idea.json')) as { id: string; title: string; channel: 'ai-product-building'; format: string };
   createIdea(cfg, { ...idea, date: '2026-11-25' });
   mkdirSync(join(cfg.repoRoot, 'evaluations', idea.channel), { recursive: true });
   copyFileSync(join(FX, 'evaluation.md'), join(cfg.repoRoot, 'evaluations', idea.channel, `${idea.id}.md`));
@@ -124,12 +124,12 @@ test('e2e Faz 2: eleştirmen başka bir incelemeyi düzenlerse audit ihlal verir
   approveG1(cfg, idea.id);
   startProduction(cfg, idea.id, { fixture: true });
   const prod = productionDir(cfg, idea.channel, idea.id);
-  takeSnapshot(cfg, 'skeptic', resolveTarget(cfg, { production: idea.id }));
-  writeFileSync(join(prod, 'review-skeptic.md'), '---\nreviewer: skeptic\n---\n');
+  takeSnapshot(cfg, 'script-doctor', resolveTarget(cfg, { production: idea.id }));
+  writeFileSync(join(prod, 'review-script-doctor.md'), '---\nreviewer: script-doctor\n---\n');
   writeFileSync(join(prod, 'review-viewer.md'), '---\nreviewer: viewer-critic\n---\n');
   const r = runAudit(cfg);
   assert.ok(r.violations.some((v) => v.includes('review-viewer.md')), r.violations.join('; '));
-  assert.ok(!r.violations.some((v) => v.includes('review-skeptic.md')));
+  assert.ok(!r.violations.some((v) => v.includes('review-script-doctor.md')));
 });
 
 test('şablonlar ve fixture incelemesi başka inceleme dosya adı içermez (bağımsızlık)', () => {

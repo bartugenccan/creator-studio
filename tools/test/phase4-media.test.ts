@@ -16,7 +16,7 @@ import { MEASUREMENTS_FILE, runQc } from '../src/qc.ts';
 import { exportFinal, renderPreview } from '../src/render.ts';
 import { loadState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { AI_ID, GAMING_ID, type Sandbox, sandbox, startedProduction } from './helpers.ts';
+import { AI_ID, CC_ID, type Sandbox, sandbox, startedProduction } from './helpers.ts';
 import { CH, WORDS, approvedProduction, media, row, setStage, writeManifest, writePlan, writeWords } from './phase4-fixtures.ts';
 
 const skip = hasFfmpeg() ? false : 'ffmpeg yok';
@@ -34,7 +34,7 @@ function writeQcReport(id: string): void {
 
 test('uçtan uca: narration-diff → G3 → audio-post → render → QC → G4 → export-final', { skip, timeout: 240_000 }, () => {
   sb = sandbox();
-  const id = GAMING_ID;
+  const id = CC_ID;
   approvedProduction(sb.cfg, id);
   const m = (rel: string) => media(sb!.cfg, id, rel);
 

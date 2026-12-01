@@ -6,21 +6,29 @@
  * kayıt `sheets.json`'da; ikisi de önizlemenin sha256'sına bağlıdır. G4'ün hash bağları değişmez: sayfalar
  * kullanıcının ve quality-control ajanının bakış aracıdır, onay girdisi değildir.
  */
-import { mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { FORMAT_PROFILES, formatProfile, toFrame } from './formats.ts';
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { type EditPlan, type Timing, loadEditPlan, loadWords, sceneTimings } from './editplan.ts';
-import { drawtextFont } from './footage.ts';
 import { ffmpegOk } from './media.ts';
 import { type Config, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
 import type { State } from './state.ts';
 import { fail, fileExists, nowIso, sha256FileSync, toPosix, writeFileAtomic, writeJson } from './util.ts';
+
+
+/** Windows'ta drawtext için yazı tipi dosyası (fontconfig yoksa gerekli). */
+function drawtextFont(): string {
+  if (process.platform !== 'win32') return '';
+  for (const f of ['consola.ttf', 'arial.ttf']) if (existsSync(`C:/Windows/Fonts/${f}`)) return `fontfile='C\\:/Windows/Fonts/${f}':`;
+  return '';
+}
 
 export const SHEETS_SCHEMA = 'creator-studio/preview-sheets@1';
 export const SHEETS_DIR = 'qc/sheets';
 export const SHEET_COLS = 4;
 export const SHEET_ROWS = 4;
 const CELL_WIDTH = 480;
-const FPS = 30;
+const FPS = FORMAT_PROFILES['long-16x9'].fps;
 
 export interface SheetCell {
   cell: number;
@@ -54,16 +62,16 @@ function visualLabel(v: EditPlan['scenes'][number]['visual']): string {
 }
 
 /** Saf: sahne başına orta kare. Kare, video süresini (kare sayısı) aşamaz; aynı kareye düşen sahne tekrar seçilmez. */
-export function sheetCells(plan: EditPlan, timings: Timing[], frameCount: number): SheetCell[] {
+export function sheetCells(plan: EditPlan, timings: Timing[], frameCount: number, fps = FPS): SheetCell[] {
   const per = SHEET_COLS * SHEET_ROWS;
   const cells: SheetCell[] = [];
   let last = -1;
   timings.forEach((t, i) => {
-    const frame = Math.min(frameCount - 1, Math.floor(((t.start + t.end) / 2) * FPS));
+    const frame = Math.min(frameCount - 1, Math.floor(((t.start + t.end) / 2) * fps));
     if (frame <= last) return;
     last = frame;
     const cell = cells.length + 1;
-    cells.push({ cell, scene: t.id, t: Math.round((frame / FPS) * 1000) / 1000, frame, sheet: `sheet-${String(Math.ceil(cell / per)).padStart(2, '0')}.jpg`, visual: visualLabel(plan.scenes[i]!.visual) });
+    cells.push({ cell, scene: t.id, t: Math.round((frame / fps) * 1000) / 1000, frame, sheet: `sheet-${String(Math.ceil(cell / per)).padStart(2, '0')}.jpg`, visual: visualLabel(plan.scenes[i]!.visual) });
   });
   return cells;
 }
@@ -85,7 +93,7 @@ export function renderSheetsMd(rec: SheetsRecord): string {
 }
 
 /** `rel` prodüksiyon medya klasörüne göre (varsayılan render/preview.mp4). */
-export function previewSheets(cfg: Config, s: Pick<State, 'channel' | 'id'>, rel = 'render/preview.mp4', frameCount?: number): { record: SheetsRecord; dir: string } {
+export function previewSheets(cfg: Config, s: Pick<State, 'channel' | 'id'> & Partial<Pick<State, 'format'>>, rel = 'render/preview.mp4', frameCount?: number): { record: SheetsRecord; dir: string } {
   const relPosix = toPosix(rel);
   if (!relPosix.startsWith('render/') || relPosix.includes('..')) fail(`Kare sayfası yalnız render/ altındaki dosyadan üretilir: ${rel}`);
   const prodMedia = mediaProductionDir(requireMediaDir(cfg), s.channel, s.id);
@@ -99,7 +107,8 @@ export function previewSheets(cfg: Config, s: Pick<State, 'channel' | 'id'>, rel
   const t = sceneTimings(ep.plan, wr.words.words);
   if (t.problems.length) fail(`Sahne zamanlaması geçersiz:\n- ${t.problems.join('\n- ')}`);
   const sha256 = sha256FileSync(file);
-  const cells = sheetCells(ep.plan, t.timings, frameCount ?? Math.round(t.total * FPS));
+  const fps = formatProfile(s.channel, s.format).fps;
+  const cells = sheetCells(ep.plan, t.timings, frameCount ?? toFrame(t.total, fps), fps);
   if (!cells.length) fail('Seçilecek kare yok.');
 
   const out = join(prodMedia, SHEETS_DIR);

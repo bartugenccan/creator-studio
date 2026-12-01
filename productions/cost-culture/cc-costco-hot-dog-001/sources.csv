@@ -1,0 +1,15 @@
+source_id,title,url,publisher,author,published_at,accessed_at,source_type,tier,notes
+S1,"Costco Connection September 2025 p.2 (descriptive title)",https://www.costcoconnection.com/september_2025/page2.html,Costco,,,2026-11-29,official_docs,2,"Read by EP 2026-11-29 (experiments/motion-bench/spec/claims.md); on 2026-11-30 only the page title loaded"
+S2,"Costco membership information page (descriptive title)",https://www.costco.com/f/-/membership-information?topic=free-email-templates,Costco,,,2026-11-30,official_docs,2,"Verified by the user (decision C-002); agent fetch returned 404"
+S3,"TODAY on the 2026 hot dog combo options (descriptive title)",https://www.today.com/food/news/costco-hot-dog-combo-options-change-rcna342665,TODAY,,2026-04-29,2026-11-30,press,6,
+S4,"CFO Dive: Galanti on the $1.50 hot dog (descriptive title)",https://www.cfodive.com/news/costco-cfo-voice-40-years-150-hot-dogs-Richard-Galanti/709622/,CFO Dive,,2024-03-07,2026-11-30,press,6,"Direct executive quote"
+S5,"OPB/NPR: why Costco hot dog prices are not changing (descriptive title)",https://www.opb.org/article/2024/06/04/costco-hot-dogs-have-cost-1-50-since-the-1980s-here-s-why-prices-aren-t-changing/,OPB,,2024-06-04,2026-11-30,press,6,
+S6,"Retail Dive: new CFO on the hot dog price (descriptive title)",https://www.retaildive.com/news/costcos-cfo-hot-dogs-debut-earnings-call/717920/,Retail Dive,,,2026-11-30,press,6,
+S7,"CNBC: Galanti and the hot dog combo (descriptive title)",https://www.cnbc.com/2024/03/18/costco-hot-dog-combo-fate-cfo-richard-galanti.html,CNBC,,2024-03-18,2026-11-30,press,6,"Reports Galanti's 2022 remarks"
+S8,"Fortune: CFO on the combo price and inflation (descriptive title)",https://fortune.com/2022/09/27/costco-hotdog-combo-forever-cfo-inflation-membership-price/,Fortune,,2022-09-27,2026-11-30,press,6,
+S9,"CFO Dive: CFO calls the combo important (descriptive title)",https://www.cfodive.com/news/costco-cfo-calls-hot-dog-combo-important-amid-economic-uncertainty/761297/,CFO Dive,,,2026-11-30,press,6,
+S10,"Costco Q4 FY2025 earnings call transcript",https://www.investing.com/news/transcripts/earnings-call-transcript-costco-q4-2025-beats-estimates-stock-rises-93CH-4256803,Investing.com,,2025-09-25,2026-11-30,press,6,"Third-party transcript"
+S11,"Costco Form 10-K fiscal 2026",https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm,Costco (SEC filing),,,2026-11-30,official_docs,2,"Read in parts"
+S12,"Costco 8-K exhibit 99.1 fiscal 2026 results",https://www.sec.gov/Archives/edgar/data/0000909832/000090983226000084/costex9918-k92426.htm,Costco (SEC filing),,2026-09-24,2026-11-30,official_docs,2,"Unaudited"
+S13,"Fortune: the CEO's hot dog price story (descriptive title)",https://fortune.com/2024/06/01/costco-ceo-hot-dog-price-story/,Fortune,,2024-06-01,2026-11-30,press,6,"Relays Jelinek's 2018 recollection"
+S14,"Fox Business: why the price stayed $1.50 since 1985 (descriptive title)",https://www.foxbusiness.com/lifestyle/why-costco-hot-dogs-have-kept-1-50-price-tag-since-1985,Fox Business,,,2026-11-30,press,6,

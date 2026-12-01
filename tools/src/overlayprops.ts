@@ -8,6 +8,7 @@ import { loadEditPlan, loadWords, sceneTimings, timelineSignature, timelineWords
 import { type Config, productionDir } from './paths.ts';
 import type { State } from './state.ts';
 import { fail, fileExists, readJson, writeJson } from './util.ts';
+import { FORMAT_PROFILES, toFrame } from './formats.ts';
 
 interface Caption {
   text: string;
@@ -19,7 +20,10 @@ interface Caption {
 
 interface OverlayPlan {
   tail_seconds?: number;
-  /** false: altyazı görüntüye basılmaz (captions.srt YouTube'a ayrı yüklenir); varsayılan true */
+  /**
+   * Altyazı görüntüye gömülsün mü. Varsayılan (anahtar yok) **gömülmez** — E3-a, kanal kararı; captions.srt
+   * YouTube'a ayrı yüklenir. Yalnız açık `true` gömer.
+   */
   burn_captions?: boolean;
   hide_captions?: { from: number; to: number; reason?: string }[];
   attributions?: Record<string, string>;
@@ -69,7 +73,7 @@ export function buildOverlayProps(cfg: Config, s: Pick<State, 'channel' | 'id'>)
   });
   // Gizlenen aralıkla örtüşen her altyazı düşer (ekranda aynı metni yazan kartlar için).
   if (ov.burn_captions !== undefined && typeof ov.burn_captions !== 'boolean') fail('overlay-plan burn_captions true/false olmalı');
-  const captions = ov.burn_captions === false ? [] : cap.captions.filter((c) => !hidden.some(([a, b]) => c.startMs < b && c.endMs > a));
+  const captions = ov.burn_captions !== true ? [] : cap.captions.filter((c) => !hidden.some(([a, b]) => c.startMs < b && c.endMs > a));
   const scenes = plan.scenes.map((sc, i) => ({
     id: sc.id,
     words: sc.words,
@@ -87,7 +91,7 @@ export function buildOverlayProps(cfg: Config, s: Pick<State, 'channel' | 'id'>)
     attributions: ov.attributions ?? {},
     elements: ov.elements ?? [],
   };
-  return { props, frames: Math.round(st.total * 30), hiddenCaptions: cap.captions.length - captions.length };
+  return { props, frames: toFrame(st.total, FORMAT_PROFILES['long-16x9'].fps), hiddenCaptions: cap.captions.length - captions.length };
 }
 
 export function writeOverlayProps(cfg: Config, s: Pick<State, 'channel' | 'id'>, out: string): { frames: number; captions: number; hidden: number; scenes: number; elements: number } {

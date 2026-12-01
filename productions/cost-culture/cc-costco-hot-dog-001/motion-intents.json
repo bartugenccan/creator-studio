@@ -1,0 +1,24 @@
+{
+  "intents": [
+    { "id": "i01", "beat_id": "b01", "block": "KineticCaption", "nth": 0, "at_word": 0, "region": "lower",
+      "statement": "ilk altyazı w0'da alt bölgede başlar" },
+    { "id": "i02", "beat_id": "b02", "block": "SourceStamp", "nth": 1, "at_word": 12, "hold_s": 3.6,
+      "statement": "Illustration şeridi fabrika plakasıyla w12'de gelir ve sahne boyunca kalır" },
+    { "id": "i03", "beat_id": "b03", "block": "SerifEmphasis", "nth": 0, "emphasis": "Why?", "at_word": 21, "region": "middle", "stable": true, "hold_s": 0.7,
+      "statement": "Why? w21'de ortada görünür, kıpırdamaz" },
+    { "id": "i04", "beat_id": "b06", "block": "DocumentHighlight", "at_word": 53, "region": "middle", "hold_s": 4.5,
+      "statement": "rapor sayfası w53'te gelir, küçük etiketin altında kalır" },
+    { "id": "i05", "beat_id": "b07", "block": "DepthHeadline", "nth": 0, "at_word": 62, "region": "middle", "stable": true, "hold_s": 7,
+      "statement": "2025 atıf kartı w62'de iner, sonra sabit" },
+    { "id": "i06", "beat_id": "b08", "block": "KineticCaption", "nth": 7, "at_word": 79, "region": "middle", "hold_s": 5,
+      "statement": "yorum cümlesi w79'da ortada başlar (alt altyazı değil)" },
+    { "id": "i07", "beat_id": "b09", "block": "DepthHeadline", "nth": 1, "at_word": 93, "region": "middle", "stable": true, "hold_s": 5.3,
+      "statement": "2018 anı kartı w93'te iner, sonra sabit" },
+    { "id": "i08", "beat_id": "b10", "block": "SerifEmphasis", "nth": 1, "emphasis": "figure", "at_word": 114,
+      "statement": "figure vurgusu w114'te görünür" },
+    { "id": "i09", "beat_id": "b12", "block": "SerifEmphasis", "nth": 2, "emphasis": "brief.", "at_word": 126, "region": "middle", "stable": true, "hold_s": 1.8,
+      "statement": "brief. w126'da görünür; kapanış cümlesinin yerleşimi sabit" },
+    { "id": "i10", "beat_id": "b01", "block": "SourceStamp", "nth": 0,
+      "feel": "künye sessiz kalır, etiketten dikkat çalmaz" }
+  ]
+}

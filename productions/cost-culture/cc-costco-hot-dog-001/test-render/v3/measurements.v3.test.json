@@ -1,0 +1,35 @@
+{
+ "kind": "TEST RENDER MEASUREMENT - not cs qc, no gate record",
+ "file": "D:/creator-studio/review/cost-culture/cc-costco-hot-dog-001-test/costco-hot-dog-TEST-V3-2D-acilis-18sn.mp4",
+ "sha256": "bf9014ce5240474c1e1d331a70e872fe571d82e8729cc31c2615e48e3a5369e3",
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30/1",
+    "nb_frames": "540",
+    "side_data_list": [
+     {}
+    ]
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "r_frame_rate": "0/0",
+    "nb_frames": "845"
+   }
+  ],
+  "format": {
+   "duration": "18.000000",
+   "size": "6340265"
+  }
+ },
+ "integrated_lufs": -13.9,
+ "true_peak_dbtp": -2.1,
+ "black_segments": []
+}

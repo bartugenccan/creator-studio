@@ -1,7 +1,7 @@
 # AI & Product Building — marka seçenekleri
 
 > **Durum: GEÇİCİ OLARAK SEÇİLDİ (2026-11-25).** Kullanıcı "geçici yapalım yine" dedi, EP seçti (açık karar 7). Kanal adı seçilmedi (kullanıcı adayları beğenmedi, öncelik değil). Kullanıcı istediği an değiştirebilir. Ajanlar yalnız aşağıdaki "Geçici seçim" bölümünü kural olarak uygular; diğer seçenekler kayıt içindir. Tek kaynak: [brand-tokens.json](brand-tokens.json). AI görsel sistem skill'i ve Remotion token modülü henüz yok (AI fazı ertelendi).
-> Kontrol yöntemi ve sınırları [Gaming BRANDING.md](../gaming-entertainment/BRANDING.md#b4--kanal-adı) ile aynı. Kanıt etiketleri CLAUDE.md'deki gibi.
+> Kanıt etiketleri CLAUDE.md'deki gibi.
 
 ## Karar listesi
 | # | Karar | Seçenekler |
@@ -15,7 +15,7 @@
 | # | Seçim | Gerekçe |
 |---|---|---|
 | B1 | **AI-A · Koyu Laboratuvar** | Geliştirici araçlarının çoğu koyu temada kaydedilir; koyu kayıtla bütünleşir. Tüm hüküm renkleri AA eşiğini geçer (en düşük HYPE 4.74). AI-B'nin vurgu renkleri eşiğin hemen üstünde kalıyor |
-| B2 | **F-1 · Space Grotesk / Inter / JetBrains Mono** | Teknik ama okunur. Inter Gaming ile ortak olduğu için tek gövde yazı tipi bakımı yeter |
+| B2 | **F-1 · Space Grotesk / Inter / JetBrains Mono** | Teknik ama okunur. Inter repoda zaten yerel olarak var (`remotion/public/fonts/inter`); tek gövde yazı tipi bakımı yeter |
 | B4 | **Seçilmedi** | Kullanıcı (2026-11-25): "Başka isim bulalım, branding içindekileri de beğenmedim ama şu an gerek yok, öncelik değil." Aşağıdaki 10 adayın hiçbiri kullanılmaz; yeni adaylar AI fazında üretilir |
 
 Bu seçim gerçek bir render'da görülmedi [belirsiz]. Yazı tipi dosyaları ve `OFL.txt` repoya eklenmedi.

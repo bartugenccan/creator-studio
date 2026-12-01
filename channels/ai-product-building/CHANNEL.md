@@ -2,7 +2,8 @@
 
 > Kanal adı **seçilmedi**. Kullanıcı [BRANDING.md](BRANDING.md)'deki adayları beğenmedi (2026-11-25); yeni adaylar AI fazında, şu an öncelik değil.
 > Bu belgede yalnız [PROMPT.md](../../PROMPT.md) §3 ve onaylı planla sabitlenmiş bilgiler var. Kanal kimliği: `ai-product-building`.
-> Pilot Gaming'dir. AI kanalının ajan ve skill'leri (`screen-recording-agent`, `ai-tool-tutorial`) ve OBS akışı plan gereği ertelendi.
+> **Odak (kullanıcı kararı, 2026-12-01; [açık karar 27](../../docs/architecture.md#açık-kararlar)):** iki aktif markadan biri. Anlamlı teknik içerik — AI mühendisliği, ürün geliştirme, gerçek projeler, deneyler ve mesleki uzmanlık. Lansman hedefi henüz tanımlanmadı.
+> AI kanalının ajan ve skill'leri (`screen-recording-agent`, `ai-tool-tutorial`) ve OBS akışı plan gereği ertelendi.
 
 ## Konumlandırma
 İngilizce kanal. Konuları:
@@ -42,7 +43,7 @@ AI ile ürün ya da otomasyon yapmak isteyen, kod yazabilen ya da yazamayan üre
 - **Arayüz uydurulmaz.** Gösterilmemiş bir işlem başarılı oldu denmez. Kullanılan yazılım sürümleri kaydedilir.
 
 ## Kanala özgü ajan davranışı
-- **Senaryo incelemesi:** iki inceleme yapılır (`stages.ts` → `REVIEWS`): Script Doctor (`script-doctor`), sonra Viewer Critic (`viewer-critic`). Gaming'deki beş kişilik izleyici simülasyonu bu kanalda yoktur.
+- **Senaryo incelemesi:** iki inceleme yapılır (`stages.ts` → `REVIEWS`): Script Doctor (`script-doctor`), sonra Viewer Critic (`viewer-critic`).
 - **Eleştirmenlerin kanal ölçütleri:**
   - HOW TO'da her adım tekrarlanabilir mi?
   - Ön koşullar ve maliyet açıkça söyleniyor mu?

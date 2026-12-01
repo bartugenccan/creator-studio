@@ -7,6 +7,8 @@ description: Creator Studio ses tasarımı standardı — müzik, SFX ve sessizl
 
 Sahibi: **sound-designer**. Anlatım öndedir; ses tasarımı onu taşır, onunla yarışmaz.
 
+**Okuma haritası:** [Motion Playbook](../../../docs/motion-playbook.md) yalnız §9. Storyboard'daki `beat_id` ses ipucunda aynen kullanılır: ses ve görüntü aynı vuruşa bağlanır (R9.4).
+
 ## Müdahale düzeyi
 Varsayılan **az**: müzik yalnız bölüm geçişlerinde ve vurgu anlarında. Sessizlik bir araçtır; kritik iddiadan önce 0.5–1 sn boşluk müzikten etkilidir. Her ipucunun bir gerekçesi olur ("çünkü...").
 

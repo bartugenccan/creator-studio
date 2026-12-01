@@ -1,0 +1,423 @@
+{
+ "layout": "vertical",
+ "surface": "ink",
+ "signature": false,
+ "close": true,
+ "pin": {
+  "shrink": 12,
+  "grow": 119,
+  "cover": 120,
+  "second": 121,
+  "back": 122
+ },
+ "media": [
+  {
+   "media": {
+    "src": "test-render/plates/hero.png",
+    "scrim": "none",
+    "push": 0
+   },
+   "span": {
+    "from": 0,
+    "to": 11
+   }
+  },
+  {
+   "media": {
+    "src": "test-render/plates/factory.png",
+    "scrim": "none",
+    "push": 0
+   },
+   "span": {
+    "from": 12,
+    "to": 20
+   }
+  },
+  {
+   "media": {
+    "src": "test-render/plates/coins.png",
+    "scrim": "none",
+    "push": 0.05
+   },
+   "span": {
+    "from": 22,
+    "to": 42
+   }
+  },
+  {
+   "media": {
+    "src": "test-render/plates/close.png",
+    "scrim": "none",
+    "push": 0.05
+   },
+   "span": {
+    "from": 43,
+    "to": 52
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 0,
+    "to": 8
+   },
+   "props": {
+    "from": 0,
+    "to": 8,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 10,
+    "to": 11
+   },
+   "props": {
+    "from": 10,
+    "to": 11,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 0,
+    "to": 11
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "Costco Connection, Sep 2025",
+    "claimId": "C1"
+   },
+   "delayFrames": 10
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 12,
+    "to": 20
+   },
+   "props": {
+    "from": 12,
+    "to": 20,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 12,
+    "to": 20
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "Illustration · not a Costco facility",
+    "claimId": "C3",
+    "plain": true
+   }
+  },
+  {
+   "kind": "SerifEmphasis",
+   "span": {
+    "from": 21,
+    "to": 21
+   },
+   "props": {
+    "lead": "",
+    "word": "Why?",
+    "wordAt": 21,
+    "align": "center"
+   }
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 22,
+    "to": 42
+   },
+   "props": {
+    "from": 22,
+    "to": 42,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 22,
+    "to": 42
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "Galanti, ex-CFO, 2024",
+    "claimId": "C3"
+   },
+   "delayFrames": 4
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 43,
+    "to": 52
+   },
+   "props": {
+    "from": 43,
+    "to": 52,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "DocumentHighlight",
+   "span": {
+    "from": 53,
+    "to": 61
+   },
+   "props": {
+    "docTitle": "Costco · Form 10-K, fiscal 2026",
+    "lines": [
+     "The membership format is integral to our business and profitability."
+    ],
+    "highlight": {
+     "line": 0,
+     "phrase": "integral to our business and profitability"
+    },
+    "cue": 59,
+    "source": "Costco annual report (Form 10-K)",
+    "claimId": "C7"
+   }
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 53,
+    "to": 58
+   },
+   "props": {
+    "from": 53,
+    "to": 58,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "DepthHeadline",
+   "span": {
+    "from": 62,
+    "to": 78
+   },
+   "props": {
+    "layout": "stack",
+    "lines": [
+     {
+      "text": "2025",
+      "scale": "xl"
+     },
+     {
+      "text": "Millerchip, CFO",
+      "scale": "m"
+     },
+     {
+      "text": "earnings call",
+      "scale": "m"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 64,
+    "to": 78
+   },
+   "props": {
+    "from": 64,
+    "to": 78,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 62,
+    "to": 78
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "Paraphrase · Q4 FY2025 call",
+    "claimId": "C6",
+    "plain": true
+   },
+   "delayFrames": 10
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 79,
+    "to": 92
+   },
+   "props": {
+    "from": 79,
+    "to": 92,
+    "position": "center",
+    "focus": [
+     92
+    ]
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 79,
+    "to": 92
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "Interpretation · not a Costco statement",
+    "claimId": "C12",
+    "plain": true
+   },
+   "delayFrames": 4
+  },
+  {
+   "kind": "DepthHeadline",
+   "span": {
+    "from": 93,
+    "to": 104
+   },
+   "props": {
+    "layout": "stack",
+    "lines": [
+     {
+      "text": "Told in 2018",
+      "scale": "m"
+     },
+     {
+      "text": "then CEO",
+      "scale": "m"
+     },
+     {
+      "text": "Craig Jelinek",
+      "scale": "l"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 98,
+    "to": 104
+   },
+   "props": {
+    "from": 98,
+    "to": 104,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 93,
+    "to": 104
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "One person’s recollection",
+    "claimId": "C10",
+    "plain": true
+   },
+   "delayFrames": 10
+  },
+  {
+   "kind": "SerifEmphasis",
+   "span": {
+    "from": 111,
+    "to": 116
+   },
+   "props": {
+    "lead": "told him to",
+    "leadAt": 111,
+    "word": "figure",
+    "wordAt": 114,
+    "tail": "it out.",
+    "tailAt": 115,
+    "align": "center"
+   }
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 105,
+    "to": 110
+   },
+   "props": {
+    "from": 105,
+    "to": 110,
+    "position": "center"
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 105,
+    "to": 116
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "As Jelinek told it · 2018",
+    "claimId": "C10",
+    "plain": true
+   }
+  },
+  {
+   "kind": "KineticCaption",
+   "span": {
+    "from": 117,
+    "to": 118
+   },
+   "props": {
+    "from": 117,
+    "to": 118,
+    "position": "lower"
+   }
+  },
+  {
+   "kind": "SerifEmphasis",
+   "span": {
+    "from": 122,
+    "to": 126
+   },
+   "props": {
+    "lead": "The price\nis the",
+    "leadAt": 122,
+    "word": "brief.",
+    "wordAt": 126,
+    "align": "center"
+   }
+  },
+  {
+   "kind": "SourceStamp",
+   "span": {
+    "from": 122,
+    "to": 126
+   },
+   "props": {
+    "variant": "strip",
+    "y": 1212,
+    "source": "My read",
+    "claimId": "C11",
+    "plain": true
+   },
+   "delayFrames": 6
+  }
+ ]
+}

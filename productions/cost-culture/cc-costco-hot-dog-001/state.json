@@ -1,0 +1,327 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "cc-costco-hot-dog-001",
+  "channel": "cost-culture",
+  "title": "Why Costco Protects Its $1.50 Hot Dog Price",
+  "format": "narrated-short",
+  "fixture": false,
+  "stage": 12,
+  "paused": false,
+  "created_at": "2026-11-30T18:02:12.026Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-11-30",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-11-30"
+    },
+    "G2": {
+      "gate": "G2",
+      "approved_at": "2026-11-30T18:46:17.790Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "script.v6.md": "4a3424318f6594bf507d25a858abf3632c7a17ea6acd3e20c4d9a288c841a201",
+        "review-script-doctor.md": "9f45eb55235960311b73997d91f4091495b3c05a7b324d030021c40ce736ff66",
+        "review-viewer.md": "fd04104848127ca086bdef9e1cb0c21ade4f3db43b6c933a10935d03d970b1c6",
+        "script-review.md": "1f87e144dd4411f1b5f7356342a3f1f480abd92dc6ecec49cfc5f21b1af124dc"
+      },
+      "note": "Kullanicinin acik onayi 2026-11-30 (script.v6, gerekceli feragat)"
+    }
+  },
+  "waivers": [
+    {
+      "at": "2026-11-30T18:46:16.233Z",
+      "gate": "G2",
+      "reason": "Kullanici karari 2026-11-30: A secenegi, tek cumlelik degisiklik (To me, $1.50 comes first.) acik HIGH bulgusunu (script-doctor F1) dogrudan karsiliyor; diger iddialar degismedi, iki inceleme ajani yeniden calistirilmayacak.",
+      "by": "user",
+      "applies_to": {
+        "script.v6.md": "4a3424318f6594bf507d25a858abf3632c7a17ea6acd3e20c4d9a288c841a201"
+      }
+    }
+  ],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-11-30T18:02:12.026Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-11-30T18:02:12.067Z",
+      "type": "started",
+      "detail": "stage 4"
+    },
+    {
+      "at": "2026-11-30T18:04:16.396Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
+    },
+    {
+      "at": "2026-11-30T18:11:16.041Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:11:38.999Z",
+      "type": "advance",
+      "detail": "5 → 6 script-draft"
+    },
+    {
+      "at": "2026-11-30T18:11:40.341Z",
+      "type": "advance",
+      "detail": "6 → 7 script-review"
+    },
+    {
+      "at": "2026-11-30T18:14:17.756Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:15:47.185Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:24:31.894Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:26:12.751Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:29:19.067Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:32:34.738Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:34:31.451Z",
+      "type": "audit",
+      "detail": "scriptwriter: rejected (9 değişiklik, 7 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:35:02.123Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:37:05.922Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:38:51.565Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T18:39:15.109Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-11-30T18:46:16.234Z",
+      "type": "waiver",
+      "detail": "G2 script.v6.md: Kullanici karari 2026-11-30: A secenegi, tek cumlelik degisiklik (To me, $1.50 comes first.) acik HIGH bulgusunu (script-doctor F1) dogrudan karsiliyor; diger iddialar degismedi, iki inceleme ajani yeniden calistirilmayacak."
+    },
+    {
+      "at": "2026-11-30T18:46:17.791Z",
+      "type": "gate",
+      "detail": "G2 script.v6.md 4a3424318f65"
+    },
+    {
+      "at": "2026-11-30T18:46:20.403Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-11-30T19:07:25.827Z",
+      "type": "audit",
+      "detail": "creative-director: accepted (4 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-11-30T19:15:51.536Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-11-30T19:15:53.246Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-11-30T19:15:54.941Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
+    }
+  ],
+  "runs": [
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-30T18-04-18-382Z-6356f1",
+      "started_at": "2026-11-30T18:04:18.383Z",
+      "ended_at": "2026-11-30T18:11:16.039Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/outline.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/script.v1.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/story-analysis.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-11-30T18-11-42-035Z-5041fe",
+      "started_at": "2026-11-30T18:11:42.036Z",
+      "ended_at": "2026-11-30T18:14:17.754Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-11-30T18-14-18-989Z-a4c251",
+      "started_at": "2026-11-30T18:14:18.990Z",
+      "ended_at": "2026-11-30T18:15:47.184Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-30T18-16-56-006Z-379c4a",
+      "started_at": "2026-11-30T18:16:56.007Z",
+      "ended_at": "2026-11-30T18:24:31.892Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/CHANGELOG.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/script.v2.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-30T18-24-38-625Z-3f2de5",
+      "started_at": "2026-11-30T18:24:38.626Z",
+      "ended_at": "2026-11-30T18:26:12.749Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/CHANGELOG.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/script.v3.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-11-30T18-26-15-790Z-86118b",
+      "started_at": "2026-11-30T18:26:15.791Z",
+      "ended_at": "2026-11-30T18:29:19.065Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-11-30T18-29-20-252Z-eac5c4",
+      "started_at": "2026-11-30T18:29:20.253Z",
+      "ended_at": "2026-11-30T18:32:34.736Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-30T18-32-36-314Z-3b691e",
+      "started_at": "2026-11-30T18:32:36.315Z",
+      "ended_at": "2026-11-30T18:34:31.450Z",
+      "result": "rejected",
+      "changed": [
+        "repo:.claude/agents/script-doctor.md",
+        "repo:.claude/agents/scriptwriter.md",
+        "repo:.claude/agents/viewer-critic.md",
+        "repo:.claude/skills/produce/SKILL.md",
+        "repo:.claude/skills/script-review/SKILL.md",
+        "repo:.claude/skills/scriptwriting/SKILL.md",
+        "repo:docs/agents-and-skills.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/CHANGELOG.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/script.v4.md"
+      ],
+      "violations": [
+        "izin dışı değişiklik: repo:.claude/agents/script-doctor.md",
+        "izin dışı değişiklik: repo:.claude/agents/scriptwriter.md",
+        "izin dışı değişiklik: repo:.claude/agents/viewer-critic.md",
+        "izin dışı değişiklik: repo:.claude/skills/produce/SKILL.md",
+        "izin dışı değişiklik: repo:.claude/skills/script-review/SKILL.md",
+        "izin dışı değişiklik: repo:.claude/skills/scriptwriting/SKILL.md",
+        "izin dışı değişiklik: repo:docs/agents-and-skills.md"
+      ]
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-11-30T18-34-33-156Z-a3e79c",
+      "started_at": "2026-11-30T18:34:33.157Z",
+      "ended_at": "2026-11-30T18:35:02.122Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/CHANGELOG.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/script.v5.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-11-30T18-35-28-136Z-58043c",
+      "started_at": "2026-11-30T18:35:28.137Z",
+      "ended_at": "2026-11-30T18:37:05.921Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-11-30T18-37-07-130Z-3f7353",
+      "started_at": "2026-11-30T18:37:07.131Z",
+      "ended_at": "2026-11-30T18:38:51.563Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "creative-director",
+      "snapshot_id": "2026-11-30T19-01-13-283Z-a550eb",
+      "started_at": "2026-11-30T19:01:13.284Z",
+      "ended_at": "2026-11-30T19:07:25.824Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/director-notes.md",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/motion-intents.json",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/shot-list.csv",
+        "repo:productions/cost-culture/cc-costco-hot-dog-001/storyboard.md"
+      ],
+      "violations": []
+    }
+  ]
+}

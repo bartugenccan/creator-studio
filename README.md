@@ -1,12 +1,13 @@
 # Creator Studio
 
-İki İngilizce YouTube kanalı için Claude Code ile yönetilen, çok ajanlı ve onay kapılı video üretim sistemi.
+İki aktif İngilizce YouTube markası için Claude Code ile yönetilen, çok ajanlı ve onay kapılı video üretim sistemi.
 
 | Kanal | id |
 |---|---|
-| AI & Product Building | `ai-product-building` |
-| Gaming & Entertainment | `gaming-entertainment` |
-| How Things Groove (`@howthingsgroove`) — dikey "her parça bir enstrüman" Short'ları | `beat-explainers` |
+| AI & Product Building — AI mühendisliği, ürün geliştirme, gerçek projeler ve deneyler | `ai-product-building` |
+| Cost & Culture (`@costandculture`) — Money · Culture · Luxury · Business, premium editoryal | `cost-culture` |
+
+Gaming & Entertainment ve How Things Groove kanalları 2026-12-01'de repodan tamamen kaldırıldı ([açık karar 28](docs/architecture.md#açık-kararlar)); geçmişi git tarihindedir.
 
 Akış: fikir → araştırma → senaryo → eleştiri → yönetmenlik → kayıt → kurgu → QC → yayın. Beş onay kapısı (G1–G5) vardır; son kararı her zaman kullanıcı verir. Anlatım kullanıcının kendi sesidir.
 
@@ -15,11 +16,12 @@ Remotion render'ları yazı tiplerini ağdan değil `remotion/public/fonts/` kla
 
 | Klasör | Dosya |
 |---|---|
-| `bebasneue/` | `BebasNeue-Regular.ttf` |
-| `inter/` | `Inter[opsz,wght].ttf` |
-| `pressstart2p/` | `PressStart2P-Regular.ttf` (Short HUD'u da bunu kullanır) |
-## Short hattı (beat-explainers)
-Komut: `npm run cs -- shorts new|check|stills|audio|render|qc <id>`. Format kuralları [channels/beat-explainers/FORMAT_KIT.md](channels/beat-explainers/FORMAT_KIT.md) dosyasındadır. Ses motoru `tools/shorts/beatengine.py`, `uv` ile kilitli ortamda çalışır (`uv run --frozen --project tools/shorts`). Yükleme yoktur; son dosya `MEDIA_DIR\paylasilacak\beat-explainers\<id>\` klasörüne gider ve kullanıcı elle paylaşır.
+| `inter/` | `Inter[opsz,wght].ttf` (ortak duman testi) |
+| `spacegrotesk/` | `SpaceGrotesk[wght].ttf` (Cost & Culture) |
+| `instrumentserif/` | `InstrumentSerif-Regular.ttf`, `InstrumentSerif-Italic.ttf` (Cost & Culture) |
+| `ibmplexmono/` | `IBMPlexMono-Regular.ttf`, `-Medium.ttf`, `-SemiBold.ttf` (Cost & Culture) |
+
+Cost & Culture dosyalarının sha256 değerleri `channels/cost-culture/brand-tokens.json` içindedir.
 
 ## Belgeler
 - [CLAUDE.md](CLAUDE.md) — kalıcı kurallar, talimat önceliği, yayın gizlilik kuralı
@@ -28,12 +30,12 @@ Komut: `npm run cs -- shorts new|check|stills|audio|render|qc <id>`. Format kura
 - [docs/setup-windows.md](docs/setup-windows.md) — araçlar, yollar, Audacity, lisans notları
 - [docs/idea-schema.md](docs/idea-schema.md) — vault fikir şeması ve Hermes eşleştirmesi
 - [docs/skills-audit.md](docs/skills-audit.md) — dış skill denetimi
-- [docs/footage-rights-gta6.md](docs/footage-rights-gta6.md) — GTA VI görüntü hakları araştırması
-- [docs/clip-tooling-research.md](docs/clip-tooling-research.md) — uzun gameplay'den klip bulma araçları araştırması (henüz uygulanmadı)
+- [docs/motion-playbook.md](docs/motion-playbook.md) — hareket çerçevesi
+- [channels/cost-culture/BRANDING.md](channels/cost-culture/BRANDING.md) — Cost & Culture kimliği ve onaylı illüstrasyon yönü (Direction B)
 - [PROMPT.md](PROMPT.md) — başlangıç master prompt'u (yalnız bağlam)
 
 ## Karar panosu
 `npm run cs -- board` → http://localhost:4317 (yalnız 127.0.0.1, salt okunur). Pano bekleyen kararları, prodüksiyon hattını, araştırma boşluklarını, başlık adaylarını, plan kararlarını ve fikir kuyruğunu gösterir. Dosyaları her istekte yeniden okur ve hiçbir şey yazmaz; onay düğmesi yoktur, kararlar sohbetten verilir. "Senden beklenenler" kartlarını EP `.cs-local/board/pending.json` dosyasına yazar (gitignore'da). Başka port için: `--port N`.
 
 ## Durum
-Faz 1 (iskelet + görüntü hakları ön kontrolü). Fazlar: [docs/plan.md §6](docs/plan.md).
+Hat iki aktif kanal için kurulu; Cost & Culture lansman hazırlığında (onaylı hedef: 20 Short · 5 Carousel · 3 uzun video). Fazlar: [docs/plan.md §6](docs/plan.md).

@@ -1,0 +1,41 @@
+# cost-culture — kanal belgesi
+
+Kalıcı slug: `cost-culture`. Kanal adı: **Cost & Culture** (`@costandculture` tercih edilen tutamaç). Karar: kullanıcı, 2026-11-29 (P2 planı onayı).
+Slogan **There’s more to the price.** · konumlandırma *The hidden economics of everyday life.* · tanımlayıcı **Business. Money. Culture.** (onay 2026-11-29).
+Marka: [BRANDING.md](BRANDING.md) · token'lar: [brand-tokens.json](brand-tokens.json) · kütüphane: [library.json](library.json).
+
+## Konu
+Gündelik fiyatların, ürünlerin ve alışkanlıkların arkasındaki ekonomi: bir kararın maliyeti kimi, nasıl etkiler. Her video tek bir merak sorusuna cevap verir ve cevabı sayıyla kanıtlar.
+
+## Formatlar
+| Format | Oran | Süre | Not |
+|---|---|---|---|
+| Short | 9:16, 1080×1920 | ≤60 sn | ilk sahne üstünde `CCShortOpen` imzası (bağımsız intro yok) + `CCShortClose` |
+| Uzun video | 16:9, 1920×1080 | 8–12 dk | bölüm numaraları, `CCEndCard` (20 sn) |
+| Carousel | 4:5, 1080×1350 | — | uzun/Short'tan bağımsız, kendi görsel anlatısı olan özgün editoryal uyarlama |
+
+Format kiti: [FORMAT_KIT.md](FORMAT_KIT.md) (anlatımlı Short, 2026-11-30). Uzun video ve Carousel kitleri pilot sonrası.
+
+## Anlatım
+Kullanıcının kendi sesi (kalıcı politika). Araştırma, senaryo, storyboard, görsel ve teknik hazırlık seslendirmeden önce bitirilebilir; montaj kayıttan (G3) sonra.
+
+## Konumlandırma, sütunlar ve lansman hedefi (kullanıcı, 2026-11-30)
+- Marka bir **premium editorial media brand**'dir; sıradan ekonomi bilgisi ya da ilginç fiyat hikâyesi paylaşan bir kanal değildir.
+- Dört ana içerik sütunu: **Money · Culture · Luxury · Business**. (Onaylı tanımlayıcı "Business. Money. Culture." değiştirilmedi.)
+- Lansman öncesi içerik hedefi: **20 Shorts · 5 Carousels · 3 uzun video**.
+
+## Üretim pilotu ≠ lansman içeriği (kullanıcı, 2026-11-30)
+- `cc-costco-hot-dog-001` **yalnız teknik ve yaratıcı üretim pilotudur**: pipeline, motion bileşenleri, anlatım senkronu, sound design ve QC'yi gerçek üretimle doğrular.
+- Kanalın açılış videosu ya da zorunlu yayın içeriği **değildir**. Başarılı olsa da yayın portföyüne otomatik girmez; yayını için ayrıca karar verilir.
+
+## İlk portföy adayları (kullanıcı onayı, 2026-11-29; 2026-11-30 kararıyla sınırlandı)
+1. **Short:** "Why Costco Protects Its Hot Dog Price" → artık üretim pilotu (üstteki bölüm; çalışma başlığı "Why Costco Protects Its $1.50 Hot Dog Price")
+2. **Uzun video:** "The Hidden Business of Movie Theater Popcorn"
+3. **Carousel:** Costco hot dog fiyat hikâyesinin özgün editoryal uyarlaması
+
+2 ve 3'ün lansman hedefine (20/5/3) sayılıp sayılmayacağı belirtilmedi. Başlıklar araştırmadan sonra değişebilir. Pilotun amacı yalnız render'ın çalıştığını değil, kanalın premium görsel kimliğini ve içerik kalitesini kanıtlamaktır.
+
+## Kurallar
+- Her ekran rakamının iddia defterinde kaynak satırı olur; örnek/temsilî değerler ekranda böyle etiketlenir.
+- Kapılar ve yayın kuralı diğer kanallarla aynı (G1–G5, yükleme her zaman `private`).
+- `tools/src` kanal kaydı yapıldı (2026-11-30, motion-implementation-plan C.3-1); mevcut kanalların davranışı değişmedi.

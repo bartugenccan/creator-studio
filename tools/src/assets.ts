@@ -9,8 +9,8 @@
  * karar 19). Kanıtta video URL'si ve lisans metni zorunlu.
  *
  * Hak durumu:
- * - Kullanıcının verdiği dosya (`user-provided`, `own-capture`; açık karar 18 ve 21): satır yoksa cs onu
- *   kendisi açar (gameplay-researcher kaynak/hak değerlendirmesi yazmaz). `user_provided` satır
+ * - Kullanıcının verdiği dosya (`user-provided`, `own-capture`; açık karar 21): satır yoksa cs onu
+ *   kendisi açar (ayrı kaynak/hak değerlendirmesi gerekmez). `user_provided` satır
  *   `VERIFIED`, `verified_by=user` olur; satır satır sorulmaz.
  * - Diğer her yöntem: rights_status'a dokunulmaz. VERIFIED'a geçiş ayrıdır ve kullanıcının o satır için
  *   açık onayını ister.
@@ -18,7 +18,7 @@
 import { constants, copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, extname, isAbsolute, join } from 'node:path';
 import { parseCsv, toCsv } from './csv.ts';
-import { DERIVED_CLIP_METHOD, MANIFEST_FIELDS, MANIFEST_FILE, type ManifestRow, OWN_CAPTURE_METHOD, readManifest } from './manifest.ts';
+import { MANIFEST_FIELDS, MANIFEST_FILE, type ManifestRow, OWN_CAPTURE_METHOD, readManifest } from './manifest.ts';
 import { type Config, FORBIDDEN_MEDIA, isForbidden, isWithinOrEqual, mediaProductionDir, productionDir, realpathLoose, requireMediaDir } from './paths.ts';
 import { addEvent, saveState, type State } from './state.ts';
 import { fail, fileExists, nowIso, sha256FileSync, writeFileAtomic } from './util.ts';
@@ -35,14 +35,13 @@ export const ACQUISITION_METHODS = [
   // Açık karar 21 (2026-11-25): kullanıcının hazırlayıp verdiği dosya; hak sorumluluğu kullanıcıda.
   // Claude ve cs yine indirmez. Kanıt: kullanıcının dosyayı nereden aldığına dair kısa not.
   'user-provided',
-  // Açık karar 18 (2026-11-25): kullanıcının kendi oynadığı oyunun kaydı (OBS, docs/setup-windows.md § OBS).
-  // Yayıncının video politikası yine geçerlidir; hak durumu kuralı user-provided ile aynıdır (açık karar 21).
-  // Kanıt: `oyun: <ad, platform>` + `kayıt: <tarih, araç>`.
+  // Kullanıcının kendi ekran kaydı (OBS, docs/setup-windows.md § OBS). Hak durumu kuralı user-provided ile
+  // aynıdır (açık karar 21). Kanıt: `kayıt: <tarih, araç>`.
   OWN_CAPTURE_METHOD,
 ] as const;
 export type AcquisitionMethod = (typeof ACQUISITION_METHODS)[number];
 
-/** Kullanıcının verdiği dosya (açık karar 18 ve 21): satırı cs açar, `user_provided` satır VERIFIED (verified_by=user) olur. */
+/** Kullanıcının verdiği dosya (açık karar 21): satırı cs açar, `user_provided` satır VERIFIED (verified_by=user) olur. */
 export const USER_METHODS: readonly string[] = ['user-provided', OWN_CAPTURE_METHOD];
 
 const ASSET_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
@@ -86,7 +85,6 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
   }
 
   if (method === OWN_CAPTURE_METHOD) {
-    if (!/(oyun|game)\s*:/i.test(evidence)) fail('own-capture: --evidence oyunu ve platformu içermeli ("oyun: <ad, platform>").');
     if (!/(kayıt|kayit|recorded)\s*:/i.test(evidence)) fail('own-capture: --evidence kayıt tarihini ve aracını içermeli ("kayıt: <tarih, araç>").');
   }
 
@@ -101,7 +99,7 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
   if (isWithinOrEqual(src, realpathLoose(cfg.vaultDir))) fail('Kaynak vault içinde olamaz.');
 
   const userMethod = USER_METHODS.includes(method);
-  const noRow = `satırı önce gameplay-researcher PENDING RIGHTS REVIEW olarak yazmalı (kullanıcının verdiği dosyada --method ${USER_METHODS.join(' | ')} satırı kendisi açar)`;
+  const noRow = `satırı önce PENDING RIGHTS REVIEW olarak yazılmalı (kullanıcının verdiği dosyada --method ${USER_METHODS.join(' | ')} satırı kendisi açar)`;
   const prodDir = productionDir(cfg, s.channel, s.id);
   const m = readManifest(prodDir);
   if (!m && !userMethod) fail(`${MANIFEST_FILE} yok; ${noRow}.`);
@@ -117,9 +115,8 @@ export function addAsset(cfg: Config, s: State, opts: AssetAddOptions): AssetAdd
     rights_status: 'PENDING RIGHTS REVIEW',
   };
   if (row.rights_status === 'REJECTED') fail(`${asset} REJECTED; dosya eklenmez.`);
-  if (row.acquisition_method === DERIVED_CLIP_METHOD) fail(`${asset} cs footage cut ile türetilmiş; dosyası değiştirilmez (yeni kesim yeni satır).`);
   if (method === OWN_CAPTURE_METHOD && row.source_type !== 'user_provided') {
-    fail(`own-capture: ${asset} satırının source_type'ı user_provided olmalı (şu an '${row.source_type}'; açık karar 18 ve 21).`);
+    fail(`own-capture: ${asset} satırının source_type'ı user_provided olmalı (şu an '${row.source_type}'; açık karar 21).`);
   }
   if (row.rights_status === 'VERIFIED') {
     fail(`${asset} VERIFIED; onaylı satırın dosyası değiştirilemez. Yeni dosya yeni bir satır ve yeni onay ister.`);

@@ -1,0 +1,188 @@
+{
+ "kind": "V2 TEST RENDER layout check - not cs qc visual, no gate record",
+ "frames": 1680,
+ "findings": [
+  {
+   "severity": "HIGH",
+   "code": "reading-floor",
+   "message": "SourceStamp@0 -: 2.73 sn görünür, 9 kelime için en az 3.20 sn",
+   "at": 0
+  },
+  {
+   "severity": "HIGH",
+   "code": "reading-floor",
+   "message": "KineticCaption@312 p0: 1.87 sn görünür, 5 kelime için en az 2.00 sn",
+   "at": 10.4
+  },
+  {
+   "severity": "HIGH",
+   "code": "reading-floor",
+   "message": "KineticCaption@312 p1: 2.60 sn görünür, 9 kelime için en az 3.20 sn",
+   "at": 12.267
+  },
+  {
+   "severity": "HIGH",
+   "code": "reading-floor",
+   "message": "KineticCaption@312 p2: 2.50 sn görünür, 7 kelime için en az 2.60 sn",
+   "at": 14.867
+  },
+  {
+   "severity": "HIGH",
+   "code": "reading-floor",
+   "message": "KineticCaption@521 p0: 3.40 sn görünür, 10 kelime için en az 3.50 sn",
+   "at": 17.367
+  },
+  {
+   "severity": "HIGH",
+   "code": "reading-floor",
+   "message": "DocumentHighlight@623 -: 5.30 sn görünür, 35 kelime için en az 11.00 sn",
+   "at": 20.767
+  },
+  {
+   "severity": "HIGH",
+   "code": "reading-floor",
+   "message": "KineticCaption@991 p0: 1.53 sn görünür, 5 kelime için en az 2.00 sn",
+   "at": 33.033
+  },
+  {
+   "severity": "HIGH",
+   "code": "intent-timing",
+   "message": "v01 (b01): KineticCaption@0 p0 0. karede başlıyor, beklenen 5 (±1)",
+   "at": 0
+  },
+  {
+   "severity": "HIGH",
+   "code": "intent-timing",
+   "message": "v02 (b01): V2Year@0 - 0. karede başlıyor, beklenen 5 (±1)",
+   "at": 0
+  }
+ ],
+ "advisory": [
+  {
+   "code": "contrast-unmeasured",
+   "message": "V2Year@0 - \"SINCE\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "V2Year@0 - \"1985\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p0 \"Costco's\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p0 \"U.S.\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p0 \"hot\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p0 \"dog\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p0 \"and\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p0 \"soda\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p0 \"combo\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "SourceStamp@0 - \"Costco Connection 9/25 ·\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 0
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p1 \"has\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 2.733
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p1 \"been\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 2.733
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p1 \"$1.50\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 2.733
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p1 \"since\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 2.733
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "KineticCaption@0 p1 \"1985.\": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 2.733
+  },
+  {
+   "code": "contrast-unmeasured",
+   "message": "SourceStamp@82 - \"3D illustration · not a \": medya üstünde; kontrast ölçülemedi (kullanıcı izlemesi)",
+   "at": 2.733
+  },
+  {
+   "code": "dead-time",
+   "message": "2.733–5.767 sn arası yeni ekran olayı yok (3.0 sn)",
+   "at": 2.733
+  },
+  {
+   "code": "dead-time",
+   "message": "5.767–9.6 sn arası yeni ekran olayı yok (3.8 sn)",
+   "at": 5.767
+  },
+  {
+   "code": "dead-time",
+   "message": "17.367–20.767 sn arası yeni ekran olayı yok (3.4 sn)",
+   "at": 17.367
+  },
+  {
+   "code": "dead-time",
+   "message": "25.567–28.6 sn arası yeni ekran olayı yok (3.0 sn)",
+   "at": 25.567
+  },
+  {
+   "code": "dead-time",
+   "message": "34.567–38.4 sn arası yeni ekran olayı yok (3.8 sn)",
+   "at": 34.567
+  },
+  {
+   "code": "dead-time",
+   "message": "40.9–44 sn arası yeni ekran olayı yok (3.1 sn)",
+   "at": 40.9
+  },
+  {
+   "code": "dead-time",
+   "message": "44–49.033 sn arası yeni ekran olayı yok (5.0 sn)",
+   "at": 44
+  },
+  {
+   "code": "dead-time",
+   "message": "49.033–56 sn arası yeni ekran olayı yok (7.0 sn)",
+   "at": 49.033
+  }
+ ],
+ "intents": {
+  "total": 6,
+  "verified": 4,
+  "failed": 2,
+  "feel": 0
+ }
+}

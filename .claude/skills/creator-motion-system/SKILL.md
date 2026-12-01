@@ -1,11 +1,13 @@
 ---
 name: creator-motion-system
-description: Creator Studio Remotion kuralları — remotion/ proje düzeni, klasör sahipliği, kompozisyon sözleşmesi (1920×1080, 30 fps, kare = round(t·30)), token kullanımı, words.json'a bağlı zamanlama, deterministik render kuralları, EP'nin kayıt ve render adımları. motion-graphics kullanır; EP teslimi buna göre kabul/ret eder.
+description: Creator Studio Remotion kuralları — remotion/ proje düzeni, klasör sahipliği, kompozisyon sözleşmesi (format boyutu ve fps'i, süre saniyede, kare = toFrame(s, fps)), token kullanımı, words.json'a bağlı zamanlama, deterministik render kuralları, EP'nin kayıt ve render adımları. motion-graphics kullanır; EP teslimi buna göre kabul/ret eder.
 ---
 
 # creator-motion-system
 
 Sahibi: **motion-graphics**. EP teslimi bu listeye göre kabul ya da ret eder.
+
+**Okuma haritası:** [Motion Playbook](../../../docs/motion-playbook.md) yalnız §1 (kendi kanalın), §5, §6, §7, §8, §10, §11, §12. Playbook bir çerçevedir; `[öneri-denenmemiş]` eşikler yapılandırılabilir (kod sabiti değil, token ya da `VISUAL_THRESHOLDS`).
 
 ## Proje
 - `remotion/` kendi `package.json`'ı olan ayrı projedir. `remotion` ve tüm `@remotion/*` paketleri **aynı, tam sabitlenmiş** sürümdedir (şu an 4.0.547). Sürüm yükseltme EP işidir; 5.x'e geçmeden önce `LICENSE.md` yeniden okunur (plan §4).
@@ -16,7 +18,7 @@ Sahibi: **motion-graphics**. EP teslimi bu listeye göre kabul ya da ret eder.
 | Yol | Yazan |
 |---|---|
 | `remotion/src/productions/<id>/**` | motion-graphics (yalnız açık snapshot'taki prodüksiyon) |
-| `remotion/src/shared/**`, `remotion/src/gaming/**`, `remotion/src/ai/**` | motion-graphics |
+| `remotion/src/shared/**`, `remotion/src/ai/**`, `remotion/src/cost-culture/**` | motion-graphics |
 | `remotion/src/Root.tsx`, `remotion/src/index.ts`, `package.json`, `tsconfig.json`, `remotion.config.ts` | EP |
 | `channels/<kanal>/brand-tokens.json` | EP, kullanıcı kararıyla |
 | `remotion/out/` ve MEDIA_DIR `motion/` | EP'nin render'ı |
@@ -24,15 +26,24 @@ Sahibi: **motion-graphics**. EP teslimi bu listeye göre kabul ya da ret eder.
 Hook bu sınırı uygular (`tools/src/stages.ts` → `AGENT_WRITES['motion-graphics']`); `cs audit` sonradan denetler.
 
 ## Kompozisyon sözleşmesi
-- Boyut ve hız `remotion/src/shared/video.ts` → `VIDEO` (1920×1080, 30 fps). Elle sayı yazılmaz.
+- Boyut ve hız formattan gelir: uzun video `remotion/src/shared/video.ts` → `VIDEO` (1920×1080, 30 fps); dikey Short / C&C narrated-short 1080×1920 (`tools/src/formats.ts` `short-9x16`). Bileşen içinde boyut/fps `useVideoConfig()`'ten okunur; elle sayı yazılmaz.
 - Prodüksiyon girişi: `remotion/src/productions/<id>/index.tsx` bir `Compositions` bileşeni export eder (bir ya da daha çok `<Composition>`). Kompozisyon kimlikleri `<id>`'nin kısa hâliyle başlar. `Root.tsx`'e kaydı EP ekler.
-- Zaman kaynağı `words.json`'dır (`docs/edit-plan.md`). Sahne sınırı saniye olarak uydurulmaz; kelime indeksinden hesaplanır ve kareye `Math.round(t * 30)` ile yuvarlanır. `words.json` içeriği `inputProps` ile verilir; dosya yolu koda gömülmez.
-- Renk ve yazı tipleri kanal token dosyasından gelir (Gaming: `remotion/src/gaming/tokens.ts`). Kanal görsel kuralları: `gaming-retro-cinematic`.
+- Zaman kaynağı `words.json`'dır (`docs/edit-plan.md`). Sahne sınırı saniye olarak uydurulmaz; kelime indeksinden hesaplanır ve kareye `toFrame(s, fps)` ile çevrilir (`remotion/src/shared/timing.ts`; fps `useVideoConfig()`'ten, 30 elle yazılmaz). `words.json` içeriği `inputProps` ile verilir; dosya yolu koda gömülmez.
+- Renk ve yazı tipleri kanal token dosyasından gelir (Cost & Culture: `remotion/src/cost-culture/tokens.ts`). Kanal görsel kuralları: `channels/<channel>/BRANDING.md`.
 - Altyazı için `@remotion/captions` kullanılır; altyazı metni anlatımdan (words.json) gelir, yeniden yazılmaz.
+
+## Cost & Culture kiti (C.3-5; ayrıntı `channels/cost-culture/SCENE_KIT.md`)
+- **FPS'den bağımsız zaman (Playbook §11):** süre saniyede yazılır, kare `toFrame(s, fps)` ile; `useVideoConfig().fps` dışında fps varsayılmaz. Değişiklikten sonra EP framemd5 ile 10 kompozisyonu tabana karşı doğrular.
+- **Metin sığdırma (§7):** tek satırlık başlık ve şerit `kit/fit.ts` `fitLine` ile ölçülür (`@remotion/layout-utils` 4.0.547, `measureText`). Sığmazsa rolün `type_min_px` tabanına kadar küçülür; tabanda da sığmazsa render **"içerik azalt"** hatası verir. Boy tabanın altına indirilmez, sessiz küçültme yoktur.
+- **StackHeadline:** `DepthHeadline` `layout:'stack'` (≤3 kat, anlam sınırında böl, iniş sonrası sabit).
+- **Kelime zamanlı vurgu (§9):** `SerifEmphasis` `leadAt`/`tailAt` words.json kelime indeksine bağlanır; `KineticCaption` focus words.json'dan. Onset hedefi ±1 kare (`cs qc visual` ölçer).
+- **Kalıcı bindirme (§8):** SceneStack blokta `persist`; `DataCard`/`PriceTag` `hold` modu (sayaç yok, değer sabit). Çakışmayı kod önlemez; `cs qc visual` CRITICAL olarak yakalar → `region` ayrı planlanır.
+- **Künye şeridi:** `SourceStamp` `variant:'strip'` (dikeyde önerilen; `label` minimumunda ~40 karakter sığar). Köşe varyantı (`bl`/`br`) dikey güvenli alanın dışına düşer → CRITICAL.
+- **Probe sözleşmesi:** ölçülecek her metin öğesi `data-cc-tok` taşır ve blok `useLayoutProbe` kullanır; yoksa `cs qc visual` bloğu "ölçülemeyen" (CRITICAL) sayar.
 
 ## Deterministik render
 - Animasyon yalnız `useCurrentFrame()` ve `interpolate`/`spring` ile kareye bağlanır. `Math.random()`, `Date.now()`, CSS animasyonu/geçişi kullanılmaz (kare kare render'da tutarsızdır). Rastgelelik gerekirse `remotion`'ın `random(seed)` fonksiyonu.
-- Dış ağdan yazı tipi, görsel ya da veri çekilmez. Yazı tipleri ve `OFL.txt` repoya eklendikten sonra yerelden yüklenir (henüz eklenmedi).
+- Dış ağdan yazı tipi, görsel ya da veri çekilmez. Yazı tipleri yerelden `staticFile('fonts/…')` ile yüklenir (`remotion/public/fonts/`, gitignore'da; kurulum README'de).
 - Dış klip (`clip`) Remotion'a girmez: montajı `cs render` (ffmpeg) yapar. Remotion yalnız `own` grafik, motion ve klip üstü saydam bindirme (ör. `FootageFrame`) üretir.
 - Atıf, kanıt etiketi ve altyazı gibi metinler `inputProps` ile EP'den gelir (manifest, claim-ledger, words.json); kodda elle yazılmaz.
 

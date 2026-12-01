@@ -1,0 +1,218 @@
+{
+  "$comment": "Cost & Culture marka token'ları — tek kaynak. Remotion remotion/src/cost-culture/tokens.ts ile içe aktarır; geometri betiği (brand/build_brand.py) renkleri buradan okur. Kararlar: kullanıcı 2026-11-29 (P2 §0, K1, K2). motion-graphics ajanı bu dosyayı yazamaz. Görsel onay: kullanıcı 2026-11-29 (P2a kapandı). Görsel onay hukuki marka tescil onayı değildir.",
+  "status": "approved",
+  "selected_at": "2026-11-29",
+  "approved_at": "2026-11-29",
+  "channel": {
+    "id": "cost-culture",
+    "name": "Cost & Culture",
+    "tagline": "There’s more to the price.",
+    "tagline_parts": {
+      "$comment": "Kilit: ilk parça Space Grotesk, ikinci parça Instrument Serif Italic (SerifWord); lime vurgu ikinci parçada, karedeki tek lime odak kuralıyla.",
+      "sans": "There’s more",
+      "serif": "to the price."
+    },
+    "tagline_check": {
+      "date": "2026-11-29",
+      "method": "kısa web araması, tam ifade (3 sorgu)",
+      "result": "belirgin mevcut kullanım bulunmadı [web]",
+      "not_legal_clearance": true
+    },
+    "tagline_retired": [
+      {
+        "text": "Money shapes everything.",
+        "reason": "kullanıcı kararı 2026-11-29 (materyalist algı)"
+      },
+      {
+        "text": "Look beyond the price.",
+        "reason": "aynı nişte mevcut kullanım (Money Beneath fragman başlığı, 2026-11-22)"
+      },
+      {
+        "text": "Read between the prices.",
+        "reason": "kullanıcı tercih etmedi"
+      }
+    ],
+    "positioning": "The hidden economics of everyday life.",
+    "descriptor": "Business. Money. Culture.",
+    "handle": "@costandculture",
+    "availability_checked_by": "user",
+    "trademark_checked": false,
+    "trademark_note": "Görsel onay (2026-11-29) hukuki marka tescil ya da çakışma onayı değildir; tescil kontrolü kullanıcıdadır, Claude kaydetmez."
+  },
+  "palette": {
+    "id": "electric-editorial",
+    "ink": "#141414",
+    "paper": "#F4F1E8",
+    "lime": "#C5F04A",
+    "ash": "#91918D",
+    "white": "#FFFFFF"
+  },
+  "semantic": {
+    "$comment": "Ana paletin parçası değildir (K2, 2026-11-29). Yalnız zarar, düşüş ve olumsuz finansal veri; kodda yalnız tone='negative' ile açılır.",
+    "negative": "#E5484D"
+  },
+  "contrast": {
+    "$comment": "WCAG 2.x oranı (2 ondalık). brand/build_brand.py --check paletten yeniden hesaplar ve bu tabloyla karşılaştırır.",
+    "ink_on_paper": 16.31,
+    "ink_on_lime": 13.98,
+    "lime_on_ink": 13.98,
+    "lime_on_paper": 1.17,
+    "ash_on_ink": 5.82,
+    "ash_on_paper": 2.8,
+    "white_on_ink": 18.42,
+    "negative_on_ink": 4.71,
+    "negative_on_paper": 3.47,
+    "negative_on_lime": 2.97
+  },
+  "rules": {
+    "lime_never_text_or_line_on_paper": true,
+    "lime_on_paper_fill_only_with_ink_text": true,
+    "ash_text_on_ink_only": true,
+    "ash_on_paper_min_px_decorative": 48,
+    "negative_requires_tone_prop": true,
+    "negative_on_paper_large_text_only_min_px": 48,
+    "negative_on_lime_forbidden": true,
+    "max_lime_focus_per_frame": 1,
+    "symbol_exempt_from_lime_focus": true
+  },
+  "fonts": {
+    "sans": "Space Grotesk",
+    "serif": "Instrument Serif",
+    "mono": "IBM Plex Mono",
+    "roles": {
+      "sans": "başlık ve gövde",
+      "serif": "editoryal vurgu kelimesi ve slogan ikinci parçası (italik). Sembol ve logotype `&`'si DEĞİL (onlar Georgia Italic vektörü).",
+      "mono": "rakam, künye, veri"
+    },
+    "license": "OFL-1.1",
+    "source": "github.com/google/fonts (ofl/spacegrotesk, ofl/instrumentserif, ofl/ibmplexmono)",
+    "files_in_repo": false,
+    "files": {
+      "fonts/spacegrotesk/SpaceGrotesk[wght].ttf": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+      "fonts/instrumentserif/InstrumentSerif-Regular.ttf": "498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88",
+      "fonts/instrumentserif/InstrumentSerif-Italic.ttf": "08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385",
+      "fonts/ibmplexmono/IBMPlexMono-Regular.ttf": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+      "fonts/ibmplexmono/IBMPlexMono-Medium.ttf": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+      "fonts/ibmplexmono/IBMPlexMono-SemiBold.ttf": "d3c38e55c78f5b0f28009fddba4834ec503278936a5986032424c9bd2d23aa46"
+    }
+  },
+  "type_scale": {
+    "$comment": "px; Short 1080×1920, uzun 1920×1080. Satır yüksekliği oran.",
+    "vertical": {
+      "display": 132,
+      "h1": 96,
+      "h2": 68,
+      "body": 46,
+      "caption": 64,
+      "label": 30,
+      "data": 168,
+      "line_height": 1.02
+    },
+    "landscape": {
+      "display": 140,
+      "h1": 100,
+      "h2": 64,
+      "body": 40,
+      "caption": 54,
+      "label": 24,
+      "data": 180,
+      "line_height": 1.04
+    }
+  },
+  "type_min_px": {
+    "$comment": "[öneri-denenmemiş] Rol başına en küçük yazı boyu (px). Metin sığdırma (kit/fit.ts) rol ölçeğinin üstündeki boyları (ör. DepthHeadline xl) en çok buraya kadar küçültür; burada da sığmazsa 'içerik azalt' hatası verir — sessiz küçültme yok. `cs qc visual` en küçüğünü (label) mutlak taban alır. Eşikler denenmemiştir; pilot sonrası ayarlanabilir.",
+    "vertical": { "display": 132, "h1": 96, "h2": 68, "body": 46, "caption": 64, "label": 30, "data": 168 },
+    "landscape": { "display": 140, "h1": 100, "h2": 64, "body": 40, "caption": 54, "label": 24, "data": 180 }
+  },
+  "weights": {
+    "sans_display": 600,
+    "sans_body": 450,
+    "mono_data": 500
+  },
+  "tracking_em": {
+    "display": -0.03,
+    "body": -0.01,
+    "label": 0.08
+  },
+  "spacing_unit": 8,
+  "radius": {
+    "none": 0,
+    "sm": 2,
+    "md": 4
+  },
+  "safe_area": {
+    "vertical": {
+      "top": 240,
+      "bottom": 420,
+      "left": 72,
+      "right": 150
+    },
+    "landscape": {
+      "top": 96,
+      "bottom": 96,
+      "left": 128,
+      "right": 128
+    }
+  },
+  "motion": {
+    "$comment": "Süreler SANİYE (motion-playbook §11; C.2-4, 2026-11-30). Kare = toFrame(s, composition fps); 30 fps'te eski kare değerleriyle aynı (10/8–12/6/2/8). fps = Short ve uzun video kompozisyonlarının varsayılan fps'i; bileşenler fps'i composition'dan okur. easing_roles: bileşen eğri değil rol seçer (shared/easing.ts).",
+    "fps": 30,
+    "enter_s": 0.333,
+    "enter_s_range": [
+      0.267,
+      0.4
+    ],
+    "exit_s": 0.2,
+    "word_reveal_s": 0.067,
+    "underline_draw_s": 0.267,
+    "easing_roles": {
+      "arrive": "easing_out",
+      "exit": "easing_out",
+      "camera": "easing_in_out",
+      "color": "easing_in_out",
+      "counter": "easing_in_out"
+    },
+    "easing_out": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "easing_in_out": [
+      0.65,
+      0,
+      0.35,
+      1
+    ]
+  },
+  "symbol": {
+    "$comment": "Georgia Italic 'ampersand' glifinin vektör çizgisi + altında düz çizgi; kullanıcının referans SVG'sinin (160×160, font-size 112, baseline 111, çizgi M36 131 H124) yerleşimi, çizgi 4 → 3; ≤48 px küçük varyant. Logotype `&`'si de aynı glif (vektör). Görsel onay: kullanıcı 2026-11-29. Editoryal tipografi (Instrument Serif) bundan bağımsızdır. Geometri: brand/geometry.json (build_brand.py üretir).",
+    "status": "approved",
+    "glyph_font": "Georgia Italic",
+    "glyph": "ampersand",
+    "source_file": "C:/Windows/Fonts/georgiai.ttf",
+    "source_version": "Version 5.59",
+    "source_sha256": "d3e4bad27651d120ac8f2cea42cf4b4f077264fb243f66b3caffcfd35465f49b",
+    "source_license": "Microsoft supplied font (Windows). Dosya repoya ve medyaya kopyalanmaz; yalnız tek glifin çizgisi logo grafiğine dönüşür. Microsoft Font redistribution FAQ: 'we do not restrict you from making logos using the Windows-supplied fonts' (ev/öğrenci/ticari olmayan lisanslı uygulama hariç) [resmi, learn.microsoft.com/en-us/typography/fonts/font-faq, 2026-11-29]. Glif çizgisinin logoda vektöre çevrilmesi FAQ'ta ayrıca anılmıyor; hukuki değerlendirme değildir.",
+    "variants": [
+      "primary",
+      "inverse",
+      "mono-ink",
+      "mono-paper",
+      "small"
+    ],
+    "min_px_primary": 48,
+    "min_px_small": 16,
+    "approved_at": "2026-11-29",
+    "used_in": [
+      "symbol (tüm varyantlar)",
+      "wordmark & (yatay, yığılmış)"
+    ],
+    "license_uncertainty": {
+      "$comment": "Açık — kayıt altında, çözülmedi.",
+      "font_file_distributed": false,
+      "rule": "georgiai.ttf repoya, MEDIA_DIR'e, render paketine ya da yayın dosyalarına kopyalanmaz; yalnız build_brand.py yerel olarak okur. Çıktılarda yalnız tek glifin çizgisi (path) bulunur.",
+      "open_question": "Microsoft FAQ logo yapımını kısıtlamadığını söylüyor; glif çizgisinin vektöre çevrilip logo/marka olarak kullanılması ve olası tescili FAQ'ta ayrıca anılmıyor [belirsiz]. Tescil başvurusu öncesi lisans (Windows EULA / Monotype) kullanıcı tarafından değerlendirilmeli. Hukuki tavsiye değildir."
+    }
+  }
+}

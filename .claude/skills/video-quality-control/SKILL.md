@@ -7,6 +7,10 @@ description: Creator Studio video QC standardı — cs qc ölçümleri (ffprobe 
 
 Sahibi: **quality-control**. Ölçümü EP alır: `npm run cs -- qc <id>` (aşama ≥19; kare sayfaları varsayılan, `--no-sheets` kapatır) → `MEDIA_DIR/.../qc/measurements.json` ve kare sayfaları `MEDIA_DIR/.../qc/sheets/` (`sheet-NN.jpg`, `sheets.md`, `sheets.json`). Eşik tablosu ve G4 koşulları: `docs/edit-plan.md` § QC.
 
+**Okuma haritası:** [Motion Playbook](../../../docs/motion-playbook.md) yalnız §13, §14, §15.
+
+**Format bilinçli hedef:** çözünürlük ve fps prodüksiyonun formatından gelir (`tools/src/formats.ts`): uzun video 1920×1080, dikey Short / C&C narrated-short 1080×1920 (30 fps). Aşağıdaki tablodaki 1920×1080 yalnız uzun video içindir.
+
 ## Ölçülenler
 | Ölçüm | Araç | Hedef |
 |---|---|---|
@@ -33,6 +37,19 @@ Bölümler: **Özet** (geçti/kaldı, sayılar) · **Bulgular** (ölçümdeki he
 - Sahne başına orta kare, 4×4 sayfa; hücre etiketi `#hücre zaman`. `sheets.md` hücre → sahne → görsel tablosudur.
 - Sayfalar G4'e bağlı değildir (onay girdisi değil, bakış aracı). Önizleme değişirse yeniden üretilir; `sheets.json` önizleme sha256'sını taşır, eşleşmezse sayfalar eskidir.
 - Sayfada görülen sorun (logo/metin çakışması, yanlış klip, siyah ya da boş kare, HUD) `qc-report.md` Bulgular'a hücre ve sahne kimliğiyle yazılır; ölçüm dışı olduğu için şiddeti QC ajanı önerir, `open_critical`'ı değiştirmez.
+
+## Görsel QC — `cs qc visual` (Cost & Culture narrated-short; Playbook §13–§14)
+- EP çalıştırır: `npm run cs -- qc visual <id>` (aşama ≥19). Prodüksiyonun gerçek scene props'uyla `CCNarratedShort` bütün kareleri layout probe ile render edilir (yalnız `[data-cc-tok]` metin kutuları ölçülür) → `MEDIA_DIR/.../qc/visual.json` (önizleme sha256'sına bağlı). Varsa `motion-intents.json` şemaya göre doğrulanır ve ölçülür.
+- **CRITICAL** (G4'ü her zaman durdurur, kabul edilemez): taşma/kırpılma · güvenli alan ya da kare dışı · marka minimumunun altında metin · iki bloğun metin kutusu çakışması (çıkış payı hariç) · `claimId`'siz veri bloğu · ölçülemeyen ya da yerleşimi kayan blok.
+- **HIGH** (G4'ü durdurur; kullanıcı kabul edebilir): okuma tabanı (R7.1) · kontrast <4,5:1 · niyet uyuşmazlığı (`intent-timing/region/hold/stable/missing`) · vurgu onset farkı >1 kare.
+- **ADVISORY** (`advisory[]`; G4'ü **hiçbir zaman** durdurmaz, `open_critical`/HIGH sayımına girmez): ölü süre >3 sn · kahraman <%40 · medya üstünde ölçülemeyen kontrast · `feel` niyetleri.
+- Görsel HIGH kabulü qc-report `accepted_high` listesinde **`visual:<kod>@<at>`** biçimindedir (ör. `visual:contrast@2.5`); ses/teknik QC anahtarlarıyla karışmaz. Yalnız EP, kullanıcının açık kabulüyle yazar.
+- `g4-ready` C&C narrated-short'ta `qc/visual.json`'u ister: kayıt yoksa, önizleme sha'sı eşleşmiyorsa, açık CRITICAL ya da kabulsüz HIGH varsa durur; ADVISORY yalnız not olarak yazılır.
+- QC ajanı `visual.json` bulgularını qc-report Bulgular'a aynen taşır; ADVISORY'yi yükseltmez, CRITICAL'ı düşürmez. Eşikler `[öneri-denenmemiş]` ve `VISUAL_THRESHOLDS`'ta tek yerdedir.
+
+## Şiddete dayalı inceleme sırası (Playbook R15.1)
+1. `cs qc` (+ C&C'de `cs qc visual`) — ölçüm. 2. quality-control ajanı — yalnız ölçümleri ve sayfaları okur. 3. Taze göz: EP, videoyu bilmeyen ayrı bir alt ajana yalnız storyboard ve kare sayfalarını verip "yabancı tarifi" yazdırır; tarif storyboard niyetiyle karşılaştırılır (Shorts'ta isteğe bağlı). 4. Kullanıcı normal hızda izler.
+Her rapor kullanıcı izleyene kadar **"normal hızda izlenmedi"** beyanını taşır. Kullanıcı geri bildirimi Playbook R15.2 sözlüğüyle somut değişikliğe çevrilir; yalnız işaretlenen sahne değişir.
 
 ## Elle kontrol listesi (ölçülemeyen)
 - Anlatım ile görüntü uyumu, sahne geçişlerinin zamanlaması.

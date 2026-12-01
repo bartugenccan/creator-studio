@@ -6,7 +6,7 @@ import type { EditPlan, Scene, Word } from '../src/editplan.ts';
 import { ffmpegOk, ffprobe, hasFfmpeg } from '../src/media.ts';
 import { type SheetsRecord, previewSheets, sheetCells } from '../src/previewsheets.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { approvedProduction, media, setStage, writeMediaFile, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -32,28 +32,28 @@ test('sheetCells: orta kare, son kareye sınırlama, aynı kareye düşen sahne 
 
 test('previewSheets: 20 sahne → 2 sayfa (4×4), sheets.json önizleme sha256\'sına bağlı, sheets.md tablo', { skip: hasFfmpeg() ? false : 'ffmpeg yok', timeout: 120_000 }, () => {
   sb = sandbox();
-  approvedProduction(sb.cfg, GAMING_ID);
-  setStage(sb.cfg, GAMING_ID, 19);
-  writeMediaFile(sb.cfg, GAMING_ID, 'audio/raw/take1.wav', 'RIFF test');
+  approvedProduction(sb.cfg, CC_ID);
+  setStage(sb.cfg, CC_ID, 19);
+  writeMediaFile(sb.cfg, CC_ID, 'audio/raw/take1.wav', 'RIFF test');
   const words: Word[] = Array.from({ length: 20 }, (_, i) => ({ w: `w${i}`, start: i * 0.3, end: i * 0.3 + 0.25 }));
-  writeWords(sb.cfg, GAMING_ID, 'audio/raw/take1.wav', words);
+  writeWords(sb.cfg, CC_ID, 'audio/raw/take1.wav', words);
   const scenes: Scene[] = words.map((_, i) => ({ id: `s${i + 1}`, words: [i, i], visual: { type: 'color', color: '#101010' } }));
-  writePlan(sb.cfg, GAMING_ID, scenes);
+  writePlan(sb.cfg, CC_ID, scenes);
   const total = 19 * 0.3 + 0.25 + 0.5;
-  const preview = media(sb.cfg, GAMING_ID, 'render/preview.mp4');
-  writeMediaFile(sb.cfg, GAMING_ID, 'render/preview.mp4', '');
+  const preview = media(sb.cfg, CC_ID, 'render/preview.mp4');
+  writeMediaFile(sb.cfg, CC_ID, 'render/preview.mp4', '');
   ffmpegOk(['-loglevel', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=size=640x360:rate=30:duration=${total}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', preview], 'test önizleme');
 
-  const r = previewSheets(sb.cfg, { channel: 'gaming-entertainment', id: GAMING_ID });
+  const r = previewSheets(sb.cfg, { channel: 'cost-culture', id: CC_ID });
   assert.equal(r.record.cells.length, 20);
   assert.equal(r.record.sheets.length, 2);
   assert.deepEqual(readdirSync(r.dir).filter((f) => f.endsWith('.jpg')).sort(), ['sheet-01.jpg', 'sheet-02.jpg']);
-  const rec = JSON.parse(readFileSync(media(sb.cfg, GAMING_ID, 'qc/sheets/sheets.json'), 'utf8')) as SheetsRecord;
+  const rec = JSON.parse(readFileSync(media(sb.cfg, CC_ID, 'qc/sheets/sheets.json'), 'utf8')) as SheetsRecord;
   assert.equal(rec.sha256, sha256FileSync(preview));
-  assert.equal(rec.sheets[0]!.sha256, sha256FileSync(media(sb.cfg, GAMING_ID, 'qc/sheets/sheet-01.jpg')));
-  const p = ffprobe(media(sb.cfg, GAMING_ID, 'qc/sheets/sheet-01.jpg')).streams[0]!;
+  assert.equal(rec.sheets[0]!.sha256, sha256FileSync(media(sb.cfg, CC_ID, 'qc/sheets/sheet-01.jpg')));
+  const p = ffprobe(media(sb.cfg, CC_ID, 'qc/sheets/sheet-01.jpg')).streams[0]!;
   assert.equal(p.width, 4 * 480 + 3 * 4, '4 sütun × 480 + hücreler arası dolgu');
-  const md = readFileSync(media(sb.cfg, GAMING_ID, 'qc/sheets/sheets.md'), 'utf8');
+  const md = readFileSync(media(sb.cfg, CC_ID, 'qc/sheets/sheets.md'), 'utf8');
   assert.match(md, /\| 17 \| sheet-02\.jpg \| s17 \| 0:04\.9 \| color #101010 \|/);
   assert.match(md, /G4'e bağlı değildir/);
 });

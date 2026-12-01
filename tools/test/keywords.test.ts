@@ -7,7 +7,7 @@ import { type KeywordsCache, type KeywordsSummary, SUGGEST_URL, collectSeeds, co
 import { productionDir } from '../src/paths.ts';
 import type { HttpRequest, HttpResponse } from '../src/publish/http.ts';
 import { tagsLength } from '../src/publish/metadata.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, approvedProduction } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -16,7 +16,7 @@ afterEach(() => {
   sb = undefined;
 });
 
-const ID = GAMING_ID;
+const ID = CC_ID;
 const NOW = new Date('2026-11-27T10:00:00Z');
 const TITLES = '| # | Başlık | Arama |\n|---|---|---|\n| T1 | **GTA 6 Trailer vs Reality: Is Leonida Really Alive?** | 5 |\n| T2 | GTA 6\'s NPCs Feel Alive. Can We Prove It? | 4 |\n';
 

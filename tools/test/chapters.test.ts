@@ -1,6 +1,6 @@
-/** cs chapters ve açıklama bölüm denetimi. Pilot regresyonu gerçek pilot dosyalarını yalnız okur. */
+/** cs chapters ve açıklama bölüm denetimi. */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { CHAPTERS_FILE, cardChapters, chapterLines, chapterStamp, chaptersRun, findPhrase, headingChapters, scriptSections, upsertChapterSection } from '../src/chapters.ts';
@@ -9,30 +9,13 @@ import { productionDir } from '../src/paths.ts';
 import { chapterProblems, lastChapterProblems } from '../src/publish/metadata.ts';
 import { loadState, saveState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, approvedProduction, writeMediaFile, writePlan, writeWords } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
 afterEach(() => {
   sb?.cleanup();
   sb = undefined;
-});
-
-const PILOT = join(import.meta.dirname, '..', '..', 'productions', 'gaming-entertainment', 'gaming-gta6-living-world-001');
-const pj = <T>(f: string): T => JSON.parse(readFileSync(join(PILOT, f), 'utf8')) as T;
-
-test('pilot regresyonu: RetroTitleCard + zaman çizelgesi → açıklamadaki 8 satır', { skip: !existsSync(join(PILOT, 'overlay-plan.json')) }, () => {
-  const plan = pj<{ intro_seconds: number; pauses: { before_word: number; seconds: number; cut_at?: number }[] }>('edit-plan.json');
-  const words = pj<{ words: Word[] }>('words.json').words;
-  const elements = pj<{ elements: unknown[] }>('overlay-plan.json').elements as Parameters<typeof cardChapters>[2];
-  const { lines, introDropped } = chapterLines(cardChapters(plan, words, elements), 'Intro');
-  const want = ['0:00 Intro', '0:38 Welcome to Vice City', '1:38 Who Lives When You Look Away?', '2:21 Jason and Lucia, Off-Screen', '3:53 The Cast Rockstar Built', '5:29 From Red Dead to Vice City', '7:17 Open 24 Hours', '8:34 Built to Feel Alive'];
-  assert.deepEqual(lines, want);
-  assert.equal(introDropped, false);
-  // onaylı açıklamada aynı satırlar var ve kurallara uyuyor
-  const md = readFileSync(join(PILOT, 'publishing-metadata.md'), 'utf8');
-  for (const l of want) assert.ok(md.includes(`\n${l}`), l);
-  assert.deepEqual(chapterProblems(want.join('\n'), 636.43), []);
 });
 
 test('chapterStamp: aşağı yuvarlama ve saat biçimi', () => {
@@ -104,11 +87,11 @@ test('upsertChapterSection: yalnız öneri bölümü değişir', () => {
 });
 
 function setup(status: string, overlay?: unknown[]): string {
-  approvedProduction(sb!.cfg, GAMING_ID);
-  writeMediaFile(sb!.cfg, GAMING_ID, 'audio/raw/take1.wav', 'tone');
-  writeWords(sb!.cfg, GAMING_ID, 'audio/raw/take1.wav', WORDS);
-  writePlan(sb!.cfg, GAMING_ID, [{ id: 's1', words: [0, 39], visual: { type: 'color', color: '#000000' } }], { intro_seconds: 6, pauses: [{ before_word: 20, seconds: 2 }, { before_word: 30, seconds: 2 }] });
-  const dir = productionDir(sb!.cfg, CH, GAMING_ID);
+  approvedProduction(sb!.cfg, CC_ID);
+  writeMediaFile(sb!.cfg, CC_ID, 'audio/raw/take1.wav', 'tone');
+  writeWords(sb!.cfg, CC_ID, 'audio/raw/take1.wav', WORDS);
+  writePlan(sb!.cfg, CC_ID, [{ id: 's1', words: [0, 39], visual: { type: 'color', color: '#000000' } }], { intro_seconds: 6, pauses: [{ before_word: 20, seconds: 2 }, { before_word: 30, seconds: 2 }] });
+  const dir = productionDir(sb!.cfg, CH, CC_ID);
   if (overlay) writeFileSync(join(dir, 'overlay-plan.json'), JSON.stringify({ elements: overlay }));
   writeFileSync(join(dir, 'publishing-metadata.md'), `---\nstatus: ${status}\n---\n\n## Description\n\n\`\`\`text\nHi\n\`\`\`\n`);
   return dir;
@@ -117,13 +100,13 @@ function setup(status: string, overlay?: unknown[]): string {
 test('chaptersRun: kartlardan; draft metadata\'ya öneri bölümü, approved\'a dokunulmaz', () => {
   sb = sandbox();
   const cards = [
-    { id: 'SEC1', kind: 'RetroTitleCard', from: 20, leadIn: 'pause', data: { title: 'Second Act' } },
-    { id: 'SEC2', kind: 'RetroTitleCard', from: 30, leadIn: 'pause', data: { title: 'Third Act' } },
+    { id: 'SEC1', kind: 'ChapterCard', from: 20, leadIn: 'pause', data: { title: 'Second Act' } },
+    { id: 'SEC2', kind: 'ChapterCard', from: 30, leadIn: 'pause', data: { title: 'Third Act' } },
     { id: 'X', kind: 'InfoCard', from: 5, data: { title: 'not a chapter' } },
   ];
   const dir = setup('draft', cards);
   const logs: string[] = [];
-  assert.equal(chaptersRun(sb.cfg, GAMING_ID, {}, (l) => logs.push(l)), 0);
+  assert.equal(chaptersRun(sb.cfg, CC_ID, {}, (l) => logs.push(l)), 0);
   // SEC1: önceki kelime (19) bitişi = es başlangıcı: 6 + 19*1.5+1 = 35.5; SEC2: 6 + 29*1.5+1 + 2 = 52.5
   assert.deepEqual(logs.slice(0, 3), ['0:00 Intro', '0:35 Second Act', '0:52 Third Act']);
   assert.match(readFileSync(join(dir, CHAPTERS_FILE), 'utf8'), /SEC1/);
@@ -136,7 +119,7 @@ test('chaptersRun: kartlardan; draft metadata\'ya öneri bölümü, approved\'a 
   const dir2 = setup('approved', cards);
   const before = sha256FileSync(join(dir2, 'publishing-metadata.md'));
   const logs2: string[] = [];
-  assert.equal(chaptersRun(sb.cfg, GAMING_ID, { introLabel: 'Cold open' }, (l) => logs2.push(l)), 0);
+  assert.equal(chaptersRun(sb.cfg, CC_ID, { introLabel: 'Cold open' }, (l) => logs2.push(l)), 0);
   assert.equal(logs2[0], '0:00 Cold open');
   assert.equal(sha256FileSync(join(dir2, 'publishing-metadata.md')), before);
   assert.ok(logs2.some((l) => /approved; dokunulmadı/.test(l)));
@@ -147,14 +130,14 @@ test('chaptersRun: kart yoksa onaylı senaryo başlıkları; eşleşmezse hata',
   const dir = setup('draft');
   const script = '---\ntitle: t\n---\n\n## Open\nHello w1 w2 w3.\n\n## Middle\nSecond w21 w22.\n\n## End\nw30 w31 w32 w33.\n';
   writeFileSync(join(dir, 'script.v1.md'), script);
-  const s = loadState(sb.cfg, GAMING_ID);
+  const s = loadState(sb.cfg, CC_ID);
   s.gates.G2!.files = { 'script.v1.md': sha256FileSync(join(dir, 'script.v1.md')) };
   saveState(sb.cfg, s);
   const logs: string[] = [];
-  assert.equal(chaptersRun(sb.cfg, GAMING_ID, {}, (l) => logs.push(l)), 0);
+  assert.equal(chaptersRun(sb.cfg, CC_ID, {}, (l) => logs.push(l)), 0);
   // Open 6 sn'de (<10) → 0:00; Middle 6+30+2=38; End 6+45+4=55
   assert.deepEqual(logs.slice(0, 3), ['0:00 Open', '0:38 Middle', '0:55 End']);
 
   writeFileSync(join(dir, 'script.v1.md'), script.replace('Second w21 w22.', 'Nothing matches here.'));
-  assert.throws(() => chaptersRun(sb!.cfg, GAMING_ID, {}, () => {}), /Middle.*bulunamadı/);
+  assert.throws(() => chaptersRun(sb!.cfg, CC_ID, {}, () => {}), /Middle.*bulunamadı/);
 });

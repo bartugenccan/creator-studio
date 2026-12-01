@@ -3,13 +3,15 @@
  * qc/measurements.json'a yazılır ve render'ın sha256'sına bağlanır. quality-control ajanı
  * qc-report.md'yi bu ölçümden yazar; G4 ölçümün güncel ve açık CRITICAL'sız olmasını ister.
  *
- * Hedefler [web, plan §4]: H.264 High, yuv420p, 1920x1080, 30 fps, faststart; AAC-LC 48 kHz stereo;
- * −14 LUFS / −1 dBTP (endüstri pratiği; YouTube resmi hedef yayımlamıyor).
+ * Hedefler [web, plan §4]: H.264 High, yuv420p, faststart; AAC-LC 48 kHz stereo; −14 LUFS / −1 dBTP
+ * (endüstri pratiği; YouTube resmi hedef yayımlamıyor). Boyut, fps ve süre sınırı prodüksiyonun format
+ * profilinden gelir (formats.ts; uzun 16:9 1920x1080@30, dikey Short 1080x1920@30 ≤60 sn).
  */
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { loadEditPlan, loadWords, sceneTimings } from './editplan.ts';
 import { type Interval, type Loudness, ffmpeg, ffprobe, frameRate, moovBeforeMdat, parseBlackdetect, parseEbur128, parseSilencedetect } from './media.ts';
+import { FORMAT_PROFILES, type FormatProfile, formatProfile } from './formats.ts';
 import { type Config, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
 import type { State } from './state.ts';
 import { fail, fileExists, nowIso, sha256FileSync, toPosix, writeJson } from './util.ts';
@@ -17,6 +19,7 @@ import { fail, fileExists, nowIso, sha256FileSync, toPosix, writeJson } from './
 export const MEASUREMENTS_SCHEMA = 'creator-studio/qc-measurements@1';
 export const MEASUREMENTS_FILE = 'qc/measurements.json';
 
+/** Kodlama hedefleri. width/height/fps uzun 16:9 profilinin değerleridir; değerlendirme profili kullanır. */
 export const TARGET = {
   width: 1920,
   height: 1080,
@@ -89,15 +92,16 @@ const EPS = 0.05;
 const inside = (x: Interval, rs: Interval[]): boolean => rs.some((r) => x.start >= r.start - EPS && x.end <= r.end + EPS);
 
 /** Saf değerlendirme: ölçümlerden bulgular (test edilebilir). */
-export function evaluate(m: Omit<Measurements, 'findings' | 'open_critical'>, dark: Interval[]): Finding[] {
+export function evaluate(m: Omit<Measurements, 'findings' | 'open_critical'>, dark: Interval[], profile: FormatProfile = FORMAT_PROFILES['long-16x9']): Finding[] {
   const f: Finding[] = [];
   const crit = (code: string, message: string, at?: number): void => void f.push({ severity: 'CRITICAL', code, message, ...(at !== undefined ? { at } : {}) });
   const v = m.video;
   if (v.codec !== TARGET.videoCodec) crit('video-codec', `video codec ${String(v.codec)} (hedef ${TARGET.videoCodec})`);
   if (v.profile !== TARGET.videoProfile) crit('video-profile', `H.264 profili ${String(v.profile)} (hedef ${TARGET.videoProfile})`);
   if (v.pix_fmt !== TARGET.pixFmt) crit('pix-fmt', `piksel biçimi ${String(v.pix_fmt)} (hedef ${TARGET.pixFmt})`);
-  if (v.width !== TARGET.width || v.height !== TARGET.height) crit('resolution', `çözünürlük ${v.width}x${v.height} (hedef ${TARGET.width}x${TARGET.height})`);
-  if (Math.abs(v.fps - TARGET.fps) > 0.01) crit('fps', `kare hızı ${v.fps} (hedef ${TARGET.fps})`);
+  if (v.width !== profile.width || v.height !== profile.height) crit('resolution', `çözünürlük ${v.width}x${v.height} (hedef ${profile.width}x${profile.height}, ${profile.key})`);
+  if (Math.abs(v.fps - profile.fps) > 0.01) crit('fps', `kare hızı ${v.fps} (hedef ${profile.fps})`);
+  if (profile.maxDuration !== null && m.duration > profile.maxDuration + DETECT.durationTolerance) crit('max-duration', `süre ${m.duration} sn > ${profile.key} sınırı ${profile.maxDuration} sn`);
   if (m.faststart !== true) crit('faststart', `moov kutusu mdat'tan önce değil (faststart yok)`);
   const a = m.audio;
   if (!a) crit('audio-missing', 'ses akışı yok');
@@ -130,7 +134,7 @@ export function evaluate(m: Omit<Measurements, 'findings' | 'open_critical'>, da
 }
 
 /** `rel` prodüksiyon medya klasörüne göre (varsayılan render/preview.mp4). */
-export function runQc(cfg: Config, s: Pick<State, 'channel' | 'id'>, rel = 'render/preview.mp4'): Measurements {
+export function runQc(cfg: Config, s: Pick<State, 'channel' | 'id'> & Partial<Pick<State, 'format'>>, rel = 'render/preview.mp4'): Measurements {
   const relPosix = toPosix(rel);
   if (!relPosix.startsWith('render/') || relPosix.includes('..')) fail(`QC yalnız render/ altındaki dosyayı ölçer: ${rel}`);
   const media = requireMediaDir(cfg);
@@ -184,7 +188,7 @@ export function runQc(cfg: Config, s: Pick<State, 'channel' | 'id'>, rel = 'rend
     black,
     silence,
   };
-  const findings = evaluate(base, dark.ranges);
+  const findings = evaluate(base, dark.ranges, formatProfile(s.channel, s.format));
   const m: Measurements = { ...base, findings, open_critical: findings.filter((x) => x.severity === 'CRITICAL').length };
   const out = join(prodMedia, MEASUREMENTS_FILE);
   mkdirSync(dirname(out), { recursive: true });

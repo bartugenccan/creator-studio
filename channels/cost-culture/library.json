@@ -1,0 +1,171 @@
+{
+  "channel": "cost-culture",
+  "root": "${MEDIA_DIR}/library/cost-culture",
+  "note": "Kanal düzeyi, videolar arası yeniden kullanılan medya. Dosyalar repo dışında (MEDIA_DIR). Prodüksiyonlar kopya alır; kopyanın sha256'sı buradakiyle aynı olmalı. Vektör kaynaklar repoda: channels/cost-culture/brand/svg (build_brand.py üretir); raster/hareket: render_assets.py. Görsel onay: kullanıcı 2026-11-29 — hukuki marka tescil onayı değildir.",
+  "status": "approved",
+  "items": [
+    {
+      "id": "ccendcard",
+      "kind": "motion",
+      "path": "brand/motion/CCEndCard.mp4",
+      "sha256": "fd2766e8fc608461937b64194b3731702c155d58e0be9b5434df399a1e619ce4",
+      "role": "uzun video bitiş ekranı, 20 sn, 1920×1080",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCEndCard (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccshortclose",
+      "kind": "motion",
+      "path": "brand/motion/CCShortClose.mp4",
+      "sha256": "9761d06469c0a81fd52032fe141d04b65819558a759b65ee74a541eceda63332",
+      "role": "Short kapanışı, 2 sn, 1080×1920",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCShortClose (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccshortopen",
+      "kind": "motion",
+      "path": "brand/motion/CCShortOpen.mov",
+      "sha256": "fcf50bc55f2773c2496009227c85c9bc77797f1964cabdc51305da5ad047663d",
+      "role": "Short açılış imzası, ink sahne üstü bindirme, 1,6 sn, ProRes 4444 alfa — ilk içerik sahnesiyle 0. karede başlar",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCShortOpen (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccshortopen-paper",
+      "kind": "motion",
+      "path": "brand/motion/CCShortOpen-paper.mov",
+      "sha256": "60c14cd843924f719dd5c92c504b2f61a05281e9939a5c8890b5e9c0f98d9252",
+      "role": "Short açılış imzası, paper sahne üstü bindirme, 1,6 sn, ProRes 4444 alfa",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCShortOpen (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccbanner",
+      "kind": "still",
+      "path": "brand/stills/CCBanner.png",
+      "sha256": "527c37a8c8447ad828b6fe5914b08606d97ecc7eaf6aea10ae3e968c7520d4c9",
+      "role": "YouTube kanal kapağı 2560×1440",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCBanner (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccbanner-guides",
+      "kind": "still",
+      "path": "brand/stills/CCBanner-guides.png",
+      "sha256": "98fcdbd992fa1e7eb407d0f35ca8ad4e0e4625cf319ec53c84cfef5d36dc5056",
+      "role": "kapak güvenli alan kılavuzu (yüklenmez)",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCBanner (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccbrandboard",
+      "kind": "still",
+      "path": "brand/stills/CCBrandBoard.png",
+      "sha256": "a7dc5a8a15f23da97052ba1eb0fe2dc335f203c612ae8bc0255f07686c54466a",
+      "role": "marka panosu (P2a, onaylı)",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCBrandBoard (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccendcard-f599",
+      "kind": "still",
+      "path": "brand/stills/CCEndCard-f599.png",
+      "sha256": "936c182e57050016a2a0d326b9de6eeddfe1a7f5fef210332f1bd9a5de1e944b",
+      "role": "bitiş ekranı son kare",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCEndCard (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccendcard-f599-guides",
+      "kind": "still",
+      "path": "brand/stills/CCEndCard-f599-guides.png",
+      "sha256": "790ae397f39153ec1830aeafe34de5bf6eb0eb96ed9c8336c26488831e573a1e",
+      "role": "bitiş ekranı öğe yerleri kılavuzu (yüklenmez)",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCEndCard (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccprofile",
+      "kind": "still",
+      "path": "brand/stills/CCProfile.png",
+      "sha256": "230fd1bee5ea9fb1c284b818c10533b88272f8307e8c7f5722c15a590a309ab1",
+      "role": "YouTube profil görseli 800×800, birincil",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCProfile (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccprofile-circle-guide",
+      "kind": "still",
+      "path": "brand/stills/CCProfile-circle-guide.png",
+      "sha256": "9870f9a621a4255ee84b925d3dcd3053b602e55ac107e6d7701b1db5d6a33937",
+      "role": "profil daire kırpma kılavuzu (yüklenmez)",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCProfile (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccprofile-inverse",
+      "kind": "still",
+      "path": "brand/stills/CCProfile-inverse.png",
+      "sha256": "aa0cc7c88ce312b115e58cf968a537212074e76e057e7e2433fe8cc80089c320",
+      "role": "profil görseli, ters varyant (yedek)",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCProfile (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccshortclose-f59",
+      "kind": "still",
+      "path": "brand/stills/CCShortClose-f59.png",
+      "sha256": "79f517411f3b409dbe865fb9b31d303264d9c6790a1e6f820fa0451f61e2175f",
+      "role": "Short kapanış son kare",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCShortClose (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccshortopen-f30",
+      "kind": "still",
+      "path": "brand/stills/CCShortOpen-f30.png",
+      "sha256": "193ffcec82308780b3fd26a71951192e4b5901b4cddc3f3ecdf771cad8eeb60d",
+      "role": "Short açılış imzası, bekleme karesi (önizleme zemini)",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCShortOpen (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccsymbolreview",
+      "kind": "still",
+      "path": "brand/stills/CCSymbolReview.png",
+      "sha256": "a2503fe1a6120f44a0115797937ca194dd1b464631036cc04ccebd634f08a92a",
+      "role": "sembol + slogan onay sayfası (arşiv)",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCSymbolReview (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "ccwatermark",
+      "kind": "still",
+      "path": "brand/stills/CCWatermark.png",
+      "sha256": "f24f3e581347c18ffd781982810ee125bc8443f816ee06de63ec6538fe51acc3",
+      "role": "YouTube filigranı 150×150",
+      "license": "kendi üretimimiz; yazı tipleri OFL-1.1 (Space Grotesk, Instrument Serif, IBM Plex Mono); sembol/logotype `&`'si Georgia Italic glif çizgisi (vektör; font dosyası dağıtılmaz — lisans belirsizliği brand-tokens.json symbol.license_uncertainty)",
+      "source": "remotion/src/cost-culture · CCWatermark (channels/cost-culture/brand/render_assets.py)"
+    },
+    {
+      "id": "illustration-direction-b-light-dark",
+      "kind": "reference",
+      "path": "brand/illustration/direction-b-light-dark.png",
+      "sha256": "7e9dd48a46e1ffc6f252f6ca5fc6d38a9be41e47a9ae118617364f5d27cd93f1",
+      "role": "onaylı illüstrasyon yönü B (Refined Editorial) görsel referansı: 5 nesne, açık + koyu zemin",
+      "license": "kendi üretimimiz (saf SVG, headless Chrome ile raster)",
+      "source": "channels/cost-culture/brand/illustration (build_b.py, compare.py) · kullanıcı onayı 2026-12-01"
+    },
+    {
+      "id": "illustration-compare-a-b",
+      "kind": "reference",
+      "path": "brand/illustration/compare-a-b.png",
+      "sha256": "349e3ef5fedff85de67b47bcd582e19445316937341e6685464b36c2b42b1596",
+      "role": "illüstrasyon yönü A (arşiv) ↔ B (onaylı) karşılaştırması, açık + koyu zemin; referans",
+      "license": "kendi üretimimiz (saf SVG, headless Chrome ile raster)",
+      "source": "channels/cost-culture/brand/illustration (build_b.py, compare.py) · kullanıcı onayı 2026-12-01"
+    }
+  ],
+  "approved_at": "2026-11-29"
+}

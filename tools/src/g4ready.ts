@@ -19,6 +19,7 @@ import { type Finding, MEASUREMENTS_FILE, type Measurements } from './qc.ts';
 import { PREVIEW } from './render.ts';
 import { loadState, type State } from './state.ts';
 import { readJson, sha256FileSync } from './util.ts';
+import { needsVisualQc, VISUAL_FILE, type VisualRecord, visualGate } from './visualqc.ts';
 import { parseFrontmatter } from './vault.ts';
 
 export const SHEETS_JSON = `${SHEETS_DIR}/sheets.json`;
@@ -96,6 +97,14 @@ export function g4Readiness(cfg: Config, s: State): G4Readiness {
     if (acc) notes.push(`kullanıcının kabul ettiği HIGH: ${acc}`);
     const med = meas.findings.filter((f) => f.severity === 'MEDIUM' || f.severity === 'LOW').length;
     if (med) notes.push(`MEDIUM/LOW: ${med} (paketi durdurmaz; pakette listelenir)`);
+  }
+
+  // C&C anlatımlı Short: görsel QC + hareket niyeti (C.3-8/9) zorunlu; ADVISORY yalnız not.
+  if (needsVisualQc(s)) {
+    const vAbs = join(media, VISUAL_FILE);
+    const v = visualGate(existsSync(vAbs) ? readJson<VisualRecord>(vAbs) : null, previewSha, fm.accepted_high);
+    problems.push(...v.problems);
+    notes.push(...v.notes);
   }
 
   const m = validateManifest(cfg, s);

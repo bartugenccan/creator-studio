@@ -1,5 +1,7 @@
 # Creator Studio — Uygulama Planı (v1, revizyon 4)
 
+> **Not (2026-12-01, [açık karar 28](architecture.md#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` kanalları repodan kaldırıldı. Bu belgede geçen Gaming / Short / GTA 6 bölümleri ve örnekleri tarihseldir, uygulanmaz. Aktif kanallar: `ai-product-building`, `cost-culture`.
+
 ## Context
 İki İngilizce YouTube kanalı (AI & Product Building, Gaming & Entertainment) için Claude Code ile yönetilen, çok ajanlı ve onay kapılı bir video üretim sistemi. Akış: fikir → araştırma → senaryo → eleştiri → yönetmenlik → kayıt → kurgu → QC → yayın. Son kararı her zaman kullanıcı verir. Plan neyin hazır olduğunu, neyin kurulacağını ve neyin geliştirileceğini ayırır, 60 sn'lik bir Gaming pilotuna kadar fazlar halinde ilerler.
 

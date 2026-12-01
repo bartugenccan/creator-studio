@@ -36,8 +36,3 @@ test('video sözleşmesi docs/edit-plan.md ile aynı (1920×1080, 30 fps)', () =
   assert.match(src, /fps:\s*30/);
 });
 
-test('gaming token dosyası brand-tokens.json\'ı içe aktarır (değer kopyası yok)', () => {
-  const src = readFileSync(join(RM, 'src', 'gaming', 'tokens.ts'), 'utf8');
-  assert.match(src, /channels\/gaming-entertainment\/brand-tokens\.json/);
-  assert.doesNotMatch(src, /#[0-9A-Fa-f]{6}/, 'tokens.ts içinde sabit renk olmamalı');
-});

@@ -9,7 +9,7 @@ import { loadState, saveState } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
 import { startedProduction, write } from './helpers.ts';
 
-export const CH: Channel = 'gaming-entertainment';
+export const CH: Channel = 'cost-culture';
 
 export const SCRIPT = `---
 title: test

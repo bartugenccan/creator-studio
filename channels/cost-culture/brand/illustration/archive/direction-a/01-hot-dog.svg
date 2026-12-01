@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Hot dog">
+<title>Hot dog — Cost &amp; Culture illustration test (experimental)</title>
+<defs>
+  <pattern id="cc-hd-ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5" cy="5" r="2.7" fill="#141414"/>
+  </pattern>
+  <pattern id="cc-hd-htf" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="4" cy="4" r="1.5" fill="#141414"/>
+  </pattern>
+  <filter id="cc-hd-print" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="12" dy="12" result="off"/>
+    <feFlood flood-color="#141414" style="flood-color:var(--cc-shadow,#141414)" result="sc"/>
+    <feComposite in="sc" in2="off" operator="in" result="shadow"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.08  2.2 0 0 0 -1.15" result="specks"/>
+    <feComposite in="specks" in2="SourceAlpha" operator="in" result="grain"/>
+    <feComponentTransfer in="grain" result="grainSoft"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grainSoft"/></feMerge>
+  </filter>
+</defs>
+<g filter="url(#cc-hd-print)">
+<path d="M118,262 C118,214 150,196 196,196 H404 C450,196 482,214 482,262 Z" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106.0,226 H494.0 A50.0,50.0 0 0 1 494.0,326 H106.0 A50.0,50.0 0 0 1 106.0,226 Z" fill="#B86B45" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cc-hd-c1"><path d="M0,282 H600 V600 H0 Z"/></clipPath><path d="M106.0,226 H494.0 A50.0,50.0 0 0 1 494.0,326 H106.0 A50.0,50.0 0 0 1 106.0,226 Z" fill="url(#cc-hd-ht)" opacity="0.55" clip-path="url(#cc-hd-c1)"/>
+<path d="M120,248 H330" fill="none" stroke="#F4F1E8" stroke-width="8" stroke-linecap="round"/>
+<path d="M92,250 Q84,276 92,302" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M508,250 Q516,276 508,302" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150,262 L170,248 L206,280 L242,248 L278,280 L314,248 L350,280 L386,248 L422,280 L458,248" fill="none" stroke="#C5F04A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" transform="translate(5,-4)"/>
+<path d="M150,262 L170,248 L206,280 L242,248 L278,280 L314,248 L350,280 L386,248 L422,280 L458,248" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M108,352 C122,388 150,402 180,402 H420 C450,402 478,388 492,352 C482,396 452,420 412,420 H188 C148,420 118,396 108,352 Z" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M96,300 Q300,322 504,300 C504,372 470,400 420,402 H180 C130,400 96,372 96,300 Z" fill="#E6D8B9" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cc-hd-c2"><path d="M0,366 H600 V600 H0 Z"/></clipPath><path d="M96,300 Q300,322 504,300 C504,372 470,400 420,402 H180 C130,400 96,372 96,300 Z" fill="url(#cc-hd-ht)" opacity="0.45" clip-path="url(#cc-hd-c2)"/>
+<path d="M140,330 Q220,338 300,338" fill="none" stroke="#F4F1E8" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg>

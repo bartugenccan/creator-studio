@@ -1,0 +1,147 @@
+{
+ "kind": "test-render sound cues (estimated timeline)",
+ "bpm": 92,
+ "music_stop": 47.635,
+ "hit": 50.656,
+ "seconds": 56.0,
+ "sfx": [
+  {
+   "sfx": "tag-whoosh",
+   "at": 0.0,
+   "word_index": 0,
+   "gain": 0.22
+  },
+  {
+   "sfx": "tag-land",
+   "at": 0.3,
+   "word_index": 0,
+   "gain": 0.62
+  },
+  {
+   "sfx": "tag-click",
+   "at": 0.31,
+   "word_index": 0,
+   "gain": 0.09
+  },
+  {
+   "sfx": "to-factory",
+   "at": 5.48,
+   "word_index": 12,
+   "gain": 0.24
+  },
+  {
+   "sfx": "belt-clank",
+   "at": 7.077,
+   "word_index": 15,
+   "gain": 0.07
+  },
+  {
+   "sfx": "belt-clank",
+   "at": 7.417,
+   "word_index": 15,
+   "gain": 0.07800000000000001
+  },
+  {
+   "sfx": "belt-clank",
+   "at": 7.757,
+   "word_index": 15,
+   "gain": 0.08600000000000001
+  },
+  {
+   "sfx": "belt-clank",
+   "at": 8.097,
+   "word_index": 15,
+   "gain": 0.094
+  },
+  {
+   "sfx": "belt-clank",
+   "at": 8.437,
+   "word_index": 15,
+   "gain": 0.10200000000000001
+  },
+  {
+   "sfx": "why-hit",
+   "at": 9.609,
+   "word_index": 21,
+   "gain": 0.6
+  },
+  {
+   "sfx": "coin",
+   "at": 13.908,
+   "word_index": 33,
+   "gain": 0.13
+  },
+  {
+   "sfx": "document-in",
+   "at": 20.66,
+   "word_index": 53,
+   "gain": 0.2
+  },
+  {
+   "sfx": "highlight",
+   "at": 23.252,
+   "word_index": 59,
+   "gain": 0.16
+  },
+  {
+   "sfx": "card-2025",
+   "at": 25.413,
+   "word_index": 62,
+   "gain": 0.16
+  },
+  {
+   "sfx": "card-2025-set",
+   "at": 25.838,
+   "word_index": 63,
+   "gain": 0.3
+  },
+  {
+   "sfx": "card-2018",
+   "at": 38.609,
+   "word_index": 93,
+   "gain": 0.34
+  },
+  {
+   "sfx": "figure-hit",
+   "at": 47.295,
+   "word_index": 114,
+   "gain": 0.5
+  },
+  {
+   "sfx": "tag-grow",
+   "at": 49.727,
+   "word_index": 119,
+   "gain": 0.2
+  },
+  {
+   "sfx": "tag-fill-impact",
+   "at": 50.656,
+   "word_index": 120,
+   "gain": 0.95
+  },
+  {
+   "sfx": "tag-fill-ring",
+   "at": 50.656,
+   "word_index": 120,
+   "gain": 0.1
+  },
+  {
+   "sfx": "brief-click",
+   "at": 53.124,
+   "word_index": 126,
+   "gain": 0.5
+  },
+  {
+   "sfx": "close-whoosh",
+   "at": 53.75,
+   "word_index": null,
+   "gain": 0.2
+  },
+  {
+   "sfx": "breath-bed",
+   "at": 47.635,
+   "word_index": 117,
+   "gain": 0.2
+  }
+ ]
+}

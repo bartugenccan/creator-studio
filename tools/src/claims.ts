@@ -7,7 +7,7 @@
  * Diğer yorumlardaki kimlikler (ör. "C40–C61 anlatımda kullanılmaz") sayılmaz.
  *
  * Boşluk: ledger'da yok · `sources` boş · sources.csv'de olmayan kaynak · etiket SPECULATION ya da tanınmayan etiket.
- * INTERPRETATION + kaynak destekli sayılır, "yorum dili" olarak listelenir (skeptic denetler). EP varsayılanı;
+ * INTERPRETATION + kaynak destekli sayılır, "yorum dili" olarak listelenir (script-doctor ve EP denetler). EP varsayılanı;
  * kullanıcı "emin değilim" dedi (2026-11-27), gerekirse değiştirilir.
  */
 import { readFileSync } from 'node:fs';
@@ -134,7 +134,7 @@ export function claimsRun(cfg: Config, id: string, log: (l: string) => void): nu
   const r = claimsReport(cfg, s);
   log(`senaryo: ${r.script ?? '—'} · kullanılan iddia: ${r.cited.length} · boşluk: ${r.gaps.length}`);
   for (const g of r.gaps) log(`  BOŞLUK ${g.id}: ${g.problem}`);
-  if (r.interpretation.length) log(`yorum dili (INTERPRETATION, kaynaklı; skeptic denetler): ${r.interpretation.join(', ')}`);
+  if (r.interpretation.length) log(`yorum dili (INTERPRETATION, kaynaklı; script-doctor ve EP denetler): ${r.interpretation.join(', ')}`);
   log(`araştırma turu: ${r.researchRounds} / ${r.limit}${r.overLimit ? ' — sınır aşıldı' : ''}`);
   if (r.gaps.length && r.researchRounds >= r.limit) log('→ boşluk var ve tur sınırına ulaşıldı: yeni araştırma turundan önce kullanıcıya sor (iddiayı çıkar / yumuşat / bir tur daha).');
   else if (r.gaps.length) log('→ boşluk var: hedefli araştırma turu (yalnız bu iddialar) ya da senaryodan çıkarma.');

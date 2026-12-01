@@ -29,11 +29,11 @@ export function sandbox(opts: { media?: boolean } = {}): Sandbox {
   return { root, cfg, cleanup: () => rmSync(root, { recursive: true, force: true }) };
 }
 
-export const GAMING_ID = 'gaming-test-story-001';
+export const CC_ID = 'cc-test-story-001';
 export const AI_ID = 'ai-test-howto-001';
 
 export function evaluatedIdea(cfg: Config, id: string, channel: Channel, verdict: Verdict = 'ACCEPT'): void {
-  createIdea(cfg, { id, title: `Test ${id}`, channel, format: channel === 'gaming-entertainment' ? 'cinematic-entertainment-essay' : 'how-to', date: '2026-11-25' });
+  createIdea(cfg, { id, title: `Test ${id}`, channel, format: channel === 'cost-culture' ? 'long-explainer' : 'how-to', date: '2026-11-25' });
   const dir = join(cfg.repoRoot, 'evaluations', channel);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, `${id}.md`), `---\nidea: ${id}\nverdict: ${verdict}\n---\n\n# Değerlendirme\n`);

@@ -24,7 +24,7 @@
 | # | Seçim | Gerekçe |
 |---|---|---|
 | A1 | **A1-a** tam ekran + kurguda yakınlaştırma ve imleç vurgusu | Kod ve arayüz metni en büyük boyutta kalır; okunurluk önceliklidir |
-| A2 | **A2-a** yalnız ses | Planla ve Gaming ile tutarlı; ek kamera düzeni gerekmez |
+| A2 | **A2-a** yalnız ses | Planla tutarlı; ek kamera düzeni gerekmez |
 | A3 | **A3-b** açılışta iddia kartı, sonda hüküm kartı | Merak döngüsü kurar; hüküm metin + ikon + renkle gösterilir (sabit kural) |
 
 Kullanıcı istediği an değiştirebilir. Bileşenler (ör. `ScreenZoom`, `CursorHighlight`) ertelendi; gerçek storyboard olmadan yazılmaz.
@@ -40,7 +40,7 @@ Kullanıcı istediği an değiştirebilir. Bileşenler (ör. `ScreenZoom`, `Curs
 ### A2 · Anlatıcı görünürlüğü
 | Seçenek | Açıklama |
 |---|---|
-| A2-a | Yalnız ses (Gaming ile tutarlı) |
+| A2-a | Yalnız ses |
 | A2-b | Köşede kamera (ek kayıt düzeni gerekir, planda yok) |
 
 ### A3 · FACT OR HYPE hüküm kartı

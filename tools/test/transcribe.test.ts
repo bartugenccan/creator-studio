@@ -10,7 +10,7 @@ import { productionDir } from '../src/paths.ts';
 import { loadState } from '../src/state.ts';
 import { type WhisperRunner, runWhisper, transcribe } from '../src/transcribe.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, WORDS, approvedProduction, media, writeMediaFile } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -28,8 +28,8 @@ const fake: (words?: typeof WORDS) => WhisperRunner & { calls: string[] } = (wor
 
 function setup(): string {
   sb = sandbox();
-  approvedProduction(sb.cfg, GAMING_ID);
-  return GAMING_ID;
+  approvedProduction(sb.cfg, CC_ID);
+  return CC_ID;
 }
 
 test('transcribe: tek kayıt → words.json (schema, audio_sha256, model); narration-diff okur', () => {

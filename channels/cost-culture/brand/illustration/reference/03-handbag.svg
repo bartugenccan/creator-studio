@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Luxury handbag">
+<title>Luxury handbag — Cost &amp; Culture illustration test, Direction B (experimental)</title>
+<defs>
+  <pattern id="cb-hb-h" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect x="0" y="0" width="1.05" height="4.2" fill="#141414"/></pattern>
+  <pattern id="cb-hb-hd" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect x="0" y="0" width="1.1" height="2.8" fill="#141414"/></pattern>
+  <pattern id="cb-hb-hx" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+    <rect x="0" y="0" width="0.9" height="3.4" fill="#141414"/></pattern>
+  <pattern id="cb-hb-sh" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+    <rect x="0" y="0" width="1.2" height="3.6" fill="#141414" style="fill:var(--cc-hatch,#141414)"/></pattern>
+  <pattern id="cb-hb-pebble" width="13" height="13" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="3" r="1" fill="#141414"/><circle cx="8.5" cy="1.5" r="0.8" fill="#141414"/>
+    <circle cx="5.5" cy="8" r="1.1" fill="#141414"/><circle cx="11" cy="9.5" r="0.8" fill="#141414"/>
+    <circle cx="1" cy="11.5" r="0.7" fill="#141414"/></pattern>
+  <filter id="cb-hb-grain" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.08  2.4 0 0 0 -1.3" result="specks"/>
+    <feComposite in="specks" in2="SourceAlpha" operator="in" result="grain"/>
+    <feComponentTransfer in="grain" result="g2"><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g2"/></feMerge>
+  </filter>
+</defs>
+<g filter="url(#cb-hb-grain)"><g transform="">
+<ellipse cx="318" cy="502" rx="236" ry="15" fill="url(#cb-hb-sh)" opacity="0.55"/>
+<path d="M206,246 C206,112 430,112 430,246" fill="none" stroke="#141414" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity="1" transform="translate(2.5,3)"/>
+<path d="M206,246 C206,112 430,112 430,246" fill="none" stroke="#97482B" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity="1" />
+<path d="M206,246 C206,112 430,112 430,246" fill="none" stroke="#F4F1E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" stroke-dasharray="190 1000" transform="translate(-6,-3)"/>
+<path d="M206,246 C206,112 430,112 430,246" fill="none" stroke="#E9D7C0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" stroke-dasharray="5 5" transform="translate(0,0)"/>
+<rect x="198" y="232" width="16" height="22" rx="4" fill="#C29D5C" stroke="#141414" stroke-width="1.2"/>
+<rect x="422" y="232" width="16" height="22" rx="4" fill="#C29D5C" stroke="#141414" stroke-width="1.2"/>
+<path d="M132.0,258.0 L186.0,238.0 L498.0,238.0 L448.0,258.0 Z" fill="#6B2F1D" />
+<path d="M448,258 L498,238 L520,468 Q521,478 512,482 L472,494 Z" fill="#141414" transform="translate(3,4)"/>
+<path d="M448,258 L498,238 L520,468 Q521,478 512,482 L472,494 Z" fill="#6B2F1D" />
+<clipPath id="cb-hb-c1"><path d="M448,258 L498,238 L520,468 Q521,478 512,482 L472,494 Z"/></clipPath>
+<path d="M448,258 L498,238 L520,468 Q521,478 512,482 L472,494 Z" fill="url(#cb-hb-hd)" opacity="0.45" clip-path="url(#cb-hb-c1)"/>
+<path d="M474,250 L497,484" fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" />
+<path d="M132,258 H448 L472,488 Q474,500 462,500 H120 Q108,500 110,488 Z" fill="#141414" transform="translate(3.5,4.5)"/>
+<path d="M132,258 H448 L472,488 Q474,500 462,500 H120 Q108,500 110,488 Z" fill="#97482B" />
+<path d="M132,258 H448 L472,488 Q474,500 462,500 H120 Q108,500 110,488 Z" fill="url(#cb-hb-pebble)" opacity="0.16"/>
+<clipPath id="cb-hb-c2"><path d="M132,258 H448 L472,488 Q474,500 462,500 H120 Q108,500 110,488 Z"/></clipPath>
+<g fill="none" stroke="#141414" opacity="0.5" clip-path="url(#cb-hb-c2)"><path d="M100,446.7 Q290.0,446.7 480,446.7" stroke-width="0.71"/><path d="M100,457.7 Q290.0,457.7 480,457.7" stroke-width="0.85"/><path d="M100,466.2 Q290.0,466.2 480,466.2" stroke-width="0.96"/><path d="M100,473.3 Q290.0,473.3 480,473.3" stroke-width="1.04"/><path d="M100,479.6 Q290.0,479.6 480,479.6" stroke-width="1.12"/><path d="M100,485.3 Q290.0,485.3 480,485.3" stroke-width="1.19"/><path d="M100,490.6 Q290.0,490.6 480,490.6" stroke-width="1.26"/><path d="M100,495.4 Q290.0,495.4 480,495.4" stroke-width="1.32"/><path d="M100,500.0 Q290.0,500.0 480,500.0" stroke-width="1.38"/></g>
+<clipPath id="cb-hb-c3"><path d="M400,0 H600 V600 H400 Z"/></clipPath>
+<path d="M132,258 H448 L472,488 Q474,500 462,500 H120 Q108,500 110,488 Z" fill="url(#cb-hb-h)" opacity="0.3" clip-path="url(#cb-hb-c3)"/>
+<path d="M126,480 Q300,490 466,480" fill="none" stroke="#E9D7C0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" stroke-dasharray="5 5"/>
+<path d="M132,258 H448 L459,352 C404,388 352,398 290,398 C228,398 176,388 121,352 Z" fill="#141414" transform="translate(2.5,4)"/>
+<path d="M132,258 H448 L459,352 C404,388 352,398 290,398 C228,398 176,388 121,352 Z" fill="#97482B" />
+<path d="M132,258 H448 L459,352 C404,388 352,398 290,398 C228,398 176,388 121,352 Z" fill="url(#cb-hb-pebble)" opacity="0.16"/>
+<clipPath id="cb-hb-c4"><path d="M132,258 H448 L459,352 C404,388 352,398 290,398 C228,398 176,388 121,352 Z"/></clipPath>
+<g fill="none" stroke="#141414" opacity="0.45" clip-path="url(#cb-hb-c4)"><path d="M110,356.5 Q290.0,382.5 470,356.5" stroke-width="0.69"/><path d="M110,367.4 Q290.0,393.4 470,367.4" stroke-width="0.83"/><path d="M110,375.8 Q290.0,401.8 470,375.8" stroke-width="0.94"/><path d="M110,382.9 Q290.0,408.9 470,382.9" stroke-width="1.03"/><path d="M110,389.2 Q290.0,415.2 470,389.2" stroke-width="1.11"/><path d="M110,394.8 Q290.0,420.8 470,394.8" stroke-width="1.18"/><path d="M110,400.0 Q290.0,426.0 470,400.0" stroke-width="1.25"/></g>
+<clipPath id="cb-hb-c5"><path d="M410,0 H600 V600 H410 Z"/></clipPath>
+<path d="M132,258 H448 L459,352 C404,388 352,398 290,398 C228,398 176,388 121,352 Z" fill="url(#cb-hb-h)" opacity="0.3" clip-path="url(#cb-hb-c5)"/>
+<path d="M144,270 H436 L445,345 C396,377 348,386 290,386 C232,386 184,377 135,345 Z" fill="none" stroke="#E9D7C0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" stroke-dasharray="5 5"/>
+<path d="M148,266 H300" fill="none" stroke="#F4F1E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+<path d="M266,374 H316 Q324,374 324,382 V412 Q324,420 316,420 H266 Q258,420 258,412 V382 Q258,374 266,374 Z" fill="#141414" transform="translate(2,3)"/>
+<path d="M266,374 H316 Q324,374 324,382 V412 Q324,420 316,420 H266 Q258,420 258,412 V382 Q258,374 266,374 Z" fill="#C29D5C" stroke="#141414" stroke-width="1.6" stroke-linejoin="round" />
+<path d="M291,374 H316 Q324,374 324,382 V412 Q324,420 316,420 H291 Z" fill="#8F6F37" opacity="0.55"/>
+<ellipse cx="291" cy="397" rx="11" ry="8" fill="#DDC48E" stroke="#141414" stroke-width="1.2"/>
+<path d="M266,380 H286" fill="none" stroke="#F4F1E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+<ellipse cx="134" cy="503" rx="9" ry="4" fill="#8F6F37"/>
+<ellipse cx="446" cy="503" rx="9" ry="4" fill="#8F6F37"/>
+</g></g>
+</svg>

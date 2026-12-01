@@ -1,5 +1,7 @@
 /**
- * Sade altyazı (E3-b): @remotion/captions Caption dizisi, kelime vurgusu yok.
+ * Sade altyazı (E3-b biçimi): @remotion/captions Caption dizisi, kelime vurgusu yok.
+ * Varsayılan gömülü altyazı yoktur; bu bileşen yalnız `burn_captions: true` açık
+ * istendiğinde çizilir.
  * Metin anlatımdan gelir (inputProps); satırlar `\n` ile ayrılır.
  * Kanal bağımsızdır: renk, yazı tipi, konum, gölge ve plaka çağırandan (kanal token'ı/yerleşimi) gelir.
  * `plate` verilirse metin görüntü üstünde okunsun diye yarı saydam, köşeleri hafif yuvarlak bir plaka üstünde durur.

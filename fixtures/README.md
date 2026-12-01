@@ -1,10 +1,10 @@
 # fixtures/
 
-Uçtan uca testler için **kurgusal** örnek prodüksiyonlar. Gerçek oyun, kişi, kaynak ya da URL içermez; içerik yayınlanmaz.
+Uçtan uca testler için **kurgusal** örnek prodüksiyonlar. Gerçek ürün, kişi, kaynak ya da URL içermez; içerik yayınlanmaz.
 
-## gaming-toy-fixture-001
-Kurgusal oyun "Lantern Hollow" üzerine 60 sn Gaming pilotu (yalnız test verisi; 60 sn yayın formatı 2026-11-25'te kaldırıldı, açık karar 20). Faz 2 akışını sınar:
-inbox → evaluated → selected (G1) → `cs start --fixture` → RESEARCH → STORY → SCRIPT → 5 sıralı inceleme → sentez → G2.
+## ai-toy-fixture-001
+Kurgusal not uygulaması "Lantern Notes" üzerine kısa bir AI & Product Building how-to (yalnız test verisi). Faz 2 akışını sınar:
+inbox → evaluated → selected (G1) → `cs start --fixture` → RESEARCH → STORY → SCRIPT → iki sıralı inceleme (script-doctor, viewer-critic) → sentez → G2.
 
 | Dosya | Kimin teslimi |
 |---|---|

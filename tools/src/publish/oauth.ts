@@ -244,7 +244,7 @@ export async function authorize(env: YoutubeEnv, deps: AuthorizeDeps): Promise<T
       deps.log(`Yetkilendirme bekleniyor: ${lb.uri} (en çok ${Math.round((deps.timeoutMs ?? 300_000) / 60_000)} dk)`);
       const url = buildAuthUrl(clientId, lb.uri, pkce, state);
       const opened = await deps.open(url);
-      if (opened) deps.log('Tarayıcıda Google giriş ekranı açıldı. Kanalın bağlı olduğu hesabı ve Press Start Theory kanalını seç.');
+      if (opened) deps.log('Tarayıcıda Google giriş ekranı açıldı. Kanalın bağlı olduğu hesabı ve yükleme yapılacak kanalı seç.');
       else deps.log('Tarayıcı açılamadı. Bu komutu kendi terminalinde çalıştır: npm run cs -- youtube auth');
     });
   }).catch((e: unknown) => fail(redact(e instanceof Error ? e.message : String(e), env)));

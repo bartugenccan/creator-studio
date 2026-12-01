@@ -16,12 +16,14 @@ import { requireCutsInSilence } from './pauses.ts';
 import { type Config, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
 import type { State } from './state.ts';
 import { fail, fileExists, nowIso, sha256FileSync, toPosix, writeJson } from './util.ts';
+import { FORMAT_PROFILES } from './formats.ts';
 
 export const PREVIEW = 'render/preview.mp4';
 export const FINAL = 'render/final.mp4';
-export const FPS = 30;
-const W = 1920;
-const H = 1080;
+/** Bu ffmpeg montajı uzun 16:9 hattıdır (AI ve C&C uzun video); dikey C&C Remotion'da render edilir. Değerler format profilinden. */
+export const FPS = FORMAT_PROFILES['long-16x9'].fps;
+const W = FORMAT_PROFILES['long-16x9'].width;
+const H = FORMAT_PROFILES['long-16x9'].height;
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.bmp']);
 /** Bir parçada aynı anda açılan en çok kaynak sayısı. */
 export const CHUNK_SCENES = 24;

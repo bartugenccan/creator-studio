@@ -10,10 +10,11 @@
 Claude çelişkide sessizce seçim yapmaz; çelişkiyi raporlar ve karar ister.
 
 ## Proje
-Üç İngilizce YouTube kanalı için çok ajanlı, onay kapılı video üretim sistemi:
-- `ai-product-building` — AI & Product Building
-- `gaming-entertainment` — Gaming & Entertainment (görsel sistem: Retro Cinematic)
-- `beat-explainers` — How Things Groove (`@howthingsgroove`): yalnız dikey "her parça bir enstrüman" Short'ları (kullanıcı kararı, 2026-11-27; [açık karar 24](docs/architecture.md#açık-kararlar))
+İki aktif İngilizce YouTube markası için çok ajanlı, onay kapılı video üretim sistemi (portföy kararı 2026-12-01, [açık karar 27](docs/architecture.md#açık-kararlar)):
+- `ai-product-building` — AI & Product Building: anlamlı teknik içerik — AI mühendisliği, ürün geliştirme, gerçek projeler, deneyler, mesleki uzmanlık. Lansman hedefi tanımlı değil.
+- `cost-culture` — Cost & Culture (`@costandculture`): gündelik fiyatların ekonomisi; anlatımlı dikey Short (kullanıcının kendi sesi) ve uzun açıklayıcı video (kanal 2026-11-29; `cs` kaydı ve anlatımlı 9:16 format 2026-11-30, [açık karar 26](docs/architecture.md#açık-kararlar)). Hareket çerçevesi: [docs/motion-playbook.md](docs/motion-playbook.md). Premium editoryal kimlik (Money · Culture · Luxury · Business); onaylı lansman hedefi 20 Short · 5 Carousel · 3 uzun video ([CHANNEL.md](channels/cost-culture/CHANNEL.md)).
+
+**Kaldırılan kanallar (kullanıcı kararı 2026-12-01, [açık karar 28](docs/architecture.md#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` repodan tamamen çıkarıldı (kanal belgeleri, prodüksiyonlar, Remotion bileşenleri, ajan ve skill'ler, `cs footage`/`cs shorts`). Geçmiş git tarihindedir. `MEDIA_DIR` altındaki eski medyaları kullanıcı yerinde bıraktı; repo ve `cs` onlara dokunmaz.
 
 Akış: fikir → araştırma → senaryo → eleştiri → yönetmenlik → kayıt → kurgu → QC → yayın. Son kararı her zaman kullanıcı verir. 23 aşamalı hat ve kapılar: [docs/architecture.md](docs/architecture.md).
 
@@ -24,6 +25,7 @@ Tamamen sıfırdan kurulur. Eski `youtube-automation`, `content-engine`, `ai-sho
 - Durum dosyalarına (`state.json`) ve vault'a yalnız EP yazar. Her alt ajan yalnız kendi çıktı yollarına yazar.
 - Her alt ajan çalıştırmasının öncesinde `cs snapshot`, sonrasında `cs audit` çalışır. Bu mekanizma ihlali sonradan **tespit eder**, önlemez. İhlalde teslim reddedilir, günlüğe yazılır, kullanıcıya gösterilir; geri alma sorulur.
 - Ajan, skill ve bileşenler yalnız onları kullanan fazda yazılır.
+- Alt ajanlar `advisor` aracını çağırmaz (gecikme kararı, 2026-11-30); gerekiyorsa EP çağırır. Hızlı üretim kuralları: `.claude/skills/produce/SKILL.md` § Üretim hızı.
 
 ## Kapılar
 | Kapı | Onaylanan | Kayıt |
@@ -44,20 +46,17 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 
 ## Görüntü hakları
 - **Güncel kullanıcı kararı (2026-11-25; [açık karar 21](docs/architecture.md#açık-kararlar)) — aşağıdaki kurallardan önce gelir:** görüntüleri kullanıcı hazırlar ve hak sorumluluğu kullanıcıdadır. Claude hak uyarısı yapmaz, hak raporu istemez/yenilemez; kullanıcının verdiği klip manifestte bu karara dayanarak VERIFIED işaretlenir (`verified_by: user`), satır satır sorulmaz. Claude ve `cs` yine YouTube'dan indirmez; montaj teknik olarak yine yalnız manifestte VERIFIED klibi kullanır.
-- Gaming'de kendi oyun kaydı **bazı oyunlarda** kullanılacak (kullanıcı kararı, 2026-11-25; plandan sapma, [açık karar 18](docs/architecture.md#açık-kararlar)). Kayıt aracı OBS, ayarları [docs/setup-windows.md § OBS](docs/setup-windows.md#obs), edinme yöntemi `own-capture` (`source_type: user_provided`; iyileştirme turu madde 2, 2026-11-27). Kendi kaydı da yayıncının video politikasına tabidir ve `VERIFIED` kuralı ona da uygulanır. Pilotta (GTA VI) kendi kayıt yok.
+- Kullanıcının kendi ekran kaydı (OBS, ayarlar [docs/setup-windows.md § OBS](docs/setup-windows.md#obs)) `own-capture` yöntemiyle eklenir (`source_type: user_provided`). `VERIFIED` kuralı ona da uygulanır.
 - Dış kaynak yolları: resmi yayıncı medyası, yazılı izin, lisanslı stok, YouTube Creative Commons filtresi.
 - CC etiketi tek başına yetki değildir; CC lisansı dosyanın YouTube'dan indirilebileceği anlamına gelmez. YouTube'dan doğrudan indirme varsayılan olarak yoktur.
-- **İstisna (kullanıcı kararı, 2026-11-25; [açık karar 19](docs/architecture.md#açık-kararlar)):** yükleyicinin CC ya da "free to use" lisansı verdiği bir YouTube kaydını **kullanıcı kendisi** indirirse, dosya `user-downloaded-youtube-cc` yöntemiyle kabul edilir. Kanıt alanında video URL'si ve lisans metni (ya da yeri) zorunludur. Claude ve `cs` yine indirmez. Satır `PENDING RIGHTS REVIEW` başlar ve VERIFIED kuralı aynen geçerlidir. Oyun görüntüsünün hakkı yayıncıdadır; bu istisna yayıncı politikasını aşmaz.
+- **İstisna (kullanıcı kararı, 2026-11-25; [açık karar 19](docs/architecture.md#açık-kararlar)):** yükleyicinin CC ya da "free to use" lisansı verdiği bir YouTube kaydını **kullanıcı kendisi** indirirse, dosya `user-downloaded-youtube-cc` yöntemiyle kabul edilir. Kanıt alanında video URL'si ve lisans metni (ya da yeri) zorunludur. Claude ve `cs` yine indirmez. Satır `PENDING RIGHTS REVIEW` başlar ve VERIFIED kuralı aynen geçerlidir. Görüntünün hakkı yayıncıdadır; bu istisna yayıncı politikasını aşmaz.
 - Hak durumları: `VERIFIED` · `PENDING RIGHTS REVIEW` (varsayılan) · `REJECTED`. Alt ajanlar yalnız `PENDING RIGHTS REVIEW` ya da `REJECTED` yazar. `VERIFIED`'a yalnız EP, kullanıcının o satır için açık onayıyla geçirir (`verified_by`, `verified_at`).
 - Montajda yalnız `VERIFIED` klip kullanılır (`cs manifest validate`).
 
 ## Ses ve ücretli servisler
 - Anlatım kullanıcının kendi sesidir (Audacity). Sentetik anlatım yoktur.
-- **İstisna (kullanıcı kararı, 2026-11-26; [açık karar 22](docs/architecture.md#açık-kararlar)):** GTA 6 pilotunda anlatım şimdilik kullanıcının ElevenLabs'te kendi ürettiği, kendi sesinin klonuyla (Instant Voice Clone) okunmuş kayıttır. Claude ElevenLabs'i çağırmaz; dosyayı kullanıcı üretir. Kullanıcı kendi kaydını yaparsa o kayıt yerine geçer (yeni G3).
-- **Shorts istisnası (kullanıcı onaylı plan, 2026-11-27; [açık karar 23](docs/architecture.md#açık-kararlar)):** dikey Shorts'ta anlatım sesi yoktur, bilgi ekran yazısıyla verilir. Müzik ve SFX kendi üretimimiz ya da lisanslıdır; dış içerik varsa Short ≤60 sn. Her ekran yazısının iddia defterinde kanıt satırı olur.
-- **Tanıtım Short'u istisnası (kullanıcı kararı, 2026-11-27; [açık karar 25](docs/architecture.md#açık-kararlar)):** uzun videodan `cs derive` ile türetilen dikey tanıtım Short'unda (`promo-short`) ebeveynin onaylı anlatım dilimi ve gömülü altyazı kullanılır; karar 23'ün "anlatım yok" kuralı yalnız beat-explainer formatı içindir. ≤60 sn; G2/G3 ebeveynden feragatle, G4 + kullanıcının G5'i; yükleme private.
 - ElevenLabs yalnız gerektiğinde SFX ve Voice Isolator içindir. Ücretli her ElevenLabs çağrısı önce kullanıcının açık onayını ister.
-- OBS: AI kanalında ekran kaydı ve Gaming'de kendi oyun kaydı (açık karar 18).
+- OBS: AI kanalında ekran kaydı.
 
 ## Yollar
 - Repo: `C:\Users\bartu\Desktop\personal\creator-studio`
@@ -65,7 +64,7 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 - `D:\creator-studio-media` yoluna ve altına hiçbir komut erişmez.
 - Medya yazan her komut iki yolu gerçek yola çevirir ve şu durumlarda durur: MEDIA_DIR tanımsız; MEDIA_DIR = repo; biri diğerinin içinde; MEDIA_DIR vault içinde; MEDIA_DIR `D:\creator-studio-media` ya da altı.
 - Kanal kütüphanesi (videolar arası tekrar kullanılan müzik, SFX, karakter): `MEDIA_DIR\library\<channel>\`; dizini `channels/<channel>/library.json` (yol, sha256, rol, lisans). Prodüksiyon kendi klasörüne kopya alır; sha256 kütüphaneyle aynı olmalı. Masaüstü kaynak klasörü değildir.
-- Elle paylaşılacak son dosyalar (kullanıcının kendisi yüklediği Shorts/Reels): `MEDIA_DIR\paylasilacak\<channel>\<id>\` — video + `paylasim-metni.md` (başlık, açıklama, hashtag). Kullanıcı kararı, 2026-11-27.
+- Elle paylaşılacak son dosyalar (kullanıcının kendisi yüklediği Short/Reels): `MEDIA_DIR\paylasilacak\<channel>\<id>\` — video + `paylasim-metni.md` (başlık, açıklama, hashtag). Kullanıcı kararı, 2026-11-27.
 - Fikir kuyruğu vault'ta `C:\Users\bartu\Desktop\personal\workflowsetup\icerik\fikirler\`. Fikir durumunun tek kaynağı vault'tur. Şema: [docs/idea-schema.md](docs/idea-schema.md).
 - Üretim durumunun tek kaynağı `productions/<channel>/<id>/state.json`.
 

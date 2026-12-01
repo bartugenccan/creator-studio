@@ -7,7 +7,7 @@ import { productionDir } from '../src/paths.ts';
 import { loadState, newState, saveState, type State } from '../src/state.ts';
 import { TIMING_FILE, duration, gateWaits, renderTiming, stageSpans, timingRun } from '../src/timing.ts';
 import { sha256FileSync } from '../src/util.ts';
-import { GAMING_ID, type Sandbox, sandbox } from './helpers.ts';
+import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
 import { CH, approvedProduction } from './phase4-fixtures.ts';
 
 let sb: Sandbox | undefined;
@@ -19,7 +19,7 @@ afterEach(() => {
 const run = (agent: string, start: string, end: string, result: 'accepted' | 'rejected' = 'accepted') => ({ agent, snapshot_id: 'x', started_at: start, ended_at: end, result, changed: [], violations: [] });
 
 function fixture(): State {
-  const s = newState({ id: 'gaming-fixture-001', channel: 'gaming-entertainment', title: 'Fixture', format: 'video-essay', stage: 4 });
+  const s = newState({ id: 'cc-fixture-001', channel: 'cost-culture', title: 'Fixture', format: 'video-essay', stage: 4 });
   s.events = [
     { at: '2026-11-25T09:00:00.000Z', type: 'created' },
     { at: '2026-11-25T09:00:00.000Z', type: 'started', detail: 'stage 4' },
@@ -35,7 +35,7 @@ function fixture(): State {
     run('research-agent', '2026-11-25T10:00:00.000Z', '2026-11-25T10:10:00.000Z', 'rejected'),
     run('scriptwriter', '2026-11-25T11:05:00.000Z', '2026-11-25T11:25:00.000Z'),
     run('viewer-critic', '2026-11-25T11:40:00.000Z', '2026-11-25T11:50:00.000Z'),
-    run('skeptic', '2026-11-25T11:50:00.000Z', '2026-11-25T12:05:00.000Z'),
+    run('script-doctor', '2026-11-25T11:50:00.000Z', '2026-11-25T12:05:00.000Z'),
     run('scriptwriter', '2026-11-25T13:00:00.000Z', '2026-11-25T13:20:00.000Z'),
   ];
   s.stage = 9;
@@ -59,7 +59,7 @@ test('stageSpans: giriş, çıkış, aşama penceresindeki ajan çalıştırmala
   assert.equal(g(4).leftAt, '2026-11-25T11:00:00.000Z');
   assert.deepEqual(g(4).runs.map((r) => r.result), ['accepted', 'rejected']);
   assert.equal(g(6).leftAt, '2026-11-25T11:30:01.000Z');
-  assert.deepEqual(g(7).runs.map((r) => r.agent), ['viewer-critic', 'skeptic']);
+  assert.deepEqual(g(7).runs.map((r) => r.agent), ['viewer-critic', 'script-doctor']);
   assert.deepEqual(g(8).runs.map((r) => r.agent), ['scriptwriter']);
   assert.equal(g(9).leftAt, null); // mevcut aşama
   assert.equal(g(10).enteredAt, null);
@@ -94,7 +94,7 @@ test('renderTiming: tablo, turlar, ölçülmedi satırları, yayın yoksa not', 
 });
 
 test('renderTiming: olaysız (yalnız created) prodüksiyonda her şey ölçülmedi', () => {
-  const s = newState({ id: 'gaming-empty-001', channel: 'gaming-entertainment', title: 'Empty', format: 'video-essay', stage: 4 });
+  const s = newState({ id: 'cc-empty-001', channel: 'cost-culture', title: 'Empty', format: 'video-essay', stage: 4 });
   const md = renderTiming(s);
   assert.equal((md.match(/ölçülmedi \| — \| — \|/g) ?? []).length, 23);
   assert.match(md, /\| — \| — \| — \| ölçülmedi \| kapı olayı yok \|/);
@@ -109,15 +109,15 @@ test('renderTiming: yayın olayı varsa ilk olay → yayın', () => {
 
 test('timingRun: yalnız timing.md yazar; state.json değişmez', () => {
   sb = sandbox();
-  approvedProduction(sb.cfg, GAMING_ID);
-  const st = join(productionDir(sb.cfg, CH, GAMING_ID), 'state.json');
-  const s = loadState(sb.cfg, GAMING_ID);
+  approvedProduction(sb.cfg, CC_ID);
+  const st = join(productionDir(sb.cfg, CH, CC_ID), 'state.json');
+  const s = loadState(sb.cfg, CC_ID);
   s.events.push({ at: new Date().toISOString(), type: 'advance', detail: '12 → 13 transcription' });
   saveState(sb.cfg, s);
   const before = sha256FileSync(st);
   const logs: string[] = [];
-  assert.equal(timingRun(sb.cfg, GAMING_ID, (l) => logs.push(l)), 0);
+  assert.equal(timingRun(sb.cfg, CC_ID, (l) => logs.push(l)), 0);
   assert.equal(sha256FileSync(st), before);
   assert.match(logs[0]!, /timing\.md/);
-  assert.match(readFileSync(join(productionDir(sb.cfg, CH, GAMING_ID), TIMING_FILE), 'utf8'), /\| 13 \| transcription \|.*\| sürüyor \|/);
+  assert.match(readFileSync(join(productionDir(sb.cfg, CH, CC_ID), TIMING_FILE), 'utf8'), /\| 13 \| transcription \|.*\| sürüyor \|/);
 });

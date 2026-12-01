@@ -67,14 +67,6 @@ export async function channelsMine(transport: Transport, accessToken: string): P
   }));
 }
 
-/** Kategori kimliğinin bölgede atanabilir olup olmadığı (Gaming = 20). */
-export async function videoCategory(transport: Transport, accessToken: string, id: string): Promise<{ id: string; title: string; assignable: boolean } | null> {
-  const j = await get(transport, accessToken, 'videoCategories', { part: 'snippet', id });
-  const c = ((j.items as Record<string, any>[] | undefined) ?? [])[0];
-  if (!c) return null;
-  return { id: String(c.id), title: String(c.snippet?.title ?? ''), assignable: c.snippet?.assignable === true };
-}
-
 export function sameHandle(customUrl: string, handle: string): boolean {
   const norm = (s: string) => s.trim().toLowerCase().replace(/^@/, '');
   return norm(customUrl) === norm(handle);

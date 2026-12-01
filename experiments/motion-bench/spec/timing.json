@@ -1,0 +1,86 @@
+{
+  "$comment": "Üç motorun okuduğu tek zamanlama kaynağı. Kareler 0 tabanlı, 30 fps, 420 kare. status=fixture: anlatım kaydı gelmeden önceki tahmin; kayıttan sonra B* kareleri words.json'a göre güncellenir ve status=locked olur. Motorlar kare sayılarını koda gömmez, bu dosyadan okur.",
+  "status": "fixture",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30, "frames": 420 },
+  "easing": {
+    "$comment": "cubic-bezier kontrol noktaları. out/inOut marka token'ıdır (brand-tokens.json motion); diğerleri bu sekansa özgüdür.",
+    "out": [0.22, 1, 0.36, 1],
+    "inOut": [0.65, 0, 0.35, 1],
+    "camera": [0.45, 0, 0.55, 1],
+    "snap": [0.2, 0.9, 0.3, 1],
+    "linear": [0, 0, 1, 1]
+  },
+  "scenes": {
+    "A": [0, 105],
+    "B": [105, 195],
+    "C": [195, 270],
+    "D": [270, 420]
+  },
+  "beats": {
+    "B1_kicker": 8,
+    "B2_card_start": 112,
+    "B2_card_zswap": 120,
+    "B4_card_land": 125,
+    "B3_digits": 128,
+    "B4_underline": 133,
+    "B5_counter": 200,
+    "B6_transform": 230,
+    "B7_cpi_draw": 275,
+    "B7_label_land": 320,
+    "B8_area": 325,
+    "B9_question": 350
+  },
+  "tracks": {
+    "signature": { "from": 0, "frames": 48, "file": "pack/signature/element-%02d.png" },
+    "scrim": { "from": 0, "to": 230, "height_px": 700, "alpha_top": 0.78 },
+    "camera_A": { "from": 0, "to": 105, "scale": [1.3, 1.0], "ease": "camera", "bg_parallax": 0.6 },
+    "kicker": { "from": "B1_kicker", "frames": 8, "ease": "out", "text": "COSTCO · FOOD COURT", "x": 72, "y": 376 },
+    "card": {
+      "from": "B2_card_start",
+      "anticipation": { "frames": 3, "px": 6 },
+      "move": { "frames": 10, "ease": "snap" },
+      "overshoot": 0.03,
+      "settle_frames": 6,
+      "z_swap": "B2_card_zswap",
+      "land": "B4_card_land"
+    },
+    "digits": { "from": "B3_digits", "text": "$1.50", "stagger": 2, "frames": 8, "ease": "out" },
+    "camera_B": { "from": "B2_card_start", "to": 165, "scale": [1.0, 1.04], "ease": "camera", "bg_darken": 0.15 },
+    "underline": { "from": "B4_underline", "frames": 10, "ease": "out", "stroke_px": 8 },
+    "hold_B": [165, 195],
+    "counter": {
+      "from": "B5_counter",
+      "frames": 24,
+      "start": 2026,
+      "end": 1985,
+      "value_formula": "round(start + (end - start) * (1 - (1 - t)^4)), t = (f - from) / frames, f'den önce start, sonra end",
+      "slot_overshoot_frames": 3
+    },
+    "transform": {
+      "from": "B6_transform",
+      "frames": 25,
+      "ease": "inOut",
+      "ground": "ink",
+      "photo_scale": [1.0, 0.42],
+      "photo_target": "üst üçte bir, kanıt çerçevesi; kenar 2 px Paper"
+    },
+    "hold_C": [255, 270],
+    "cpi_line": { "from": "B7_cpi_draw", "frames": 45, "ease": "inOut", "data": "shared/cpi.json" },
+    "cpi_label": { "from": "B7_label_land", "frames": 10, "ease": "snap", "overshoot": 0.03, "text": "≈$4.70" },
+    "source_stamp": { "from": "B7_cpi_draw", "text": "SOURCE: BLS CPI-U · COSTCO" },
+    "area": { "from": "B8_area", "frames": 20, "ease": "out", "color": "ash", "opacity": 0.35 },
+    "question": { "from": "B9_question", "frames": 8, "ease": "out", "lines": ["So how does it", "never move?"], "line_stagger": 6, "rise_px": 12 },
+    "camera_D": { "from": 380, "to": 420, "scale": [1.0, 1.02], "ease": "linear" }
+  },
+  "sfx": {
+    "$comment": "Ses kareleri. Ses motorların içinde DEĞİL; shared/mix.py aynı mix.wav'ı üretir, ffmpeg ile üç videoya bağlanır.",
+    "ka_chunk": "B4_card_land",
+    "ticks": "counter değerinin değiştiği her kare (formülden)",
+    "bass_hit": "B9_question",
+    "room_tone": [0, 420]
+  },
+  "narration_fixture": {
+    "$comment": "Kayıt gelene kadar kelime ~ kare tahmini (2,4 kelime/sn). Kaynak metin spec/brief.md.",
+    "text": "Costco has sold this hot dog and soda for a dollar fifty since 1985. With inflation, it'd be about four-seventy today. So how does the price never move?"
+  }
+}

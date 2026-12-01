@@ -1,11 +1,11 @@
 /** cs youtube auth | check. Sır değerleri yazdırılmaz; yalnız durum satırları. Video yüklemez. */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Config } from '../paths.ts';
+import { CHANNELS, type Config } from '../paths.ts';
 import { type YoutubeEnv, envPath, looksLikeRefreshToken, requireEnv, setEnvVar } from './env.ts';
 import { type Transport, fetchTransport } from './http.ts';
 import { ANALYTICS_SCOPE, type AuthorizeDeps, authorize, grantedAll, openInBrowser, parseRedirect, refreshAccessToken, resolveBrowser } from './oauth.ts';
-import { channelsMine, sameHandle, videoCategory } from './youtube.ts';
+import { channelsMine, sameHandle } from './youtube.ts';
 
 export interface CmdDeps {
   transport: Transport;
@@ -19,11 +19,16 @@ export const realDeps = (browser?: string): CmdDeps => {
   return { transport: fetchTransport, open: (url) => openInBrowser(url, exe), log: (l) => console.log(l) };
 };
 
-export function expectedHandle(cfg: Config, channel = 'gaming-entertainment'): string | null {
+export function expectedHandle(cfg: Config, channel: string): string | null {
   const p = join(cfg.repoRoot, 'channels', channel, 'brand-tokens.json');
   if (!existsSync(p)) return null;
   const j = JSON.parse(readFileSync(p, 'utf8')) as { channel?: { handle?: string } };
   return j.channel?.handle ?? null;
+}
+
+/** Repodaki markaların tanımlı handle'ları (bağlantı testi hesabın bunlardan birine ait olduğunu doğrular). */
+export function knownHandles(cfg: Config): string[] {
+  return CHANNELS.map((c) => expectedHandle(cfg, c)).filter((h): h is string => !!h);
 }
 
 function days(sec: number): string {
@@ -64,21 +69,15 @@ export async function youtubeCheck(cfg: Config, env: YoutubeEnv, deps: CmdDeps):
     deps.log('HATA Bu Google hesabında YouTube kanalı yok (ya da yetkilendirmede kanal seçilmedi).');
     bad = true;
   }
-  const want = expectedHandle(cfg);
+  const want = knownHandles(cfg);
   for (const c of chans) {
-    const match = want ? sameHandle(c.customUrl, want) : null;
+    const match = want.length ? want.some((h) => sameHandle(c.customUrl, h)) : null;
     deps.log(
       `${match === false ? 'HATA' : 'OK  '} kanal: ${c.title} · ${c.id} · ${c.customUrl || '(handle yok)'}` +
-        (match === false ? ` — beklenen ${want}` : '') +
+        (match === false ? ` — beklenen ${want.join(' ya da ')}` : '') +
         ` · kanal gizliliği ${c.privacyStatus || '?'} · uzun video ${c.longUploadsStatus || '?'}`,
     );
     if (match === false) bad = true;
-  }
-  const cat = await videoCategory(deps.transport, tok.access_token, '20');
-  if (cat?.assignable) deps.log(`OK   kategori 20 (${cat.title}) atanabilir`);
-  else {
-    deps.log('HATA kategori 20 (Gaming) atanabilir değil ya da bulunamadı');
-    bad = true;
   }
   deps.log('Video yüklenmedi; bu yalnız bağlantı testidir.');
   return bad ? 1 : 0;

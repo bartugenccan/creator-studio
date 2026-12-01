@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Luxury wristwatch">
+<title>Luxury wristwatch — Cost &amp; Culture illustration test (experimental)</title>
+<defs>
+  <pattern id="cc-wa-ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="5" cy="5" r="2.7" fill="#141414"/>
+  </pattern>
+  <pattern id="cc-wa-htf" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+    <circle cx="4" cy="4" r="1.5" fill="#141414"/>
+  </pattern>
+  <filter id="cc-wa-print" x="-10%" y="-10%" width="125%" height="125%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="12" dy="12" result="off"/>
+    <feFlood flood-color="#141414" style="flood-color:var(--cc-shadow,#141414)" result="sc"/>
+    <feComposite in="sc" in2="off" operator="in" result="shadow"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.08  2.2 0 0 0 -1.15" result="specks"/>
+    <feComposite in="specks" in2="SourceAlpha" operator="in" result="grain"/>
+    <feComponentTransfer in="grain" result="grainSoft"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grainSoft"/></feMerge>
+  </filter>
+</defs>
+<g filter="url(#cc-wa-print)">
+<path d="M222,40 H378 L370,182 H230 Z" fill="#5B6A64" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cc-wa-c1"><path d="M320,0 H600 V600 H320 Z"/></clipPath><path d="M222,40 H378 L370,182 H230 Z" fill="url(#cc-wa-ht)" opacity="0.5" clip-path="url(#cc-wa-c1)"/>
+<path d="M230,418 H370 L378,560 H222 Z" fill="#5B6A64" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cc-wa-c2"><path d="M320,0 H600 V600 H320 Z"/></clipPath><path d="M230,418 H370 L378,560 H222 Z" fill="url(#cc-wa-ht)" opacity="0.5" clip-path="url(#cc-wa-c2)"/>
+<path d="M244,48 V174 M356,48 V174 M244,426 V552 M356,426 V552" stroke="#F4F1E8" stroke-width="2.5" stroke-dasharray="7 7" opacity="0.8"/>
+<rect x="214" y="150" width="34" height="34" rx="6" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="352" y="150" width="34" height="34" rx="6" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="214" y="418" width="34" height="34" rx="6" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="352" y="418" width="34" height="34" rx="6" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="450" y="278" width="30" height="44" rx="6" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M466,278 V322" stroke="#141414" stroke-width="3"/>
+<circle cx="300" cy="312" r="156" fill="#C9B48C" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144,300 A156,156 0 1 1 456,300 A156,156 0 1 1 144,300 Z" fill="#E6D8B9" stroke="#141414" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cc-wa-c3"><path d="M260,490 L500,240 V600 H0 Z"/></clipPath><path d="M144,300 A156,156 0 1 1 456,300 A156,156 0 1 1 144,300 Z" fill="url(#cc-wa-ht)" opacity="0.5" clip-path="url(#cc-wa-c3)"/>
+<path d="M172,240 A140,140 0 0 1 240,172" fill="none" stroke="#F4F1E8" stroke-width="8" stroke-linecap="round"/>
+<circle cx="300" cy="300" r="126" fill="#141414" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M300.0,204.0 L300.0,180.0" stroke="#F4F1E8" stroke-width="9" stroke-linecap="butt"/>
+<path d="M353.0,208.2 L360.0,196.1" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M391.8,247.0 L403.9,240.0" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M396.0,300.0 L420.0,300.0" stroke="#F4F1E8" stroke-width="9" stroke-linecap="butt"/>
+<path d="M391.8,353.0 L403.9,360.0" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M353.0,391.8 L360.0,403.9" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M300.0,396.0 L300.0,420.0" stroke="#F4F1E8" stroke-width="9" stroke-linecap="butt"/>
+<path d="M247.0,391.8 L240.0,403.9" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M208.2,353.0 L196.1,360.0" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M204.0,300.0 L180.0,300.0" stroke="#F4F1E8" stroke-width="9" stroke-linecap="butt"/>
+<path d="M208.2,247.0 L196.1,240.0" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M247.0,208.2 L240.0,196.1" stroke="#F4F1E8" stroke-width="4" stroke-linecap="butt"/>
+<path d="M317.9,301.1 L239.4,265.0 L309.9,314.9 Z" fill="#F4F1E8" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+<path d="M289.1,313.2 L390.1,248.0 L283.1,302.8 Z" fill="#F4F1E8" stroke="#141414" stroke-width="2" stroke-linejoin="round"/>
+<path d="M311.6,268.1 L261.7,405.2" stroke="#C5F04A" stroke-width="6" stroke-linecap="round" transform="translate(5,-4)"/>
+<circle cx="311.6" cy="268.1" r="9" fill="#C5F04A" transform="translate(5,-4)"/>
+<circle cx="300" cy="300" r="9" fill="#C5F04A" stroke="#141414" stroke-width="3"/>
+</g>
+</svg>
