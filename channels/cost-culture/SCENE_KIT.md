@@ -58,6 +58,15 @@ Yeni altyapı yok; üç alan yeter:
 | Kelime zamanlı vurgu | `SerifEmphasis` `leadAt` / `tailAt` | words.json kelime indeksleri (k. kelime = başlangıç + k); verilmezse eski sabit aralık |
 | FPS'den bağımsız zaman | bütün bloklar | süre saniyede, kare `toFrame(s, fps)`; framemd5 ile tabana karşı doğrulanır |
 
+### Opt-in efektler (shotcraft, 2026-12-01)
+Hiçbiri varsayılan değildir; verilmezse render bayt bayt aynı kalır. Kaynak ve lisans: `remotion/src/shared/fx/THIRD_PARTY_NOTICES.md`. Galeri: `CCKitFx`.
+| Özellik | Nerede | Kural |
+|---|---|---|
+| Baskı dokusu | blokta ya da sahnede `texture: {grain, vignette}` (0..1); blokta `false` kapatır | statik gren + ink vinyet; bindirmelerde yok |
+| Mürekkep sızması girişi | blokta `transitionIn: {kind:'ink-bleed', origin?, seconds?}` (vars. 0,8 sn) | yalnız yüzey değişiminde; maske yalnız büyür, bitince düz render |
+| Keçeli kalem vurgu | `SerifEmphasis` `underline:'marker'` | ink'te lime çizgi, paper'da lime dolgu bandı |
+| Paralaks · hız bulanıklığı · gecikme | `kit/fx.tsx`: `PlaneStack`, `SpeedBlur` + `velocity`, `lagged` | blur yalnız hareket sırasında; durunca filtre yok |
+
 ## Yerleşim ve yazı tipi kuralı
 - Animasyon yalnız opacity, transform, clip-path, renk ve mutlak konumlu süsleri değiştirir. Font ailesi/boyutu/stili ve satır kırılması ilk görünür kareden sona aynıdır; sayaçlar son değerin yerini baştan ayırır (`StableText`).
 - Yazı tipleri render başlamadan yüklenir ve doğrulanır (yüz durumu, `document.fonts.check`, yedek fontla genişlik farkı); doğrulanamazsa render iptal olur.

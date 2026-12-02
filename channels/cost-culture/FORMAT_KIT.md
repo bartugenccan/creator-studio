@@ -1,6 +1,6 @@
 # cost-culture — format kiti (anlatımlı Short, 9:16)
 
-Kapsam: Cost & Culture'ın **anlatımlı dikey Short**'u (`format: narrated-short`). Kullanıcının kendi sesi; karar 23'ün "anlatım yok" kuralı bu formata uygulanmaz ([açık karar 26](../../docs/architecture.md#açık-kararlar)). Uzun video ve Carousel kitleri ayrı yazılacak (pilot sonrası).
+Kapsam: Cost & Culture'ın **anlatımlı dikey Short**'u (`format: narrated-short`). Anlatım kullanıcının ElevenLabs ses klonu ([açık karar 29](../../docs/architecture.md#açık-kararlar)); karar 23'ün "anlatım yok" kuralı bu formata uygulanmaz ([açık karar 26](../../docs/architecture.md#açık-kararlar)). Uzun video ve Carousel kitleri ayrı yazılacak (pilot sonrası).
 
 Bu dosya **kanal değerlerini** verir. Kuralların kendisi [motion-playbook.md](../../docs/motion-playbook.md)'dedir; burada tekrar edilmez. Sahne blokları ve prop'ları: [SCENE_KIT.md](SCENE_KIT.md). Marka: [BRANDING.md](BRANDING.md), [brand-tokens.json](brand-tokens.json).
 
@@ -10,7 +10,7 @@ Bu dosya **kanal değerlerini** verir. Kuralların kendisi [motion-playbook.md](
 | Boyut | 1080×1920 | `tools/src/formats.ts` `short-9x16` |
 | fps | 30 (kompozisyon fps'i; süreler saniyede, kare = `toFrame(s, fps)`) | Playbook §11 |
 | Süre | ≤60 sn (anlatım sonu + kuyruk + kapanış imzası) | `cs scene-props` denetler; `cs qc` ölçer |
-| Anlatım | kullanıcının kendi sesi, Audacity → `cs audio-post` → `audio/post/narration.wav` | CLAUDE.md "Ses" |
+| Anlatım | kullanıcının ElevenLabs ses klonu, `cs voice generate` → `audio/raw/*.wav` → `cs audio-post` → `audio/post/narration.wav` | CLAUDE.md "Ses", açık karar 29 |
 | Altyazı | gömülü anlatım altyazısı yok; ekran yazısı = sahne blokları (KineticCaption kelime zamanlı) | Playbook R1.1 |
 | Kompozisyon | `CCNarratedShort` (`remotion/src/cost-culture/index.ts`) | bu kit |
 
@@ -30,7 +30,7 @@ Kanal değeri, Playbook R5.2'nin genel değerinden önce gelir: `brand-tokens.js
 | # | Adım | Kim | Çıktı |
 |---|---|---|---|
 | 1 | Storyboard (koreografi alanları dahil: `layers[]`, `hero`, `enter`, `hold_s`, `exit`, `beat_id`, `intent`) | creative-director | `storyboard.md`, `motion-intents.json` |
-| 2 | Kayıt (kendi ses, ilk kelime ≤0,5 sn) | kullanıcı | `MEDIA_DIR/.../audio/raw/<ad>.wav` |
+| 2 | Ses üretimi (ElevenLabs ses klonu, `cs voice check` → `cs voice generate --confirm`; ilk kelime ≤0,5 sn) | EP, kullanıcının açık onayıyla | `MEDIA_DIR/.../audio/raw/<ad>.wav` |
 | 3 | `cs transcribe` → `cs narration-diff` → **G3** → `cs audio-post` (zaman kaydırmaz) | EP | `words.json`, `narration-deviations.md`, `audio/post/narration.wav` |
 | 4 | Sahne listesi | video-editor | `scene-list.json` (şema: SCENE_KIT.md; `words`/`durationInFrames` taşımaz) |
 | 5 | `cs scene-props <id> --out <props.json>` | EP | doğrulanmış props (süre words.json'dan) |

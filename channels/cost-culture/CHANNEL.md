@@ -17,12 +17,16 @@ Gündelik fiyatların, ürünlerin ve alışkanlıkların arkasındaki ekonomi: 
 Format kiti: [FORMAT_KIT.md](FORMAT_KIT.md) (anlatımlı Short, 2026-11-30). Uzun video ve Carousel kitleri pilot sonrası.
 
 ## Anlatım
-Kullanıcının kendi sesi (kalıcı politika). Araştırma, senaryo, storyboard, görsel ve teknik hazırlık seslendirmeden önce bitirilebilir; montaj kayıttan (G3) sonra.
+Kullanıcının ElevenLabs'teki kişisel ses klonu (kullanıcı kararı 2026-12-01, [açık karar 29](../../docs/architecture.md#açık-kararlar)); elle kayıt yok. Ses `cs voice generate` ile G2 sonrası, maliyet kontrolü ve kullanıcının açık onayıyla üretilir. Araştırma, senaryo, storyboard, görsel ve teknik hazırlık seslendirmeden önce bitirilebilir; montaj kayıttan (G3) sonra.
+
+## Hitap ve ton (kullanıcı, 2026-12-01; açık karar 31)
+Premium editoryal ve belgesel anlatım önceliklidir. "you" ile doğrudan hitap **zorunlu değildir**; anlatıya hizmet ettiği yerde kullanılabilir.
 
 ## Konumlandırma, sütunlar ve lansman hedefi (kullanıcı, 2026-11-30)
 - Marka bir **premium editorial media brand**'dir; sıradan ekonomi bilgisi ya da ilginç fiyat hikâyesi paylaşan bir kanal değildir.
 - Dört ana içerik sütunu: **Money · Culture · Luxury · Business**. (Onaylı tanımlayıcı "Business. Money. Culture." değiştirilmedi.)
-- Lansman öncesi içerik hedefi: **20 Shorts · 5 Carousels · 3 uzun video**.
+- Toplam portföy hedefi: **20 Shorts · 5 Carousels · 3 uzun video**.
+- **Lansman stratejisi (kullanıcı, 2026-12-02):** ilk lansman eşiği **10 Short · 3 Carousel · 2 uzun video**. Kalan içerik lansmandan sonra izleyici verisine göre üretilir. İlk yayın **CC-009 V4** (`cc-rolex-waitlist-001`; hak incelemesi, G4 ve G5 açık). **İlk lansman stoğu onaylandı (15 içerik):** Short CC-009, CC-021, CC-043, CC-033, CC-030, CC-039, CC-058, CC-020, CC-037, CC-032 · uzun CC-054, CC-035 · Carousel CC-017, CC-016, CC-044. Bu bir konu onayıdır; araştırma, senaryo, materyal hakkı ya da G1–G5 onayı değildir. Hermes entegrasyonundan sonra üretim sırası CC-021 → CC-043 → CC-033; bu üçü Hermes'in yaratıcı kalite ve medya seçimi eğitimidir. Lansman ve lansman sonrası listesi: [portföy belgesi §0](../../evaluations/cost-culture/launch-portfolio-proposal.md).
 
 ## Üretim pilotu ≠ lansman içeriği (kullanıcı, 2026-11-30)
 - `cc-costco-hot-dog-001` **yalnız teknik ve yaratıcı üretim pilotudur**: pipeline, motion bileşenleri, anlatım senkronu, sound design ve QC'yi gerçek üretimle doğrular.

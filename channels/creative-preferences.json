@@ -1,0 +1,267 @@
+{
+  "schema": "creator-studio/creative-preferences@1",
+  "entries": [
+    {
+      "id": "cc-not-instagram-post",
+      "statement": "Cost & Culture görseli 'animasyonlu bir Instagram postu' gibi okunmamalı; yeterince sinematik olmalı.",
+      "status": "user-feedback",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "animasyonlu Instagram postu gibi, yeterince sinematik değil",
+        "date": "2026-12-02",
+        "where": "C&C V1 için verilmiş geri bildirim; özgün verilme tarihi kayıtlı değil, kullanıcının 2026-12-02 görev metninde aktarıldı (tarih = aktarım tarihi)"
+      },
+      "not_implied": "2D animasyon / motion graphics başka kanallarda ya da C&C'de destekleyici öğe olarak yasak DEĞİLDİR; yalnız 'baskın görsel dil olarak' reddedilir."
+    },
+    {
+      "id": "cc-v1-v2-user-rejected",
+      "statement": "Kullanıcı Cost & Culture V1 ve V2'yi (CC-009) reddetti. Kullanıcının verdiği gerekçeler: cc-not-instagram-post (V1) ve cc-cinematic-is-not-dark-grain.",
+      "status": "user-feedback",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Cost & Culture V1 ve V2 kullanıcı reddini ilgili kanalın yaratıcı tercihleri arasında kaydet.",
+        "date": "2026-12-02",
+        "where": "kullanıcı sonlandırma mesajı §7"
+      },
+      "not_implied": "Motion graphics ya da illüstrasyon yasağı DEĞİLDİR; başka kanallara uygulanmaz."
+    },
+    {
+      "id": "cc-cinematic-is-not-dark-grain",
+      "statement": "Sinematik görünüm yalnızca karanlık fon, grain, ışık huzmesi ve premium tipografi kullanmak değildir. Hikâyeyi anlatan gerçek görsel materyaller, konuya uygun kompozisyon, görsel çeşitlilik, güçlü editing, ses tasarımı ve doğru atmosfer gerekir.",
+      "status": "user-feedback",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Sinematik görünüm yalnızca karanlık fon, grain, ışık huzmesi ve premium tipografi kullanmak değildir. Hikâyeyi anlatan gerçek görsel materyaller, konuya uygun kompozisyon, görsel çeşitlilik, güçlü editing, ses tasarımı ve doğru atmosfer gerekir.",
+        "date": "2026-12-02",
+        "where": "kullanıcı sonlandırma mesajı §7 (birebir)"
+      },
+      "not_implied": "Bütün kanallarda motion graphics ya da illüstrasyon yasağı DEĞİLDİR."
+    },
+    {
+      "id": "cc-real-material-first",
+      "statement": "Cost & Culture'da gerçek görsel ve video materyali önceliklidir; AI üretimi görsel yalnız uygun ve izin verilen koşullarda destekleyici; animasyonlu sunum, jenerik stok video ya da tekdüze grafik ağırlıklı içerik olmamalı.",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Gerçek görsel ve video materyalleri öncelikli. AI-generated imagery yalnızca uygun ve izin verilen koşullarda destekleyici. Görsel olarak animasyonlu sunum, jenerik stok video veya tekdüze grafik ağırlıklı içerik olmamalı.",
+        "date": "2026-12-02",
+        "where": "görev metni §13"
+      }
+    },
+    {
+      "id": "cc-proto-ref-quality-bar",
+      "statement": "Cost & Culture için ilk başarılı yaratıcı referans: CC-009 proto-ref (CC009-ref-open.mp4). Onaylanan şey belirli efektler değil, yaratıcı kalite ve akıcılık seviyesidir: katmanlı görsel kompozisyon (ön plan / özne / arka plan ayrımı), akıcı kamera koreografisi, anlamlı nesne tabanlı geçişler, görsellerin yalnız yerleştirilip zoom'lanmak yerine yaratıcı biçimde işlenmesi, anlatımla kare düzeyinde senkron hareket ve tipografi, profesyonel motion design ve kolayca değiştirilebilir medya kaynakları (assets.json + props).",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "CC009-ref-open.mp4 yaratıcı açıdan kullanıcı tarafından beğenildi ve Cost & Culture için ilk başarılı yaratıcı referans olarak onaylandı.",
+        "date": "2026-12-02",
+        "where": "kullanıcı mesajı (proto-ref teslimi sonrası)"
+      },
+      "reference": {
+        "mp4": "D:/creator-studio/productions/cost-culture/cc-rolex-waitlist-001/proto-ref/render/CC009-ref-open.mp4",
+        "mp4_sha256": "7f238f6cad52fd491aa8143b006110442dabd6b926c6fb2eea03934975d1528a",
+        "contact_sheet": "D:/creator-studio/productions/cost-culture/cc-rolex-waitlist-001/proto-ref/qc/contact-sheet.jpg",
+        "source_code": "remotion/src/productions/cc-rolex-waitlist-001/proto-ref/",
+        "asset_props": "remotion/src/productions/cc-rolex-waitlist-001/proto-ref/assets.json",
+        "docs": "productions/cost-culture/cc-rolex-waitlist-001/proto-ref/ (directions.md, assets.md, qc.md, asset-manifest.csv, render.ps1)",
+        "principles_used": [
+          "tek sanal kamera + multiplane parallax (arka plan 0.3 / başlık 0.6 / özne 1.0 / ön plan 1.8)",
+          "özne izolasyonu (yerel kesik) ve öznenin arkasında başlık",
+          "taşıyıcı nesneler (asılı fiyat etiketleri) ile sahneler arası süreklilik",
+          "motive geçişler: sahnenin kendi nesnesiyle ön plan örtücü, nesnenin kadrajı süpürdüğü whip pan",
+          "tek fotoğraftan dürüst 2.5D (içerik değişmeden düzlem ayrımı)",
+          "kelime karesine kilitli olaylar; sayısal olarak dürüst oran görselleştirmesi (≈2×)",
+          "olay başına SFX, tek accent rengi, kontrollü easing"
+        ]
+      },
+      "not_implied": "Bu prototipteki efektler (crash zoom-out, asılı etiketler, örtücü wipe, whip pan vb.) gelecekteki videoların zorunlu şablonu DEĞİLDİR; her video kendi anlatısına uygun teknik seçer. Nihai yayın onayı ya da materyal kullanım hakkı onayı DEĞİLDİR (materyal PENDING RIGHTS REVIEW)."
+    },
+    {
+      "id": "cc-v4-publish-quality-reference",
+      "statement": "CC-009 V4 (CC009-V4.mp4, 45 sn) Cost & Culture için yaratıcı açıdan yayın kalitesinde bulunan ilk tam videodur ve proto-ref ile birlikte kanalın yaratıcı kalite referansıdır. Örnek alınacak şey yöntemdir: her anlatı fikrine kendi tekniği (aynı geçiş tekrarlanmaz), süreklilik taşıyan nesneler, nesne üzerinden motive geçişler, gerçek materyalin yaratıcı işlenmesi (kesik, düzlem ayrımı, izolasyon, baskı), kelime karesine kilitli tipografi, dürüst oran görselleştirmesi ve değiştirilebilir asset (assets.json + props).",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "CC-009 V4 kullanıcı tarafından yaratıcı açıdan yayın kalitesinde bulundu. Yeni görsel revizyon gerekmiyor. Materyal hakları ve nihai yayın onayı ayrı kalacak.",
+        "date": "2026-12-02",
+        "where": "kullanıcı mesajı (Approved Creative Workflow Handoff)"
+      },
+      "reference": {
+        "mp4": "D:/creator-studio/productions/cost-culture/cc-rolex-waitlist-001/v4/render/CC009-V4.mp4",
+        "mp4_sha256": "3b1616136c155ee87d4c718ac807a6f91e32f8e731cff180ed1b767471ff96e9",
+        "contact_sheet": "D:/creator-studio/productions/cost-culture/cc-rolex-waitlist-001/v4/qc/contact-sheet.jpg",
+        "source_code": "remotion/src/productions/cc-rolex-waitlist-001/v4/",
+        "asset_props": "remotion/src/productions/cc-rolex-waitlist-001/v4/assets.json",
+        "docs": "productions/cost-culture/cc-rolex-waitlist-001/v4/ (directions.md = sahne sahne teknik + REA zaman kodları, assets.md, qc.md, asset-manifest.csv, render.ps1)",
+        "method": "docs/motion-playbook.md R2.4 · teknik seçimi: docs/rea-technique-index.md",
+        "principles_used": [
+          "dört bölüm, her biri anlatının o anki fikrine göre farklı teknik; aynı geçiş iki kez kullanılmadı",
+          "süreklilik taşıyıcıları: saat, etiket I ($16,900), etiket II (≈2×); geçişler bu nesnelerin üzerinden (ip boyunca tilt, kapıdan zoom-through, sayfa kalkışı)",
+          "kavram sahneye dönüşür: 'on paper' → kâğıt dünya, 'the gap' → koparılan parça, 'estimate' → damga, 'being chosen' → kalabalık içinde tek etiket",
+          "gerçek fotoğrafın dürüst işlenmesi: izolasyon karartması, grafik kepenk, gri baskı; ürün ve mekân içeriği değiştirilmez",
+          "belge kanıtı tipografik kart olarak, birebir alıntı + kaynak satırı; anahtar ifade vurgusu + dim-mask",
+          "rakamlar dürüst oran: ≈2×, fark ≈1× perakende; kesin olmayan dolar ekrana yazılmaz",
+          "tek lime odak kuralı her karede; olay başına SFX; konuşma bölgelerinde müzik ducking"
+        ]
+      },
+      "not_implied": "Rolex videosunun sahneleri, nesneleri (asılı etiket, kâğıt, damga, kalabalık) ya da geçiş sırası evrensel şablon DEĞİLDİR. Materyal hakkı onayı, G4 ya da G5/yayın onayı DEĞİLDİR: CC-009 materyali PENDING RIGHTS REVIEW, G4 ve G5 açık."
+    },
+    {
+      "id": "cc-temp-material-ok-for-prototype",
+      "statement": "Yaratıcı prototip ve test render için kusursuz kaynak materyal bulmak zorunlu değildir: mevcut uygun materyalle profesyonel kompozisyon, animasyon ve kurgu kurulur, kullanıcı görselleri sonradan değiştirir. Geçici materyal açıkça işaretlenir (assets.json `temp: true`, asset-manifest `temp`), görsel değişince kurgu bozulmayacak biçimde props ile bağlanır. Yanlış ürün kimliği, yanıltıcı görsel kanıt ve hak onaysız yayın yine yasaktır.",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Kusursuz kaynak materyal bulmak yaratıcı prototip ve test render için zorunlu değildir. Mevcut uygun materyallerle profesyonel kompozisyon, animasyon ve kurgu oluşturulabilir. Kullanıcı görselleri sonradan değiştirebilir. Geçici materyaller açıkça işaretlenmeli. Yanlış ürün kimliği, yanıltıcı görsel kanıt veya hak onaysız yayın yapılamaz.",
+        "date": "2026-12-02",
+        "where": "kullanıcı mesajı (Approved Creative Workflow Handoff, Yeni üretim prensibi)"
+      },
+      "not_implied": "cc-real-material-first'i kaldırmaz: gerçek materyal yine önceliklidir; geçici materyal yalnız beklemeyi önler. Hak kuralları ve VERIFIED şartı değişmez."
+    },
+    {
+      "id": "cc-no-launch-film-rules",
+      "statement": "Launch-film kuralları Cost & Culture belgesellerine zorla uygulanmaz.",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Launch film kurallarını Cost & Culture belgesellerine zorla uygulama.",
+        "date": "2026-12-02",
+        "where": "görev metni §5"
+      }
+    },
+    {
+      "id": "ai-no-cc-visual-language",
+      "statement": "Cost & Culture'ın görsel dili AI & Product Building kanalına uygulanmaz. AI kanalı: gerçek ürün demoları, ekran kayıtları, terminal, açıklayıcı motion graphics, teknik veri görselleştirme, kişisel anlatım.",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "ai-product-building"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Cost & Culture'ın görsel dilini bu kanala zorla uygulama.",
+        "date": "2026-12-02",
+        "where": "görev metni §13"
+      }
+    },
+    {
+      "id": "ai-concept-candidate-not-branding",
+      "statement": "'AI meets real life' konumlandırması ve dört sütunu (AI in Real Life · I Built It · Hype vs Reality · Behind the Intelligence) 2026-12-02'de onaylandı (açık karar 32); nihai kanal adı, handle, logo ya da branding onayı DEĞİLDİR. Klasör yeniden adlandırma, eski materyal silme ve logo üretimi yok.",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "channel",
+        "channel": "ai-product-building"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Bu yönelim henüz nihai kanal ismi veya branding onayı değildir.",
+        "date": "2026-12-02",
+        "where": "görev metni §13"
+      }
+    },
+    {
+      "id": "global-stillness-not-defect",
+      "statement": "Bilinçli durağanlık, sinematik duraklama ve sakin sahne hata değildir; yaratıcı tercihler gereksiz teknik hatalara dönüştürülmez.",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "global"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Bilinçli stillness, sinematik duraklama veya sakin sahne bir hata değildir. Yaratıcı tercihleri gereksiz teknik hatalara dönüştürme.",
+        "date": "2026-12-02",
+        "where": "görev metni §7"
+      }
+    },
+    {
+      "id": "narration-first-music-serves-narration",
+      "statement": "Narration-first belgesellerde müziğin ritmi seslendirmeyi bozmaz; müzik ve görüntü kurgusu anlatıya hizmet eder.",
+      "status": "user-approved",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "global"
+      },
+      "source": {
+        "type": "user",
+        "quote": "Narration-first belgesellerde müziğin ritmine göre seslendirmeyi bozma. Müzik ve görüntü kurgusu anlatıya hizmet etmeli.",
+        "date": "2026-12-02",
+        "where": "görev metni §5"
+      },
+      "not_implied": "Anlatımsız (müzik-lider) formatlar için kural koymaz."
+    },
+    {
+      "id": "cc009-v2-no-real-footage-observation",
+      "statement": "CC-009 V2 inceleme gözlemi: 20 kontakt karenin hiçbirinde gerçek fotoğraf/video yok; hepsi kodla üretilmiş ışık plakası ('ILLUSTRATION'). Brief'i karşılamıyor değerlendirmesi bir AJAN incelemesidir.",
+      "status": "model-suggestion",
+      "kind": "aesthetic",
+      "scope": {
+        "level": "production",
+        "production": "cc-rolex-waitlist-001"
+      },
+      "source": {
+        "type": "model",
+        "date": "2026-12-02",
+        "where": "productions/cost-culture/cc-rolex-waitlist-001/v2/final-review.md (kullanıcı hükmü değildir)"
+      }
+    },
+    {
+      "id": "packaging-example-performance",
+      "statement": "ÖRNEK KAYIT TÜRÜ (gerçek veri değil): yayın sonrası retention/CTR sonuçları 'performance' türünde tutulur ve estetik tercihlerle birlikte yüklenmez.",
+      "status": "model-suggestion",
+      "kind": "performance",
+      "scope": {
+        "level": "channel",
+        "channel": "cost-culture"
+      },
+      "source": {
+        "type": "model",
+        "date": "2026-12-02",
+        "where": "şema örneği"
+      }
+    }
+  ]
+}
