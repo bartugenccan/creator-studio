@@ -1,0 +1,54 @@
+{
+  "verdict": "revise",
+  "reviewer_note": "Round 2 visual review, 2026-12-01. I looked at all 11 stills in /review/stills (frames 72, 150, 300, 420, 600, 825, 1020, 1104, 1185, 1257, 1335) and compared them with v2/art-direction.md, v2/scenes.json, review-1.json, ../claim-ledger.md, /review/inventory.json, v2/asset-manifest.csv and v2/assets.result.json. Round-1 fixes I can see in the render: the image credit 'ILLUSTRATION' now sits on its own at top-left (x 72, y≈264) in every story frame and is no longer stacked with a data source. The S07 credits moved to the strip positions (y≈1418 / 1458). The x 462 retail marker is now dashed. Spot darkening is visible behind the S02/S07/S08 data blocks. The S03 bloom no longer touches '≈2×'. The K-Glass reflection bands are now soft, with no polygon corners. The S09b y 880 band is visible. The S06 top band runs off screen. Facts on screen match the ledger: $16,900 US retail, Luxury Bazaar · Sept 2026 (C1, S2). ≈2× retail, estimated resale value, white dial · 126500LN-0001, pre-owned · box & papers, WatchCharts · Nov 2026 (C2: 34,866/16,900 = 2.06×, '≈' kept, white dial labelled, so no X6 mixing). The 2021 quote via Time+Tide (C3) is verbatim from 'official retailers' on, with a correct leading ellipsis and 'official retailers' not swapped for 'authorized dealers'. 'Estimate only / No guaranteed profit' respects X5. No X1–X7 claim appears. All text stays inside the safe box x 72–930 / y 240–1500. I found no clipped or overlapping text, wrong fonts, counters or empty/broken frames. The verdict stays revise for one reason: the real-media blocker (issue 1) is unchanged. inventory.json, asset-manifest.csv and assets.result.json still contain no image or video file. Everything else is medium or low and can be fixed in Remotion.",
+  "issues": [
+    {
+      "frame": "all story frames (72, 150, 300, 420, 600, 825, 1020, 1104, 1185, 1257)",
+      "severity": "high",
+      "problem": "This is still a brief-level blocker, unchanged since round 1. Every story frame is a Layer-K code light plate marked ILLUSTRATION. No real photo, video or archive material appears. asset-manifest.csv has only its header row, assets.result.json has imported: [], and inventory.json lists only audio and the V1 outputs. The brief makes real material the dominant layer and asks for missing material to be reported as a blocker, not covered with graphics. At phone size frame 72 reads as a pale disc and a black arc, not a steel Daytona. Frames 420, 825 and 1257 are close to black and carry about 12 s of the 43 s with no readable subject.",
+      "change": "BLOCKER, escalate to the user. Code changes cannot resolve this. Before publishing, the user must either (a) supply rights-checked files for A (white-dial 126500LN-0001 photo, e.g. Wikimedia Commons CC0/CC BY/CC BY-SA with author, licence and page URL in the credits) and B (a neutral display-case glass shot with no signage, e.g. a Pexels clip under the Pexels License), record them in v2/asset-manifest.csv and have the user verify the rights, so that every scene switches to its Layer-M recipe in art-direction.md §7; or (b) explicitly accept Layer K as the delivered look. Do not close this issue through code."
+    },
+    {
+      "frame": "1020 (S07, 34.0 s)",
+      "severity": "medium",
+      "problem": "The horizontal H glint still peaks at y≈1190–1230, right behind 'RESALE ESTIMATE ≈2×' and the start of the top bar. The spot darkening sits lower, around US RETAIL, so the key '≈2×' label is the lowest-contrast text in the chart. Also, the x 72 start tick, the dashed x 462 marker and the two paper bars still enclose 'US RETAIL' in a closed rectangle, so it reads as a table cell rather than two bars from a shared zero.",
+      "change": "In the S07/S08 plate, cap the horizontal glint opacity at 0.25 for y 1160–1360 and x 0–900 (keep full strength only right of x 900). Move the spot-darkening centre up to (420px, 1250px) so it covers the 'RESALE ESTIMATE ≈2×' baseline (y 1232) as well as US RETAIL. Shorten the x 72 start tick to y 1240–1256 plus y 1328–1344 (two short 16 px ticks at the bar starts), and shorten the x 462 dashed marker to y 1264–1352, so the marker no longer joins the top bar and the box shape opens up."
+    },
+    {
+      "frame": "150, 1185 (S02, S09a)",
+      "severity": "medium",
+      "problem": "The round-1 change to shift the diagonal glint was not applied. The glint still crosses behind the comma and the '9' of '$16,900' (around x 400–440, y 1250–1300) and passes the end of 'BAZAAR' / the '·' in the source strip at y≈1460 (x≈300–340). The spot darkening helps, but the ash source line is still partly on the bright streak at phone size.",
+      "change": "Shift the S02/S09a glint diagonal +280 px to the right (same angle), so it crosses the source strip (y 1468) at x ≥ 600, right of 'SEPT 2026', which ends near x 580. Because '$16,900' spans x 72–740, the glint cannot fully clear it. So also cap glint opacity at 0.2 inside the data block (x 72–760, y 1080–1490). Keep the shift identical in S02 and S09a so the rhyme holds."
+    },
+    {
+      "frame": "300 (S03, 10.0 s)",
+      "severity": "low",
+      "problem": "The L light line is drawn as a hard 1–2 px straight hairline from about (750, 0) to (830, 1600) and stops visibly in mid-frame at y≈1600. That visible end reads as a vector stroke, not a light edge.",
+      "change": "Extend the line beyond the bottom frame edge (to y ≥ 2000 in plate coordinates, so it stays off screen during the 1.06 push-in), and give it blur(1.5px) like the other K highlights. Keep the art-direction target: vertical at x 744 by 12.12 s."
+    },
+    {
+      "frame": "420, 825, 1257 (S04, S06, S09b)",
+      "severity": "low",
+      "problem": "The plates are now soft and clean, but they remain very low-key (mostly #1A1C1F–#26292C). At phone brightness S04 (3 s, no text) and S06 (6.6 s, no text) risk reading as an empty frame. S09b carries the payoff line over a nearly black plate.",
+      "change": "Lift these three plates by about +6 % luminance in their upper-middle third: add a radial-gradient(ellipse 900px 700px at 540px 760px, rgba(217,222,226,0.07), transparent) above the base. In S04, make the 24 px refraction band next to the L edge visible (brightness 1.35 instead of 1.25). Do not add text or objects."
+    },
+    {
+      "frame": "600 (S05)",
+      "severity": "low",
+      "problem": "The leading ellipsis renders as three tight full stops ('“...official'). Typographically the quote should use the single ellipsis character, as written in art-direction §7 S05.",
+      "change": "Replace '...' with '…' (U+2026) in the S05 quote string. The wording stays unchanged."
+    },
+    {
+      "frame": "1104 (S08)",
+      "severity": "low",
+      "problem": "No problem. The disclaimer is readable, the spot darkening is effective and the glint stays right of the text.",
+      "change": "None."
+    },
+    {
+      "frame": "1335 (close)",
+      "severity": "low",
+      "problem": "No problem. The channel close card is centred per the channel standard and clean.",
+      "change": "None."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "creator-studio/edit-plan@1",
+  "production": "cc-rolex-waitlist-001",
+  "narration": "audio/post/narration.wav",
+  "tail_seconds": 2.9,
+  "scenes": [
+    {
+      "id": "s01-s11",
+      "words": [0, 111],
+      "visual": { "type": "own", "file": "motion/cc009-plates.mp4" },
+      "note": "Tek tam boy illüstrasyon plakası (1080x1920, 1304 kare = 43.47 sn). Kit blokları scene-list.json'da; tail 2.9 = 0.9 kuyruk + 2 sn CCShortClose."
+    }
+  ],
+  "music": [
+    {
+      "id": "M01",
+      "file": "audio/music/ink-pad-dmin.wav",
+      "at_word": 0,
+      "anchor": "start",
+      "in": 0,
+      "gain_db": -6,
+      "fade_in_ms": 2500,
+      "fade_out_ms": 1500,
+      "duck_db": 14,
+      "gain_ramps": [
+        { "at_word": 87, "anchor": "end", "gain_db": -26, "ms": 500 },
+        { "at_word": 94, "anchor": "end", "gain_db": -6, "ms": 900 },
+        { "at_word": 111, "anchor": "end", "gain_db": -3, "ms": 900 }
+      ]
+    },
+    { "id": "X01", "file": "audio/sfx/tag-split.wav", "at_word": 5, "anchor": "start", "in": 0, "duration": 0.3, "gain_db": -17 },
+    { "id": "X02", "file": "audio/sfx/tick.wav", "at_word": 11, "anchor": "start", "in": 0, "duration": 0.25, "gain_db": -15 },
+    { "id": "X03", "file": "audio/sfx/paper-slide.wav", "at_word": 18, "anchor": "start", "in": 0, "duration": 1.0, "gain_db": -18 },
+    { "id": "X04", "file": "audio/sfx/glass-tone.wav", "at_word": 31, "anchor": "start", "in": 0, "duration": 2.0, "gain_db": -22 },
+    { "id": "X05", "file": "audio/sfx/page-settle.wav", "at_word": 40, "anchor": "start", "in": 0, "duration": 0.9, "gain_db": -17 },
+    { "id": "X06", "file": "audio/sfx/deck-set-down.wav", "at_word": 60, "anchor": "end", "in": 0, "duration": 0.7, "gain_db": -12 },
+    { "id": "X07", "file": "audio/sfx/glass-slide.wav", "at_word": 64, "anchor": "start", "in": 0, "duration": 0.7, "gain_db": -18 },
+    { "id": "X08", "file": "audio/sfx/paper-slide.wav", "at_word": 74, "anchor": "start", "in": 0, "duration": 0.6, "gain_db": -21, "fade_out_ms": 200 },
+    { "id": "X09", "file": "audio/sfx/tick.wav", "at_word": 95, "anchor": "start", "in": 0, "duration": 0.2, "gain_db": -21, "fade_out_ms": 120 }
+  ]
+}

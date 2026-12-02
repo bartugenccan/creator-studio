@@ -1,0 +1,48 @@
+{
+  "verdict": "revise",
+  "reviewer_note": "Round 3 visual review, 2026-12-01. I looked at all 11 stills in /review/stills (frames 72, 150, 300, 420, 600, 825, 1020, 1104, 1185, 1257, 1335) and compared them with v2/art-direction.md, v2/scenes.json, review-2.json, v2/asset-manifest.csv, v2/assets.result.json and /review/inventory.json. These round-2 fixes are visible in the render: (1) The S02/S09a diagonal glint now sits right of the text. It crosses the source strip at about x 650, right of 'SEPT 2026', and no longer runs behind '$16,900'. (2) The S07 horizontal glint is capped and moved right of x≈780. The '≈2×' label now has full contrast, and the start ticks are short. (3) The S03 L light line runs off the bottom edge. (4) S06 and S09b are slightly lifted. (5) The S05 quote string already uses U+2026 (Production.tsx:197). The tight look is how Instrument Serif draws the ellipsis glyph, so I am closing that item. The on-screen facts are unchanged from round 2 and still match the ledger: C1 $16,900 US retail · Luxury Bazaar Sept 2026. C2 ≈2× retail, estimated resale value, white dial 126500LN-0001, pre-owned box & papers, WatchCharts Nov 2026. C3 is the verbatim Rolex 2021 quote via Time+Tide. The 'Estimate only / No guaranteed profit' disclaimer is in place. All text stays inside the safe box x 72–930 / y 240–1500. There is no clipped text, no wrong font and no counter. The verdict stays revise for one reason: the real-media blocker (issue 1). The manifest is still header-only, assets.result.json has imported: [], and inventory.json lists only audio and V1 outputs. The remaining items are medium or low.",
+  "issues": [
+    {
+      "frame": "all story frames (72, 150, 300, 420, 600, 825, 1020, 1104, 1185, 1257)",
+      "severity": "high",
+      "problem": "This brief-level blocker is unchanged since rounds 1 and 2. Every story frame is a Layer-K code light plate marked ILLUSTRATION. No real photo, video or archive material appears. The brief requires real material as the dominant layer and asks that missing material be reported as a blocker, not covered with graphics. At phone size, frame 72 reads as a pale disc and a black arc, not a steel Daytona. Frames 420, 825 and 1257 are near-black, with no readable subject for about 12 s of the 43 s.",
+      "change": "BLOCKER: escalate to the user. Code cannot resolve this. Before publishing, the user must do one of two things. (a) Supply rights-checked files for A: a white-dial 126500LN-0001 photo, for example a Wikimedia Commons CC0 / CC BY / CC BY-SA file, with author, licence and page URL in the credits. Also supply B: a neutral display-case glass shot with no signage, for example a Pexels clip under the Pexels License. Record both in v2/asset-manifest.csv and have the user verify the rights. Then each scene switches to its Layer-M recipe in art-direction.md §7. (b) Or explicitly accept Layer K as the delivered look. Do not close this issue in code."
+    },
+    {
+      "frame": "1020, 1104 (S07, S08)",
+      "severity": "medium",
+      "problem": "In the S07/S08 plate, the K-Edge arc at the top and its bright inner rim cross directly through the 'ILLUSTRATION' credit. The rim runs from about (0, 232) to (270, 300). At phone size the ash label sits on the brightest line in the upper half, which makes the rights label hard to read. The arc also crowds the credit into the frame edge.",
+      "change": "In the S07/S08 plate, move the K-Edge ring down by 160 px, so the rim's highest point on the left is at y ≥ 330 and the band sits around y 400–620. Alternatively, keep the ring position and add a spot darkening behind the credit: radial-gradient(ellipse 260px 80px at 170px 256px, rgba(20,20,20,0.72), transparent). Do not move the credit itself. It must stay at x 72 / y≈264, as in every other scene."
+    },
+    {
+      "frame": "1020 (S07)",
+      "severity": "low",
+      "problem": "The dashed x 462 retail marker now starts at y≈1262, only about 6 px below the top bar at y 1256. At phone size it still visually touches the top bar, so 'US RETAIL' remains partly boxed in.",
+      "change": "Start the dashed marker at y 1280, so it runs y 1280–1352 and leaves a 24 px gap below the top bar. Nothing else changes."
+    },
+    {
+      "frame": "420 (S04)",
+      "severity": "low",
+      "problem": "S04 is still the darkest frame: 3 s, no text, mostly #1A1C1F–#2A2B2D. The round-2 lift and the stronger refraction band next to the L edge are barely visible. Only the 1 px edge at x 744 reads. On a phone this frame can look empty right after the bright S03.",
+      "change": "Raise the 24 px refraction band right of x 744 to brightness(1.5) and opacity 0.5. Add radial-gradient(ellipse 700px 900px at 744px 900px, rgba(169,194,201,0.08), transparent) above the base, so the glass edge carries a faint cool glow. Do not add text or objects."
+    },
+    {
+      "frame": "1257 (S09b)",
+      "severity": "low",
+      "problem": "The y 880 reflection band reads well. The lower 40 % of the frame (y 1150–1920) is almost flat #161718, so the payoff line plays over a half-black frame.",
+      "change": "Extend the existing 30° soft reflection band (the one that ends near x 1080, y 1400) by about 300 px down-left, and lift it to rgba(255,255,255,0.08). The lower half then carries one faint diagonal and the band continues the S04 glass language. Keep the y 880 band as the brightest element."
+    },
+    {
+      "frame": "150, 1185, 300, 600, 825",
+      "severity": "low",
+      "problem": "No problem. The round-2 fixes are verified in the render: the glint is clear of the text, the L line runs off-frame, and the quote ellipsis uses U+2026. Hierarchy and readability are good at phone size.",
+      "change": "None."
+    },
+    {
+      "frame": "1335 (close)",
+      "severity": "low",
+      "problem": "No problem. The channel close card is clean and follows the channel standard.",
+      "change": "None."
+    }
+  ]
+}

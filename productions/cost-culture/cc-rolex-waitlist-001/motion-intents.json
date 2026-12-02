@@ -1,0 +1,129 @@
+{
+  "intents": [
+    {
+      "id": "i01",
+      "beat_id": "b01",
+      "block": "DepthHeadline",
+      "nth": 0,
+      "region": "middle",
+      "stable": true,
+      "hold_s": 1.2,
+      "statement": "S01 hook: 'Two prices.' basligi orta bolgede iner, inis sonrasi kipirdamaz. at_word words.json sonrasi eklenir (gecici: 'two')."
+    },
+    {
+      "id": "i02",
+      "beat_id": "b02",
+      "block": "PriceTag",
+      "nth": 0,
+      "region": "middle",
+      "stable": true,
+      "hold_s": 2,
+      "statement": "S02: US retail $16,900 etiketi (C1) orta bolgede oturur, sayac yok, en az 2 sn sabit. Gecici inis kelimesi: 'seventeen'."
+    },
+    {
+      "id": "i03",
+      "beat_id": "b03",
+      "block": "DataCard",
+      "region": "lower",
+      "stable": true,
+      "hold_s": 3,
+      "statement": "S03: '≈2× retail' DataCard (C2, hold) alt bolgede; odul ani en az 3 sn tam gorunur. Ekranda kesin ikinci el rakami yok."
+    },
+    {
+      "id": "i04",
+      "beat_id": "b04",
+      "block": "SerifEmphasis",
+      "nth": 0,
+      "emphasis": "first",
+      "region": "upper",
+      "stable": true,
+      "statement": "S04: 'first' vurgusu kelimesinin karesinde gorunur; vitrin plakasi alt-orta bolgede kaldigi icin metin ust bolgede.",
+      "at_word": 38
+    },
+    {
+      "id": "i05",
+      "beat_id": "b05",
+      "block": "DocumentHighlight",
+      "region": "middle",
+      "stable": true,
+      "hold_s": 4,
+      "statement": "S05: Rolex 2021 alinti karti (C3, birebir) orta bolgede en az 4 sn; fosforlu kalem 'independently'de."
+    },
+    {
+      "id": "i06",
+      "beat_id": "b06",
+      "block": "SerifEmphasis",
+      "nth": 1,
+      "emphasis": "access.",
+      "stable": true,
+      "hold_s": 1.5,
+      "statement": "S06: 'access.' vurgusu kelimesinde; words.json belirteci noktali olabilir, eslesme kayittan sonra kontrol edilir.",
+      "at_word": 63
+    },
+    {
+      "id": "i07",
+      "beat_id": "b07",
+      "block": "DepthHeadline",
+      "nth": 1,
+      "region": "upper",
+      "stable": true,
+      "hold_s": 1.5,
+      "statement": "S07: stack baslik ust bolgede, lime'siz (lime fark dolgusunda); medya plakasindaki etiketlerle cakismaz."
+    },
+    {
+      "id": "i08",
+      "beat_id": "b08",
+      "block": "SerifEmphasis",
+      "nth": 2,
+      "emphasis": "another",
+      "region": "lower",
+      "stable": true,
+      "statement": "S08: 'another' vurgusu kelimesinde; hayalet Daytona ust-orta bolgede cizilirken metin alt bolgede.",
+      "at_word": 84
+    },
+    {
+      "id": "i09",
+      "beat_id": "b09",
+      "block": "SerifEmphasis",
+      "nth": 3,
+      "emphasis": "estimate,",
+      "stable": true,
+      "hold_s": 1.5,
+      "statement": "S09: 'estimate,' vurgusu kelimesinde; anlatimli, §3 icinde, ayri sessiz kart degil.",
+      "at_word": 90
+    },
+    {
+      "id": "i10",
+      "beat_id": "b10",
+      "block": "PriceTag",
+      "nth": 1,
+      "region": "middle",
+      "stable": true,
+      "hold_s": 2,
+      "statement": "S10: S02'ye bilincli donus; ayni yerlesim, hold modu (inis/sayac yok)."
+    },
+    {
+      "id": "i13",
+      "beat_id": "b11",
+      "block": "SerifEmphasis",
+      "nth": 4,
+      "emphasis": "chosen",
+      "region": "middle",
+      "stable": true,
+      "hold_s": 1.5,
+      "statement": "S11: son soz; 'chosen' vurgusu kelimesinde, en az 1,5 sn tam gorunur, ardindan kuyruk ve CCShortClose.",
+      "at_word": 108
+    },
+    {
+      "id": "i12",
+      "beat_id": "b03",
+      "block": "DataCard",
+      "feel": "Iki etiketin boy orani tam 1 : 2,0, ortak ust kenardan (sifir) baslar; tik, izgara ya da rakam yok; genislik sabit (alan yaniltmasi yok). Medya plakasinda (RatioTags) olculemez, kullanici izler."
+    },
+    {
+      "id": "i14",
+      "block": "SourceStamp",
+      "feel": "Kunye seridi sessiz ve okunur; acilis imzasi suresince gizli, kesin ikinci el rakami icermez."
+    }
+  ]
+}

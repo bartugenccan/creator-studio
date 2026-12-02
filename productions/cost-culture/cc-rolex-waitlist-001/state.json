@@ -1,0 +1,405 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "cc-rolex-waitlist-001",
+  "channel": "cost-culture",
+  "title": "Paying $16,900 Is the Easy Part",
+  "format": "narrated-short",
+  "fixture": false,
+  "stage": 19,
+  "paused": false,
+  "created_at": "2026-12-01T13:58:47.596Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-12-01",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-12-01"
+    },
+    "G2": {
+      "gate": "G2",
+      "approved_at": "2026-12-01T14:26:08.191Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "script.v3.md": "27695ba6cec67aa65ea9d10af6150a4d07784107941f21da7620f576b0b7565f",
+        "review-script-doctor.md": "77f4b68c2f3405a360304e691508299c32fd50df0a2d888f81792a7bac534f5f",
+        "review-viewer.md": "47f0723fa270a9e26c07df7663cde5f3085a2f4e3a72d0c51b11dd18ae932039",
+        "script-review.md": "7b77f5dc64fbbb0778705d20a26aa0f1ae1a8918ad24966e17f39a5ea8ae1a9a"
+      },
+      "note": "Kullanıcı onayı (2026-12-01): nihai anlatım v3, 'mevcut araştırmayla desteklenebilir olması şartıyla'; tek düzeltme almost→roughly; ekranda ≈2× retail"
+    },
+    "G3": {
+      "gate": "G3",
+      "approved_at": "2026-12-01T15:37:23.310Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "words.json": "6a29efff403000f9ca63652a6d5301f01da45a257949ec0c9641acb3d2e923c8",
+        "transcript.md": "6c6f14e2a35179a3a8881af43961c7c3c7394bff38c4a29bd6bb631aa22f772b",
+        "narration-deviations.md": "6b26102e271e1ff2d6bb8906ae3545c461337ea6538c3e5783894a1f1ea29c8d",
+        "media:audio/raw/cc-rolex-waitlist-001-script.v3-elevenlabs.wav": "13cb167e9f489c67df8f8871e7ae283d3ecece68aafd5de754eb382ffe0a4983"
+      }
+    }
+  },
+  "waivers": [
+    {
+      "at": "2026-12-01T14:26:00.876Z",
+      "gate": "G2",
+      "reason": "Kullanıcı nihai anlatımı verdi (2026-12-01) ve yeni kapsamlı inceleme istemedi; EP yalnız değişen iddiaları ledger'a karşı kontrol etti (cs claims boşluk 0); tek olgusal düzeltme almost→roughly",
+      "by": "user",
+      "applies_to": {
+        "script.v3.md": "27695ba6cec67aa65ea9d10af6150a4d07784107941f21da7620f576b0b7565f"
+      }
+    }
+  ],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-12-01T13:58:47.596Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-12-01T13:58:47.626Z",
+      "type": "started",
+      "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-01T14:04:38.598Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:05:59.642Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:07:23.762Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:08:18.925Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:09:18.013Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:10:22.442Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:11:06.364Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:11:35.740Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
+    },
+    {
+      "at": "2026-12-01T14:11:41.402Z",
+      "type": "advance",
+      "detail": "5 → 6 script-draft"
+    },
+    {
+      "at": "2026-12-01T14:11:42.340Z",
+      "type": "advance",
+      "detail": "6 → 7 script-review"
+    },
+    {
+      "at": "2026-12-01T14:11:43.297Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-12-01T14:26:00.877Z",
+      "type": "waiver",
+      "detail": "G2 script.v3.md: Kullanıcı nihai anlatımı verdi (2026-12-01) ve yeni kapsamlı inceleme istemedi; EP yalnız değişen iddiaları ledger'a karşı kontrol etti (cs claims boşluk 0); tek olgusal düzeltme almost→roughly"
+    },
+    {
+      "at": "2026-12-01T14:26:08.192Z",
+      "type": "gate",
+      "detail": "G2 script.v3.md 27695ba6cec6"
+    },
+    {
+      "at": "2026-12-01T14:26:09.125Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-12-01T14:41:42.634Z",
+      "type": "audit",
+      "detail": "creative-director: accepted (4 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T14:41:48.527Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-12-01T14:41:49.452Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-12-01T14:41:50.387Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
+    },
+    {
+      "at": "2026-12-01T15:08:02.970Z",
+      "type": "audit",
+      "detail": "motion-graphics: accepted (4 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T15:24:48.185Z",
+      "type": "voice_generated",
+      "detail": "script.v3.md → audio/raw/cc-rolex-waitlist-001-script.v3-elevenlabs.wav · model eleven_multilingual_v2 · 682 karakter · tüketim 0 kredi · metin sha256 c7d61a5e92d0 · wav sha256 13cb167e9f48"
+    },
+    {
+      "at": "2026-12-01T15:25:06.391Z",
+      "type": "advance",
+      "detail": "12 → 13 transcription"
+    },
+    {
+      "at": "2026-12-01T15:25:28.877Z",
+      "type": "transcribe",
+      "detail": "audio/raw/cc-rolex-waitlist-001-script.v3-elevenlabs.wav → words.json · 112 kelime · faster-whisper small.en (cpu int8)"
+    },
+    {
+      "at": "2026-12-01T15:37:23.312Z",
+      "type": "gate",
+      "detail": "G3 audio/raw/cc-rolex-waitlist-001-script.v3-elevenlabs.wav 13cb167e9f48 · sapma 4"
+    },
+    {
+      "at": "2026-12-01T15:41:22.509Z",
+      "type": "advance",
+      "detail": "13 → 14 asset-collection"
+    },
+    {
+      "at": "2026-12-01T15:46:52.742Z",
+      "type": "audit",
+      "detail": "sound-designer: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T15:48:24.975Z",
+      "type": "advance",
+      "detail": "14 → 15 motion-graphics"
+    },
+    {
+      "at": "2026-12-01T16:34:24.630Z",
+      "type": "audit",
+      "detail": "motion-graphics: accepted (12 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T16:39:36.472Z",
+      "type": "advance",
+      "detail": "15 → 16 video-assembly"
+    },
+    {
+      "at": "2026-12-01T16:44:27.236Z",
+      "type": "audit",
+      "detail": "video-editor: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-01T16:44:28.091Z",
+      "type": "advance",
+      "detail": "16 → 17 audio-post"
+    },
+    {
+      "at": "2026-12-01T16:50:41.691Z",
+      "type": "advance",
+      "detail": "17 → 18 preview"
+    },
+    {
+      "at": "2026-12-01T16:52:12.954Z",
+      "type": "advance",
+      "detail": "18 → 19 quality-control"
+    },
+    {
+      "at": "2026-12-01T17:01:08.514Z",
+      "type": "audit",
+      "detail": "quality-control: accepted (1 değişiklik, 0 ihlal)"
+    }
+  ],
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-01T14-00-04-035Z-c6073c",
+      "started_at": "2026-12-01T14:00:04.036Z",
+      "ended_at": "2026-12-01T14:04:38.597Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/claim-ledger.md",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/research.md",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-12-01T14-04-50-056Z-92042f",
+      "started_at": "2026-12-01T14:04:50.057Z",
+      "ended_at": "2026-12-01T14:05:59.640Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/outline.md",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/script.v1.md",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/story-analysis.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-01T14-06-05-419Z-21428c",
+      "started_at": "2026-12-01T14:06:05.420Z",
+      "ended_at": "2026-12-01T14:07:23.760Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-01T14-07-24-795Z-8dce0d",
+      "started_at": "2026-12-01T14:07:24.796Z",
+      "ended_at": "2026-12-01T14:08:18.923Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-12-01T14-08-34-350Z-029f2c",
+      "started_at": "2026-12-01T14:08:34.351Z",
+      "ended_at": "2026-12-01T14:09:18.012Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/CHANGELOG.md",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/script.v2.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-01T14-09-26-271Z-eea5b6",
+      "started_at": "2026-12-01T14:09:26.272Z",
+      "ended_at": "2026-12-01T14:10:22.441Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-01T14-10-23-472Z-0174dc",
+      "started_at": "2026-12-01T14:10:23.473Z",
+      "ended_at": "2026-12-01T14:11:06.363Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "creative-director",
+      "snapshot_id": "2026-12-01T14-32-17-554Z-39d90a",
+      "started_at": "2026-12-01T14:32:17.555Z",
+      "ended_at": "2026-12-01T14:41:42.633Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/director-notes.md",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/motion-intents.json",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/shot-list.csv",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/storyboard.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "motion-graphics",
+      "snapshot_id": "2026-12-01T14-53-22-017Z-3d32b9",
+      "started_at": "2026-12-01T14:53:22.018Z",
+      "ended_at": "2026-12-01T15:08:02.969Z",
+      "result": "accepted",
+      "changed": [
+        "repo:remotion/src/cost-culture/kit/SceneStack.tsx",
+        "repo:remotion/src/cost-culture/kit/blocks/RatioTags.tsx",
+        "repo:remotion/src/cost-culture/kit/gallery.tsx",
+        "repo:remotion/src/cost-culture/kit/types.ts"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "sound-designer",
+      "snapshot_id": "2026-12-01T15-41-23-467Z-ff5061",
+      "started_at": "2026-12-01T15:41:23.469Z",
+      "ended_at": "2026-12-01T15:46:52.735Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/audio-cue-sheet.csv",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/sound-design-plan.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "motion-graphics",
+      "snapshot_id": "2026-12-01T15-48-25-975Z-4b7906",
+      "started_at": "2026-12-01T15:48:25.976Z",
+      "ended_at": "2026-12-01T16:34:24.628Z",
+      "result": "accepted",
+      "changed": [
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/CC009Plates.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/LAYOUT.md",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/S01Split.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/S03Grow.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/S04Vitrine.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/S05S06.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/S07Gap.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/S11Static.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/SPriceHang.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/common.tsx",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/scenes/geom.ts",
+        "repo:remotion/src/productions/cc-rolex-waitlist-001/vectors.tsx"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "video-editor",
+      "snapshot_id": "2026-12-01T16-39-37-458Z-a6f518",
+      "started_at": "2026-12-01T16:39:37.459Z",
+      "ended_at": "2026-12-01T16:44:27.234Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/edit-plan.json",
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/scene-list.json"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "quality-control",
+      "snapshot_id": "2026-12-01T16-58-39-468Z-072f42",
+      "started_at": "2026-12-01T16:58:39.469Z",
+      "ended_at": "2026-12-01T17:01:08.511Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-rolex-waitlist-001/qc-report.md"
+      ],
+      "violations": []
+    }
+  ]
+}

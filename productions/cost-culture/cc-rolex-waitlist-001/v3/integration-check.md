@@ -1,0 +1,9 @@
+# CC-009 v3 integration check
+
+- `ProductionShort` is 1080×1920 at 30 fps. The last word ends at 42.56 s and the configured 2.26 s tail yields 1,345 frames. The channel close starts at frame 1,285, which also matches the rounded end of the supplied narration.
+- Scene starts are frames 0, 98, 197, 378, 469, 688, 886, 1,063, 1,137 and 1,220. Each matches the first word of its scene. Shots hold through the pauses until the next scene starts, and S10 holds until the close.
+- The local import graph resolves, including the channel kit. All six fonts are on disk. Both photos match the review inventory, acquisition results and manifest by SHA-256. All three audio paths are listed in the inventory. The composition and its source dependencies contain no external URL references or network API calls.
+- Full-opacity holds for the price, estimate, quote, bar comparison, caveat and retail callback are about 2.53, 4.80, 5.57, 5.37, 2.13 and 2.43 seconds respectively. Local font measurements place the longest single-line labels and credits inside the specified horizontal safe area.
+- karar: Codex / integration. The S06 window cut lands on “guarantee” at 25.38 s, the nearest word onset to 25.50 s. S07 bars and the S08 caveat begin their reveals on their scene boundaries. The estimate underline follows the measured width of “≈2×”, and the caveat has a 32 px inset. The music bed returns to about −28 dB during S09 and is back at about −33 dB by S10 before fading across the close. The still list now includes a fully visible opening signature and a frame from the close.
+
+TypeScript props were reviewed against the installed declarations. The pipeline still needs to type-check and render v3, confirm that it serves the media paths, and inspect mobile readability, match cuts and the audible mix. Both photos remain pending rights review. The exact Daytona reference remains open as described in the art direction.

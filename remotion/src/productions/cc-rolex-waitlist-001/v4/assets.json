@@ -1,0 +1,96 @@
+{
+  "_doc": "CC-009 V4 değiştirilebilir görseller. Yollar render public dizinine (MEDIA_DIR/productions/cost-culture/cc-rolex-waitlist-001/v4/) göreli; koordinatlar KAYNAK piksel. Ayrıntı: productions/cost-culture/cc-rolex-waitlist-001/v4/assets.md",
+  "watch": {
+    "src": "assets/watch-cutout.png",
+    "w": 1382,
+    "h": 1712,
+    "temp": true,
+    "dial": {
+      "x": 665,
+      "y": 778,
+      "r": 392
+    },
+    "macro": {
+      "x": 665,
+      "y": 832
+    },
+    "fade": {
+      "top0": 0.17,
+      "top1": 0.25,
+      "bottom1": 0.69,
+      "bottom0": 0.82
+    }
+  },
+  "store": {
+    "src": "assets/n2-rolex-store-dadeland-mall-july.jpg",
+    "w": 3214,
+    "h": 2410,
+    "temp": true,
+    "frame": {
+      "cx": 1450,
+      "cy": 1205,
+      "w": 1340
+    },
+    "focus": {
+      "x": 1080,
+      "y": 1240
+    },
+    "openings": [
+      [
+        [
+          772,
+          800
+        ],
+        [
+          1358,
+          790
+        ],
+        [
+          1358,
+          1808
+        ],
+        [
+          772,
+          1812
+        ]
+      ],
+      [
+        [
+          1662,
+          772
+        ],
+        [
+          2138,
+          770
+        ],
+        [
+          2140,
+          2004
+        ],
+        [
+          1662,
+          1880
+        ]
+      ]
+    ],
+    "occluder": {
+      "x": 1372,
+      "y": 800,
+      "w": 110,
+      "h": 1100
+    },
+    "accessFrame": {
+      "cx": 1760,
+      "cy": 1250,
+      "w": 1300
+    },
+    "door": 1
+  },
+  "market": {
+    "src": null,
+    "w": 1440,
+    "h": 2560,
+    "kind": "image",
+    "temp": true
+  }
+}

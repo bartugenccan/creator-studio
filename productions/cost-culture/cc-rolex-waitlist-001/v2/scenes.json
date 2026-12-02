@@ -1,0 +1,127 @@
+{
+  "scenes": [
+    {
+      "id": "S01",
+      "word_start": 0,
+      "word_end": 6,
+      "start_s": 0,
+      "end_s": 2.54,
+      "beat": "İki fiyatı olan saat",
+      "visual": "İlk karede gerçek beyaz kadran ekstrem yakın planda. Çelik ile siyah bezel sınırındaki ışığı takip eden çok yavaş yaklaşma. Kanal imzası fotoğrafın üstüne gelir. Son kelimeden sonraki durakta kadran merkezini sabit tut.",
+      "on_screen_text": [],
+      "asset_need": "A · 126500LN-0001 beyaz kadran detayını doğrulayabileceğimiz yüksek çözünürlüklü fotoğraf veya video."
+    },
+    {
+      "id": "S02",
+      "word_start": 7,
+      "word_end": 14,
+      "start_s": 3.28,
+      "end_s": 6,
+      "beat": "ABD perakende fiyatı · C1",
+      "visual": "Kadran merkezinden aynı saatin üç çeyrek ürün planına eşleşen kesme. Kadranın karşısındaki karanlık negatif alanda fiyat ve kaynak 3.28–6.58 arasında sabit.",
+      "on_screen_text": [
+        "US retail · $16,900",
+        "Luxury Bazaar · Sept 2026"
+      ],
+      "asset_need": "A · Aynı referans, daha geniş çelik kasa ve bilezik kadrajı."
+    },
+    {
+      "id": "S03",
+      "word_start": 15,
+      "word_end": 30,
+      "start_s": 6.58,
+      "end_s": 12.12,
+      "beat": "Beyaz kadranın tahmini ikinci el değeri · C2",
+      "visual": "Aynı saatin beyaz kadranına ters açıdan dön. ‘Roughly’ ile 7.46–12.60 arasında oran ve niteleyiciler tek seferde yerleşir. İnce bir ışık çizgisi siyah bezel boyunca yürür.",
+      "on_screen_text": [
+        "≈2× retail",
+        "Estimated resale value",
+        "White dial · 126500LN-0001",
+        "Pre-owned · box & papers",
+        "WatchCharts · Nov 2026"
+      ],
+      "asset_need": "A · Beyaz kadranı net gösteren ikinci açı veya aynı yüksek çözünürlüklü fotoğrafın ayrı kadrajı."
+    },
+    {
+      "id": "S04",
+      "word_start": 31,
+      "word_end": 39,
+      "start_s": 12.6,
+      "end_s": 14.94,
+      "beat": "İlk fiyata erişim sorusu",
+      "visual": "Bezeldeki parlak kenardan vitrin camı kenarına kes. Tam ekran, geniş bir bakışla yansıma ve cam kalınlığını göster. Soru boyunca kadrajı tut.",
+      "on_screen_text": [],
+      "asset_need": "B · Nötr, tabelasız cam vitrin çekimi. Künye: temsili görüntü."
+    },
+    {
+      "id": "S05",
+      "word_start": 40,
+      "word_end": 54,
+      "start_s": 15.62,
+      "end_s": 22.44,
+      "beat": "2021 Rolex açıklaması · C3",
+      "visual": "Camın üst kenarını takip eden bir kesmeyle daha yakın, karanlık ve yumuşak odaklı gerçek vitrin çekimine geç. 17.04–22.92 arasında alıntının tamamı camın koyu bölgesinde üç satır, künye ayrı iki satır. 18.98'de ifadeye hafif vurgu; satırlar yer değiştirmez.",
+      "on_screen_text": [
+        "“…official retailers, who independently manage the allocation of watches to customers.”",
+        "Rolex statement · Sept 2021",
+        "via Time+Tide"
+      ],
+      "asset_need": "B · Alıntı için durağan, geniş negatif alanlı ikinci cam açısı. Künye: temsili görüntü."
+    },
+    {
+      "id": "S06",
+      "word_start": 55,
+      "word_end": 70,
+      "start_s": 22.92,
+      "end_s": 29.22,
+      "beat": "Erişimin ekonomik değeri · C3 → C1/C2",
+      "visual": "Alıntı kalkınca camın yan açısından yavaşça kay. 25.86 civarında odağı ön kenardaki yansımadan boş sergileme yüzeyine kaydır. Anlatım ekonomik değere dönerken kamerayı tut.",
+      "on_screen_text": [],
+      "asset_need": "B · Ön cam kenarı ve arka düzlem ayrılan geniş gerçek vitrin planı. Künye: temsili görüntü."
+    },
+    {
+      "id": "S07",
+      "word_start": 71,
+      "word_end": 87,
+      "start_s": 29.54,
+      "end_s": 34.82,
+      "beat": "Fiyat makası · C1/C2",
+      "visual": "Camın ışık çizgisinden çelik bilezik çizgisine eşleşen kesme. ABD perakendesi ve beyaz kadran tahmini 29.54–35.44 arasında fotoğrafın boş kenarında aynı sıfırdan başlayan iki ince çizgi ile karşılaştırılır. ‘Another’ ile 33.42'de üst çizginin perakende boyunu aşan yaklaşık yarısını tek vurgu ile göster.",
+      "on_screen_text": [
+        "US retail",
+        "≈2× retail",
+        "White-dial resale estimate",
+        "WatchCharts · Nov 2026"
+      ],
+      "asset_need": "A · Çelik bilezik/yan profil ve veri için negatif alan. İki çizgili yerel grafik, C1/C2."
+    },
+    {
+      "id": "S08",
+      "word_start": 88,
+      "word_end": 94,
+      "start_s": 35.44,
+      "end_s": 37.4,
+      "beat": "Tahminin sınırı · C2",
+      "visual": "Aynı ürün planı kesintisiz sürer. Ölçek kalkar, 35.44–37.90 arasında aynı alana kısa tahmin uyarısı gelir. Kamera ve ışık sakinleşir.",
+      "on_screen_text": [
+        "Estimate only",
+        "No guaranteed profit"
+      ],
+      "asset_need": "A · S07 ürün planının devamı."
+    },
+    {
+      "id": "S09",
+      "word_start": 95,
+      "word_end": 111,
+      "start_s": 37.9,
+      "end_s": 42.56,
+      "beat": "Fiyat kolay, erişim belirleyici · C1/C3",
+      "visual": "37.90'da açılıştaki saatin orta planına dön; 37.90–40.66 arasında perakende satırını ve kaynağı tut. ‘The hard part’ başlarken yazıyı kaldır ve S04'ün camına cepheden kes. ‘Chosen’ sırasında camın üstündeki yansımada kal, son kelimeden sonra da planı tut.",
+      "on_screen_text": [
+        "US retail · $16,900",
+        "Luxury Bazaar · Sept 2026"
+      ],
+      "asset_need": "A · Aynı ürün orta planı. B · Cepheden, tabelasız vitrin camı. Künye: temsili görüntü."
+    }
+  ]
+}

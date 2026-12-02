@@ -1,0 +1,140 @@
+{
+  "scenes": [
+    {
+      "id": "S01",
+      "word_start": 0,
+      "word_end": 6,
+      "start_s": 0,
+      "end_s": 2.54,
+      "beat": "Two prices",
+      "visual": "Open on the real white dial, with the bezel and three subdials legible from frame one. Overlay the channel signature. Hold through the first pause.",
+      "on_screen_text": [],
+      "asset_need": "n1"
+    },
+    {
+      "id": "S02",
+      "word_start": 7,
+      "word_end": 14,
+      "start_s": 3.28,
+      "end_s": 6,
+      "beat": "US retail · C1",
+      "visual": "Open the framing to the case and bracelet. Set the retail figure and source in the space beside the watch; hold them through the pause.",
+      "on_screen_text": [
+        "US retail · $16,900",
+        "Sept 2026 · via Luxury Bazaar"
+      ],
+      "asset_need": "n1"
+    },
+    {
+      "id": "S03",
+      "word_start": 15,
+      "word_end": 30,
+      "start_s": 6.58,
+      "end_s": 12.12,
+      "beat": "White-dial resale estimate · C2",
+      "visual": "Keep the same watch and retail line. Replace any transition motion with a stable two-price comparison by “roughly,” the estimate reading as a separate block.",
+      "on_screen_text": [
+        "US retail · $16,900",
+        "Sept 2026 · via Luxury Bazaar",
+        "≈2× retail",
+        "Estimated resale value",
+        "White dial · pre-owned",
+        "WatchCharts · Nov 2026"
+      ],
+      "asset_need": "n1"
+    },
+    {
+      "id": "S04",
+      "word_start": 31,
+      "word_end": 39,
+      "start_s": 12.6,
+      "end_s": 14.94,
+      "beat": "Who can pay retail?",
+      "visual": "Cut on the question from the bezel edge to the real shop-window mullion. Read the entrance and display glass together. Drop the price type.",
+      "on_screen_text": [],
+      "asset_need": "n2"
+    },
+    {
+      "id": "S05",
+      "word_start": 40,
+      "word_end": 54,
+      "start_s": 15.62,
+      "end_s": 22.44,
+      "beat": "Retailers manage allocation · C3",
+      "visual": "Stay with the same storefront in a tighter composition. Place the 2021 excerpt on a solid paper panel beside the visible entrance. Bring up the full excerpt at “Rolex” and keep line breaks fixed.",
+      "on_screen_text": [
+        "“…official retailers, who independently manage the allocation of watches to customers.”",
+        "Rolex statement · Sept 2021",
+        "via Time+Tide"
+      ],
+      "asset_need": "n2"
+    },
+    {
+      "id": "S06",
+      "word_start": 55,
+      "word_end": 70,
+      "start_s": 22.92,
+      "end_s": 29.22,
+      "beat": "Access has economic value · C3 → C1/C2",
+      "visual": "Clear the excerpt. Cut from the retailer entrance to its display glass, then at “economic” pair the actual storefront with the separate Daytona photograph in a clean split frame. Keep the division visible so the watch never appears to be stock inside that shop.",
+      "on_screen_text": [],
+      "asset_need": "n2 + n1"
+    },
+    {
+      "id": "S07",
+      "word_start": 71,
+      "word_end": 87,
+      "start_s": 29.54,
+      "end_s": 34.82,
+      "beat": "The price gap · C1/C2",
+      "visual": "Return to the real Daytona photograph. Place two lines beside it with a shared origin and approximate 1:2 lengths. On “another,” accent the excess length once. Keep labels and dates stationary.",
+      "on_screen_text": [
+        "US retail",
+        "Luxury Bazaar · Sept 2026",
+        "≈2× retail",
+        "White-dial resale estimate",
+        "WatchCharts · Nov 2026"
+      ],
+      "asset_need": "n1"
+    },
+    {
+      "id": "S08",
+      "word_start": 88,
+      "word_end": 94,
+      "start_s": 35.44,
+      "end_s": 37.4,
+      "beat": "The estimate has limits · C2",
+      "visual": "Hold the same real photograph and replace the lines with the caveat. Leave it up across the following pause.",
+      "on_screen_text": [
+        "Estimate only",
+        "No guaranteed profit"
+      ],
+      "asset_need": "n1"
+    },
+    {
+      "id": "S09",
+      "word_start": 95,
+      "word_end": 102,
+      "start_s": 37.9,
+      "end_s": 40.2,
+      "beat": "Paying is the easy part · C1",
+      "visual": "Return to the wider case and bracelet view. The retail figure and date sit beside the watch again.",
+      "on_screen_text": [
+        "US retail · $16,900",
+        "Sept 2026 · via Luxury Bazaar"
+      ],
+      "asset_need": "n1"
+    },
+    {
+      "id": "S10",
+      "word_start": 103,
+      "word_end": 111,
+      "start_s": 40.66,
+      "end_s": 42.56,
+      "beat": "Being chosen is the hard part · C3",
+      "visual": "On “The hard part,” remove the retail text and match the bezel edge to the shop glass. Hold on the real entrance through “chosen” and the narration tail, then use the channel close.",
+      "on_screen_text": [],
+      "asset_need": "n2"
+    }
+  ]
+}

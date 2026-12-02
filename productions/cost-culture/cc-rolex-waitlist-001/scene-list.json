@@ -1,0 +1,126 @@
+{
+  "layout": "vertical",
+  "surface": "ink",
+  "tailSeconds": 0.9,
+  "signature": true,
+  "close": true,
+  "media": [
+    {
+      "media": { "src": "motion/cc009-plates.mp4", "kind": "video", "scrim": "none", "push": 0 },
+      "span": { "from": 0, "to": "END" }
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "DepthHeadline",
+      "backdrop": "none",
+      "span": { "from": 0, "to": 6 },
+      "props": {
+        "layout": "stack",
+        "kicker": "ROLEX DAYTONA · STEEL",
+        "lines": [
+          { "text": "Two", "scale": "xl" },
+          { "text": "prices.", "serif": true }
+        ]
+      }
+    },
+    {
+      "kind": "PriceTag",
+      "backdrop": "none",
+      "span": { "from": 7, "to": 14 },
+      "props": { "value": 16900, "decimals": 0, "currency": "$", "caption": "US retail", "claimId": "C1", "landAtWord": 11 }
+    },
+    {
+      "kind": "SourceStamp",
+      "span": { "from": 11, "to": 14 },
+      "props": { "variant": "strip", "plain": true, "source": "US retail · Sept 2026 · via Luxury Bazaar", "claimId": "C1" }
+    },
+    {
+      "kind": "DataCard",
+      "backdrop": "none",
+      "span": { "from": 23, "to": 30 },
+      "props": {
+        "value": 2,
+        "prefix": "≈",
+        "suffix": "×",
+        "unit": "retail",
+        "label": "Estimated resale value · white dial · pre-owned",
+        "source": "WatchCharts, Nov 2026 · estimate, not a sale price",
+        "claimId": "C2",
+        "hold": true
+      }
+    },
+    {
+      "kind": "SerifEmphasis",
+      "backdrop": "none",
+      "span": { "from": 31, "to": 39 },
+      "props": { "lead": "So why doesn't everyone\njust pay the", "word": "first", "tail": " price?", "align": "center", "leadAt": 31, "wordAt": 38, "tailAt": 39 }
+    },
+    {
+      "kind": "DocumentHighlight",
+      "surface": "paper",
+      "span": { "from": 40, "to": 54 },
+      "props": {
+        "docTitle": "Rolex statement · Sept 2021 · via Time+Tide",
+        "lines": ["\"…official retailers, who", "independently manage the allocation", "of watches to customers.\""],
+        "highlight": { "line": 1, "phrase": "independently manage the allocation" },
+        "cue": 47,
+        "source": "Rolex statement, Sept 2021 (via Time+Tide)",
+        "claimId": "C3"
+      }
+    },
+    {
+      "kind": "SerifEmphasis",
+      "backdrop": "none",
+      "span": { "from": 55, "to": 63 },
+      "props": { "lead": "Having enough money\ndoesn't guarantee", "word": "access.", "align": "left", "underline": "marker", "leadAt": 58, "wordAt": 63 }
+    },
+    {
+      "kind": "DepthHeadline",
+      "backdrop": "none",
+      "start": 793,
+      "end": 886,
+      "props": {
+        "layout": "stack",
+        "lines": [
+          { "text": "And that access has", "scale": "m" },
+          { "text": "economic value.", "serif": true }
+        ]
+      }
+    },
+    {
+      "kind": "SerifEmphasis",
+      "backdrop": "none",
+      "span": { "from": 71, "to": 87 },
+      "props": { "lead": "On paper, the gap is roughly\nenough to buy", "word": "another", "tail": " Daytona.", "align": "left", "wordAt": 84, "tailAt": 85 }
+    },
+    {
+      "kind": "SourceStamp",
+      "span": { "from": 71, "to": 94 },
+      "props": { "variant": "strip", "plain": true, "source": "Estimate · WatchCharts, Nov 2026", "claimId": "C2" }
+    },
+    {
+      "kind": "SerifEmphasis",
+      "backdrop": "none",
+      "span": { "from": 88, "to": 94 },
+      "props": { "lead": "That's an", "word": "estimate,", "tail": "\nnot a guaranteed profit.", "align": "center", "underline": "marker", "leadAt": 88, "wordAt": 90, "tailAt": 91 }
+    },
+    {
+      "kind": "PriceTag",
+      "backdrop": "none",
+      "span": { "from": 95, "to": 102 },
+      "props": { "value": 16900, "decimals": 0, "currency": "$", "caption": "US retail", "claimId": "C1", "hold": true }
+    },
+    {
+      "kind": "SourceStamp",
+      "span": { "from": 95, "to": 102 },
+      "props": { "variant": "strip", "plain": true, "source": "US retail · Sept 2026 · via Luxury Bazaar", "claimId": "C1" }
+    },
+    {
+      "kind": "SerifEmphasis",
+      "backdrop": "none",
+      "span": { "from": 103, "to": "END" },
+      "props": { "lead": "The hard part is being", "word": "chosen", "tail": "\nto pay it.", "align": "center", "leadAt": 103, "wordAt": 108, "tailAt": 109 }
+    }
+  ]
+}

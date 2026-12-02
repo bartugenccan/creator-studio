@@ -1,0 +1,35 @@
+{
+  "status": "SELECTED_PENDING_RIGHTS_REVIEW",
+  "note": "All six acquired files were opened (thumbnails, contact sheet and full-size originals for the three candidates). Both required needs are now covered by real photographs. Every right stays PENDING RIGHTS REVIEW; nothing here is verified. Framing numbers are in art-direction.md section 6.",
+  "selected": [
+    {
+      "name": "n1-rolex-cosmograph-daytona-panda.jpg",
+      "scene": "S01, S02, S03, S06 (lower split cell), S07, S08, S09",
+      "treatment": "Single hero watch for every price beat. Steel Daytona with white dial, black ceramic bezel and black-ringed subdials, on green felt, 1382x1712. Visible details consistent with 126500LN-0001: coronet between SWISS and MADE at 6, polished steel rim around the Cerachrom bezel, ROLEX-engraved rehaut, thin metal-rimmed subdials. Authenticity cannot be proven from a photo; the Commons title does not state the reference (see open risks). Framings: A 'hook' full-bleed s 1.27->1.22 (S01); B 'case' fit-width s 0.7815 in a 1080x980 top cell over an ink type panel (S02/S03/S07/S08/S09); C 'dial' s 1.0 in the 1080x952 lower split cell (S06). Max upscale 1.27x. Neutral grade, crop only. CC BY-SA 4.0: on-screen credit strip 'Photo: Shuntfield · CC BY-SA 4.0' during S02, S07, S08, S09, plus full attribution with 'cropped' in end credits / description."
+    },
+    {
+      "name": "n2-rolex-store-dadeland-mall-july.jpg",
+      "scene": "S04, S05 (top panel), S06 (entrance, glass, upper split cell), S10",
+      "treatment": "Single retail location for all access beats. Mall frontage, 3214x2410: dark-bronze surround, display window on the left, a strong central pier, an open glass door and the lit interior. Portrait crops at s 0.7967 cover the full height with no upscale. S04 tracks from the window to the doorway, and its window frame and pier land on the bezel edges (x 225 / 857). S05 shows a tighter sign+door panel. S06 has a separate window-glass framing (1.5x, no legible product). S10 holds on the doorway, with its pier and jamb matched to the bezel edges (x 223 / 863). Treat it as editorial retail context only. Do not imply stock, allocation practice or endorsement. Small interior figures are incidental. CC BY 2.0: on-screen credit 'Photo: Phillip Pessar · CC BY 2.0' in the S05 paper panel, plus full attribution with 'cropped' in end credits / description."
+    }
+  ],
+  "rejected": [
+    {
+      "name": "n1-rolex-daytona-126500ln-panda-r.jpg",
+      "reason": "The Commons title is 'Rolex Daytona 126500LN Panda Replica'. The request explicitly rejects replicas, and the film presents this watch as the $16,900 retail object. It is also a tight dial-only close-up (1200x1200) with a finger at the lower-left and no case or bracelet for the wider price beats."
+    },
+    {
+      "name": "n1-cosmo.jpg",
+      "reason": "It shows a vintage manual-wind Daytona: acrylic crystal, silver dial with black subdials, old bracelet. That is the wrong generation and dial for 126500LN-0001. The file is also 806x562 landscape at 47 KB, too small for a 9:16 full-bleed, and 'Penguin' printed text sits behind it."
+    },
+    {
+      "name": "n2-rolex-store-helsinki-12-2018.jpg",
+      "reason": "This is a holiday window-display interior: two yellow-gold President-bracelet watches on plinths with Christmas decor. It has no doorway, facade or mullion, so S04/S06/S10 cannot be built from it, and the gold models would read as the watch under discussion or as shop stock."
+    },
+    {
+      "name": "n2-hk-cwb-causeway-bay-hysan-aven.jpg",
+      "reason": "Not used, though it remains a licence-clean (CC0) alternate. About 55% of the frame is street, a parked white car and two foreground people, one with a face in profile. Cropping to the entrance leaves it about 830 source px wide, with identifiable pedestrians walking across it, and those people could read as customers queuing or 'not chosen', which would be an implied claim about real individuals. One location keeps the access sequence consistent, and Dadeland reads entrance, display glass and pier at native resolution with clean match-cut verticals."
+    }
+  ],
+  "uncovered": []
+}

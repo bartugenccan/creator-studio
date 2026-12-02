@@ -1,0 +1,66 @@
+{
+  "verdict": "pass",
+  "reviewed": {
+    "stills": ["frame-00030", "frame-00156", "frame-00300", "frame-00432", "frame-00600", "frame-00720", "frame-00810", "frame-00864", "frame-01017", "frame-01104", "frame-01185", "frame-01254", "frame-01320"],
+    "not_verified": "Only 13 still frames were reviewed. Motion, the exact S03→S04 and S09→S10 match-cut alignment, text enter/exit timing against words.json, audio mix and music ducking were NOT checked and must not be reported as verified.",
+    "summary": "Real media is the dominant layer in every content frame. The hook (f30) opens full-bleed on a real steel white-dial Cosmograph Daytona (Shuntfield, CC BY-SA 4.0), legible bezel, DAYTONA and three subdials. That is the correct product for the C1/C2 claims; the 'Replica' file and the vintage Cosmo are correctly excluded. Access beats use a real Rolex boutique frontage (Dadeland, CC BY 2.0). The S06 split (f864) keeps the watch visibly separate from the shop. On-screen facts match the claim ledger: C1 US retail $16,900, Sept 2026, via Luxury Bazaar; C2 ≈2× retail, white dial, pre-owned, WatchCharts Nov 2026 (ledger 2.06×); C3 verbatim Rolex 2021 excerpt via Time+Tide. No clipped or overlapping text. All type sits within x 72–930, y 240–1500. The credit strips are present. The close card is clean. There are no high-severity issues, only the refinements below."
+  },
+  "issues": [
+    {
+      "frame": "frame-00600",
+      "severity": "medium",
+      "route": "art",
+      "problem": "S05's tighter N2-S crop enlarges the two people at the counter (the woman on a phone and the man in a white shirt), and they are near-identifiable. The quote '…who independently manage the allocation of watches to customers' sits directly below them, so the frame reads as if these real individuals are customers being allocated, or not being allocated, a watch. That is an implied claim about real people, which is the same reason the Causeway Bay photo was rejected.",
+      "change": "Reframe N2-S so the interior figures fall outside the top cell. Keep s 0.861 and move left from −830 to about −560, so the cell shows the source region of roughly x 650–1904: the full ROLEX sign, both window display plinths, the pier and the door leaf, with the open interior beyond the door edge cropped out. Alternatively, raise top so the cell ends above the people's heads. Do not use blur (per art direction). Re-check S06's N2-T upper split cell (f864) the same way: there the figures are smaller and acceptable, but if a crop exists that drops them, prefer it.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "frame-00810",
+      "severity": "medium",
+      "route": "art",
+      "problem": "In S06, N2-G at the 1.5× upscale limit cuts the sign at the top edge: half a crown and the bottom of 'ROL' are clipped at y 0–75. It reads as an accidental crop. The 1.5× upscale also looks visibly soft at phone size on the plinth watches and the signage.",
+      "change": "Either lower the framing so the crown and sign are fully out of frame (top from −975 to about −1090, keeping the display glass and plinths in the middle third), or drop the scale to about 1.2× (left ≈ −840, top ≈ −560) so the whole crown and 'ROLEX' sit inside y ≥ 240 and the image is sharper. The second option is preferred because it also reduces softness.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "frame-01104",
+      "severity": "low",
+      "route": "art",
+      "problem": "The N1-B layout (photo cell y 0–980 over ink) repeats unchanged in S02, S03, S07, S08 and S09, about 21 s of the 43 s runtime, at exactly the same framing. Combined with only two source photos in the whole film, visual variety is thin for the 'premium cinematic' brief.",
+      "change": "Keep the layout as the callback anchor for S02 and S09. In S07, use a slow push 1.00→1.03 on the photo cell about the dial centre (539, 620). In S08, swap the photo cell to a tighter dial crop (N1-C geometry adapted to 1080×980: s 1.0, left −150, top −300), so the caveat sits under a visibly different image. Type positions stay unchanged.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "frame-00156",
+      "severity": "low",
+      "route": "art",
+      "problem": "On every N1 ink-panel frame (f156, f300, f1017, f1104, f1185), y ≈1500–1920 is an empty ink block, about 22 % of the frame. That is correct for the bottom UI safe zone, but it makes the frames bottom-heavy at phone size, and the photo cell feels cramped at 980 px.",
+      "change": "Optional: extend the photo cell to y 0–1040 and shift the type block down 40–60 px (the last line still ≤ 1500). Or leave as is. This is not a blocker.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "all",
+      "severity": "low",
+      "route": "acquisition",
+      "problem": "Only two real photos carry the film. The research report listed licence-clean supporting material that was never acquired: watchmaker lathe video (CC BY 2.0), Daytona movement (PD) and balance-wheel macro. One short real motion clip would add texture and visual variety without code-drawn filler. This is not a blocker, because both required needs are covered by the correct subject.",
+      "change": "If a round 2 happens for other reasons, acquire one real supporting clip or macro for a brief cutaway (for example under the S06 'economic value' build-up or S08). It must be labelled as generic watchmaking, never as this Daytona.",
+      "need": "n3",
+      "queries": ["watchmaker lathe video Wikimedia Commons", "Rolex Daytona movement 4130 photo Commons", "chronograph movement macro public domain"],
+      "kind": "video"
+    }
+  ],
+  "open_risks": [
+    "Rights for both photos remain PENDING RIGHTS REVIEW. The CC BY-SA 4.0 ShareAlike question on N1 and the trademark/boutique editorial use are the user's call.",
+    "Reference identity of N1 (126500LN-0001) is inferred from visible details. The Commons page does not state it.",
+    "C1 $16,900 must be rechecked if release is on or after 1 Jan 2027.",
+    "Match cuts, motion, timing and audio were not reviewable from stills."
+  ]
+}

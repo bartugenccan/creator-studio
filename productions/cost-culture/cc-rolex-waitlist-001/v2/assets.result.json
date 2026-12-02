@@ -1,0 +1,5 @@
+{
+ "imported": [],
+ "failed": [],
+ "note": "Only 'imported' files exist: staticFile('assets/<name>'). Thumbnails: /review/thumbs/<name>.jpg"
+}

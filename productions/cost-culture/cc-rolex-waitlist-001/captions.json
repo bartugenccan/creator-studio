@@ -1,0 +1,117 @@
+{
+  "schema": "creator-studio/captions@1",
+  "source": "script.v3.md",
+  "source_sha256": "27695ba6cec67aa65ea9d10af6150a4d07784107941f21da7620f576b0b7565f",
+  "words_sha256": "6a29efff403000f9ca63652a6d5301f01da45a257949ec0c9641acb3d2e923c8",
+  "timeline": {
+    "intro_seconds": 0,
+    "pauses": []
+  },
+  "captions": [
+    {
+      "text": "This steel Rolex Daytona has two prices.",
+      "startMs": 0,
+      "endMs": 2540,
+      "timestampMs": 0,
+      "confidence": null
+    },
+    {
+      "text": "The first is around seventeen thousand\ndollars at retail.",
+      "startMs": 3280,
+      "endMs": 6000,
+      "timestampMs": 3280,
+      "confidence": null
+    },
+    {
+      "text": "The second?",
+      "startMs": 6580,
+      "endMs": 7380,
+      "timestampMs": 6580,
+      "confidence": null
+    },
+    {
+      "text": "Roughly double that, based on the\nestimated resale value of the white-dial",
+      "startMs": 7460,
+      "endMs": 11700,
+      "timestampMs": 7460,
+      "confidence": null
+    },
+    {
+      "text": "version.",
+      "startMs": 11700,
+      "endMs": 12500,
+      "timestampMs": 11700,
+      "confidence": null
+    },
+    {
+      "text": "So why doesn't everyone just pay the first\nprice?",
+      "startMs": 12600,
+      "endMs": 14940,
+      "timestampMs": 12600,
+      "confidence": null
+    },
+    {
+      "text": "In 2021, Rolex said its official retailers\nindependently manage the allocation of",
+      "startMs": 15620,
+      "endMs": 21360,
+      "timestampMs": 15620,
+      "confidence": null
+    },
+    {
+      "text": "watches to customers.",
+      "startMs": 21360,
+      "endMs": 22440,
+      "timestampMs": 21360,
+      "confidence": null
+    },
+    {
+      "text": "In other words, having enough money\ndoesn't guarantee access.",
+      "startMs": 22920,
+      "endMs": 26440,
+      "timestampMs": 22920,
+      "confidence": null
+    },
+    {
+      "text": "And that access has economic value.",
+      "startMs": 26440,
+      "endMs": 29220,
+      "timestampMs": 26440,
+      "confidence": null
+    },
+    {
+      "text": "On paper, the gap between those two prices\nis roughly enough to buy another Daytona",
+      "startMs": 29540,
+      "endMs": 34120,
+      "timestampMs": 29540,
+      "confidence": null
+    },
+    {
+      "text": "at retail.",
+      "startMs": 34120,
+      "endMs": 34920,
+      "timestampMs": 34120,
+      "confidence": null
+    },
+    {
+      "text": "That's an estimate, not a guaranteed\nprofit.",
+      "startMs": 35440,
+      "endMs": 37400,
+      "timestampMs": 35440,
+      "confidence": null
+    },
+    {
+      "text": "So paying seventeen thousand is the easy\npart.",
+      "startMs": 37900,
+      "endMs": 40200,
+      "timestampMs": 37900,
+      "confidence": null
+    },
+    {
+      "text": "The hard part is being chosen to pay it.",
+      "startMs": 40660,
+      "endMs": 42560,
+      "timestampMs": 40660,
+      "confidence": null
+    }
+  ]
+}

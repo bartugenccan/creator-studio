@@ -1,0 +1,72 @@
+{
+  "verdict": "revise",
+  "reviewer_note": "Round 1 visual review, 2026-12-01. I looked at all 11 stills in /review/stills (frames 72, 150, 300, 420, 600, 825, 1020, 1104, 1185, 1257, 1335) and compared them with v2/art-direction.md, v2/scenes.json, v2/plan.md, the channel kit and ../claim-ledger.md + ../sources.csv. Facts check: $16,900 US retail (C1, Luxury Bazaar = S2, Sept 2026), ≈2× white-dial 126500LN-0001 pre-owned box & papers estimate (C2, 34,866/16,900 = 2.06×, '≈' kept everywhere), and the Rolex Sept 2021 quote via Time+Tide (C3, wording verbatim, official retailers kept, ellipsis correct) all match the ledger. No forbidden claim (X1–X7) appears. Safe box x 72–930 / y 240–1500 is respected by all text. I saw no clipped text, no wrong fonts and no counters. The verdict is revise because of issue 1 (missing real media, a brief-level blocker that code cannot fix) and issue 2 (the key S07 chart label is hard to read). The other issues can be fixed in Remotion now.",
+  "issues": [
+    {
+      "frame": "all story frames (72, 150, 300, 420, 600, 825, 1020, 1104, 1185, 1257)",
+      "severity": "high",
+      "problem": "Every story frame is a Layer-K code light plate labelled ILLUSTRATION. No real photo, video or archive material appears anywhere, and /review/inventory.json contains none. The brief requires real photo/video/archive material as the dominant layer. It forbids falling back to a generic graphics-led look just to complete the render; missing material must be reported as a blocker instead. At phone size the opening (frame 72) reads as a pale disc and a black arc, not as a steel Daytona. Frames 420, 825 and 1257 are close to black. Roughly 12 of 43 seconds have no readable subject.",
+      "change": "BLOCKER: escalate to the user. Code cannot fix this. Before publishing, the user must either (a) supply rights-checked files for A (white-dial 126500LN-0001 photo, Commons CC BY/BY-SA/CC0 with author, licence and page URL) and B (a neutral display-case glass shot with no signage, e.g. a suitable Pexels clip) and mark them VERIFIED in the manifest, so every scene switches to its Layer-M recipe in art-direction.md §7; or (b) explicitly accept Layer K as the delivered look. Do not mark this resolved by code changes. Until then, apply the fixes below so the K version is at least clean."
+    },
+    {
+      "frame": "1020 (S07, 34.0 s)",
+      "severity": "high",
+      "problem": "The horizontal H light band (y≈1130–1290, peak around y 1210) runs right behind the paper label 'RESALE ESTIMATE ≈2×' and the top bar. Paper text on a light-grey highlight has very low contrast, so the key '≈2×' of the mechanism graphic is hard to read at phone size. The spot darkening from art-direction §4 is not rendered. The x 462 retail marker draws as a solid light line rather than an ash dashed line. Together with the x 72 start tick it boxes 'US RETAIL' into a rectangle, so it reads as a table cell, not a level marker.",
+      "change": "In S07/S08 move the steel glint band so its brightest core sits on H (y 1176) but cut its opacity to ≤0.25 inside x 0–900 / y 1180–1360. Add the spot darkening behind the chart block: radial-gradient(ellipse at 460px 1290px, rgba(20,20,20,0.72) 0%, rgba(20,20,20,0) 70%) sized to the text block + 96 px. Render the x 462 retail marker as 1 px ash #91918D, dashed (6 px dash / 6 px gap), from y 1240 to y 1352. Keep the x 72 start tick as is."
+    },
+    {
+      "frame": "1020 (S07)",
+      "severity": "medium",
+      "problem": "The three-line credit stack (ILLUSTRATION / WHITE-DIAL RESALE ESTIMATE / WATCHCHARTS · NOV 2026) starts at y≈1360, only about 16 px under the US RETAIL bar (y 1344). The block looks cramped, and the ash credit 'WHITE-DIAL RESALE ESTIMATE' competes with the paper chart labels.",
+      "change": "Keep the chart at the specified positions but move the credits down to the strip positions from art-direction §4: 'WHITE-DIAL RESALE ESTIMATE' baseline y 1428 and 'WATCHCHARTS · NOV 2026' baseline y 1468. Put 'ILLUSTRATION' in its own separate position (see the next issue), so there are at most two credit lines under the chart."
+    },
+    {
+      "frame": "150, 300, 1020, 1104, 1185",
+      "severity": "medium",
+      "problem": "The image credit 'ILLUSTRATION' sits directly above the data source in the same ash label style (e.g. 'ILLUSTRATION / LUXURY BAZAAR · SEPT 2026'). It reads as one credit, as if the price source were an illustration, or as if the illustration came from Luxury Bazaar/WatchCharts. That blurs the line between data source and image credit.",
+      "change": "Separate the two credits. Data source: keep it in the strip at x 72, baseline y 1468. Image credit: move 'ILLUSTRATION' to the top-left at x 72, baseline y 272 (inside the safe box), label 24 px, ash at 70 % opacity. Use the same position in every scene, including S01, S04, S05, S06 and S09b, so the image credit is never stacked with a data source."
+    },
+    {
+      "frame": "150, 1185 (S02, S09a)",
+      "severity": "medium",
+      "problem": "The diagonal glint line passes through the '$16,900' comma/'6' area and right through 'BAZAAR' in the source strip. Ash text on the bright streak drops out ('BAZ_AR' looks broken at phone size). There is no spot darkening behind the text.",
+      "change": "Add the §4 spot darkening behind the data block: radial-gradient(ellipse at 400px 1240px, rgba(20,20,20,0.72) 0%, rgba(20,20,20,0) 70%), covering label, price and strip + 96 px. Also shift the glint diagonal +120 px to the right in the S02/S09 plate so it crosses below y 1500 left of x 600 and stays clear of the source strip."
+    },
+    {
+      "frame": "300 (S03, 10.0 s)",
+      "severity": "medium",
+      "problem": "The lower edge of the K-White bloom (centre around 320,760) overlaps the top of '≈2×' (y≈1050–1100), so the top of the main number sits on a light-grey halo with weak contrast. The long credit stack below has the same ILLUSTRATION/WATCHCHARTS ambiguity as issue 4.",
+      "change": "Move the K-White centre in S03 up to (320, 680), or cut its radius so the 72 % falloff ends by y 1000. Add spot darkening behind the S03 data block: ellipse centred at (330, 1240), rgba(20,20,20,0.72)→0 at 70 %. Credits as in issue 4."
+    },
+    {
+      "frame": "420, 1257 (S04, S09b)",
+      "severity": "medium",
+      "problem": "The K-Glass reflection bands are hard-edged flat polygons with a visible corner at about (90, 285). They read as vector stripes, not as glass reflections, which is the V1 graphic look the brief rejects. In frame 1257 the payoff line 'the hard part is being chosen' plays over an almost black frame. The single y 880 reflection band is barely visible even at its brightest.",
+      "change": "In K-Glass, blur the reflection bands with filter: blur(28px) and draw them oversize (at least 1.4× frame diagonal) so no polygon corner or end is ever on screen. Add the 24 px refraction band beside the L edge (S04), as specified in §6. In S09b raise the y 880 band peak to opacity 0.22 with a 60 px soft falloff, and add a faint vertical gradient (#1C2024 top → #141414 bottom) so the frame has a light source rather than flat black."
+    },
+    {
+      "frame": "825 (S06, 27.5 s)",
+      "severity": "low",
+      "problem": "Very dark and almost empty for 6.6 s. The rack-focus effect is not readable in the still. The diagonal band at the top left ends in a visible rounded rectangle corner around (700, 600).",
+      "change": "Extend the top-left reflection band beyond the frame edges so its end is off screen. Raise the K-Surface light pool to rgba(217,222,226,0.26) and keep it fixed after 27.26 s as specified."
+    },
+    {
+      "frame": "1104 (S08)",
+      "severity": "low",
+      "problem": "The fading steel glint still sits behind 'No guaranteed profit' (ash), which slightly lowers contrast on the disclaimer line.",
+      "change": "Add the same spot darkening as S07 (ellipse at 340px 1260px), and finish the glint fade-out to 0.3 by 36.0 s instead of 36.44 s."
+    },
+    {
+      "frame": "72 (S01)",
+      "severity": "low",
+      "problem": "The 'ILLUSTRATION' strip at y 1458 sits near the diagonal glint. It is readable but busy.",
+      "change": "Resolved by moving the image credit to the top-left (issue 4). Keep it hidden until 1.60 s, as now."
+    },
+    {
+      "frame": "1335 (close)",
+      "severity": "low",
+      "problem": "No problem. The channel close card is centred per the channel standard, lime only in the brand mark, and it is clean.",
+      "change": "None."
+    }
+  ]
+}
