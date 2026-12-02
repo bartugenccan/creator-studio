@@ -29,3 +29,6 @@ desktop.ini
 
 # Marka yazı tipleri (OFL, google/fonts). brand-tokens.json files_in_repo=false: repoya girmez, yerelde tutulur.
 remotion/public/fonts/
+
+# Hermes smoke çalıştırma çıktıları (geçici, yerel yol içerir)
+_hermes-smoke/
