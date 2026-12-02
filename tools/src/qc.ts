@@ -9,7 +9,7 @@
  */
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { loadEditPlan, loadWords, sceneTimings } from './editplan.ts';
+import { loadEditPlan, loadWords, sceneTimings, timelineWords } from './editplan.ts';
 import { type Interval, type Loudness, ffmpeg, ffprobe, frameRate, moovBeforeMdat, parseBlackdetect, parseEbur128, parseSilencedetect } from './media.ts';
 import { FORMAT_PROFILES, type FormatProfile, formatProfile } from './formats.ts';
 import { type Config, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
@@ -88,11 +88,49 @@ function intendedDark(prodDir: string): { ranges: Interval[]; total: number | nu
   return { ranges, total: t.total };
 }
 
+/** Beyan edilmiş, anlatım beklenmeyen sessizlik penceresi (video zamanı). */
+export interface PlannedSilence extends Interval {
+  why: 'intro' | 'pause' | 'tail';
+}
+
+/** Kelime/silencedetect sınır belirsizliği payı (sn). */
+const SIL_EPS = 0.15;
+
+/**
+ * Planlı sessizlik pencereleri: edit-plan'da BEYAN edilmiş ve içinde anlatım kelimesi olmayan aralıklar —
+ * `intro_seconds` (> 0) öncesi, her `pauses` es'i (kesimden sonraki kelimeye kadar) ve `tail_seconds` (> 0) beyanlıysa son kelimeden sonrası.
+ * Beyan dışındaki sessizlik (kayıp anlatım, bozuk ses, beklenmeyen boşluk) HIGH kalır.
+ */
+export function plannedSilenceWindows(plan: { intro_seconds?: number; tail_seconds?: number; pauses?: { before_word: number; seconds: number; cut_at?: number }[] }, words: { w: string; start: number; end: number }[], total: number | null): PlannedSilence[] {
+  const tw = timelineWords(plan, words);
+  if (tw.problems.length || !tw.words.length) return [];
+  const w = tw.words;
+  const out: PlannedSilence[] = [];
+  const add = (start: number, end: number, why: PlannedSilence['why']): void => {
+    if (end > start) out.push({ start, end, duration: Math.round((end - start) * 1000) / 1000, why });
+  };
+  if ((plan.intro_seconds ?? 0) > 0) add(0, w[0]!.start, 'intro');
+  for (const p of plan.pauses ?? []) {
+    const prev = w[p.before_word - 1];
+    const next = w[p.before_word];
+    if (prev && next) add(prev.end, next.start, 'pause');
+  }
+  if (total !== null && (plan.tail_seconds ?? 0) > 0) add(w.at(-1)!.end, total, 'tail');
+  return out;
+}
+
+function intendedSilence(prodDir: string, total: number | null): PlannedSilence[] {
+  const ep = loadEditPlan(prodDir);
+  const wr = loadWords(prodDir);
+  if (!ep.plan || !wr.words) return [];
+  return plannedSilenceWindows(ep.plan, wr.words.words, total);
+}
+
 const EPS = 0.05;
 const inside = (x: Interval, rs: Interval[]): boolean => rs.some((r) => x.start >= r.start - EPS && x.end <= r.end + EPS);
 
 /** Saf değerlendirme: ölçümlerden bulgular (test edilebilir). */
-export function evaluate(m: Omit<Measurements, 'findings' | 'open_critical'>, dark: Interval[], profile: FormatProfile = FORMAT_PROFILES['long-16x9']): Finding[] {
+export function evaluate(m: Omit<Measurements, 'findings' | 'open_critical'>, dark: Interval[], profile: FormatProfile = FORMAT_PROFILES['long-16x9'], planned: PlannedSilence[] = []): Finding[] {
   const f: Finding[] = [];
   const crit = (code: string, message: string, at?: number): void => void f.push({ severity: 'CRITICAL', code, message, ...(at !== undefined ? { at } : {}) });
   const v = m.video;
@@ -126,7 +164,12 @@ export function evaluate(m: Omit<Measurements, 'findings' | 'open_critical'>, da
     if (inside(b, dark)) f.push({ severity: 'INFO', code: 'black-intended', message: `siyah ${b.start}–${b.end} sn edit-plan'daki koyu renk sahnesinde`, at: b.start });
     else crit('black', `beklenmeyen siyah kare ${b.start}–${b.end} sn (${b.duration} sn)`, b.start);
   }
-  for (const s of m.silence) f.push({ severity: 'HIGH', code: 'silence', message: `sessizlik ${s.start}–${s.end} sn (${s.duration} sn) — kasıtlı mı?`, at: s.start });
+  for (const s of m.silence) {
+    // Planlı sessizlik (beyan edilmiş es/intro/kuyruk, içinde anlatım kelimesi yok) kusur değildir → INFO.
+    const p = planned.find((r) => s.start >= r.start - SIL_EPS && s.end <= r.end + SIL_EPS);
+    if (p) f.push({ severity: 'INFO', code: 'silence-planned', message: `sessizlik ${s.start}–${s.end} sn edit-plan'da beyan edilmiş ${p.why} penceresinde (${p.start}–${p.end} sn; anlatım beklenmiyor)`, at: s.start });
+    else f.push({ severity: 'HIGH', code: 'silence', message: `sessizlik ${s.start}–${s.end} sn (${s.duration} sn) — kasıtlı mı?`, at: s.start });
+  }
   if (m.expected_duration !== null && Math.abs(m.duration - m.expected_duration) > DETECT.durationTolerance) {
     f.push({ severity: 'HIGH', code: 'duration', message: `süre ${m.duration} sn, edit-plan ${m.expected_duration} sn` });
   }
@@ -188,7 +231,7 @@ export function runQc(cfg: Config, s: Pick<State, 'channel' | 'id'> & Partial<Pi
     black,
     silence,
   };
-  const findings = evaluate(base, dark.ranges, formatProfile(s.channel, s.format));
+  const findings = evaluate(base, dark.ranges, formatProfile(s.channel, s.format), intendedSilence(productionDir(cfg, s.channel, s.id), dark.total));
   const m: Measurements = { ...base, findings, open_critical: findings.filter((x) => x.severity === 'CRITICAL').length };
   const out = join(prodMedia, MEASUREMENTS_FILE);
   mkdirSync(dirname(out), { recursive: true });

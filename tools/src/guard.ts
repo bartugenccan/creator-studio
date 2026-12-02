@@ -74,7 +74,7 @@ export function guardCommand(input: HookInput): GuardDecision {
   const raw = input.tool_input?.command;
   if (typeof raw !== 'string') return allow('komut yok');
   const cmd = normalizeCommand(raw.replace(/\\/g, '/'));
-  if (G5_RE.test(cmd) || G5_RE.test(normalizeCommand(raw))) return deny('cs gate approve G5 yalnız kullanıcı tarafından, kendi terminalinde ya da ! önekiyle çalıştırılır.');
+  if (G5_RE.test(cmd) || G5_RE.test(normalizeCommand(raw))) return deny('cs gate approve G5 yalnız kullanıcı tarafından, kendi etkileşimli terminalinde çalıştırılır.');
   if (input.agent_type && CS_RE.test(cmd)) return deny(`${input.agent_type}: cs komutlarını yalnız EP (ana oturum) çalıştırır.`);
   return allow('komut katmanı: engel yok');
 }

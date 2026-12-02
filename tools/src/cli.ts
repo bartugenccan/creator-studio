@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** cs — Creator Studio komut satırı. Kullanım: npm run cs -- <komut> ... */
 import { existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { addAsset } from './assets.ts';
@@ -19,9 +19,11 @@ import { narrationDiff } from './narration.ts';
 import { snapPauses } from './pauses.ts';
 import { qcSummary, runQc } from './qc.ts';
 import { transcribe } from './transcribe.ts';
+import { checkFailed, checkText, generate, plan, planText, voiceCheck, voiceEnv } from './voice.ts';
 import { exportFinal, renderPreview } from './render.ts';
 import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
-import { DEFAULT_REPO, isChannel, loadConfig } from './paths.ts';
+import { DEFAULT_REPO, isChannel, loadConfig, mediaProductionDir, requireMediaDir } from './paths.ts';
+import { SIGNALS_FILE, analyzeFile, signalsPath, signalsSummary } from './signals.ts';
 import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
 import { publishPreview, publishRun } from './publish/upload.ts';
 import { chaptersRun } from './chapters.ts';
@@ -32,10 +34,17 @@ import { g4ReadyRun } from './g4ready.ts';
 import { runVisualQc, VISUAL_FILE, visualSummary } from './visualqc.ts';
 import { keywordsRun } from './keywords.ts';
 import { analyticsRun } from './publish/analytics.ts';
+import { clipsRun } from './editorial/clips.ts';
+import { locateRun } from './locate.ts';
+import { musicAlignRun } from './musicalign.ts';
+import { prefsRun } from './prefs.ts';
+import { hooksRun } from './editorial/hooks.ts';
+import { packagingRun } from './editorial/packaging.ts';
+import { retentionRun } from './editorial/retention.ts';
 import { captureYoutubeEnv } from './publish/env.ts';
 import { type GateId } from './stages.ts';
 import { findProduction, listProductions, loadState } from './state.ts';
-import { CsError, fail } from './util.ts';
+import { CsError, fail, sha256FileSync, writeJson } from './util.ts';
 import { VERDICTS, type Verdict, createIdea, deferIdea, listIdeas, readIdea, recordEvaluation, rejectIdea, reopenIdea } from './vault.ts';
 
 const HELP = `cs — Creator Studio
@@ -47,7 +56,7 @@ const HELP = `cs — Creator Studio
   idea list
   gate approve G1 <id> [--waiver "<gerekçe>"]       (kullanıcının açık onayıyla)
   gate approve G2|G3|G4 <id> [--note "..."]         (kullanıcının açık onayıyla)
-  gate approve G5 <paket-kodu>                       (YALNIZ kullanıcı, kendi terminalinde; kod: publish --preview)
+  gate approve G5 <paket-kodu>                       (YALNIZ kullanıcı, kendi etkileşimli terminalinde; kod: publish --preview)
   gate waive G2 <id> --reason "<gerekçe>"            (kullanıcının açık isteğiyle)
   gate check <id>
   start <id> [--fixture]                             (kullanıcının açık isteğiyle)
@@ -57,7 +66,11 @@ const HELP = `cs — Creator Studio
   review-info <id>                                   (senaryo sha256 + inceleme hash'leri + ara / son taslak paneli; yazmaz)
   transcribe <id> [--file audio/raw/<dosya>] [--model small.en]
                                                      (aşama ≥13, G3 öncesi; faster-whisper CPU int8 → words.json)
-  narration-diff <id>                           (G2 senaryosu ↔ words.json → transcript.md, narration-deviations.md)
+  voice check                                        (ElevenLabs: kredi, ses klonu, TTS modelleri; ücretsiz okuma, ses üretmez)
+  voice generate <id> --model <model_id> [--confirm] [--replace]
+                                                     (geçerli G2; varsayılan kuru çalıştırma: karakter × API çarpanı, kalan kredi.
+                                                      --confirm: tek ücretli TTS → audio/raw/*.mp3 + .wav; açık karar 29)
+  narration-diff <id>                         (G2 senaryosu ↔ words.json → transcript.md, narration-deviations.md)
   manifest validate|attribution <id>                 (yalnız VERIFIED klip; atıf yalnız geçerli manifestten)
   asset add <id> --asset <asset_id> --from <mutlak yol> --method <yöntem> --evidence "<kanıt>" [--title "<ad>"]
                                                      (aşama ≥14; dosya → assets/, sha256. user-provided / own-capture: satırı açar,
@@ -82,8 +95,20 @@ const HELP = `cs — Creator Studio
   board [--port 4317]                                (salt okunur karar panosu, http://localhost:4317; yazmaz)
   youtube auth [--browser chrome|<exe yolu>]        (tarayıcıda Google girişi → refresh token .env'e; değer gösterilmez)
   youtube check                                      (token yenileme + kanal/kategori okuma testi; video yüklemez)
+  hooks <id> | --channel <kanal> (--hook "<cümle>"… | --file <yol>) [--title "<başlık>"] [--format <f>]
+                                                     (açılış adayları: yardımcı sinyal + uyarılar; tahmin/kapı değil; salt okunur)
+  packaging <id> | --channel <kanal> [--title "<başlık>" [--thumb "<kapak metni>"]] [--file <packaging.json>] [--format long|short|reel]
+                                                     (başlık + kapak tek vaat denetimi; görsel üretmez; salt okunur)
+  retention <id> --csv <studio.csv|analytics.json> [--axis percent|seconds] [--duration <sn>] [--out <rapor.md>] [--synthetic]
+                                                     (ağsız tutma analizi → transkript + storyboard eşlemesi; neden iddia etmez)
+  clips <id> [--min 20] [--max 55] [--out <rapor.md>]
+  review locate <id> --at <sn> [--x 0..1 --y 0..1]   (kullanıcı notu → kelime/blok/niyet/storyboard/kaynak dosya; salt okunur, tahmin yok)
+  music align --beats <om-beats.json> --cuts <sn,sn,...> [--at 0]   (müziği anlatım kesimlerine hizalama önerisi; anlatım kilitli, güven<0.3 ise öneri yok)
+  prefs --channel <kanal> [--format <f>] [--production <id>] [--suggestions] [--performance] | --all   (yaratıcı tercihler; kapsamlı, kaynaklı, danışma; kapı değil)
+                                                     (uzun video transkriptinden Short/Reel aday aralıkları; medya kesmez)
   publish <id> --preview                             (aşama 22; hash'e bağlı publish-package.md + paket kodu; yüklemez)
-  publish <id>                                       (geçerli G5 şart; her zaman private yükler, doğrular, hedefe G5 ile alır)
+  publish <id>                                       (geçerli G5 şart; YALNIZ kullanıcının etkileşimli terminali;
+                                                      her zaman private yükler, doğrular, hedefe G5 ile alır)
   keywords <id> [--seed "<q>"]… [--max-seeds 8] [--max-requests 250] [--hl en] [--gl US]
                                                      (YouTube otomatik tamamlama; gün önbelleği → keywords/report.md + summary.json; hacim yok)
   chapters <id> [--intro-label "Intro"]              (overlay bölüm kartı / senaryo ## → chapters.suggested.md; approved metadata'ya dokunmaz)
@@ -91,7 +116,7 @@ const HELP = `cs — Creator Studio
   timing <id>                                       (state.json olaylarından aşama / kapı / tur süreleri → timing.md; salt okunur)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
 
-G5'i yalnız kullanıcı çalıştırır; Claude ve alt ajanlar çalıştıramaz (guard hook).`;
+G5'i ve --preview dışındaki publish'i yalnız kullanıcı çalıştırır; etkileşimsiz ya da bilinen ajan oturumu cs içinde reddedilir (cs doctor).`;
 
 function loadDotEnv(): void {
   const p = join(process.env.CS_REPO_ROOT || DEFAULT_REPO, '.env');
@@ -147,6 +172,7 @@ export function main(argv: string[]): number | Promise<number> {
       port: { type: 'string' },
       browser: { type: 'string' },
       preview: { type: 'boolean' },
+      confirm: { type: 'boolean' },
       composition: { type: 'string' },
       replace: { type: 'boolean' },
       thumbnails: { type: 'boolean' },
@@ -159,6 +185,23 @@ export function main(argv: string[]): number | Promise<number> {
       'max-requests': { type: 'string' },
       hl: { type: 'string' },
       gl: { type: 'string' },
+      hook: { type: 'string', multiple: true },
+      thumb: { type: 'string' },
+      csv: { type: 'string' },
+      axis: { type: 'string' },
+      duration: { type: 'string' },
+      synthetic: { type: 'boolean' },
+      min: { type: 'string' },
+      max: { type: 'string' },
+      at: { type: 'string' },
+      x: { type: 'string' },
+      y: { type: 'string' },
+      beats: { type: 'string' },
+      fps: { type: 'string' },
+      cuts: { type: 'string' },
+      suggestions: { type: 'boolean' },
+      performance: { type: 'boolean' },
+      all: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -299,6 +342,32 @@ export function main(argv: string[]): number | Promise<number> {
       console.log('Sıradaki: npm run cs -- narration-diff ' + s.id);
       return 0;
     }
+    case 'voice': {
+      const env = voiceEnv();
+      if (sub === 'check') {
+        return voiceCheck(env).then((r) => {
+          console.log(checkText(env, r));
+          return checkFailed(r, env) ? 1 : 0;
+        });
+      }
+      if (sub === 'generate') {
+        const s = loadState(cfg, need(a1, '<id>'));
+        const model = need(o.model, '--model');
+        return voiceCheck(env).then(async (chk) => {
+          const p = plan(cfg, s, env, model, chk);
+          console.log(planText(p));
+          if (!o.confirm) {
+            console.log('kuru çalıştırma: ücretli çağrı yapılmadı (üretmek için --confirm, kullanıcının açık onayıyla).');
+            return p.problems.length ? 1 : 0;
+          }
+          const r = await generate(cfg, s, env, p, { replace: !!o.replace });
+          console.log(`üretildi: ${r.wav} · sha256 ${r.sha256.slice(0, 12)} · gerçek tüketim ${r.used ?? '?'} kredi${r.headerCost ? ` (yanıt başlığı ${r.headerCost})` : ''}`);
+          console.log(`Sıradaki: npm run cs -- transcribe ${s.id} --file ${r.wav}  (aşama ≥13)`);
+          return 0;
+        });
+      }
+      return fail('Kullanım: voice check | voice generate <id> --model <model_id> [--confirm]');
+    }
     case 'narration-diff': {
       const s = atStage(cfg, need(sub, '<id>'), 13, cmd);
       const r = narrationDiff(cfg, s);
@@ -359,6 +428,20 @@ export function main(argv: string[]): number | Promise<number> {
         console.log(visualSummary(r));
         console.log(`→ ${VISUAL_FILE} (önizleme ${r.preview_sha256 ? r.preview_sha256.slice(0, 12) : 'YOK — render sonrası yeniden çalıştır'})`);
         return r.open_critical ? 1 : 0;
+      }
+      if (sub === 'signals') {
+        const s = atStage(cfg, need(a1, '<id>'), 19, cmd);
+        const media = mediaProductionDir(requireMediaDir(cfg), s.channel, s.id);
+        const prof = formatProfile(s.channel, s.format);
+        const file = join(media, o.file ?? 'render/preview.mp4');
+        return analyzeFile(file, { fps: prof.fps, width: prof.width, height: prof.height }).then((rec) => {
+          rec.sha256 = sha256FileSync(file);
+          rec.file = relative(media, file).replaceAll('\\', '/');
+          writeJson(signalsPath(media), rec);
+          console.log(signalsSummary(rec));
+          console.log(`→ ${SIGNALS_FILE} (ADVISORY; open_critical ve G4'e girmez)`);
+          return 0;
+        });
       }
       const s = atStage(cfg, need(sub, '<id>'), 19, cmd);
       const m = runQc(cfg, s, o.file ?? 'render/preview.mp4');
@@ -484,6 +567,38 @@ export function main(argv: string[]): number | Promise<number> {
       const id = need(sub, '<id>');
       if (a1) fail('Kullanım: analytics <id>');
       return analyticsRun(cfg, id, ytEnv, { transport: realDeps().transport, log: (l: string) => console.log(l) });
+    }
+    case 'hooks': {
+      if (a1) fail('Kullanım: hooks <id> | --channel <kanal> (--hook "<cümle>" | --file <yol>)');
+      return hooksRun(cfg, { id: sub, hooks: o.hook, file: o.file, channel: o.channel, format: o.format, title: o.title }, (l: string) => console.log(l));
+    }
+    case 'packaging': {
+      if (a1) fail('Kullanım: packaging <id> | --channel <kanal> --title "<başlık>"');
+      return packagingRun(cfg, { id: sub, title: o.title, thumb: o.thumb, file: o.file, channel: o.channel, format: o.format }, (l: string) => console.log(l));
+    }
+    case 'retention': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: retention <id> --csv <dosya>');
+      return retentionRun(cfg, id, { csv: o.csv, axis: o.axis, duration: o.duration, out: o.out, synthetic: o.synthetic }, (l: string) => console.log(l));
+    }
+    case 'review': {
+      if (sub !== 'locate') fail('Kullanım: review locate <id> --at <saniye> [--x 0..1 --y 0..1]   (salt okunur; not → sahne/blok/kaynak)');
+      const id = need(a1, '<id>');
+      const { channel } = findProduction(cfg, id);
+      return locateRun(cfg, channel, id, { at: o.at, x: o.x, y: o.y }, (l: string) => console.log(l));
+    }
+    case 'music': {
+      if (sub !== 'align') fail('Kullanım: music align --beats <om-beats.json> --cuts 3.2,9.8 [--at 0] [--fps 30]   (danışma; anlatım ve kesimler değişmez)');
+      return musicAlignRun({ beats: o.beats, cuts: o.cuts, at: o.at, fps: o.fps }, (l: string) => console.log(l));
+    }
+    case 'prefs': {
+      if (sub) fail('Kullanım: prefs --channel <kanal> [--format <f>] [--production <id>] [--suggestions] [--performance] | prefs --all');
+      return prefsRun(cfg, { channel: o.channel, format: o.format, production: o.production, suggestions: o.suggestions, performance: o.performance, all: o.all }, (l: string) => console.log(l));
+    }
+    case 'clips': {
+      const id = need(sub, '<id>');
+      if (a1) fail('Kullanım: clips <id>');
+      return clipsRun(cfg, id, { min: o.min, max: o.max, out: o.out }, (l: string) => console.log(l));
     }
     case 'publish': {
       const id = need(sub, '<id>');

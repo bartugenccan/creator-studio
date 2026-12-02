@@ -1,0 +1,706 @@
+{
+ "earshot_version": "1.0.0",
+ "upstream_commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+ "decided": "2026-12-02 (kullanıcı kararı §2: doğrulanmış güvenli alt küme; aksi halde kapalı)",
+ "criteria": [
+  "kod: Earshot MIT",
+  "tasarım fonksiyonu kod sentezi: tanım modülü action/object/retro/synth/tonal; played/learned/drums/resyn/nature/figure/motion/beds/interface/bank modüllerine doğrudan bağımlılık yok",
+  "docstring + says: record|learn|measur|fitted|fit to|sample|zapsplat|openverse|freesound|film|resyn|bank|real eşleşmesi yok",
+  "make --sound <id> seed=1: hatasız; paket veri dosyası (npz/json/npy/wav/flac/bin/pkl) açılmadı (audit hook)",
+  "Zapsplat/Openverse türevi hiçbir tasarım yok (bank modülü ve veri dizinleri dışarıda)"
+ ],
+ "excluded_quality": [
+  "clock/tick",
+  "clock/ticktock",
+  "hit/metal"
+ ],
+ "excluded_quality_reason": "kullanıcı: metal darbe ve tik-tak başarı değildir",
+ "excluded_module": [
+  "bed/8bit",
+  "blip/soft",
+  "clap/electro",
+  "coin/bright",
+  "fire/large",
+  "fire/small",
+  "forest/morning",
+  "gem/sparkle",
+  "hat/electro",
+  "kick/electro",
+  "pickup/blip",
+  "pop/bubble",
+  "pop/pluck",
+  "pop/soft",
+  "rain/leaves",
+  "rain/roof",
+  "rain/tent",
+  "rain/water",
+  "rain/window",
+  "shine/glint",
+  "shine/sweep",
+  "slide/panel",
+  "snare/electro",
+  "space_hum/ship",
+  "sparkle/burst",
+  "sparkle/magic",
+  "stream/river",
+  "stream/trickle",
+  "thunder/clap",
+  "thunder/distant",
+  "tick/glass",
+  "tick/metal",
+  "tick/wood",
+  "tock/glass",
+  "tock/wood",
+  "type/soft",
+  "wind/mountain",
+  "wind/open",
+  "wind/window"
+ ],
+ "note": "Hak katmanı ≠ kalite. Kalite yalnız kullanıcı dinlemesiyle; CLAP dinleme/kalite testi değildir. Var olan SFX otomatik değiştirilmez. Çıktı PENDING RIGHTS REVIEW başlar.",
+ "designs": [
+  {
+   "id": "alarm/chip",
+   "module": "retro"
+  },
+  {
+   "id": "back/chip",
+   "module": "retro"
+  },
+  {
+   "id": "bell/bike",
+   "module": "object"
+  },
+  {
+   "id": "bell/desk",
+   "module": "object"
+  },
+  {
+   "id": "bell/shop",
+   "module": "object"
+  },
+  {
+   "id": "book/close",
+   "module": "object"
+  },
+  {
+   "id": "bottle/open",
+   "module": "object"
+  },
+  {
+   "id": "braam/hit",
+   "module": "synth"
+  },
+  {
+   "id": "braam/swell",
+   "module": "synth"
+  },
+  {
+   "id": "break/crate",
+   "module": "action"
+  },
+  {
+   "id": "break/glass",
+   "module": "action"
+  },
+  {
+   "id": "break/rock",
+   "module": "action"
+  },
+  {
+   "id": "bubble/rise",
+   "module": "action"
+  },
+  {
+   "id": "cards/shuffle",
+   "module": "object"
+  },
+  {
+   "id": "charge/chip",
+   "module": "retro"
+  },
+  {
+   "id": "chest/open",
+   "module": "action"
+  },
+  {
+   "id": "chips/stack",
+   "module": "object"
+  },
+  {
+   "id": "coin/chip",
+   "module": "retro"
+  },
+  {
+   "id": "coin/drop",
+   "module": "object"
+  },
+  {
+   "id": "coin/flip",
+   "module": "object"
+  },
+  {
+   "id": "coins/handful",
+   "module": "object"
+  },
+  {
+   "id": "cork/pop",
+   "module": "object"
+  },
+  {
+   "id": "countdown/beep",
+   "module": "action"
+  },
+  {
+   "id": "countdown/go",
+   "module": "action"
+  },
+  {
+   "id": "cup/set",
+   "module": "object"
+  },
+  {
+   "id": "dash/air",
+   "module": "action"
+  },
+  {
+   "id": "dice/roll",
+   "module": "object"
+  },
+  {
+   "id": "door/chip",
+   "module": "retro"
+  },
+  {
+   "id": "door/close",
+   "module": "action"
+  },
+  {
+   "id": "door/open",
+   "module": "action"
+  },
+  {
+   "id": "door/slide",
+   "module": "action"
+  },
+  {
+   "id": "drawer/slide",
+   "module": "object"
+  },
+  {
+   "id": "drone/dark",
+   "module": "synth"
+  },
+  {
+   "id": "engine/chip",
+   "module": "retro"
+  },
+  {
+   "id": "explosion/big",
+   "module": "action"
+  },
+  {
+   "id": "explosion/chip",
+   "module": "retro"
+  },
+  {
+   "id": "explosion/distant",
+   "module": "action"
+  },
+  {
+   "id": "explosion/small",
+   "module": "action"
+  },
+  {
+   "id": "footstep/chip",
+   "module": "retro"
+  },
+  {
+   "id": "glass/clink",
+   "module": "object"
+  },
+  {
+   "id": "glass/set",
+   "module": "object"
+  },
+  {
+   "id": "heal/glow",
+   "module": "action"
+  },
+  {
+   "id": "hit/crit",
+   "module": "action"
+  },
+  {
+   "id": "hit/punch",
+   "module": "action"
+  },
+  {
+   "id": "hit/slap",
+   "module": "action"
+  },
+  {
+   "id": "hit/wood",
+   "module": "action"
+  },
+  {
+   "id": "hurt/chip",
+   "module": "retro"
+  },
+  {
+   "id": "hurt/thud",
+   "module": "action"
+  },
+  {
+   "id": "jump/chip",
+   "module": "retro"
+  },
+  {
+   "id": "jump/chip_double",
+   "module": "retro"
+  },
+  {
+   "id": "jump/heavy",
+   "module": "action"
+  },
+  {
+   "id": "jump/soft",
+   "module": "action"
+  },
+  {
+   "id": "jump/spring",
+   "module": "action"
+  },
+  {
+   "id": "keys/jingle",
+   "module": "object"
+  },
+  {
+   "id": "knock/door",
+   "module": "object"
+  },
+  {
+   "id": "land/heavy",
+   "module": "action"
+  },
+  {
+   "id": "land/soft",
+   "module": "action"
+  },
+  {
+   "id": "laser/beam",
+   "module": "action"
+  },
+  {
+   "id": "laser/chip",
+   "module": "retro"
+  },
+  {
+   "id": "laser/pulse",
+   "module": "action"
+  },
+  {
+   "id": "level_up/chip",
+   "module": "retro"
+  },
+  {
+   "id": "lose/chip",
+   "module": "retro"
+  },
+  {
+   "id": "magic/cast",
+   "module": "action"
+  },
+  {
+   "id": "match/strike",
+   "module": "object"
+  },
+  {
+   "id": "menu/chip",
+   "module": "retro"
+  },
+  {
+   "id": "note/banjo",
+   "module": "tonal"
+  },
+  {
+   "id": "note/bubble",
+   "module": "tonal"
+  },
+  {
+   "id": "note/celesta",
+   "module": "tonal"
+  },
+  {
+   "id": "note/church_bell",
+   "module": "tonal"
+  },
+  {
+   "id": "note/coin",
+   "module": "tonal"
+  },
+  {
+   "id": "note/cowbell",
+   "module": "tonal"
+  },
+  {
+   "id": "note/crotales",
+   "module": "tonal"
+  },
+  {
+   "id": "note/dulcimer",
+   "module": "tonal"
+  },
+  {
+   "id": "note/electric_piano",
+   "module": "tonal"
+  },
+  {
+   "id": "note/fm_bell",
+   "module": "tonal"
+  },
+  {
+   "id": "note/fm_keys",
+   "module": "tonal"
+  },
+  {
+   "id": "note/glass_clink",
+   "module": "tonal"
+  },
+  {
+   "id": "note/glass_pluck",
+   "module": "tonal"
+  },
+  {
+   "id": "note/glockenspiel",
+   "module": "tonal"
+  },
+  {
+   "id": "note/grand_piano",
+   "module": "tonal"
+  },
+  {
+   "id": "note/hand_bell",
+   "module": "tonal"
+  },
+  {
+   "id": "note/handpan",
+   "module": "tonal"
+  },
+  {
+   "id": "note/harpsichord",
+   "module": "tonal"
+  },
+  {
+   "id": "note/kalimba",
+   "module": "tonal"
+  },
+  {
+   "id": "note/kick_808",
+   "module": "tonal"
+  },
+  {
+   "id": "note/koto",
+   "module": "tonal"
+  },
+  {
+   "id": "note/mallet_synth",
+   "module": "tonal"
+  },
+  {
+   "id": "note/metal_ping",
+   "module": "tonal"
+  },
+  {
+   "id": "note/music_box",
+   "module": "tonal"
+  },
+  {
+   "id": "note/muted_guitar",
+   "module": "tonal"
+  },
+  {
+   "id": "note/muted_pluck",
+   "module": "tonal"
+  },
+  {
+   "id": "note/nylon_guitar",
+   "module": "tonal"
+  },
+  {
+   "id": "note/pluck_bass",
+   "module": "tonal"
+  },
+  {
+   "id": "note/reed_piano",
+   "module": "tonal"
+  },
+  {
+   "id": "note/reese_bass",
+   "module": "tonal"
+  },
+  {
+   "id": "note/round_bass",
+   "module": "tonal"
+  },
+  {
+   "id": "note/saw_lead",
+   "module": "tonal"
+  },
+  {
+   "id": "note/singing_bowl",
+   "module": "tonal"
+  },
+  {
+   "id": "note/square_lead",
+   "module": "tonal"
+  },
+  {
+   "id": "note/steel_drum",
+   "module": "tonal"
+  },
+  {
+   "id": "note/steel_guitar",
+   "module": "tonal"
+  },
+  {
+   "id": "note/sub_bass",
+   "module": "tonal"
+  },
+  {
+   "id": "note/triangle",
+   "module": "tonal"
+  },
+  {
+   "id": "note/tubular_bell",
+   "module": "tonal"
+  },
+  {
+   "id": "note/upright_bass",
+   "module": "tonal"
+  },
+  {
+   "id": "note/vibraphone",
+   "module": "tonal"
+  },
+  {
+   "id": "note/warm_keys",
+   "module": "tonal"
+  },
+  {
+   "id": "note/wind_chime",
+   "module": "tonal"
+  },
+  {
+   "id": "note/wine_glass",
+   "module": "tonal"
+  },
+  {
+   "id": "note/wood_block",
+   "module": "tonal"
+  },
+  {
+   "id": "note/xylophone",
+   "module": "tonal"
+  },
+  {
+   "id": "one_up/chip",
+   "module": "retro"
+  },
+  {
+   "id": "pad/glass",
+   "module": "synth"
+  },
+  {
+   "id": "pad/strings",
+   "module": "synth"
+  },
+  {
+   "id": "pad/warm",
+   "module": "synth"
+  },
+  {
+   "id": "paper/card",
+   "module": "object"
+  },
+  {
+   "id": "paper/crumple",
+   "module": "object"
+  },
+  {
+   "id": "paper/page",
+   "module": "object"
+  },
+  {
+   "id": "paper/tear",
+   "module": "object"
+  },
+  {
+   "id": "pen/click",
+   "module": "object"
+  },
+  {
+   "id": "pickup/chip",
+   "module": "retro"
+  },
+  {
+   "id": "power_down/chip",
+   "module": "retro"
+  },
+  {
+   "id": "power_down/synth",
+   "module": "synth"
+  },
+  {
+   "id": "power_up/chip",
+   "module": "retro"
+  },
+  {
+   "id": "power_up/synth",
+   "module": "synth"
+  },
+  {
+   "id": "riser/tone",
+   "module": "synth"
+  },
+  {
+   "id": "rumble/quake",
+   "module": "action"
+  },
+  {
+   "id": "scissors/snip",
+   "module": "object"
+  },
+  {
+   "id": "select/chip",
+   "module": "retro"
+  },
+  {
+   "id": "shield/block",
+   "module": "action"
+  },
+  {
+   "id": "shot/heavy",
+   "module": "action"
+  },
+  {
+   "id": "shot/pistol",
+   "module": "action"
+  },
+  {
+   "id": "splash/big",
+   "module": "action"
+  },
+  {
+   "id": "splash/chip",
+   "module": "retro"
+  },
+  {
+   "id": "splash/small",
+   "module": "action"
+  },
+  {
+   "id": "stab/chord",
+   "module": "synth"
+  },
+  {
+   "id": "stamp/press",
+   "module": "object"
+  },
+  {
+   "id": "stapler/press",
+   "module": "object"
+  },
+  {
+   "id": "step/grass",
+   "module": "action"
+  },
+  {
+   "id": "step/gravel",
+   "module": "action"
+  },
+  {
+   "id": "step/metal",
+   "module": "action"
+  },
+  {
+   "id": "step/snow",
+   "module": "action"
+  },
+  {
+   "id": "step/stone",
+   "module": "action"
+  },
+  {
+   "id": "step/wood",
+   "module": "action"
+  },
+  {
+   "id": "sub/swell",
+   "module": "synth"
+  },
+  {
+   "id": "sweep/noise",
+   "module": "synth"
+  },
+  {
+   "id": "swing/blade",
+   "module": "action"
+  },
+  {
+   "id": "swing/heavy",
+   "module": "action"
+  },
+  {
+   "id": "switch/light",
+   "module": "object"
+  },
+  {
+   "id": "switch/push",
+   "module": "object"
+  },
+  {
+   "id": "teleport/chip",
+   "module": "retro"
+  },
+  {
+   "id": "teleport/in",
+   "module": "action"
+  },
+  {
+   "id": "teleport/out",
+   "module": "action"
+  },
+  {
+   "id": "text/chip",
+   "module": "retro"
+  },
+  {
+   "id": "ui/error_buzz",
+   "module": "action"
+  },
+  {
+   "id": "water/drop",
+   "module": "object"
+  },
+  {
+   "id": "water/pour",
+   "module": "object"
+  },
+  {
+   "id": "whoosh/pass",
+   "module": "action"
+  },
+  {
+   "id": "win/chip",
+   "module": "retro"
+  },
+  {
+   "id": "zap/laser",
+   "module": "synth"
+  },
+  {
+   "id": "zipper/pull",
+   "module": "object"
+  }
+ ]
+}

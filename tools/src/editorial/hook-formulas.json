@@ -1,0 +1,405 @@
+{
+ "schema": "creator-studio/hook-formulas@1",
+ "attribution": "origin=upstream: id, name, shape, fails_when, match kopyası (jakeschincariol/youtube-agent-skill @ a2feb21, MIT; LICENSE-youtube-agent-skill). Örnek cümleler alınmadı. fit ve origin=creator-studio satırları bu repoya aittir.",
+ "formulas": [
+  {
+   "id": "the-statistic",
+   "name": "The Statistic",
+   "origin": "upstream",
+   "shape": "A number the viewer did not know, stated flat, then the consequence.",
+   "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\b\\d+(\\.\\d+)?\\s?%",
+    "\\b\\d+ (out of|in) \\d+\\b",
+    "\\b\\d{2,}(,\\d{3})+\\b"
+   ]
+  },
+  {
+   "id": "someone-elses-result",
+   "name": "Someone Else's Result",
+   "origin": "upstream",
+   "shape": "A named person's outcome, then the mechanism.",
+   "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\bthis (channel|guy|creator|account)\\b",
+    "\\bwent from .* to\\b",
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ]
+  },
+  {
+   "id": "the-mistake",
+   "name": "The Mistake",
+   "origin": "upstream",
+   "shape": "Name the error the viewer is probably making right now.",
+   "fails_when": "Only works if the mistake is common and the viewer can check it in one second.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\byou('re| are) (probably |still )?(doing|making)\\b",
+    "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
+    "\\bstop (doing )?\\b"
+   ]
+  },
+  {
+   "id": "contrarian-flip",
+   "name": "Contrarian Flip",
+   "origin": "upstream",
+   "shape": "State the accepted advice, then reject it.",
+   "fails_when": "Needs evidence in the next 15 seconds or it reads as contrarian for its own sake.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\beveryone (says|thinks|tells you)\\b",
+    "\\bis (actually )?wrong\\b",
+    "\\bnobody (tells|talks about)\\b"
+   ]
+  },
+  {
+   "id": "the-reveal",
+   "name": "The Reveal",
+   "origin": "upstream",
+   "shape": "Promise a specific thing will be shown, then show it.",
+   "fails_when": "You have to actually show it, early. A reveal at 8:00 is a retention cliff at 1:00.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\bI('m| am) going to show you\\b",
+    "\\bhere('s| is) (the|exactly)\\b",
+    "\\bon screen\\b"
+   ]
+  },
+  {
+   "id": "the-superlative",
+   "name": "The Superlative",
+   "origin": "upstream",
+   "shape": "The single best/worst/fastest of a category.",
+   "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\bthe (best|worst|fastest|easiest|only)\\b",
+    "\\bnumber one\\b"
+   ]
+  },
+  {
+   "id": "the-clock",
+   "name": "The Clock",
+   "origin": "upstream",
+   "shape": "Bound the payoff in time.",
+   "fails_when": "The clock has to be true. Overrun it and the next video's hook is not believed.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
+    "\\bby the end of this video\\b",
+    "\\bunder \\d+\\b"
+   ]
+  },
+  {
+   "id": "i-tried-it",
+   "name": "I Tried It",
+   "origin": "upstream",
+   "shape": "First-person experiment with a stated cost.",
+   "fails_when": "Needs a real cost - time, money, risk - or there is no stake.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\bI (tried|spent|tested|let|gave)\\b",
+    "\\bfor \\d+ (days|weeks|months)\\b",
+    "\\bso you don'?t have to\\b"
+   ]
+  },
+  {
+   "id": "the-question",
+   "name": "The Question",
+   "origin": "upstream",
+   "shape": "Ask the exact question the viewer typed into search.",
+   "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "^(why|how|what|when|should|can|do|does|is)\\b",
+    "\\?\\s*$"
+   ]
+  },
+  {
+   "id": "the-before-after",
+   "name": "Before and After",
+   "origin": "upstream",
+   "shape": "Two states, one cut between them.",
+   "fails_when": "Only works with a visual. Do not use it on a talking-head-only video.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\bbefore\\b.*\\bafter\\b",
+    "\\bthis was\\b.*\\bthis is\\b",
+    "\\bused to\\b"
+   ]
+  },
+  {
+   "id": "the-teardown",
+   "name": "The Teardown",
+   "origin": "upstream",
+   "shape": "Take a real thing apart in public.",
+   "fails_when": "Name what you pulled and how many. A teardown of one example is an anecdote.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\b(broke|break|breaking) (it )?down\\b",
+    "\\bteardown\\b",
+    "\\banalys(ed|ed|is|e)\\b",
+    "\\bI pulled\\b"
+   ]
+  },
+  {
+   "id": "the-stack",
+   "name": "The Stack",
+   "origin": "upstream",
+   "shape": "Two named tools combined into one outcome.",
+   "fails_when": "Both tools must be nameable and the outcome must need both.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\b\\w+ (plus|\\+) \\w+\\b",
+    "\\bcombine\\b",
+    "\\btogether\\b"
+   ]
+  },
+  {
+   "id": "the-warning",
+   "name": "The Warning",
+   "origin": "upstream",
+   "shape": "A cost the viewer is about to pay.",
+   "fails_when": "If the cost is small the hook is a lie. Reserve it.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\bdo not\\b",
+    "\\bdon'?t (upload|post|publish|start)\\b",
+    "\\bbefore you\\b",
+    "\\bstop\\b"
+   ]
+  },
+  {
+   "id": "the-list",
+   "name": "The List",
+   "origin": "upstream",
+   "shape": "A counted set, with the count in the first line.",
+   "fails_when": "The count must be exact and every item must be different in kind.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "^\\d+ \\w+",
+    "\\b(here are|these are) \\d+\\b"
+   ]
+  },
+  {
+   "id": "the-receipt",
+   "name": "The Receipt",
+   "origin": "upstream",
+   "shape": "Show the artifact first, explain second.",
+   "fails_when": "Requires a real screenshot. A described receipt is not a receipt.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\bthis is (the|my)\\b",
+    "\\bscreenshot\\b",
+    "\\bproof\\b",
+    "\\breceipts?\\b"
+   ]
+  },
+  {
+   "id": "the-insider",
+   "name": "The Insider",
+   "origin": "upstream",
+   "shape": "Information from inside a system.",
+   "fails_when": "Do not claim insider access you do not have.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
+    "\\bhidden\\b",
+    "\\bburied\\b"
+   ]
+  },
+  {
+   "id": "the-impossible",
+   "name": "The Impossible Claim",
+   "origin": "upstream",
+   "shape": "State something that sounds untrue, then prove it.",
+   "fails_when": "The proof has to start within 20 seconds or it reads as clickbait.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\bwithout\\b",
+    "\\bnever\\b",
+    "\\bin one\\b",
+    "\\bzero\\b"
+   ]
+  },
+  {
+   "id": "the-comparison",
+   "name": "The Comparison",
+   "origin": "upstream",
+   "shape": "Two named options, one winner.",
+   "fails_when": "Say the losing option out loud. A comparison with no loser is an advert.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\bvs\\.?\\b",
+    "\\bversus\\b",
+    "\\bwhich (one )?(is|wins)\\b",
+    "\\bsame .* (three|two) ways\\b"
+   ]
+  },
+  {
+   "id": "the-origin",
+   "name": "The Origin",
+   "origin": "upstream",
+   "shape": "Where a result actually came from.",
+   "fails_when": "Works once per channel. It is a reveal about you, and you only have one.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\bevery (video|post) .* starts\\b",
+    "\\bit all (starts|started)\\b",
+    "\\bthe (real )?reason\\b"
+   ]
+  },
+  {
+   "id": "the-deadline",
+   "name": "The Deadline",
+   "origin": "upstream",
+   "shape": "Something is changing on a date.",
+   "fails_when": "Only use with a real, checkable date. This is the fastest formula to lose trust with.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\b(this|next) (week|month|year)\\b",
+    "\\bis changing\\b",
+    "\\bno longer\\b",
+    "\\bas of\\b"
+   ]
+  },
+  {
+   "id": "the-direct-address",
+   "name": "The Direct Address",
+   "origin": "upstream",
+   "shape": "Name the exact viewer in the first six words.",
+   "fails_when": "Narrow beats broad. 'If you make videos' addresses nobody.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "^if you\\b",
+    "\\bfor (anyone|everyone|people) who\\b",
+    "\\byou specifically\\b"
+   ]
+  },
+  {
+   "id": "the-contradiction",
+   "name": "The Contradiction",
+   "origin": "creator-studio",
+   "shape": "Two facts that are both true and should not be.",
+   "fails_when": "Both facts need a ledger claim, and the video must resolve the tension.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\btwo (prices|numbers|answers|versions)\\b",
+    "\\band (yet|still)\\b",
+    "\\bbut\\b.*\\?"
+   ]
+  },
+  {
+   "id": "the-hidden-mechanism",
+   "name": "The Hidden Mechanism",
+   "origin": "creator-studio",
+   "shape": "The thing on sale is not the thing that makes the money.",
+   "fails_when": "Without evidence for the mechanism it is a slogan. Label interpretation as interpretation.",
+   "fit": {
+    "cost-culture": "core",
+    "ai-product-building": "careful"
+   },
+   "match": [
+    "\\bis the (easy|hard) part\\b",
+    "\\bis(n't| not) (really )?(the|a|about)\\b",
+    "\\bactually (sells?|selling|buying|paying)\\b"
+   ]
+  },
+  {
+   "id": "the-technical-failure",
+   "name": "The Technical Failure",
+   "origin": "creator-studio",
+   "shape": "Something concrete broke; the video finds out why.",
+   "fails_when": "Needs the real failure on screen, not a hypothetical one.",
+   "fit": {
+    "cost-culture": "avoid",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\b(broke|fails?|failed|crash(ed|es)?|stopped working|kept (failing|breaking))\\b"
+   ]
+  },
+  {
+   "id": "the-measured-result",
+   "name": "The Measured Result",
+   "origin": "creator-studio",
+   "shape": "Built or ran it, then state what was measured.",
+   "fails_when": "The measurement must be your own and reproducible; say what was measured and how.",
+   "fit": {
+    "cost-culture": "careful",
+    "ai-product-building": "core"
+   },
+   "match": [
+    "\\bI (built|ran|measured|shipped|replaced|automated)\\b"
+   ]
+  }
+ ]
+}

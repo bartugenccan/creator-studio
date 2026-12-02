@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Config, checkMediaDir } from './paths.ts';
+import { currentSession, sessionProblems } from './publish/human.ts';
 
 export interface DoctorLine {
   name: string;
@@ -37,5 +38,7 @@ export function doctor(cfg: Config): DoctorLine[] {
   }
   const venv = join(cfg.repoRoot, 'tools', 'transcribe', '.venv');
   lines.push({ name: 'faster-whisper venv', ok: existsSync(venv), detail: existsSync(venv) ? venv : 'yok (uv sync --frozen --project tools/transcribe)', required: false });
+  const human = sessionProblems(currentSession());
+  lines.push({ name: 'insan oturumu', ok: !human.length, detail: human.length ? `G5 ve cs publish bu oturumda reddedilir (${human.join('; ')})` : 'G5 ve cs publish bu oturumda çalışabilir', required: false });
   return lines;
 }

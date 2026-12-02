@@ -51,7 +51,7 @@ export function pickRawAudio(mediaProd: string, file?: string): string {
   }
   const dir = join(mediaProd, 'audio', 'raw');
   const found = dirExists(dir) ? readdirSync(dir).filter((f) => /\.(wav|flac)$/i.test(f)) : [];
-  if (found.length === 0) fail('audio/raw/ altında .wav/.flac kayıt yok (aşama 12: Audacity kaydı MEDIA_DIR altına).');
+  if (found.length === 0) fail('audio/raw/ altında .wav/.flac kayıt yok (aşama 12: AI kanalında Audacity kaydı, Cost & Culture için cs voice generate; MEDIA_DIR altına).');
   if (found.length > 1) fail(`audio/raw/ altında birden çok kayıt var (${found.join(', ')}); --file ile seçin.`);
   return `audio/raw/${found[0]}`;
 }

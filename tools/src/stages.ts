@@ -53,7 +53,7 @@ export const STAGES: Stage[] = [
     requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'files', paths: ['repo:{prod}/storyboard.md'] }],
   },
   {
-    n: 12, key: 'voice-recording', name: 'VOICE RECORDING', owner: 'user (Audacity)', outputs: ['media:{prod}/audio/raw/*.wav'],
+    n: 12, key: 'voice-recording', name: 'VOICE RECORDING', owner: 'user (AI: Audacity · C&C: cs voice generate, ElevenLabs klonu)', outputs: ['media:{prod}/audio/raw/*.wav'],
     requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'files', paths: ['repo:{prod}/shot-list.csv'] }],
   },
   { n: 13, key: 'transcription', name: 'TRANSCRIPTION & TIMING', owner: 'EP (cs narration-diff)', outputs: ['transcript.md', 'words.json', 'narration-deviations.md'], requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'glob', pattern: 'media:{prod}/audio/raw/*.wav' }] },
@@ -71,7 +71,7 @@ export const STAGES: Stage[] = [
   { n: 19, key: 'quality-control', name: 'QUALITY CONTROL', owner: 'quality-control', outputs: ['qc-report.md'], requires: [{ kind: 'files', paths: ['media:{prod}/render/preview.mp4'] }] },
   { n: 20, key: 'user-final-approval', name: 'USER FINAL APPROVAL', owner: 'user', outputs: ['G4'], requires: [{ kind: 'files', paths: ['repo:{prod}/qc-report.md'] }, { kind: 'manifest-valid' }] },
   { n: 21, key: 'final-export', name: 'FINAL EXPORT', owner: 'EP (cs export-final)', outputs: ['final.mp4', 'SRT', 'thumbnail', 'atıf bloğu'], requires: [{ kind: 'gate', gate: 'G4' }] },
-  { n: 22, key: 'publishing', name: 'PUBLISHING', owner: 'EP (cs publish)', outputs: ['publish-package.md', 'upload journal', 'publish_status'], requires: [{ kind: 'gate', gate: 'G4' }, { kind: 'files', paths: ['media:{prod}/render/final.mp4'] }] },
+  { n: 22, key: 'publishing', name: 'PUBLISHING', owner: 'EP (paket) · kullanıcı (G5, cs publish)', outputs: ['publish-package.md', 'upload journal', 'publish_status'], requires: [{ kind: 'gate', gate: 'G4' }, { kind: 'files', paths: ['media:{prod}/render/final.mp4'] }] },
   { n: 23, key: 'published', name: 'PUBLISHED', owner: 'EP', outputs: ['vault published'], requires: [{ kind: 'gate', gate: 'G5' }, { kind: 'publish-status', value: 'published' }] },
 ];
 

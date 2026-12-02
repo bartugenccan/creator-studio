@@ -9,13 +9,16 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { gateValid } from '../src/checks.ts';
-import { approveG5 } from '../src/ops.ts';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { approveG5, approveGate } from '../src/ops.ts';
+import { AGENT_MARKERS, type Session, currentSession, requireHumanSession, sessionProblems } from '../src/publish/human.ts';
 import { productionDir } from '../src/paths.ts';
 import { type HttpRequest, type HttpResponse, type Transport, fetchTransport } from '../src/publish/http.ts';
 import { SCOPES, TOKEN_URL } from '../src/publish/oauth.ts';
-import { PACKAGE_FILE, packageCodeOf } from '../src/publish/package.ts';
+import { PACKAGE_FILE, packageCodeOf, verifyPackage } from '../src/publish/package.ts';
 import { assertPrivateInsert, guardedInsert, journalPath, publishPreview, publishRun } from '../src/publish/upload.ts';
-import { loadState, saveState } from '../src/state.ts';
+import { loadState, saveState, statePath } from '../src/state.ts';
 import { sha256FileSync } from '../src/util.ts';
 import { readIdea } from '../src/vault.ts';
 import { CC_ID, type Sandbox, sandbox } from './helpers.ts';
@@ -241,8 +244,12 @@ function fakeYouTube(opts: FakeOpts = {}) {
   return { t, calls, videos, sessions };
 }
 
-function deps(t: Transport, logs: string[] = []) {
-  return { transport: t, log: (l: string) => logs.push(l), sleep: async () => {}, chunkSize: 256 * KB, pollTries: 3, pollMs: 1 };
+/** Testler ortamdaki oturumu kullanmaz: insan / ajan oturumu açıkça verilir. */
+const HUMAN: Session = { env: {}, stdinTTY: true, stdoutTTY: true };
+const AGENT: Session = { env: {}, stdinTTY: false, stdoutTTY: false };
+
+function deps(t: Transport, logs: string[] = [], session: Session = HUMAN) {
+  return { transport: t, log: (l: string) => logs.push(l), sleep: async () => {}, chunkSize: 256 * KB, pollTries: 3, pollMs: 1, session };
 }
 
 const inserts = (calls: HttpRequest[]) => calls.filter((c) => c.method === 'POST' && c.url.startsWith(`${UPLOAD}/videos?`));
@@ -254,7 +261,7 @@ async function previewCode(t: Transport, logs: string[] = []): Promise<string> {
 
 async function previewAndG5(t: Transport): Promise<string> {
   const code = await previewCode(t);
-  approveG5(sb!.cfg, code);
+  approveG5(sb!.cfg, code, { session: HUMAN });
   return code;
 }
 
@@ -288,13 +295,98 @@ test('G5 yoksa publish ağa hiç çıkmaz; G5 yalnız aşama 22 ve doğru paket 
   assert.equal(yt.calls.length, 0, 'token yenileme dahil ağ çağrısı yok');
   const code = await previewCode(yt.t);
   assert.match(code, /^[0-9a-f]{8}$/);
-  assert.throws(() => approveG5(sb!.cfg, 'deadbeef'), /deadbeef/);
-  assert.throws(() => approveG5(sb!.cfg, 'XYZ'), /8/);
+  assert.throws(() => approveG5(sb!.cfg, 'deadbeef', { session: HUMAN }), /deadbeef/);
+  assert.throws(() => approveG5(sb!.cfg, 'XYZ', { session: HUMAN }), /8/);
   const s = loadState(sb.cfg, ID);
   s.stage = 21;
   saveState(sb.cfg, s);
-  assert.throws(() => approveG5(sb!.cfg, code), /22/);
+  assert.throws(() => approveG5(sb!.cfg, code, { session: HUMAN }), /22/);
 });
+
+/** `cs gate approve G5` çağrılmadan, yazma yetkisi olan bir worker'ın üretebileceği G5 kaydı. */
+function forgeG5(code: string): void {
+  const dir = productionDir(sb!.cfg, CH, ID);
+  const pkg = verifyPackage(sb!.cfg, loadState(sb!.cfg, ID));
+  const files = Object.fromEntries(
+    [PACKAGE_FILE, 'publishing-metadata.md', pkg.pkg.captions.file].map((f) => [f, sha256FileSync(join(dir, f))]),
+  );
+  files[pkg.pkg.video.file] = pkg.pkg.video.sha256;
+  const s = loadState(sb!.cfg, ID);
+  s.gates.G5 = { gate: 'G5', approved_at: '2026-12-01T00:00:00Z', approved_by: 'user', recorded_by: 'user', files, note: `paket ${code}` };
+  saveState(sb!.cfg, s);
+}
+
+test('insan oturumu: yalnız temiz etkileşimli terminal geçer (model fark etmez)', () => {
+  const tty = (env: Session['env']): Session => ({ env, stdinTTY: true, stdoutTTY: true });
+  const refused: [string, Session][] = [
+    ['terminal yok (Hermes, cron, bilinmeyen ajan)', AGENT],
+    ['yalnız stdin boru', { env: {}, stdinTTY: false, stdoutTTY: true }],
+    ['yalnız stdout boru', { env: {}, stdinTTY: true, stdoutTTY: false }],
+    ['Claude Code (Opus / Sonnet), sanal terminalle bile', tty({ CLAUDECODE: '1' })],
+    ['Claude Code giriş noktası', tty({ CLAUDE_CODE_ENTRYPOINT: 'cli' })],
+    ['genel ajan işareti', tty({ AI_AGENT: 'x' })],
+    ...AGENT_MARKERS.filter((m) => m.startsWith('CODEX_')).map((m): [string, Session] => [`Codex ${m}`, tty({ [m]: '1' })]),
+  ];
+  for (const [name, s] of refused) assert.throws(() => requireHumanSession('x', s), /etkileşimli terminal/, name);
+  requireHumanSession('x', HUMAN);
+  // kullanıcının kalıcı ayarları (ör. CODEX_HOME) kilitlemez
+  requireHumanSession('x', tty({ CODEX_HOME: 'C:/x', PATH: 'y', CLAUDECODE: '' }));
+});
+
+test('ajan oturumu G5 yazamaz: kapı komutunun kullandığı iki giriş de reddeder, state değişmez', async () => {
+  sb = sandbox();
+  stage22();
+  const yt = fakeYouTube();
+  const code = await previewCode(yt.t);
+  const before = readFileSync(statePath(sb.cfg, CH, ID), 'utf8');
+  assert.throws(() => approveG5(sb!.cfg, code, { session: AGENT }), /etkileşimli terminal/);
+  // cli.ts "gate approve" → approveGate: oturum parametresi yok, gerçek süreç denetlenir. node --test alt süreci boruludur;
+  // süreç etkileşimli koşulursa (ör. dosya elle çalıştırılırsa) bu adım atlanır.
+  if (sessionProblems(currentSession()).length) assert.throws(() => approveGate(sb!.cfg, 'G5', code, {}), /etkileşimli terminal/);
+  assert.equal(readFileSync(statePath(sb.cfg, CH, ID), 'utf8'), before);
+});
+
+test('elle yazılan G5 kaydı: ajan oturumunda publish ağa hiç çıkmaz', async () => {
+  sb = sandbox();
+  stage22();
+  const yt = fakeYouTube({ processing: 'succeeded' });
+  forgeG5(await previewCode(yt.t));
+  const calls = yt.calls.length;
+  const before = readFileSync(statePath(sb.cfg, CH, ID), 'utf8');
+  await assert.rejects(publishRun(sb.cfg, ID, ENV, deps(yt.t, [], AGENT)), /etkileşimli terminal/);
+  assert.equal(yt.calls.length, calls, 'token yenileme dahil ağ çağrısı yok');
+  assert.equal(readFileSync(statePath(sb.cfg, CH, ID), 'utf8'), before);
+  assert.equal(existsSync(join(sb.cfg.repoRoot, '.cs-local', 'uploads')), false);
+});
+
+test('sınır (bilinen): elle yazılan G5 kaydı insan oturumunda hâlâ geçer; kayıt imzalı değildir', async () => {
+  sb = sandbox();
+  stage22();
+  const yt = fakeYouTube({ processing: 'succeeded' });
+  forgeG5(await previewCode(yt.t));
+  assert.equal(await publishRun(sb.cfg, ID, ENV, deps(yt.t)), 0);
+  assert.equal(inserts(yt.calls).length, 1);
+});
+
+// Gerçek CLI, gerçek süreç denetimi. Sandbox repo (.env yok, token boş) → denetim bozulsa bile ağa gidecek kimlik yok.
+for (const [name, extra] of [
+  ['ortamı temizlenmiş, boru ile', {}],
+  ['Codex benzeri', { CODEX_THREAD_ID: 't' }],
+  ['Claude Code benzeri', { CLAUDECODE: '1' }],
+] as const) {
+  test(`CLI alt süreç (${name}): cs publish reddedilir, state değişmez`, async () => {
+    sb = sandbox();
+    stage22();
+    forgeG5(await previewCode(fakeYouTube().t));
+    const before = readFileSync(statePath(sb.cfg, CH, ID), 'utf8');
+    const env: NodeJS.ProcessEnv = { ...process.env, CS_REPO_ROOT: sb.cfg.repoRoot, CS_VAULT_DIR: sb.cfg.vaultDir, MEDIA_DIR: sb.cfg.mediaDir, YOUTUBE_REFRESH_TOKEN: '', YOUTUBE_CLIENT_ID: '', YOUTUBE_CLIENT_SECRET: '' };
+    for (const m of AGENT_MARKERS) delete env[m];
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL('../src/cli.ts', import.meta.url)), 'publish', ID], { env: { ...env, ...extra }, input: 'y\n', encoding: 'utf8', timeout: 60_000 });
+    assert.equal(r.status, 2, r.stdout + r.stderr);
+    assert.match(r.stderr, /etkileşimli terminal/);
+    assert.equal(readFileSync(statePath(sb.cfg, CH, ID), 'utf8'), before);
+  });
+}
 
 test('paket belirleyici: aynı dosyalar aynı bayt; metadata değişince kod değişir ve G5 geçersizleşir', async () => {
   sb = sandbox();
@@ -306,7 +398,7 @@ test('paket belirleyici: aynı dosyalar aynı bayt; metadata değişince kod de�
   assert.equal(await previewCode(yt.t), code1);
   assert.deepEqual(readFileSync(pkgPath), bytes1, 'publish-package.md bayt bayt aynı');
   assert.match(bytes1.toString('utf8'), new RegExp(`gate approve G5 ${code1}`));
-  approveG5(sb.cfg, code1);
+  approveG5(sb.cfg, code1, { session: HUMAN });
   assert.equal(gateValid(sb.cfg, loadState(sb.cfg, ID), 'G5').ok, true);
 
   setMetadata({ title: 'A Different Title' });
@@ -319,7 +411,7 @@ test('paket belirleyici: aynı dosyalar aynı bayt; metadata değişince kod de�
 
   // Paket dosyası elle değiştirilirse reddedilir.
   writeFileSync(pkgPath, readFileSync(pkgPath, 'utf8').replace('"private"', '"public"'));
-  assert.throws(() => approveG5(sb!.cfg, code2), /elle değiştirilmiş|bozuk|güncel değil/);
+  assert.throws(() => approveG5(sb!.cfg, code2, { session: HUMAN }), /elle değiştirilmiş|bozuk|güncel değil/);
 });
 
 test('metadata onaysızsa ya da zaman 15 dakikadan yakınsa paket yazılmaz', async () => {
@@ -346,7 +438,13 @@ test('private hedef: parçalı yükleme, gerçek durum doğrulama, metadata/kü�
   const yt = fakeYouTube({ processing: 'succeeded' });
   await previewAndG5(yt.t);
   const logs: string[] = [];
-  assert.equal(await publishRun(sb.cfg, ID, ENV, deps(yt.t, logs)), 0, logs.join('\n'));
+  let loggedBeforeNetwork: string[] | null = null;
+  const watching: Transport = (req) => {
+    loggedBeforeNetwork ??= [...logs];
+    return yt.t(req);
+  };
+  assert.equal(await publishRun(sb.cfg, ID, ENV, deps(watching, logs)), 0, logs.join('\n'));
+  assert.match(loggedBeforeNetwork!.join('\n'), /G5 paketi [0-9a-f]{8} · hedef private/);
 
   const ins = inserts(yt.calls);
   assert.equal(ins.length, 1);

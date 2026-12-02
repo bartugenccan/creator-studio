@@ -5,6 +5,8 @@
  * Kaynaklar [resmi]: developers.google.com/youtube/v3/guides/using_resumable_upload_protocol, docs/videos/insert, docs/videos/update,
  * docs/videos/list, docs/thumbnails/set, docs/captions/insert, docs/captions/update.
  *
+ * İnsan oturumu (açık karar 30): --preview dışındaki publish ve G5 onayı yalnız kullanıcının etkileşimli terminalinde (human.ts).
+ *
  * Gizlilik:
  * - videos.insert tek bir kapıdan geçer (guardedInsert): istek gövdesinde status.privacyStatus === 'private' değilse ağ çağrısı yapılmaz.
  * - Insert sonrası okunan durum private değilse video private'a çekilir (görünürlüğü yalnız azaltan tek otomatik düzeltme) ve durur.
@@ -19,6 +21,7 @@ import { CsError, fail, fileExists, nowIso, readJson, writeFileAtomic, writeJson
 import { markPublished } from '../vault.ts';
 import { expectedHandle } from './commands.ts';
 import { type YoutubeEnv, looksLikeRefreshToken } from './env.ts';
+import { type Session, requireHumanSession } from './human.ts';
 import { type HttpRequest, type HttpResponse, type Transport, parseJson } from './http.ts';
 import { scheduleProblems, targetLabel } from './metadata.ts';
 import { PACKAGE_FILE, type PublishPackage, type YtChannel, assemblePackage, codeOf, packageHash, renderPackageMd, verifyPackage } from './package.ts';
@@ -40,6 +43,8 @@ export interface PublishDeps {
   /** işleme bitişi için en çok kaç kez bakılır, aralık (ms) */
   pollTries?: number;
   pollMs?: number;
+  /** insan oturumu denetimi (human.ts); verilmezse gerçek süreç denetlenir. Yalnız testler verir. */
+  session?: Session;
 }
 
 export interface Journal {
@@ -543,14 +548,18 @@ export async function publishPreview(cfg: Config, id: string, env: YoutubeEnv, d
   deps.log(`OK   ${PACKAGE_FILE} yazıldı · hedef: ${targetLabel(meta).label}`);
   deps.log(`PAKET KODU: ${code}`);
   if (g5.ok) deps.log('G5 bu paket için zaten geçerli.');
-  else deps.log(`G5'i yalnız kullanıcı verir, kendi terminalinde: npm run cs -- gate approve G5 ${code}`);
+  else deps.log(`G5'i ve yüklemeyi yalnız kullanıcı çalıştırır, kendi terminalinde: npm run cs -- gate approve G5 ${code} → npm run cs -- publish ${id}`);
   return 0;
 }
 
 // ---------------------------------------------------------------- yükleme + yayına alma
 
-/** G5'i ağdan önce denetler. Geçersizse hiçbir ağ çağrısı yapılmaz. */
-export function requireG5(cfg: Config, s: State, now: Date): ReturnType<typeof verifyPackage> {
+/**
+ * G5'i ağdan önce denetler. Geçersizse hiçbir ağ çağrısı yapılmaz. G5 kaydı elle de yazılabildiği için (imzasızdır) kaydı
+ * KULLANAN adım da insan oturumu ister (açık karar 30); yükleme ve yayına alma bu kapıdan geçer.
+ */
+export function requireG5(cfg: Config, s: State, now: Date, session?: Session): ReturnType<typeof verifyPackage> {
+  requireHumanSession(`cs publish ${s.id}`, session);
   if (s.stage !== 22) fail(`cs publish yalnız aşama 22'de (PUBLISHING) çalışır; şu an aşama ${s.stage}.`);
   const g = gateValid(cfg, s, 'G5');
   if (!g.ok) fail(`G5 geçerli değil; yükleme yapılmaz. Yalnız cs publish ${s.id} --preview çalışır.\n  - ${g.problems.join('\n  - ')}`);
@@ -564,7 +573,7 @@ export function requireG5(cfg: Config, s: State, now: Date): ReturnType<typeof v
 export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps: PublishDeps): Promise<number> {
   const now = () => deps.now?.() ?? new Date();
   const s0 = loadState(cfg, id);
-  const v0 = requireG5(cfg, s0, now());
+  const v0 = requireG5(cfg, s0, now(), deps.session);
   requireRefreshToken(env);
   const { pkg, meta } = v0;
   const media = mediaProductionDir(requireMediaDir(cfg), s0.channel, s0.id);
@@ -573,6 +582,9 @@ export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps:
   const thumbAbs = join(media, pkg.thumbnail.file.slice(6));
   const capAbs = join(dir, pkg.captions.file);
   if (!existsSync(videoAbs) || statSync(videoAbs).size !== pkg.video.bytes) fail('Video dosyası paketle eşleşmiyor.');
+
+  // İlk ağ çağrısından önce: kullanıcı neyin yükleneceğini görür (kayıt onayından sonra değiştirilmiş olabilir).
+  deps.log(`G5 paketi ${v0.code} · hedef ${pkg.target.privacy}${pkg.target.publish_at ? ` ${pkg.target.publish_at}` : ''} · onay kaydı ${s0.gates.G5!.approved_at}. Kendi onayladığın kod değilse Ctrl+C.`);
 
   const j = loadJournal(cfg, pkg);
   j.package_code = v0.code;
@@ -640,7 +652,7 @@ export async function publishRun(cfg: Config, id: string, env: YoutubeEnv, deps:
     // 5) yayına alma (kural 2): G5 ve paket hemen önce yeniden doğrulanır
     const s1 = loadState(cfg, id);
     if (s1.fixture) fail('FIXTURE prodüksiyon: yayına alma adımı kapalı. Video private kalır.');
-    const v1 = requireG5(cfg, s1, now());
+    const v1 = requireG5(cfg, s1, now(), deps.session);
     if (v1.sha !== v0.sha) fail('Yayın paketi çalışma sırasında değişti; video private kalır.');
     if (j.video_sha256 !== s1.gates.G5!.files[pkg.video.file]) fail('Yüklenen dosyanın sha256\'sı G5 ile eşleşmiyor; video private kalır.');
     if (j.metadata_applied_sha256 !== pkg.metadata.sha256 || j.thumbnail_sha256 !== pkg.thumbnail.sha256 || j.captions_sha256 !== pkg.captions.sha256)

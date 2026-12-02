@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { checkAll, gateValid, latestScript, reviewsComplete } from './checks.ts';
 import { type Config, type Channel, CHANNELS, evaluationsDir, mediaProductionDir, productionDir, productionRel, requireMediaDir } from './paths.ts';
 import { FIRST_PRODUCTION_STAGE, type GateId, INTERIM_REVIEWS, REVIEWS, STAGES, stageByNumber } from './stages.ts';
+import { type Session, requireHumanSession } from './publish/human.ts';
 import { type State, addEvent, listProductions, loadState, newState, saveState } from './state.ts';
 import { loadWords } from './editplan.ts';
 import { MANIFEST_FILE, validateManifest } from './manifest.ts';
@@ -217,7 +218,9 @@ export function findByPackageCode(cfg: Config, code: string): { channel: Channel
  * G5 (yalnız kullanıcı): yayın paketini canlı dosyalardan yeniden kurar; kod ve hash kayıtlı paketle aynıysa
  * paketin bağladığı dosyaların hash'lerini kaydeder. Kanal kimliği ve hedef görünürlük paket + metadata hash'inin içindedir.
  */
-export function approveG5(cfg: Config, code: string, opts: { id?: string; note?: string; now?: Date } = {}): State {
+export function approveG5(cfg: Config, code: string, opts: { id?: string; note?: string; now?: Date; session?: Session } = {}): State {
+  // Her şeyden önce: model-agnostik insan oturumu denetimi (açık karar 30). session yalnız testler içindir.
+  requireHumanSession('cs gate approve G5', opts.session);
   const found = findByPackageCode(cfg, code);
   if (opts.id && opts.id !== found.id) fail(`Paket kodu ${code} ${found.id} prodüksiyonuna ait, ${opts.id} değil.`);
   const s = loadState(cfg, found.id);
