@@ -7,6 +7,7 @@
 import React from 'react';
 import { CC, P, type Surface } from '../tokens';
 import { FONT } from '../fonts';
+import { MarkerStroke } from '../../shared/fx/Marker';
 
 export const SerifWord: React.FC<{
   children: React.ReactNode;
@@ -15,11 +16,25 @@ export const SerifWord: React.FC<{
   progress?: number;
   /** font-size px (çizgi kalınlığı buna göre) */
   size: number;
-}> = ({ children, surface, progress = 1, size }) => {
+  /** 'clean' (varsayılan): düz çizgi/bant. 'marker' (opt-in): kuru fırça keçeli kalem — ink'te lime çizgi,
+   *  paper'da lime dolgu bandı (paper'da lime yalnız dolgu kuralı korunur). */
+  mark?: 'clean' | 'marker';
+}> = ({ children, surface, progress = 1, size, mark = 'clean' }) => {
   const p = Math.max(0, Math.min(1, progress));
   const onInk = surface === 'ink';
   return (
     <span data-cc-tok="" style={{ position: 'relative', display: 'inline-block', fontFamily: FONT.serif, fontStyle: 'italic', fontWeight: 400, letterSpacing: 0, color: onInk ? P.lime : P.ink, padding: onInk ? 0 : `0 ${size * 0.08}px`, zIndex: 0 }}>
+      {mark === 'marker' ? (
+        <MarkerStroke
+          progress={p}
+          color={P.lime}
+          height={onInk ? size * 0.22 : size * 0.52}
+          thickness={onInk ? size * 0.1 : size * 0.4}
+          dry={onInk ? 1 : 0.45}
+          opacity={onInk ? 0.94 : 1}
+          style={{ left: 0, width: '100%', bottom: onInk ? -size * 0.14 : size * 0.04, zIndex: -1 }}
+        />
+      ) : (
       <span
         style={{
           position: 'absolute',
@@ -32,6 +47,7 @@ export const SerifWord: React.FC<{
           zIndex: -1,
         }}
       />
+      )}
       {children}
     </span>
   );

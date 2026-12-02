@@ -39,7 +39,9 @@ export const PriceTag: React.FC<{ props: PriceTagProps; ctx: BlockContext }> = (
   const capIn = prog(f, Math.round(land * 0.6), enter);
   const out = exitOut(f, ctx.duration);
   const w = vertical ? 820 : props.product ? 780 : 900;
-  const size = vertical ? 168 : props.product ? 164 : 188;
+  // Uzun fiyat (ör. $16,900) etiketin içerik kutusuna sığsın: TagShape içi = w·(1 − 0.308 − 0.06); Plex Mono ≈ 0.6 em/hane + lime dolgu.
+  const chars = (props.currency ?? '$').length + formatNumber(props.value, props.decimals ?? 2).length;
+  const size = Math.min(vertical ? 168 : props.product ? 164 : 188, Math.floor((w * 0.632) / (0.6 * chars + 0.12)));
   const color = toneColor(props.tone ?? 'neutral', tag);
 
   const price = (v: number, line: number) => {

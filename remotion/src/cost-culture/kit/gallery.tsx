@@ -13,7 +13,7 @@ import { toFrame, type Word } from '../../shared/timing';
 import { CCFontLoader, FONT } from '../fonts';
 import { CC, P, type Layout } from '../tokens';
 import { resolveScene, SceneStack } from './SceneStack';
-import type { BackdropMedia, SceneBlock, SceneList } from './types';
+import type { BackdropMedia, RatioTagsTiming, SceneBlock, SceneList } from './types';
 
 const fps = CC.motion.fps;
 /** Galeri hücresi 3,5 sn (galeri yalnız varsayılan fps'te kaydedilir). */
@@ -159,7 +159,18 @@ const galleryEntries = (layout: Layout, words: Word[]): Entry[] => {
         },
       ],
     },
+    // RatioTags: bütün evreler 3,5 sn hücrede, exit (0,2 sn) öncesi biter. Zamanlar örnektir (prodüksiyon words.json'dan verir).
+    { name: 'RatioTags (solid) · ink', blocks: (at) => [{ kind: 'RatioTags', surface: 'ink', ...at, props: { ratio: 2, gapStyle: 'solid', showSplit: true, showDetach: true, timing: RATIO_SAMPLE_TIMING } }] },
+    { name: 'RatioTags (hatch) · paper', blocks: (at) => [{ kind: 'RatioTags', surface: 'paper', ...at, props: { ratio: 2, gapStyle: 'hatch', showSplit: true, showDetach: true, timing: RATIO_SAMPLE_TIMING } }] },
   ];
+};
+
+const RATIO_SAMPLE_TIMING: RatioTagsTiming = {
+  split: { start: 0.1, dur: 0.333 },
+  grow: { start: 0.6, dur: 0.8 },
+  gap: { start: 1.55, dur: 0.4 },
+  detach: { start: 2.1, dur: 0.6 },
+  outline: { start: 2.8, dur: 0.4 },
 };
 
 const build = (layout: Layout): { scene: SceneList; names: string[]; surfaces: ('ink' | 'paper')[] } => {

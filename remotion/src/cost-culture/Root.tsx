@@ -28,10 +28,12 @@ import {
   profileDefaultProps,
 } from './channel/ChannelArt';
 import { COMPOSITION_DEMO_FRAMES, GALLERY_FRAMES, KitCompositionDemo, KitGallery, KitShortDemo, SHORT_DEMO_FRAMES } from './kit/gallery';
+import { FX_FRAMES, KitFx } from './kit/fxGallery';
 import { calculateNarratedShortMetadata, CCNarratedShort, narratedShortDefaultProps } from './NarratedShort';
 import { calculateCostcoMetadata, CostcoPilot } from '../productions/cc-costco-hot-dog-001/CostcoPilot';
 import { calculateCostcoV2Metadata, CostcoPilotV2 } from '../productions/cc-costco-hot-dog-001/v2/CostcoPilotV2';
 import { CostcoOpenV3, V3_FRAMES } from '../productions/cc-costco-hot-dog-001/v3/CostcoOpenV3';
+import { calculateCC009PlatesMetadata, CC009_DEFAULT_TAIL, CC009Plates } from '../productions/cc-rolex-waitlist-001/CC009Plates';
 import { CC, type Layout } from './tokens';
 
 const fps = CC.motion.fps;
@@ -52,6 +54,7 @@ export const CostCultureRoot: React.FC = () => (
       <Composition id="CCKitGalleryLandscape" component={KitGallery} defaultProps={{ layout: 'landscape' as Layout }} durationInFrames={GALLERY_FRAMES} fps={fps} width={LANDSCAPE.width} height={LANDSCAPE.height} />
       <Composition id="CCKitShortDemo" component={KitShortDemo} durationInFrames={SHORT_DEMO_FRAMES} fps={fps} width={VERTICAL.width} height={VERTICAL.height} />
       <Composition id="CCKitCompositionDemo" component={KitCompositionDemo} durationInFrames={COMPOSITION_DEMO_FRAMES} fps={fps} width={VERTICAL.width} height={VERTICAL.height} />
+      <Composition id="CCKitFx" component={KitFx} durationInFrames={FX_FRAMES} fps={fps} width={VERTICAL.width} height={VERTICAL.height} />
     </Folder>
     <Folder name="production">
       {/* Anlatımlı 9:16 (FORMAT_KIT): props = `cs scene-props`; süre calculateMetadata ile (sahne + kapanış). */}
@@ -59,6 +62,8 @@ export const CostCultureRoot: React.FC = () => (
       <Composition id="CCCostcoPilotTest" component={CostcoPilot} defaultProps={narratedShortDefaultProps} calculateMetadata={calculateCostcoMetadata} durationInFrames={1} fps={fps} width={VERTICAL.width} height={VERTICAL.height} />
       <Composition id="CCCostcoPilotV2" component={CostcoPilotV2} defaultProps={{ words: [{ w: 'test', start: 0, end: 1 }], tailSeconds: 0.6 }} calculateMetadata={calculateCostcoV2Metadata} durationInFrames={1} fps={fps} width={VERTICAL.width} height={VERTICAL.height} />
       <Composition id="CCCostcoOpenV3" component={CostcoOpenV3} defaultProps={{ words: [{ w: 'test', start: 0, end: 1 }], tailSeconds: 0.6 }} durationInFrames={V3_FRAMES} fps={fps} width={VERTICAL.width} height={VERTICAL.height} />
+      {/* CC-009 illüstrasyon plakası: props = { words: words.json, tailSeconds }; render → MEDIA_DIR/…/motion/cc009-plates.mp4 (scene-list medya katmanı). */}
+      <Composition id="CC009Plates" component={CC009Plates} defaultProps={{ words: [{ w: 'test', start: 0, end: 1 }], tailSeconds: CC009_DEFAULT_TAIL }} calculateMetadata={calculateCC009PlatesMetadata} durationInFrames={1} fps={fps} width={VERTICAL.width} height={VERTICAL.height} />
     </Folder>
     <Folder name="review">
       <Still id="CCSymbolReview" component={SymbolReview} width={REVIEW.width} height={REVIEW.height} />

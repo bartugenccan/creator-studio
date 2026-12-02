@@ -5,6 +5,7 @@
  * Deterministik: Math.random / Date yok; her değer kareden türetilir.
  * Kelime ipucu alanları (`*Word`, `cues`) words.json kelime İNDEKSİDİR; kare = cueFrame (kelimenin start'ı).
  */
+import type { ReactNode } from 'react';
 import type { Word, WordSpan } from '../../shared/timing';
 import type { Layout, Surface, Tone } from '../tokens';
 import type { BackdropMedia, CutoutRef } from './media';
@@ -41,6 +42,8 @@ export type SerifEmphasisProps = {
   leadAt?: number;
   /** Tail'in ilk kelimesinin words.json indeksi (aynı kural). */
   tailAt?: number;
+  /** Vurgu çizgisi: 'clean' (varsayılan, düz) · 'marker' (kuru fırça keçeli kalem; opt-in). */
+  underline?: 'clean' | 'marker';
 };
 
 export type DataPoint = { value: number; label?: string };
@@ -205,6 +208,32 @@ export type DocumentHighlightProps = {
   claimId: string;
 };
 
+/** RatioTags evresi: bloğun başına göre saniye (negatif start = blok başında bitmiş/sürüyor). `dur` verilmezse RATIO_DEFAULT_DUR. */
+export type RatioTagsPhase = { start: number; dur?: number };
+export type RatioTagsTiming = { split?: RatioTagsPhase; grow?: RatioTagsPhase; gap?: RatioTagsPhase; detach?: RatioTagsPhase; outline?: RatioTagsPhase };
+/** Rakamsız oran (YENİ BİLEŞEN, 2026-12-01): ortak askıdan iki etiket; B aynı üst kenardan `ratio`× uzar. Ayrıntı RatioTags.tsx.
+ *  Slotlar ReactNode'dur: JSON inputProps'ta taşınmaz, yalnız kodda kurulan sahnede verilir. */
+export type RatioTagsProps = {
+  /** B / A boy oranı; [1, 3] aralığına kırpılır (varsayılan 2). */
+  ratio?: number;
+  /** Evre zamanları (sn). Verilmeyen grow → B baştan ratio boyunda; verilmeyen gap → showDetach'te baştan dolu, yoksa dolgu yok. */
+  timing?: RatioTagsTiming;
+  /** Fark dolgusu: solid (lime) · hatch (lime dolgu + ink tarama). Varsayılan solid. */
+  gapStyle?: 'solid' | 'hatch';
+  /** Tek etiket ikiye ayrılarak başlar (varsayılan false: ilk karede iki etiket). */
+  showSplit?: boolean;
+  /** Fark parçası kopar, A'nın yanına asılır; `timing.outline` ile kontura döner (varsayılan false). */
+  showDetach?: boolean;
+  /** İsteğe bağlı metin slotları (varsayılan metin yok). Metin `data-cc-tok` taşımalı. between = A ile yanındaki etiket arası (ör. "≈"). */
+  labels?: { a?: ReactNode; b?: ReactNode; gap?: ReactNode; between?: ReactNode };
+  /** A sütununun üstünde, askıya oturan nesne (ör. saat illüstrasyonu). Blok kendisi saat çizmez. */
+  heroSlot?: ReactNode;
+  /** Kopan parçanın sütununun üstünde kontur nesne; outline (yoksa detach sonu) ile açılır. */
+  ghostSlot?: ReactNode;
+  /** Bloğun son exit süresindeki solma (varsayılan true). Aynı plakanın sonraki bloğa süreklilikle devam ettiği yerde false. */
+  exitFade?: boolean;
+};
+
 type B<K extends string, P> = {
   kind: K;
   props: P;
@@ -214,7 +243,22 @@ type B<K extends string, P> = {
   persist?: boolean;
   /** Düz zemin yerine görsel zemin; 'none' = boyama yok (sahne medya katmanı görünür). */
   backdrop?: BackdropMedia | 'none';
+  /** Baskı dokusu (opt-in): sahne `texture`'ını geçersiz kılar; `false` = bu blokta kapalı. Bindirmede yok. */
+  texture?: Texture | false;
+  /** Giriş geçişi (opt-in): blok, altındaki sahnenin üstüne mürekkep sızmasıyla açılır. Bindirmede yok. */
+  transitionIn?: TransitionIn;
 } & BlockTiming;
+
+/** Baskı dokusu yoğunlukları (0..1); verilmeyen katman çizilmez. */
+export type Texture = { grain?: number; vignette?: number };
+
+export type TransitionIn = {
+  kind: 'ink-bleed';
+  /** Damla noktası, kadraja göre 0..1 (varsayılan [0.5, 0.45]). */
+  origin?: [number, number];
+  /** Süre (sn); varsayılan 0.8, blok süresini aşamaz. */
+  seconds?: number;
+};
 
 export type SceneBlock =
   | B<'SerifEmphasis', SerifEmphasisProps>
@@ -227,7 +271,8 @@ export type SceneBlock =
   | B<'MoneyFlow', MoneyFlowProps>
   | B<'PartOfWhole', PartOfWholeProps>
   | B<'SideBySide', SideBySideProps>
-  | B<'DocumentHighlight', DocumentHighlightProps>;
+  | B<'DocumentHighlight', DocumentHighlightProps>
+  | B<'RatioTags', RatioTagsProps>;
 
 export type BlockKind = SceneBlock['kind'];
 
@@ -246,5 +291,7 @@ export type SceneList = {
   signature?: boolean;
   /** Blokların altındaki görsel katmanlar (blok `backdrop: 'none'` ile bunları gösterir). */
   media?: SceneMedia[];
+  /** Sahne varsayılanı baskı dokusu (opt-in; verilmezse hiçbir blokta yok). */
+  texture?: Texture;
   blocks: SceneBlock[];
 };

@@ -27,6 +27,8 @@ import { MoneyFlow } from './blocks/MoneyFlow';
 import { PartOfWhole } from './blocks/PartOfWhole';
 import { SideBySide } from './blocks/SideBySide';
 import { DocumentHighlight } from './blocks/DocumentHighlight';
+import { RatioTags } from './blocks/RatioTags';
+import { INK_BLEED_S, InkBleedIn, PrintTexture } from './fx';
 import { MediaFill } from './media';
 import type { BlockContext, BlockKind, BlockTiming, SceneBlock, SceneList, SceneMedia } from './types';
 
@@ -86,12 +88,38 @@ export const resolveScene = (scene: SceneList, fps: number = CC.motion.fps): { b
     if (b.block.persist && b.block.kind !== 'DataCard' && b.block.kind !== 'PriceTag') fail(`${b.block.kind}: persist yalnız DataCard ve PriceTag için`);
     if (b.block.kind === 'DataCard' && b.block.persist && (b.block.props.points || b.block.props.sparkline)) fail('DataCard: persist (tut) modunda seri yok — kalıcı bindirme tek değer gösterir');
     validateData(b.block, words.length);
+    validateFx(b, fps);
+  }
+  for (const k of ['grain', 'vignette'] as const) {
+    const v = scene.texture?.[k];
+    if (v !== undefined && !(v >= 0 && v <= 1)) fail(`sahne texture.${k} 0..1 olmalı (${v})`);
   }
   const last = Math.max(1, ...blocks.map((b) => b.end));
   const duration = scene.durationInFrames ?? (words.length ? Math.max(last, totalFrames(words, tail, fps)) : last);
   if (blocks.some((b) => b.end > duration)) fail(`blok süre dışına taşıyor (${duration} kare)`);
   if (media.some((m) => m.end > duration)) fail(`medya katmanı süre dışına taşıyor (${duration} kare)`);
   return { blocks, media, duration };
+};
+
+/** Opt-in efekt alanları: bindirmede yok; doku 0..1; ink-bleed süresi blok içinde, origin 0..1. */
+const validateFx = (r: ResolvedBlock, fps: number) => {
+  const { block: b, overlay } = r;
+  const what = b.kind;
+  if (b.texture) {
+    if (overlay) fail(`${what}: bindirme bloğu texture alamaz`);
+    for (const k of ['grain', 'vignette'] as const) {
+      const v = b.texture[k];
+      if (v !== undefined && !(v >= 0 && v <= 1)) fail(`${what}: texture.${k} 0..1 olmalı (${v})`);
+    }
+  }
+  const t = b.transitionIn;
+  if (!t) return;
+  if (overlay) fail(`${what}: bindirme bloğu transitionIn alamaz`);
+  if (t.kind !== 'ink-bleed') fail(`${what}: bilinmeyen transitionIn (${String(t.kind)})`);
+  const s = t.seconds ?? INK_BLEED_S;
+  if (!(s > 0)) fail(`${what}: transitionIn.seconds > 0 olmalı`);
+  if (toFrame(s, fps) > r.end - r.start) fail(`${what}: transitionIn (${s} sn) blok süresinden uzun`);
+  if (t.origin && t.origin.some((v) => !(v >= 0 && v <= 1))) fail(`${what}: transitionIn.origin 0..1 olmalı`);
 };
 
 const cueOk = (i: number | undefined, n: number, what: string) => {
@@ -166,6 +194,15 @@ const validateData = (b: SceneBlock, nWords: number) => {
       cueOk(b.props.cue, nWords, 'DocumentHighlight.cue');
       break;
     }
+    case 'RatioTags':
+      // Rakamsız şema: künye/claimId yok. Evre zamanları saniye: start sonlu (negatif = blok başında evre bitmiş/sürüyor,
+      // süreklilik devri), dur ≥ 0. ratio bileşende kırpılır.
+      for (const k of ['split', 'grow', 'gap', 'detach', 'outline'] as const) {
+        const ph = b.props.timing?.[k];
+        if (ph && !(Number.isFinite(ph.start) && (ph.dur === undefined || (Number.isFinite(ph.dur) && ph.dur >= 0))))
+          fail(`RatioTags: timing.${k} geçersiz (start sonlu, dur ≥ 0 saniye olmalı)`);
+      }
+      break;
     default:
       break;
   }
@@ -199,6 +236,8 @@ const renderBlock = (b: SceneBlock, ctx: BlockContext): React.ReactNode => {
       return <SideBySide props={b.props} ctx={ctx} />;
     case 'DocumentHighlight':
       return <DocumentHighlight props={b.props} ctx={ctx} />;
+    case 'RatioTags':
+      return <RatioTags props={b.props} ctx={ctx} />;
   }
 };
 
@@ -226,12 +265,24 @@ export const SceneStack: React.FC<{ scene: SceneList }> = ({ scene }) => {
             x ? (x.block.backdrop !== undefined && x.block.backdrop !== 'none') || (x.block.backdrop === 'none' && mediaAt(x.start)) : mediaAt(r.start);
           const onMedia = r.overlay ? paintsMedia(under) : paintsMedia(r);
           const ctx: BlockContext = { layout: scene.layout, surface, duration: r.end - r.start, absStart: r.start, words, fps, onMedia };
+          // Opt-in efektler (fx.tsx): verilmedikçe çıktı eskisiyle aynıdır.
+          const texture = r.overlay || r.block.texture === false ? undefined : (r.block.texture ?? scene.texture);
+          const body = (
+            <AbsoluteFill>
+              {r.overlay || bd === 'none' ? null : bd ? <MediaFill media={bd} duration={r.end - r.start} surface={surface} /> : <Backdrop surface={surface} />}
+              {texture ? <PrintTexture surface={surface} texture={texture} /> : null}
+              {renderBlock(r.block, ctx)}
+            </AbsoluteFill>
+          );
           return (
             <Sequence key={i} from={r.start} durationInFrames={r.end - r.start} name={r.block.kind} layout="none">
-              <AbsoluteFill>
-                {r.overlay || bd === 'none' ? null : bd ? <MediaFill media={bd} duration={r.end - r.start} surface={surface} /> : <Backdrop surface={surface} />}
-                {renderBlock(r.block, ctx)}
-              </AbsoluteFill>
+              {r.block.transitionIn && !r.overlay ? (
+                <InkBleedIn spec={r.block.transitionIn} fps={fps} surface={surface} under={scene.surface}>
+                  {body}
+                </InkBleedIn>
+              ) : (
+                body
+              )}
             </Sequence>
           );
         })}

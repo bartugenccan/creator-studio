@@ -68,7 +68,7 @@ export const SerifEmphasis: React.FC<{ props: SerifEmphasisProps; ctx: BlockCont
       >
         {lead.map((t, k) => renderTok(t, `l${k}`, t === NL ? undefined : cueAt(props.leadAt, li++)))}
         <span data-cc-tok="" style={{ display: 'inline-block', marginRight: '0.24em', ...revealStyle(prog(f, wordIn, wordDur), rise * 1.2) }}>
-          <SerifWord surface={ctx.surface} size={size} progress={line}>
+          <SerifWord surface={ctx.surface} size={size} progress={line} mark={props.underline}>
             {props.word}
           </SerifWord>
         </span>
