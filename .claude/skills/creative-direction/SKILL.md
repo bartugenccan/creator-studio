@@ -7,7 +7,7 @@ description: Creator Studio yönetmenlik standardı — director-notes.md, story
 
 Sahibi: **creative-director**. Onaylı (G2) senaryo metni değişmez; bu standart onu görsele çevirir.
 
-**Okuma haritası:** [Motion Playbook](../../../docs/motion-playbook.md) yalnız şu bölümler: §0, §1 (yalnız kendi kanalın), §2, §3, §4, §5, §6, §12. Belgenin tamamını okuma. Playbook bir çerçevedir: `[öneri-denenmemiş]` sayıları gerekçeyle değiştirebilirsin; gerekçeyi director-notes'a yaz.
+**Okuma haritası:** [Motion Playbook](../../../docs/motion-playbook.md) yalnız şu bölümler: §0, §1 (yalnız kendi kanalın), §2, §3, §4, §5, §6, §12. Belgenin tamamını okuma. Playbook bir çerçevedir: `[öneri-denenmemiş]` sayıları gerekçeyle değiştirebilirsin; gerekçeyi director-notes'a yaz. Cost & Culture'da R2.4 (onaylı proto-ref + CC-009 V4 yöntemi) bağlayıcıdır. REA tekniklerini yalnız [docs/rea-technique-index.md](../../../docs/rea-technique-index.md) ile seç; raporun tamamını okuma.
 
 ## director-notes.md
 ```yaml
@@ -35,6 +35,7 @@ Her sahne grubu (bölüm ya da Short'un tamamı) için director-notes'ta dört b
   | gergin | kesim kadansı 1,5–2 sn |
 - **SHOTS:** `0.0–2.4 sn · kahraman: fiyat etiketi · iner ve kilitlenir · okuma penceresi 2,0 sn` (sahne başına bir satır)
 - **BANNED:** B-02, B-06, CC-04 (Playbook §12 kodları; yalnız bu gruba uyanlar)
+- **NOT:** <3–5 satır projeye özgü negatif brief: bu videoda neye benzememeli, ne yapılmayacak>
 ```
 Sıfat tek başına teslim edilmez: her sıfatın sayısı vardır. Yeni kanal kimliği, yeni format ya da kullanıcının "önemli pilot" dediği işte önce 2–3 görsel dünya seçeneği sunulur (R2.1); kullanıcı seçer.
 
@@ -110,11 +111,21 @@ Liste Playbook [§12](../../../docs/motion-playbook.md#12-anti-patternler-banned
 - **CC-02 / R6.6:** 3 sn'den uzun hareketsizlik yalnız bilinçli "tut" anıdır; o sahnede `hold_s` ve gerekçe yazılır (yoksa `cs qc visual` ölü süre ADVISORY'si verir).
 - **CC-04 / R5.5:** her başlık niyetine `stable: true` eklenir; iniş sonrası kıpırdayan başlık HIGH'tır.
 - **CC-05 / R5.3:** 9:16'da kahraman orta üçte birde ya da dengeli dağılır; üstte toplanma için `region` niyeti yazılır.
-- **CC-06 / R10.1:** yay/elastik hareket istenmez; giriş tarifi kitin ease'leriyle yazılır.
+- **CC-06 / R10.1:** yay/elastik hareket istenmez; giriş tarifi kitin ease'leriyle yazılır. İstisna yalnız fiziksel asılı/düşen nesnenin küçük sönümlü salınımıdır (R10.1).
 - **CC-07:** kağıt zeminde Lime metin yok; vurgu için serif italik (`SerifEmphasis`) kullanılır.
 - **B-06:** iki blok aynı anda aynı bölgeye girmez; `persist` blok varken yeni bloğun `region`'ı farklı yazılır (çakışma `cs qc visual`'da CRITICAL).
 - **B-07:** veri bloğu (PriceTag, DataCard, SideBySide, MoneyFlow, PartOfWhole) `claimId` olmadan tarif edilmez.
 
+## Üretim yaklaşımı seçimi (isteğe bağlı, şablon değil)
+`director-notes.md` başında 4 satır: `Yaklaşım` · `Gerekçe` (hikâyenin ihtiyacı) · `Materyal durumu` (var / eksik → edinme-kurtarma / blocked / brief'le yalnız-kod) · `Kaçınılan` (kanal belgesi ve `npm run cs -- prefs --channel <kanal> --format <format>` çıktısından). Seçenekler ve sınırlar: [docs/adaptive-creative-direction.md](../../../docs/adaptive-creative-direction.md). Eksik gerçek materyal sessizce plaka/jenerik grafikle doldurulmaz. C&C'de sıra: Hermes'in otonom edinme/kurtarma akışı (rutin soru yok) → tükenirse Hermes `blocked` (`BLOCKED_MISSING_ASSETS` karşılığı) → yalnız-kod yedek yalnız kullanıcının açık tercihi ya da brief'iyle. Aynı kuralı iki kanala körü körüne uygulama: bir kanalın tercih kaydı başka kanalı bağlamaz.
+
+**C&C ek (kullanıcı 2026-12-02):**
+- **Teknik satırları:** `Yaklaşım`'ın altına seçilen REA teknikleri yazılır. Short başına 3–6 esnek öneridir, kota değildir; anlatı ve yaratıcı kalite önce gelir. Biçim `#<no> <teknik> → S0x, <anlatı fikri>, <neden>` ([indeks](../../../docs/rea-technique-index.md)).
+- **Geçici materyal:** prototip ve test render için kusursuz materyal beklenmez (`cc-temp-material-ok-for-prototype`). Uygun mevcut materyal kullanılır ve `temp` olarak işaretlenir. Varlık listesi (R4.3) her görsel için ideal çözünürlük, içerik şartı, odak/anchor, kırpım ve maske bilgisini yazar; kullanıcı görseli sonradan değiştirir.
+- **Sınır:** bu yol yanlış ürün kimliğine, yanıltıcı görsel kanıta ya da hak onaysız yayına izin vermez.
+
 ## EP kabul listesi
+- Yaklaşım gerekçesi hikâyeye uyuyor ve eksik materyal plakayla örtülmemiş.
+- C&C: R2.4'e uygun. Her teknik hikâye ihtiyacından gerekçelendirilmiş (sayı kota değil). Video tek kamera hareketine ya da tek geçişe bağlanmamış. Geçici görseller `temp` işaretli. CC-009'un sahneleri kopyalanmamış.
 - Frontmatter hash'i G2 ile aynı. · Her sahnede tür ve süre var. · Her `clip`'in yedeği var. · shot-list sütunları tam. · Marka kararı uydurulmamış.
 - C&C (ve SPEC isteyen her kanal): her sahne grubunda SPEC dört başlığı · her sahnede koreografi tablosu · `motion-intents.json` şemaya uygun (EP `cs qc visual` öncesi okur) ve en az 5 ölçülebilir satır · BANNED satırı §12 kodlarıyla.

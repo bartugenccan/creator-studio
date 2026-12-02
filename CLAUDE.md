@@ -11,8 +11,8 @@ Claude çelişkide sessizce seçim yapmaz; çelişkiyi raporlar ve karar ister.
 
 ## Proje
 İki aktif İngilizce YouTube markası için çok ajanlı, onay kapılı video üretim sistemi (portföy kararı 2026-12-01, [açık karar 27](docs/architecture.md#açık-kararlar)):
-- `ai-product-building` — AI & Product Building: anlamlı teknik içerik — AI mühendisliği, ürün geliştirme, gerçek projeler, deneyler, mesleki uzmanlık. Lansman hedefi tanımlı değil.
-- `cost-culture` — Cost & Culture (`@costandculture`): gündelik fiyatların ekonomisi; anlatımlı dikey Short (kullanıcının kendi sesi) ve uzun açıklayıcı video (kanal 2026-11-29; `cs` kaydı ve anlatımlı 9:16 format 2026-11-30, [açık karar 26](docs/architecture.md#açık-kararlar)). Hareket çerçevesi: [docs/motion-playbook.md](docs/motion-playbook.md). Premium editoryal kimlik (Money · Culture · Luxury · Business); onaylı lansman hedefi 20 Short · 5 Carousel · 3 uzun video ([CHANNEL.md](channels/cost-culture/CHANNEL.md)).
+- `ai-product-building` — AI & Product Building: "AI meets real life. What happens when you actually try it?" — dört sütun: AI in Real Life · I Built It · Hype vs Reality · Behind the Intelligence; gerçek deneyler, başarısızlıklar, maliyetler ve ölçülebilir sonuçlar, geliştirici olmayana anlaşılır ama teknik olarak doğru (kullanıcı kararı 2026-12-02, [açık karar 32](docs/architecture.md#açık-kararlar); klasör, handle, logo ve marka değişmedi). Lansman hedefi tanımlı değil.
+- `cost-culture` — Cost & Culture (`@costandculture`): gündelik fiyatların ekonomisi; anlatımlı dikey Short (kullanıcının ElevenLabs ses klonu, [açık karar 29](docs/architecture.md#açık-kararlar)) ve uzun açıklayıcı video (kanal 2026-11-29; `cs` kaydı ve anlatımlı 9:16 format 2026-11-30, [açık karar 26](docs/architecture.md#açık-kararlar)). Hareket çerçevesi: [docs/motion-playbook.md](docs/motion-playbook.md). Premium editoryal kimlik (Money · Culture · Luxury · Business); toplam portföy hedefi 20 Short · 5 Carousel · 3 uzun video, ilk lansman eşiği 10 Short · 3 Carousel · 2 uzun (15 içerik onaylı stok, portföy belgesi §0), ilk yayın CC-009 V4 (kullanıcı 2026-12-02; [CHANNEL.md](channels/cost-culture/CHANNEL.md)).
 
 **Kaldırılan kanallar (kullanıcı kararı 2026-12-01, [açık karar 28](docs/architecture.md#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` repodan tamamen çıkarıldı (kanal belgeleri, prodüksiyonlar, Remotion bileşenleri, ajan ve skill'ler, `cs footage`/`cs shorts`). Geçmiş git tarihindedir. `MEDIA_DIR` altındaki eski medyaları kullanıcı yerinde bıraktı; repo ve `cs` onlara dokunmaz.
 
@@ -25,7 +25,7 @@ Tamamen sıfırdan kurulur. Eski `youtube-automation`, `content-engine`, `ai-sho
 - Durum dosyalarına (`state.json`) ve vault'a yalnız EP yazar. Her alt ajan yalnız kendi çıktı yollarına yazar.
 - Her alt ajan çalıştırmasının öncesinde `cs snapshot`, sonrasında `cs audit` çalışır. Bu mekanizma ihlali sonradan **tespit eder**, önlemez. İhlalde teslim reddedilir, günlüğe yazılır, kullanıcıya gösterilir; geri alma sorulur.
 - Ajan, skill ve bileşenler yalnız onları kullanan fazda yazılır.
-- Alt ajanlar `advisor` aracını çağırmaz (gecikme kararı, 2026-11-30); gerekiyorsa EP çağırır. Hızlı üretim kuralları: `.claude/skills/produce/SKILL.md` § Üretim hızı.
+- Alt ajanlar `advisor` aracını çağırmaz (gecikme kararı, 2026-11-30); gerekiyorsa EP çağırır. Proje ajanlarında frontmatter `disallowedTools: advisor`; yerleşik ajan istemlerinde açık yasak satırı (produce § Her alt ajan çalıştırması). Hızlı üretim kuralları: `.claude/skills/produce/SKILL.md` § Üretim hızı.
 
 ## Kapılar
 | Kapı | Onaylanan | Kayıt |
@@ -35,9 +35,9 @@ Tamamen sıfırdan kurulur. Eski `youtube-automation`, `content-engine`, `ai-sho
 | G2 | `script.vN.md` sha256 | `cs gate approve G2` |
 | G3 | kayıt + transkript farkı + `narration-deviations.md` | `cs gate approve G3` |
 | G4 | önizleme render sha256; açık CRITICAL yok; kullanılan her klip VERIFIED | `cs gate approve G4` |
-| G5 | yayın paketi (hash'lere bağlı) | **kullanıcı komutu kendisi çalıştırır**: `cs gate approve G5 <paket-kodu>` |
+| G5 | yayın paketi (hash'lere bağlı) | **kullanıcı komutu kendisi çalıştırır**: `cs gate approve G5 <paket-kodu>`, ardından `cs publish <id>` (kendi etkileşimli terminali; açık karar 30) |
 
-Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey otomatik başlamaz: değerlendirme, seçim ve üretim başlatma kullanıcının açık isteğiyle olur.
+Claude (ve hiçbir model ya da ajan) `cs gate approve G5` komutunu ve `--preview` dışındaki `cs publish` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey otomatik başlamaz: değerlendirme, seçim ve üretim başlatma kullanıcının açık isteğiyle olur.
 
 ## Kanıt standartları
 - Etiketler: **[çalıştırıldı]** komutla görüldü · **[diskte]** dosya var · **[resmi]** resmi kaynaktan okundu · **[web]** ikincil kaynak · **[belirsiz]**.
@@ -47,6 +47,7 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 ## Görüntü hakları
 - **Güncel kullanıcı kararı (2026-11-25; [açık karar 21](docs/architecture.md#açık-kararlar)) — aşağıdaki kurallardan önce gelir:** görüntüleri kullanıcı hazırlar ve hak sorumluluğu kullanıcıdadır. Claude hak uyarısı yapmaz, hak raporu istemez/yenilemez; kullanıcının verdiği klip manifestte bu karara dayanarak VERIFIED işaretlenir (`verified_by: user`), satır satır sorulmaz. Claude ve `cs` yine YouTube'dan indirmez; montaj teknik olarak yine yalnız manifestte VERIFIED klibi kullanır.
 - Kullanıcının kendi ekran kaydı (OBS, ayarlar [docs/setup-windows.md § OBS](docs/setup-windows.md#obs)) `own-capture` yöntemiyle eklenir (`source_type: user_provided`). `VERIFIED` kuralı ona da uygulanır.
+- (kullanıcı kararı 2026-12-02, [açık karar 33](docs/architecture.md#açık-kararlar)) Kendi uygulamalarımızın, izinli yerel demoların ve kendi sistemlerimizin betikli Playwright kaydı da `own-capture`'dır; üçüncü parti uygulama otomatik olarak sayılmaz. Kayıtta sır, anahtar, kişisel, şirket ya da müşteri verisi bulunmaz. Yöntem ham yakalamadır (Argo tarzı); son kurgu ve export Remotion/FFmpeg'de kalır. GSAP ve resmi lisansı doğrulanmamış zorunlu bağımlılıklar ortak hatta eklenmez.
 - Dış kaynak yolları: resmi yayıncı medyası, yazılı izin, lisanslı stok, YouTube Creative Commons filtresi.
 - CC etiketi tek başına yetki değildir; CC lisansı dosyanın YouTube'dan indirilebileceği anlamına gelmez. YouTube'dan doğrudan indirme varsayılan olarak yoktur.
 - **İstisna (kullanıcı kararı, 2026-11-25; [açık karar 19](docs/architecture.md#açık-kararlar)):** yükleyicinin CC ya da "free to use" lisansı verdiği bir YouTube kaydını **kullanıcı kendisi** indirirse, dosya `user-downloaded-youtube-cc` yöntemiyle kabul edilir. Kanıt alanında video URL'si ve lisans metni (ya da yeri) zorunludur. Claude ve `cs` yine indirmez. Satır `PENDING RIGHTS REVIEW` başlar ve VERIFIED kuralı aynen geçerlidir. Görüntünün hakkı yayıncıdadır; bu istisna yayıncı politikasını aşmaz.
@@ -54,8 +55,10 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 - Montajda yalnız `VERIFIED` klip kullanılır (`cs manifest validate`).
 
 ## Ses ve ücretli servisler
-- Anlatım kullanıcının kendi sesidir (Audacity). Sentetik anlatım yoktur.
-- ElevenLabs yalnız gerektiğinde SFX ve Voice Isolator içindir. Ücretli her ElevenLabs çağrısı önce kullanıcının açık onayını ister.
+- AI & Product Building: anlatım kullanıcının kendi kaydıdır (Audacity).
+- Cost & Culture (kullanıcı kararı 2026-12-01, [açık karar 29](docs/architecture.md#açık-kararlar)): anlatım kullanıcının ElevenLabs'teki kişisel ses klonuyla `cs voice generate` üzerinden üretilir; elle kayıt yoktur. Önce `cs voice check` (ücretsiz). Voice ID API'de doğrulanmadan ve model/kredi çarpanı API'den okunmadan ses üretilmez; başka ses kullanılmaz. Ücretli üretim geçerli G2 ve o çalıştırma için kullanıcının açık onayını ister.
+- `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID` yalnız `.env`'den okunur; anahtar kaynak koda, Git'e, vault'a, terminal çıktısına ve raporlara yazılmaz.
+- Bunun dışında ElevenLabs yalnız gerektiğinde SFX ve Voice Isolator içindir. Ücretli her ElevenLabs çağrısı önce kullanıcının açık onayını ister.
 - OBS: AI kanalında ekran kaydı.
 
 ## Yollar
@@ -82,6 +85,7 @@ Claude `cs gate approve G5` komutunu hiçbir zaman çalıştırmaz. Hiçbir şey
 6. Herhangi bir hata, belirsizlik, G5 uyuşmazlığı, thumbnail/metadata uygulanamaması ya da işleme hatası → video `private` kalır, kullanıcıya bildirilir. Hiçbir hata yolu görünürlüğü artırmaz.
 7. Insert sonrası okunan gizlilik `private` değilse: uploader videoyu `private`'a çekmeyi dener (görünürlüğü yalnız azaltan tek otomatik düzeltme), olayı günlüğe yazar ve durur.
 8. G5 olmadan public / unlisted / zamanlı yayına giden kod yolu yoktur; `cs publish` G5'siz yalnız `--preview` çalışır. `fixtures/` prodüksiyonlarında yayına alma adımı kapalıdır.
+9. (kullanıcı kararı 2026-12-01, [açık karar 30](docs/architecture.md#açık-kararlar)) G5 onayı ve `--preview` dışındaki `cs publish` yalnız kullanıcının kendi etkileşimli terminalinde çalışır; `cs` etkileşimsiz oturumu ve bilinen ajan işareti taşıyan oturumu reddeder (`!` öneki dahil). Bu bir güvenlik sınırı değildir; sınırı [docs/publishing.md § İnsan oturumu ve gerçek sınır](docs/publishing.md#insan-oturumu-ve-gerçek-sınır) anlatır.
 
 **Unlisted:** `published` sayılmaz (`uploaded_unlisted` + vault `in-production`). Karar: 2026-11-25, kullanıcının yetki devriyle EP seçti (plan §11, açık karar 1). Yayın akışı: [docs/publishing.md](docs/publishing.md).
 

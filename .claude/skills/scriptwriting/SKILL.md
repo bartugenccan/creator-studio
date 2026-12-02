@@ -14,13 +14,23 @@ Sahibi: **scriptwriter**. Kanala özgü format kuralları kanal belgelerindedir 
 
 ## Short (≤60 sn; narrated-short)
 Aynı kurallar, daha küçük ölçek. Kelime çerçevesi kanal belgesinden (`CHANNEL.md`) gelir.
-- **story-analysis.md (≤10 satır):** tez (tek cümle) · izleyicinin varsayımı → yeni bakış · kullanılan iddia kimlikleri · en zayıf nokta ve dili. Alternatif açılar yazılmaz.
+- **story-analysis.md (≤10 satır):** tez (tek cümle) · izleyicinin varsayımı → yeni bakış · kullanılan iddia kimlikleri · en zayıf nokta ve dili. Alternatif açılar yazılmaz. **Tek kalıcı istisna:** 3 tek satırlık hook adayı (§ Hook adayları; açık karar 31).
 - **outline.md (≤10 satır):** bölüm başına tek satır — `§n · amaç · iddialar · ~sn`.
 - **script.vN.md:** tek geçişte yazılır; her bölüm sonunda `<!-- claims: … -->`. Frontmatter aynı.
 - Revizyon: yalnız istemdeki bulgular, yalnız ilgili bölümler; değişmeyen bölümler aynen kalır.
 
+## Hook adayları ve vaat
+- `story-analysis.md` sonuna `## Hook adayları` bloğu: uzun videoda 5, Short'ta 3 **tek satırlık** aday, en az 3 farklı mekanikten; son satır seçim, gerekçe ve `karar: scriptwriter`. Short'ta bu blok 10 satır sınırına ek ve tam alternatif taslak sayılmaz.
+- Seçim ölçütü: marka uyumu, doğruluk (claim-ledger) ve anlatı; araç puanı değil. Uzun hook analizi ya da ayrı rapor yazılmaz.
+- Biçim: `- H1 · <kalıp-id> · "<İngilizce cümle>"` · `- Seçim: H1 · <neden; hangi payoff> · karar: scriptwriter`
+- Seçimi kendin yap; kullanıcıya alternatif sunup bekleme. Bu seçim kullanıcı onayı değildir.
+- Pencere formata göre: uzun videoda ilk 15–30 sn (başlık vaadini doğrula · soruyu aç · payoff'un varlığını göster); Short'ta ilk cümle ≤ ~14 kelime + ilk kare.
+- Marka: **Cost & Culture** çelişki, beklenmedik olgu, gizli mekanizma; sakin ve kanıtlı; "you/kayıp" baskısı ve süperlatif yok. **AI & Product Building** gerçek teknik problem, ölçülen sonuç, öğrenilecek çıkarım.
+- Son bölüm açılışta açılan soruyu açıkça kapatır; `outline.md`'de payoff satırı bunu adlandırır.
+- Kalıp listesi ve ayrıntı: [docs/editorial-signals.md](../../../docs/editorial-signals.md) § 1 (Short'ta okunmaz; bu bölüm yeter). `cs hooks` sinyalini EP çalıştırır; hedef puan yoktur.
+
 ## Konuşma İngilizcesi
-- Sesli okunmak için yazılır: kısa cümleler, aktif fiil, "you" ile doğrudan hitap, kısaltmalar doğal (it's, doesn't).
+- Sesli okunmak için yazılır: kısa cümleler, aktif fiil, kısaltmalar doğal (it's, doesn't). **Hitap (açık karar 31):** Cost & Culture'da "you" zorunlu değildir, premium editoryal ve belgesel anlatım önceliklidir; AI & Product Building'de doğrudan hitap bağlama göre kullanılabilir.
 - Bir cümlede tek fikir. Parantez, dipnot, iç içe yan cümle yok.
 - Rakamlar okunduğu gibi düşünülür; zor okunan isimlerin telaffuzu `<!-- say: … -->` notuyla verilir.
 - Jargon ilk geçtiğinde tek cümleyle açıklanır; açıklama hikâyeyi ilerletmiyorsa çıkarılır.

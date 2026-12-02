@@ -22,4 +22,4 @@ Komutu EP çalıştırır: `npm run cs -- audio-post <id> [--denoise]` (aşama �
 - Girdi sessizse (`-inf`) komut durur.
 
 ## ElevenLabs Voice Isolator
-Yalnız ffmpeg zinciri yetmediğinde, **kullanıcının açık onayıyla**, ayrı bir adım olarak. Bu komut onu çağırmaz. Sentetik anlatım hiçbir koşulda yoktur.
+Yalnız ffmpeg zinciri yetmediğinde, **kullanıcının açık onayıyla**, ayrı bir adım olarak. Bu komut onu çağırmaz. Sentetik anlatım yalnız Cost & Culture'da, kullanıcının ElevenLabs ses klonuyla `cs voice generate` üzerinden üretilir (açık karar 29); bu komut ses üretmez, üretilen .wav'ı aynı zincirden geçirir.

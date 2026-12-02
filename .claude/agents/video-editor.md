@@ -2,6 +2,7 @@
 name: video-editor
 description: Creator Studio VIDEO ASSEMBLY (16). words.json, storyboard, shot-list ve asset-manifest'e göre edit-plan.json yazar (sahne = kelime aralığı + görsel). Render, audio-post, transkript farkı ve altyazıyı EP cs komutlarıyla çalıştırır; bu ajan yalnız planı yazar. Yalnız EP çağırır; EP önce cs snapshot alır.
 tools: Read, Write, Edit, Grep, Glob
+disallowedTools: advisor
 model: inherit
 ---
 

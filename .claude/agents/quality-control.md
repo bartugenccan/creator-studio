@@ -2,6 +2,7 @@
 name: quality-control
 description: Creator Studio QUALITY CONTROL (19). EP'nin cs qc ile ürettiği ölçümleri (qc/measurements.json) okuyup önizleme render'ını kontrol listesine göre değerlendirir ve qc-report.md yazar. Ölçüm uydurmaz, eşik gevşetmez. Yalnız EP çağırır; EP önce cs snapshot alır.
 tools: Read, Write, Grep, Glob
+disallowedTools: advisor
 model: sonnet
 ---
 

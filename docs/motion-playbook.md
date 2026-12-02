@@ -2,7 +2,7 @@
 
 > **Not (2026-12-01, [açık karar 28](architecture.md#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` kanalları repodan kaldırıldı. Bu belgede geçen Gaming / Short / GTA 6 bölümleri ve örnekleri tarihseldir, uygulanmaz. Aktif kanallar: `ai-product-building`, `cost-culture`.
 
-**Durum:** v1.1, 2026-12-01. v1 (2026-11-30) kullanıcının onayladığı plan üzerine yazıldı. v1.1, Costco pilotu V1–V3 test render'larından sonra kullanıcının görsel yön, varlık düzeyinde kimlik ve hareket kalitesi kararlarını ekler: R4.4, R4.5, R6.5 (yeniden yazıldı), R6.7, R6.8, R7.5, CC-08, R13.2. Kuralların çoğu henüz G4'e giden bir üretimde denenmedi.
+**Durum:** v1.1, 2026-12-01. v1 (2026-11-30) kullanıcının onayladığı plan üzerine yazıldı. v1.1, Costco pilotu V1–V3 test render'larından sonra kullanıcının görsel yön, varlık düzeyinde kimlik ve hareket kalitesi kararlarını ekler: R4.4, R4.5, R6.5 (yeniden yazıldı), R6.7, R6.8, R7.5, CC-08, R13.2. Kuralların çoğu henüz G4'e giden bir üretimde denenmedi. v1.2 (2026-12-02): kullanıcının onayladığı proto-ref ve CC-009 V4 yöntemi eklendi: R2.4; R4.4, R6.3 ve R10.1'de notlar; REA teknik seçimi için [rea-technique-index.md](rea-technique-index.md).
 **Motor:** üretim motoru Remotion. HyperFrames'e geçilmez, GSAP eklenmez (kullanıcı kararı, 2026-11-30). HyperFrames'ten yalnız motordan bağımsız tasarım ve doğrulama ilkeleri alındı.
 **Nasıl okunur:** bu belge hiçbir ajana bütünüyle yüklenmez. Her ajan yalnız kendi bölümlerini okur (§ Okuma haritası).
 
@@ -108,6 +108,23 @@ Bu bölüm marka belgelerini kopyalamaz. Kaynak her zaman kanal klasörüdür. �
 - **İstisna:** Kanal imzası olan sabit bloklar (`CCShortOpen`, `CCEndCard`, Gaming `EndCard`).
 - **Kanıt:** `[gözlem-örneklem]` denetim §2 (P2b, 2 kare/sn).
 
+#### R2.4 Onaylı referans yöntemi (C&C: proto-ref + CC-009 V4)
+- **Kural:** C&C yaratıcı yönetimi, kullanıcının onayladığı iki referansın **yöntemini** uygular; sahnelerini kopyalamaz. Referanslar: `cc-proto-ref-quality-bar` ve `cc-v4-publish-quality-reference` (`channels/creative-preferences.json`). Uygulama:
+  - **Sanat yönetimi:** önce anlatının her vuruşundaki fikir yazılır ("on paper", "the gap", "being chosen"), sonra o fikri sahneye çeviren nesne ya da dünya seçilir. Kavram sahne olur, slayt başlığı olmaz.
+  - **Süreklilik taşıyıcısı:** 1–3 nesne bütün video boyunca yaşar (CC-009'da saat, iki fiyat etiketi). Sayı ve kanıt bu nesnelerin üstünde doğar (R3.2). Taşıyıcı her videoda başka bir şeydir: hikâyenin kendi nesnesi.
+  - **Kompozisyon:** ön plan / özne / arka plan ayrı düzlemlerdir. Başlık öznenin arkasında olabilir. Kahraman orta üçte birde durur, metin üst (y 240–420) ya da alt (y 1220–1500) bantta. Her karede tek lime odak vardır.
+  - **Kamera:** bölüm başına bir baskın hareket karakteri seçilir ve bölümler arasında değişir (CC-009: crash/multiplane → itme/izolasyon → tilt/pan/dolly → push/damga → geri çekilme). Video tek kamera hareketine ya da tek geçiş türüne bağlanmaz. Aynı geçiş ikinci kez kullanılacaksa storyboard'da gerekçesi yazılır.
+  - **Geçişler:** bir nesne ya da mekân üzerinden motive edilir (ip boyunca tilt, kapıdan zoom-through, sayfa kalkışı, örtücü pervaz). Sert kesme geçerli bir seçimdir; süs geçişi yasaktır (R6.3).
+  - **Medya işleme:** gerçek materyal yerleştirilip zoom'lanmaz. Kesik, düzlem ayrımı (≤%3 ölçek farkı), izolasyon karartması, gri baskı ve grafik metafor (kepenk) gibi dürüst işlemler uygulanır. Ürün ve mekân içeriği değiştirilmez; yapay derinlik yanıltıcı kanıt üretmez.
+  - **Koreografi:** olaylar kelime karesine kilitlidir (`words.json` cue, R9.1). Etiket kelimeden 2–4 kare önce iner. Büyük harekette hazırlık → hareket → oturma olur. Bilinçli tutma vardır.
+  - **Kurgu ve dürüstlük:** oranlar dürüst gösterilir (≈2× = iki kat boy; fark ≈1×). Kesin olmayan tutar ekrana yazılmaz. Alıntı birebir ve kaynak satırlı olur. Olay başına tek SFX; müzik konuşmada ducking yapar.
+  - **Değiştirilebilir asset:** her dış görsel `assets.json` (Composition `defaultProps`, `--props` ile değiştirilebilir) içinde kaynak-piksel anchor'larıyla tanımlanır (odak, kadran, açıklık poligonu, kırpım). Kod yalnız anchor okur. Geçici görsel `temp: true` taşır (`cc-temp-material-ok-for-prototype`). Görsel değişince kamera, zamanlama ve tipografi aynı kalır.
+  - **Teknik seçimi:** REA teknikleri [rea-technique-index.md](rea-technique-index.md) üzerinden hikâye ihtiyacına göre seçilir. Short başına 3–6 esnek bir öneridir, kota değildir; anlatı ve yaratıcı kalite önce gelir (kullanıcı 2026-12-02). Raporun tamamı yüklenmez.
+- **Amaç:** V1–V3 ve A/B/C'yi reddettiren "slayt / Ken Burns / infografik" hissini yöntemle önlemek. Rolex videosunun evrensel şablona dönüşmesini de önlemek.
+- **Ne zaman:** C&C bütün narrated-short ve uzun videolar; prototip ve test render dahil.
+- **İstisna:** Kanal imzası sabit bloklar. AI & Product Building bu kuralı izlemez (`ai-no-cc-visual-language`).
+- **Kanıt:** `[marka-kararı]` kullanıcı, 2026-12-02 (proto-ref onayı; V4 "yaratıcı açıdan yayın kalitesinde"). Yöntemin ayrıntısı ve zaman kodları: `productions/cost-culture/cc-rolex-waitlist-001/v4/directions.md`. Videolar normal hızda yalnız kullanıcı tarafından izlendi; model incelemesi kare şeritleriyle sınırlıydı.
+
 ---
 
 ## §3 Görsel metafor ve anlatım
@@ -164,6 +181,7 @@ Bu bölüm marka belgelerini kopyalamaz. Kaynak her zaman kanal klasörüdür. �
 - **Ne zaman:** Cost & Culture.
 - **İstisna:** Gaming ve How Things Groove kendi kitlerini izler.
 - **Kanıt:** `[marka-kararı]` kullanıcı, 2026-12-01 (V3 onayı) + `[gözlem-örneklem]` V2/V3 kontrol kareleri.
+- **Güncelleme (2026-12-02):** `cc-real-material-first` ve onaylı CC-009 V4 ile ağırlık değişti. Gerçek fotoğraf ve kesik, uygun olduğunda katmanlı ana malzemedir; vektör ve tipografi yapıyı ve kanıtı taşır (R2.4). Gerçek materyal yoksa sahne yine vektörle eksiksiz çalışır; geçici materyal `temp` işaretiyle kullanılabilir.
 
 #### R4.5 Kimlik varlık düzeyindedir
 - **Kural:** Her varlık, tekniği ne olursa olsun, aynı editoryal yayının ailesinden görünür: biçim dili, çizgi, oran, doku, gölge, detay yoğunluğu, perspektif ve hareket karakteri BRANDING § Görsel yön'e göre seçilir. Renk boyamak yetmez. Varlıkların birebir aynı olması gerekmez. Tanınma sorusu: logo, altyazı ve düzen kaldırılsa varlık yine C&C'ye ait görünür mü? Belgesel kanıtın içeriği değişmez, yalnız çerçevesi uyarlanır.
@@ -198,7 +216,7 @@ Bu bölüm marka belgelerini kopyalamaz. Kaynak her zaman kanal klasörüdür. �
 - **Kanıt:** `[gözlem-örneklem]` denetim §1.
 
 #### R5.4 Aynı anda en fazla iki hareketli grup
-- **Kural:** Bir anda en fazla iki öğe grubu hareket eder. Diğer her şey durur.
+- **Kural:** Bir anda en fazla iki öğe grubu hareket eder. Diğer her şey durur. Doğal idle/ambient creep ve follow-through ile geriden gelen bağlı öğe de hareketli grup sayılır (kullanıcı 2026-12-02).
 - **Amaç:** Göz takibini korumak.
 - **Ne zaman:** Bütün kanallar.
 - **İstisna:** Shorts'ta parçacık efekti (K4) ve vuruşta senkron grup hareketi.
@@ -233,7 +251,7 @@ Bu bölüm marka belgelerini kopyalamaz. Kaynak her zaman kanal klasörüdür. �
 - **Kural:** Geçişlerin çoğu sert kesmedir. Kısa çapraz geçiş yalnız aynı sahne ailesinde kullanılır. Özel geçiş (zoom-through) bölüm başına en çok bir kez kullanılır ve storyboard'da nedeni yazılır.
 - **Amaç:** Geçişin anlam taşıması; süs olarak kullanılmaması.
 - **Ne zaman:** C&C, Gaming (E4-a zaten düz kesme).
-- **İstisna:** Shorts'ta vuruşa bağlı geçiş (Drop).
+- **İstisna:** Shorts'ta vuruşa bağlı geçiş (Drop). C&C'de (R2.4, kullanıcı 2026-12-02) sahnenin kendi nesnesi ya da mekânı üzerinden motive geçiş, süs sayılmaz ve sert kesmenin yerini alabilir. Her özel geçiş türü videoda bir kez kullanılır; nedeni storyboard'da yazılır. CC-009 V4'te hiç sert kesme yoktur ve her geçiş farklıdır.
 - **Kanıt:** `[gözlem-örneklem]` L11 kart 1 (~305,7 sn kısa çapraz geçiş, 6 kare/sn; süre tahmin), L13 kart 7 (sert kesme), denetim §3.1 (L13 zoom-through). Oran eşiği (`≤⅓ özel geçiş`) `[sezgisel-HF]`.
 
 #### R6.4 Dikişte ease aynası
@@ -263,7 +281,7 @@ Bu bölüm marka belgelerini kopyalamaz. Kaynak her zaman kanal klasörüdür. �
   - Büyük hareketten önce hazırlık (kısa ters hareket ya da duraklama) olur; hareketin ardından devam ve oturma gelir. C&C'de bu yay olmadan, ease ile yapılır.
   - Sahne içinde kompozisyon en az bir kez anlamla değişir: ölçek, odak, maske ya da düzen.
   - Geçişin bir nedeni vardır: nesne, şekil ya da tipografi bir sahneden diğerine dönüşür veya taşınır.
-  - Bilinçli durgunluk ritmin parçasıdır; bekleme ölü süre sayılmaz.
+  - Bilinçli durgunluk ritmin parçasıdır; bekleme ölü süre sayılmaz. Hareket anlatıma hizmet eder; durgunluk ve es geçerli seçimdir.
 - **Amaç:** Slayt gösterisi, genel açıklama videosu ve pano görünümünü önlemek.
 - **Ne zaman:** C&C bütün sahneler. Sayısal kota yoktur; storyboard her sahnenin koreografisini tek cümleyle yazar.
 - **İstisna:** Tek kelimelik vurgu kartı (yalnız tutma).
@@ -417,9 +435,11 @@ Ayrıntı ve destek matrisi: [motion-pattern-catalog.md](motion-pattern-catalog.
 
 #### R10.1 C&C'de yay ve elastik hareket yok
 - **Kural:** C&C'de `spring()`, sönümlü yay ve aşmalı elastik eğri kullanılmaz. Hareket yalnız kanal bezier'leriyle yapılır. Küçük bir aşma (%3) yalnız storyboard'da açıkça yazıldıysa ve bezier ile yapılıyorsa kullanılabilir.
+- **Fiziksel asılı nesne istisnası (kullanıcı onayı, 2026-12-02):** ipe asılı ya da düşen fiziksel bir nesnenin (fiyat etiketi, kart, belge) sönümlü sarkaç salınımı ve iniş oturması kullanılabilir: küçük açı (≤3°), hızlı sönüm, nesneye ait fizik. Metin, UI, sayı ve kamera hareketinde yay ve aşma yasağı aynen sürer. Hareket sınırlı ve doğal kalır. Kullanıcı bu istisnayı CC-009 V4'ten sonra açıkça onayladı.
+- **Flow ve bağlamsal teknikler (kullanıcı 2026-12-02):** sürekli hareket/flow (aşmasız, monoton anahtar-poz izi), doğal idle, overlap, follow-through ve anticipation C&C'de bu kurala uyduğu sürece kullanılabilir: aşma ve geri sekme yok, sakin ve kontrollü. Teknikler bağlamsaldır, zorunlu değildir ([T1–T7](motion-playbook-proposals-2026-12-02.md)).
 - **Amaç:** Marka tonu: editoryal ve sakin.
 - **Ne zaman:** C&C.
-- **İstisna:** Diğer kanallar kendi kuralını izler. Shorts `smootherstep` ve kamera eğrilerini kullanır.
+- **İstisna:** Diğer kanallar kendi kuralını izler. AI & Product Building'de hareket dinamik olabilir (UI animasyonu, deneysel, teknik açıklayıcı). Shorts `smootherstep` ve kamera eğrilerini kullanır.
 - **Kanıt:** `[marka-kararı]` (`BRANDING.md`; katalog: "yay C&C'de bilinçli olarak dışarıda").
 
 #### R10.2 Süreleri referanstan değil token'dan al
@@ -489,20 +509,11 @@ Storyboard'un BANNED satırı bu listeden seçer. Listeye yeni madde yalnız §1
 - CC-03 Görsel kanıtı olmayan, yalnız metinden oluşan bölüm.
 - CC-04 Yerinden sıçrayan başlık (R5.5).
 - CC-05 9:16'da üstte toplanmış kompozisyon (R5.3).
-- CC-06 Yay ve elastik hareket (R10.1).
+- CC-06 Yay ve elastik hareket (R10.1; fiziksel asılı nesne istisnası orada).
 - CC-07 Kağıt üstünde Lime metin.
 - CC-08 Yalnız giriş/çıkıştan oluşan hareket; slayt, genel açıklama videosu ya da pano görünümü (R6.7). Kaynak `[marka-kararı]` 2026-12-01.
 
-**Gaming — Press Start Theory** — kaynak `[marka-kararı]`:
-- G-01 Gömülü anlatım altyazısı (E3-a; promo-short hariç).
-- G-02 Letterbox (E1-b ile kalktı).
-- G-03 Ana sahneyi bastıran retro efekt ("retro vurgu, sinematik ana sahne").
-- G-04 Küçük metinde sinyal rengi.
-
-**How Things Groove (Shorts)** — kaynak `FORMAT_KIT.md` K1–K4 `[marka-kararı]`:
-- S-01 Görünür tetiği olmayan ses (K1).
-- S-02 Ürünün okunmadığı geniş kare (K3).
-- S-03 İddia defterinde satırı olmayan ekran yazısı (karar 23).
+(Gaming ve How Things Groove maddeleri G-01–G-04, S-01–S-03 kanallarla birlikte kaldırıldı; açık karar 28, git tarihinde.)
 
 ---
 
@@ -543,6 +554,7 @@ Ayrıntılı ölçüm uygulaması: [motion-implementation-plan.md](motion-implem
   - "fiyat etiketi S2 boyunca x,y ±4 px sabit"
   - "başlık w12 kelimesinde iner, ±1 kare"
   - "S3'te en fazla 2 hareketli grup"
+  - "S4'te plaka tek yönlü creep ≤%4 ölçek; metin ±4 px sabit" (idle niyeti açıkça yazılır; yazılmayan kayma kusurdur)
 
   Bu satırlar `motion-intents.json`'a çıkarılır. `cs qc` ilgili kareleri layout probe verisiyle karşılaştırır.
 - **Amaç:** Koreografinin uygulamaya doğru geçtiğini kare kare kanıtlamak. Benchmark ve denetim sorunu: 1 kare/sn sayfa easing ve geçişi göstermiyor.

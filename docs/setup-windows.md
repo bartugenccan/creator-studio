@@ -79,6 +79,6 @@ Kullanım: kullanıcının kendi ekran kaydı (AI & Product Building demoları, 
 
 **Uygunluk teyidi:** kullanıcı kanalları **birey** olarak işletiyor (kullanıcı beyanı, 2026-11-25). Bu nedenle Free License kapsamında. Kuruluşa geçilirse yeniden değerlendirilir. Hukuki tavsiye değildir.
 
-**ElevenLabs:** yalnız SFX ve Voice Isolator; kullanılırsa planın ticari hakları kontrol edilir.
+**ElevenLabs:** SFX ve Voice Isolator; Cost & Culture'da ayrıca kullanıcının ses klonuyla anlatım (açık karar 29, `cs voice check` / `cs voice generate`). `.env`: `ELEVENLABS_API_KEY` (gizli anahtar, `sk_` ile başlar; anahtar kimliği değil) ve `ELEVENLABS_VOICE_ID`. Kullanılırsa planın ticari hakları kontrol edilir.
 
 **Müzik:** YouTube Audio Library (kullanıcı indirir, manifest'e girer).

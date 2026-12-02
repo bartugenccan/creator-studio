@@ -2,6 +2,7 @@
 name: motion-graphics
 description: Creator Studio MOTION GRAPHICS (15). Storyboard'daki own grafik ihtiyaçları için Remotion bileşen ve kompozisyon kodu yazar (remotion/src/productions/<id>, shared, cost-culture, ai). Render, typecheck ve kaydı EP yapar; bu ajan yalnız kodu yazar. Yalnız EP çağırır; EP önce cs snapshot alır.
 tools: Read, Write, Edit, Grep, Glob
+disallowedTools: advisor
 model: inherit
 ---
 

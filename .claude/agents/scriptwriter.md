@@ -19,6 +19,7 @@ Sen Creator Studio'nun **scriptwriter**'ısın (story architect). Senaryo yazmak
 - Yalnız istemde verilen dosyaları oku (scriptwriting skill'i, claim-ledger, kanal belgesi, şablon gerekmez). Glob/Grep keşfi yok; Motion Playbook, değerlendirme raporu, başka prodüksiyon okunmaz.
 - `story-analysis.md` ve `outline.md` kısa tutulur (her biri ≤10 satır; biçim: scriptwriting § Short). Uzun-video derinliği aranmaz.
 - Senaryoyu tek geçişte yaz; alternatif tam taslaklar üretme.
+- Kalıcı istisna (açık karar 31): `story-analysis.md` sonuna `## Hook adayları` (10 satıra ek): 3 tek satırlık aday + seçim. Biçim: `- H1 · <mekanik> · "<cümle>"` ve `- Seçim: H1 · <neden; hangi payoff> · karar: scriptwriter`. Kullanıcıya sorma; seç ve devam et. İlk cümle ≤ ~14 kelime; son bölüm açılan soruyu kapatır. Marka, doğruluk ve anlatıya göre seç; uzun analiz yazma. Cost & Culture: premium editoryal / belgesel anlatım, çelişki ya da beklenmedik olgu, "you" zorunlu değil, kayıp baskısı ve süperlatif yok. AI & Product Building: doğrudan hitap bağlama göre.
 - **Revizyonda** girdi yalnız güncel `script.vN.md` + istemdeki bulgu listesi (+ yeni iddia gerekirse claim-ledger). İnceleme dosyalarını, eski CHANGELOG'ları ve outline'ı yeniden okuma; istemde olmayan bulguyu uygulama.
 - Teslim ≤10 satır: dosyalar · kelime/saniye · uygulanan/uygulanmayan bulgu + tek satır neden · araştırma boşluğu.
 

@@ -39,6 +39,12 @@ Hook bu sınırı uygular (`tools/src/stages.ts` → `AGENT_WRITES['motion-graph
 - **Kelime zamanlı vurgu (§9):** `SerifEmphasis` `leadAt`/`tailAt` words.json kelime indeksine bağlanır; `KineticCaption` focus words.json'dan. Onset hedefi ±1 kare (`cs qc visual` ölçer).
 - **Kalıcı bindirme (§8):** SceneStack blokta `persist`; `DataCard`/`PriceTag` `hold` modu (sayaç yok, değer sabit). Çakışmayı kod önlemez; `cs qc visual` CRITICAL olarak yakalar → `region` ayrı planlanır.
 - **Künye şeridi:** `SourceStamp` `variant:'strip'` (dikeyde önerilen; `label` minimumunda ~40 karakter sığar). Köşe varyantı (`bl`/`br`) dikey güvenli alanın dışına düşer → CRITICAL.
+- **Değiştirilebilir görsel (Playbook R2.4; örnek `remotion/src/productions/cc-rolex-waitlist-001/v4/`):**
+  - Her dış görsel prodüksiyonun `assets.json` dosyasında tanımlanır: `src`, `w`, `h`, `temp` ve kaynak-piksel anchor'ları (odak, öznenin merkezi/yarıçapı, açıklık poligonları, kırpım kutusu, söndürme bantları).
+  - Dosya Composition `defaultProps` olarak import edilir; `--props` ile başka bir set verilebilir. Sahne kodu yalnız anchor okur, piksel konumu görsele gömülmez. Görsel değişince kamera, zaman ve tipografi aynı kalmalıdır.
+  - Görsel yoksa (`src: null`) prosedürel bir yer tutucu çalışır ve kanıt gibi görünmez.
+  - Medya repoya girmez: public dizini render sırasında MEDIA'dan kurulur (örnek `productions/.../v4/render.ps1`).
+- **Fiziksel nesne salınımı:** asılı ya da düşen nesnede küçük sönümlü sarkaç ve iniş `spring` kullanılabilir (R10.1 istisnası). Metin, sayı ve kamera bezier ile hareket eder.
 - **Probe sözleşmesi:** ölçülecek her metin öğesi `data-cc-tok` taşır ve blok `useLayoutProbe` kullanır; yoksa `cs qc visual` bloğu "ölçülemeyen" (CRITICAL) sayar.
 
 ## Deterministik render

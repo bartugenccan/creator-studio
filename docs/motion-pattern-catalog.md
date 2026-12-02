@@ -21,7 +21,7 @@ Durum: **araştırma belgesi olarak kabul edildi** (kullanıcı, 2026-11-30). So
 
 Numaralar kullanıcının listeleme sırasıdır, ayrıca bir öncelik sıralaması değildir.
 
-**Ertelenen:** video özne matte · gelişmiş hareket bulanıklığı · ek bölüm numarası bileşenleri · yeni animasyon motorları.
+**Ertelenen:** video özne matte · ek bölüm numarası bileşenleri · yeni animasyon motorları. Hıza bağlı yönlü hareket bulanıklığı 2026-12-01'de opt-in araç olarak eklendi (§3 sonu).
 
 **Bu turda ne onaylandı ne ertelendi:** zamanlı arka plan bulanıklığı → netlik (MP-08) · kapladığı alan / çakışma denetimi.
 
@@ -221,6 +221,11 @@ Destek: ✅ var · ◐ kısmi · ❌ yok.
 | Kapladığı alan / yüz bölgesi denetimi | ortak | ❌ | güvenli alan token'ı [tokens.ts:35](../remotion/src/cost-culture/tokens.ts#L35); probe yalnız kayma ölçer | çakışma denetimi yok |
 | Çıkış koreografisi | ortak | ✅ C&C · ◐ PST | [motion.ts:16](../remotion/src/cost-culture/kit/motion.ts#L16); [GamingOverlay.tsx:197](../remotion/src/gaming/overlay/GamingOverlay.tsx#L197) (giriş solması) | PST'de çıkış bileşene özgü (ör. `IntroTitles`); E4-a ile uyumlu |
 | Yay / sıçrama | 01, 07, 08 | bilinçli yok | [motion.ts:1](../remotion/src/cost-culture/kit/motion.ts#L1), [BRANDING.md:54](../channels/cost-culture/BRANDING.md#L54) | eksik sayılmaz |
+| Hıza bağlı hareket bulanıklığı, gecikmeli takip | ortak | ✅ opt-in | [SpeedBlur.tsx](../remotion/src/shared/fx/SpeedBlur.tsx), [math.ts](../remotion/src/shared/fx/math.ts) (`velocity`, `velocityAt`, `lagged`) | durağanda filtre yok; bileşen yazan çağırır |
+| Çok katmanlı paralaks | ortak | ✅ opt-in | [fx.tsx](../remotion/src/cost-culture/kit/fx.tsx) `PlaneStack` | tek sürüş × derinlik; yakın katman hızla bulanabilir |
+| Baskı dokusu (gren + vinyet) | ortak | ✅ opt-in | [texture.tsx](../remotion/src/shared/fx/texture.tsx); SceneList/blok `texture` | renk token'dan; verilmezse çizilmez |
+| Mürekkep sızması girişi | ortak | ✅ opt-in | [InkBleed.tsx](../remotion/src/shared/fx/InkBleed.tsx); blok `transitionIn: {kind: 'ink-bleed'}` | yarıçap monoton; p=1'de maske kalkar |
+| Keçeli kalem vurgu çizgisi | 01 | ✅ opt-in | [Marker.tsx](../remotion/src/shared/fx/Marker.tsx); `SerifEmphasis` `underline: 'marker'` | paper'da lime yalnız dolgu bandı |
 
 ## 3. Eksik yetenekler ve karar durumu (uygulanmadı)
 
@@ -236,6 +241,14 @@ Destek: ✅ var · ◐ kısmi · ❌ yok.
 | 6 | Kapladığı alan bildirimi + çakışma denetimi | kalite kontrolü | orta | açık |
 | 7 | Altyazıda serif odak seçeneği | MP-01 | düşük | onaylı, uygun yerde (P5) |
 | 8 | Video özne matte | MP-02–04'ün özne arkası hâli | yüksek; yüzsüz formatta değeri düşük | ertelendi |
+### Dış teknik kaynağı: video-shotcraft (2026-12-01)
+
+Apache-2.0, `28c4648`; telif, kaynak eşlemesi ve değişiklikler: [THIRD_PARTY_NOTICES.md](../remotion/src/shared/fx/THIRD_PARTY_NOTICES.md). Hiçbiri otomatik uygulanmaz; galeri: `CCKitFx`.
+
+- **Uygulandı (opt-in):** SpeedBlur + hız, gecikmeli takip (`lagged`), çok katmanlı paralaks, gren + vinyet, mürekkep sızması girişi, keçeli kalem vurgu çizgisi (§2 tablosu).
+- **CC-009'da uygulanacak:** AxisRescaleShockV2 (eksen yeniden ölçekleme şoku) — yalnız CC-009 grafik ihtiyacı doğarsa, o üretimde.
+- **Yalnız referans (uygulanmadı):** TapeScrollFixedPointer — sabit ibre altında kayan ölçek bandı. [Kaynak](https://github.com/Vincentwei1021/video-shotcraft/blob/28c4648da7ad101cfdce7dd0576d646dca8dc439/demos/data/gauge-readout-moves/TapeScrollFixedPointer.tsx).
+- **Alınmadı:** `dampedSettle` ve overshoot (sıçrama yasağı), demo içerik/veri/renkleri, talkcraft, chase-animations, Motion Workbench.
 
 ## 4. Bulunan çelişkiler ve düzeltmeler
 

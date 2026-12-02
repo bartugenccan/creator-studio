@@ -2,6 +2,8 @@
 
 **Durum (2026-11-30):** tesisat hazır (motion uygulama planı C.1–C.3, [§ Uygulama durumu](motion-implementation-plan.md#uygulama-durumu-2026-11-30)). Prodüksiyon **başlamadı**: vault'ta fikir notu yok, G1 ve `cs start` kullanıcıda. Tam render, anlatım kaydı ve yaratıcı girdiler gelmeden yapılmaz. Sentetik anlatım yok.
 
+> **2026-12-01 güncellemesi ([açık karar 29](architecture.md#açık-kararlar)):** Cost & Culture anlatımı artık kullanıcının ElevenLabs ses klonuyla `cs voice generate` üzerinden üretilir; aşağıdaki Audacity kaydı (§3) ve "sentetik anlatım üretmez" (§6) maddeleri bu kanal için geçersizdir. Ücretli üretim yine kullanıcının açık onayını ister.
+
 **Format:** `cost-culture` · `narrated-short` · 1080×1920 · 30 fps · 30–60 sn (kapanış imzası +2 sn dahil ≤60) · anlatım kullanıcının kendi sesi (açık karar 26) · yükleme her zaman `private`.
 
 ## 1. Giriş noktası (kullanıcı başlatır)

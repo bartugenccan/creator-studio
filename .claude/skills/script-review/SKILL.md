@@ -48,6 +48,11 @@ EP istemde kullanıcının verdiği kararları "kapalı kararlar" listesi olarak
 - **Short sınırı (narrated-short; kullanıcı kararı 2026-11-30):** yalnız CRITICAL ve HIGH, en fazla 2 MEDIUM. Gövde yalnız 1 (genel hüküm) ve 4 (bulgular); diğer bölümler yazılmaz. İnceleme ≤2.500 karakter. Okunacaklar yalnız istemdeki dosyalar; `templates/review.md` okunmaz (biçim bu skill'de). Frontmatter sözleşmesi aynıdır.
 - Zıt yönde iki öneri (ör. "kısalt" ve "açıkla") aynı bulguda verilmez; birini seç.
 
+## Açılış ve vaat (her incelemede bakılır)
+- Açılış senaryo başlığının vaadini doğruluyor mu; son bölüm açılışta açılan soruyu açıkça kapatıyor mu? Kapanmıyorsa bulgu yaz (HIGH testi geçerli).
+- Uzun videoda pencere ilk 15–30 sn; Short'ta ilk cümle. Uzun video ölçütünü Short'a uygulama.
+- Hook puanı ya da araç çıktısı inceleme girdisi değildir; kendi okumanla yargıla. Marka tonu kanal belgesindedir.
+
 ## Bulgu biçimi
 ```markdown
 ### F<n> · <ŞİDDET> · <kısa başlık>

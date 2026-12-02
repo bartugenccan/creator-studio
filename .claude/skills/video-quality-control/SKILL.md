@@ -47,6 +47,12 @@ Bölümler: **Özet** (geçti/kaldı, sayılar) · **Bulgular** (ölçümdeki he
 - `g4-ready` C&C narrated-short'ta `qc/visual.json`'u ister: kayıt yoksa, önizleme sha'sı eşleşmiyorsa, açık CRITICAL ya da kabulsüz HIGH varsa durur; ADVISORY yalnız not olarak yazılır.
 - QC ajanı `visual.json` bulgularını qc-report Bulgular'a aynen taşır; ADVISORY'yi yükseltmez, CRITICAL'ı düşürmez. Eşikler `[öneri-denenmemiş]` ve `VISUAL_THRESHOLDS`'ta tek yerdedir.
 
+## Görüntü sinyalleri — `cs qc signals` (ADVISORY; her format)
+EP çalıştırır: `npm run cs -- qc signals <id>` (aşama ≥19) → `MEDIA_DIR/.../qc/signals.json`. Tek ffmpeg geçişi, 192 px gri tam-kare ortalaması: **`flash-1f`** (tek karelik yanlış kare/parlama) · **`freeze`** (≥3 sn neredeyse değişmeyen görüntü) · **`frame0-weak`** (kare 0 tek tonlu). Hepsi `advisory[]`'dedir: `open_critical`, HIGH ve `g4-ready`'e **girmez**; mesaj "kasıtlı mı?" sorusudur (bilinçli durağanlık ve sakin sahne hata değildir). Ölçülmeyenler dosyada yazılıdır (küçük alanlı hareket, 2+ kareli parlama, **fotosensitivite testi değildir**, taneli görüntüde donma). Eşikler `[öneri-denenmemiş]`, `SIGNAL_THRESHOLDS`'ta tek yerde. QC ajanı bulguları rapora aynen taşır, yükseltmez.
+
+## Kullanıcı notunu sahneye eşleme — `cs review locate`
+Kullanıcı "şu saniyede, şurada" dediğinde EP: `npm run cs -- review locate <id> --at <sn> [--x 0..1 --y 0..1]` (salt okunur). Çıktı kelime, aktif kit blokları, niyet/storyboard kimliği ve kaynak dosya; güven `block`/`scene`/`ambiguous`/`stale`. `ambiguous`ı tahminle çözme, kullanıcıya sor. Yalnız eşlenen kaynak dosya/prop ilgili ajana hedefli iş olarak verilir (tüm videoyu yeniden üretme).
+
 ## Şiddete dayalı inceleme sırası (Playbook R15.1)
 1. `cs qc` (+ C&C'de `cs qc visual`) — ölçüm. 2. quality-control ajanı — yalnız ölçümleri ve sayfaları okur. 3. Taze göz: EP, videoyu bilmeyen ayrı bir alt ajana yalnız storyboard ve kare sayfalarını verip "yabancı tarifi" yazdırır; tarif storyboard niyetiyle karşılaştırılır (Shorts'ta isteğe bağlı). 4. Kullanıcı normal hızda izler.
 Her rapor kullanıcı izleyene kadar **"normal hızda izlenmedi"** beyanını taşır. Kullanıcı geri bildirimi Playbook R15.2 sözlüğüyle somut değişikliğe çevrilir; yalnız işaretlenen sahne değişir.
@@ -63,4 +69,8 @@ Her rapor kullanıcı izleyene kadar **"normal hızda izlenmedi"** beyanını ta
 - **G4 paketi ölçütü (iyileştirme turu madde 13):** `npm run cs -- g4-ready <id>` çıkış 0 olmadan paket kullanıcıya gösterilmez. Denetler: ölçüm ve kare sayfaları güncel önizlemeye ait, qc-report hash'leri doğru (beklenen `measurements_sha256` çıktıda yazar), CRITICAL yok, kabul edilmemiş HIGH yok, manifest geçerli.
 - `accepted_high: [<kod>|<kod>@<at>]` qc-report frontmatter'ındadır. Yalnız EP, kullanıcının o bulgu için açık kabulüyle yazar; QC ajanı yazmaz. `cs gate approve G4` bu listeye bakmaz.
 - Retention, izlenme ya da "viral" tahmini yazılmaz.
+- **Teknik QC ≠ yaratıcı değerlendirme (Playbook R13.2; kullanıcı 2026-12-02):**
+  - Rapor iki ayrı başlık taşır: *Ölçülenler* ve *Yaratıcı gözlem (ADVISORY)*. Teknik geçiş yaratıcı başarı olarak sunulmaz; yaratıcı karar kullanıcınındır.
+  - Rapor, nasıl bakıldığını açıkça yazar: "hareket yalnız kare şeritlerinden görüldü / normal hızda izlenmedi", "ses dinlenmedi, yalnız ölçüldü". İncelenmeyen hareket ya da ses doğrulanmış gibi yazılmaz.
+  - C&C'de yaratıcı çıta, onaylı referanslarla (`cc-proto-ref-quality-bar`, `cc-v4-publish-quality-reference`) yan yana bakılarak tarif edilir; puan ya da kapı değildir.
 - Eşikler ilk öneridir (kullanıcı onayı bekliyor); değiştirilmesi `tools/src/qc.ts` + bu skill + `docs/edit-plan.md` birlikte güncellenerek yapılır.

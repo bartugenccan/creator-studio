@@ -17,6 +17,12 @@
 ## En zayıf nokta ve dürüst ele alınışı
 …
 
+## Hook adayları
+- H1 · <mekanik> · "<opening line>"
+- H2 · <mekanik> · "<opening line>"
+- H3 · <mekanik> · "<opening line>"
+- Seçim: H1 · <neden; hangi payoff> · karar: <model/rol>
+
 ## Alternatif açılar (seçilmedi)
 1. … — neden seçilmedi
 2. … — neden seçilmedi
