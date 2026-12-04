@@ -31,9 +31,12 @@ A scene may mix tiers (Tier 1 wide, Tier 2 action). Moving to Tier 3 needs a sta
    master on #00FF00, `prompt.md` from [POSE_REQUEST_TEMPLATE.md](../channels/anime-in-bits/POSE_REQUEST_TEMPLATE.md),
    `request.json`), plus `batch.md` per character for one generator conversation. The master must be approved in the
    registry and match its hash. No paid generation calls.
-3. **Normalise** each returned pose to the master's pixel density and palette (the hybrid key, spill and palette
-   functions). Placement uses the ground line and the pose's expected height range, never the standing master's
-   silhouette: crouching, leaning, airborne and turned poses keep their own height and outline.
+3. **Normalise** `poses.py normalize --generated <dir> --out <new dir>`: near-green key with spill cut, stray islands
+   dropped, one box-filter scale per character set (from its most master-like standing pose; `--shared-scale` when
+   both sets come from one sheet), snap to master colours (hybrid `Palette`), feet on one ground line, same-stance
+   poses registered on the lower body. Crouching, leaning, airborne and turned poses keep their own height and
+   outline; the height is only checked against the spec range. Review `*-contact-x2.png` / `*-contact-phone.png`,
+   then a blocking preview, then verdicts PASS / FIXABLE / REGENERATE. Drafts are never registered.
 4. **Register** accepted poses as `pose` items in the library and play them with `MotionClip` (stepped cadence,
    per-pose anchors, motion profile timing).
 

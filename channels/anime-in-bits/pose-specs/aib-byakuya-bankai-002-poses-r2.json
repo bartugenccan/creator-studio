@@ -1,0 +1,194 @@
+{
+ "id": "aib-byakuya-bankai-002-poses-r2",
+ "production": "aib-byakuya-bankai-002",
+ "decision": "user 2026-12-05: pose-first limited animation (Tier 2) is the default; episode r3 is its first benchmark",
+ "doc": "Round 2 after the draft-01 review: Byakuya in-betweens (b2b, b3b), b3 guard fix and b4 regeneration on the accepted b1/b2 camera; all four Ichigo Bankai poses regenerated (draft-01 drew the Shikai-style open robe, a silver katana or no sword, and a front-facing view). Generate each character in its own conversation; never on one shared sheet.",
+ "reuse": [
+  {
+   "what": "draft-01 b1-sword-hold, b2-sword-release (PASS)",
+   "why": "kept; b2 is reference-2 for this round"
+  },
+  {
+   "what": "byakuya-neck-r2 (standing master)",
+   "why": "Tier 1 idle and wide staging; entry and exit pose of the Byakuya set"
+  },
+  {
+   "what": "ichigo-bankai (standing master)",
+   "why": "entry pose of the dodge and the 'Later · Ichigo's Bankai' establishing beat"
+  },
+  {
+   "what": "procedural falling sword (BankaiEpisode HeldSword / sinking blade)",
+   "why": "the sword after the release; b2 is drawn without it. Add a prop request only if it visibly mismatches b1's sword at playback"
+  },
+  {
+   "what": "ichigo-shikai, blade rows, fragments, Sokyoku hill",
+   "why": "unchanged episode assets"
+  }
+ ],
+ "characters": [
+  {
+   "key": "byakuya",
+   "name": "Kuchiki Byakuya",
+   "form": "moment of the Bankai release, captain's outfit, sealed sword",
+   "master": "byakuya-neck-r2",
+   "facing": "left",
+   "motion_profile": "byakuya",
+   "camera": "Same camera, scale and rendering as reference-2.png (the accepted release pose of this set: three-quarter view at eye level, full body). Attach reference-2.png together with reference.png; identity comes from reference.png.",
+   "identity": "Long straight black hair past the shoulders with loose strands; white kenseikan hair ornaments on the side of the head; pale calm face, narrow grey eyes, no smile. Bare neck, no scarf. Black robes with wide black sleeves, white captain's haori (no sleeves, wide white front panel and back with the dark diamond marks near the hem), white sash tied at the waist, black hakama, white tabi socks and straw sandals. Keep proportions, line weight and colours exactly as in the reference.",
+   "poses": [
+    {
+     "id": "b2b-arm-lowering",
+     "title": "in-between: the open hand sinks",
+     "action": "In-between: a moment after letting go of the sword, his right arm sinks calmly from head height toward his waist. Draw Byakuya only; no sword.",
+     "posture": "Identical to reference-2.png: same stance, torso, head and gaze.",
+     "limbs": "Right arm halfway down: the open hand at chest height in front of the body, palm down, fingers relaxed and slightly apart, the white guard on the back of the right hand visible. Left arm unchanged at his side.",
+     "weapon": "None.",
+     "clothing": "The right sleeve hangs from the lowering arm; haori and hair still.",
+     "purpose": "One in-between that carries the arm from the release pose to the open-hand pose, so the lowering reads as one calm motion instead of a jump.",
+     "entry": "b2-sword-release",
+     "exit": "b3-open-hand",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "b3-open-hand",
+     "title": "empty-handed, relaxed open hand",
+     "action": "Byakuya stands empty-handed and composed while the blade rows rise around him.",
+     "posture": "Same stance, torso and head as reference-2.png; eyes calm, looking ahead.",
+     "limbs": "Right arm lowered to waist height in front of the body, hand open, palm down, fingers relaxed and slightly apart, white guard visible. Left arm at his side. The white guard on the back of the right hand must be clearly visible (the previous draft lost it).",
+     "weapon": "None. His hands are clearly empty.",
+     "clothing": "A light breeze lifts the haori hem a little behind him and moves a few hair strands; otherwise still.",
+     "purpose": "The settled empty-handed hold after the release; it must read as empty hands at phone size.",
+     "entry": "b2-sword-release",
+     "exit": "b4-hand-guide or the standing master pose",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "b3b-guide-rise",
+     "title": "in-between: the hand rises to guide",
+     "action": "In-between: from the open-hand pose his right arm starts to rise for the guiding gesture.",
+     "posture": "Same stance as reference-2.png; the torso begins to turn slightly toward the direction he faces.",
+     "limbs": "Right arm rising forward, hand at chest-to-shoulder height, palm turning to face forward and down, fingers coming together; white guard visible. Left arm at his side.",
+     "weapon": "None.",
+     "clothing": "Haori and hair still; at most a slight backward drift of a few hair strands.",
+     "purpose": "The small, restrained anticipation that leads into the guiding gesture.",
+     "entry": "b3-open-hand",
+     "exit": "b4-hand-guide",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "b4-hand-guide",
+     "title": "one hand directs the blades",
+     "action": "Byakuya directs the swarm of blade fragments with a single deliberate hand gesture toward the direction he faces.",
+     "posture": "Upright and still, same stance as reference-2.png; the torso turns slightly toward the gesture, eyes following the hand.",
+     "limbs": "Right arm (the same arm as in the other poses) extended forward at shoulder height, almost straight, palm open and angled forward and down, fingers TOGETHER and straight, pointing where the blades should fly; white guard visible. Left arm relaxed at his side. Not a spread, clawing hand.",
+     "weapon": "None.",
+     "clothing": "Haori, sleeves and hair either hang naturally or drift slightly BACKWARD (away from the direction he faces), all in the same direction. The haori must not flare forward.",
+     "purpose": "The cue that doubles the blades' speed: elegant and restrained, one precise gesture, no flourish.",
+     "entry": "b3b-guide-rise",
+     "exit": "b3-open-hand or the standing master pose",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    }
+   ],
+   "extra_reference": {
+    "path": "D:/creator-studio/handoff/anime-in-bits/aib-byakuya-bankai-002-poses-r1/normalized/draft-01/byakuya-b2-sword-release.png",
+    "why": "draft b2 (PASS in draft-01): camera, scale and rendering anchor for the rest of the Byakuya set"
+   }
+  },
+  {
+   "key": "ichigo-bankai",
+   "name": "Kurosaki Ichigo",
+   "form": "Bankai (Tensa Zangetsu), late duel against Byakuya",
+   "master": "ichigo-bankai",
+   "facing": "right",
+   "motion_profile": "ichigo",
+   "camera": "Side view at eye level, full body, facing RIGHT like reference.png. A slight three-quarter turn is fine; do not turn him to face the viewer.",
+   "identity": "This is his first BANKAI form, exactly as in reference.png, NOT his Shikai outfit: a long black coat CLOSED at the front from the high collar down to the waist, long coat tails with a torn hem and dark red lining, black hakama, white tabi and sandals; no open-front robe, no white torn sleeve edges, no exposed chest. Spiky orange hair, focused frowning face, brown eyes. Sword Tensa Zangetsu in every pose: a slim, completely BLACK katana-length blade with a black four-armed guard and a short chain hanging from the end of the hilt; never a silver blade, never a gold guard, never the huge cleaver. Keep proportions, line weight, colours and any visible injuries exactly as in reference.png.",
+   "poses": [
+    {
+     "id": "i1-defensive-stance",
+     "title": "braces for the incoming stream",
+     "action": "Ichigo braces for an incoming stream of blades that comes at him from the direction he faces.",
+     "posture": "Wide stance, knees bent, weight low and centred, torso turned slightly toward the threat, head forward, eyes locked ahead.",
+     "limbs": "Right hand grips the sword in front of the body, blade angled up across the chest as a guard; left arm out to the side for balance, hand open.",
+     "weapon": "Tensa Zangetsu as in the reference, held in a guard.",
+     "clothing": "Coat tails hang behind the legs, spread a little by the wide stance.",
+     "purpose": "The ready hold before the dodge.",
+     "entry": "the standing master pose",
+     "exit": "i2-dodge-anticipation",
+     "height_ratio": [
+      0.8,
+      0.95
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "i2-dodge-anticipation",
+     "title": "loads for an explosive back leap",
+     "action": "He loads for an explosive leap up and back, away from the threat.",
+     "posture": "Deep crouch, weight shifted onto the back leg, torso compressed and leaning back, head still facing the threat.",
+     "limbs": "Back (left) knee deeply bent with the weight on it, front (right) leg extended toward the threat with the heel down; sword pulled close to the body, black blade pointing back; free arm tucked in.",
+     "weapon": "Tensa Zangetsu held low and close, pointing back.",
+     "clothing": "Coat tails pool on the ground behind him.",
+     "purpose": "A short, sharp anticipation of one or two frames.",
+     "entry": "i1-defensive-stance",
+     "exit": "i3-evasive-leap",
+     "height_ratio": [
+      0.6,
+      0.8
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "i3-evasive-leap",
+     "title": "mid-air evasion",
+     "action": "Mid-air leap BACKWARD (moving to the left of the image, away from the threat), fully off the ground, still facing right toward the threat.",
+     "posture": "Airborne, body tilted back about 30 degrees, torso twisted, head still turned toward the threat.",
+     "limbs": "Legs tucked with knees up, feet clearly off the ground; sword arm swept back and out for balance; free arm thrown forward.",
+     "weapon": "Tensa Zangetsu swept back, blade trailing.",
+     "clothing": "Coat tails and hem flare strongly forward and up from the motion; hair spikes swept forward.",
+     "purpose": "The peak of the dodge: the most dynamic silhouette, readable at phone size.",
+     "entry": "i2-dodge-anticipation",
+     "exit": "i4-recovery",
+     "height_ratio": [
+      0.55,
+      0.9
+     ],
+     "ground_contact": false
+    },
+    {
+     "id": "i4-recovery",
+     "title": "lands and stops, ready again",
+     "action": "He lands and skids to a stop, ready again.",
+     "posture": "Low landing crouch, front knee bent deep, back leg extended, torso forward, head up toward the threat.",
+     "limbs": "Free hand touching the ground for balance; sword held out to the side, blade low and level.",
+     "weapon": "Tensa Zangetsu held out to the side, low and level.",
+     "clothing": "Coat tails still trailing and settling forward (toward the right). No dust, debris or ground marks; the animation adds those.",
+     "purpose": "Follow-through and recovery: a short hold before the next action.",
+     "entry": "i3-evasive-leap",
+     "exit": "i1-defensive-stance or a cut",
+     "height_ratio": [
+      0.55,
+      0.8
+     ],
+     "ground_contact": true
+    }
+   ]
+  }
+ ]
+}

@@ -39,14 +39,15 @@ test('hybrid: master-first layers, generated pixels only in requested holes, unc
   }
 });
 
-test('poses: Tier 2 pose request package from an approved, hash-checked master', { skip: !hasPillow && 'Python with Pillow not found', timeout: 300_000 }, () => {
+test('poses: Tier 2 request package and normalisation (density, posture kept, ground, alpha)', { skip: !hasPillow && 'Python with Pillow not found', timeout: 300_000 }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'cs-poses-'));
   try {
     const r = spawnSync(py, [join('channels', 'anime-in-bits', 'assets', 'rig', 'selftest_poses.py'), dir], { encoding: 'utf8' });
     const out = JSON.parse(r.stdout.trim().split('\n').at(-1) || '{}') as { ok?: boolean; checks?: Record<string, boolean> };
     assert.equal(r.status, 0, JSON.stringify(out.checks ?? r.stderr.slice(-500)));
     for (const k of ['builds', 'request_meta', 'reference_scaled_on_green', 'prompt_filled', 'batch_and_generated',
-      'refuses_unapproved', 'refuses_hash_mismatch', 'refuses_existing_out', 'refuses_missing_field']) {
+      'refuses_unapproved', 'refuses_hash_mismatch', 'refuses_existing_out', 'refuses_missing_field',
+      'normalize_density', 'normalize_keeps_posture', 'normalize_ground_and_alpha']) {
       assert.equal(out.checks?.[k], true, k);
     }
   } finally {

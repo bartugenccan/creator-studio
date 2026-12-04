@@ -54,3 +54,9 @@ Read the four-page Tuan Le PDF directly. Rescoped the narration to release, mate
 - User decision (open decision 34): pose-first limited animation is the default; Byakuya rig preparation stopped after R1 (R1 accepted, two non-blocking QA items in the rig spec). Rig, R1, masks, Rigby2D and tests kept.
 - Request package `MEDIA_DIR/handoff/anime-in-bits/aib-byakuya-bankai-002-poses-r1/` from `pose-specs/aib-byakuya-bankai-002-poses-r1.json`: Byakuya b1 hold (right hand above the head, point down, canon C2), b2 release (sword not drawn), b3 open hand, b4 hand guide; Ichigo Bankai i1 stance, i2 anticipation, i3 leap, i4 recovery. No paid calls.
 - Effort tracking: `pose-benchmark.md`. Next: normalise returned poses, register, `MotionClip` timing, blade-fragment macro, playback review.
+
+## 2026-12-05 · Pose drafts 01 reviewed
+- One generated sheet cropped into 8 poses (user QA-DRAFT). `poses.py normalize` (new subcommand): near-green key, islands, one scale 0.858 from b3 (Ichigo borrows it, one sheet), master palette, feet on one ground line. Nothing registered.
+- Verdicts: b1 PASS, b2 PASS, b3 FIXABLE (guard), b4 REGENERATE; i1-i4 REGENERATE (Shikai-style robe, wrong or missing sword, front view).
+- Blocking previews (draft only): `MEDIA_DIR/review/anime-in-bits/motion/pose-drafts-01/` byakuya-release-draft.mp4, ichigo-dodge-draft.mp4 + key strips. Falling sword cut from b1, not duplicated.
+- Round 2 package `MEDIA_DIR/handoff/anime-in-bits/aib-byakuya-bankai-002-poses-r2/`: b2b and b3b in-betweens, b3 guard fix, b4, Ichigo i1-i4; Byakuya requests carry draft b2 as reference-2.

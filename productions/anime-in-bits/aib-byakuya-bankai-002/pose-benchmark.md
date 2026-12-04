@@ -15,15 +15,19 @@ package README effort log; the user's generation time is not visible to the EP a
 | EP log time | 2026-12-04 23:13 (handoff package) → 2026-12-05 00:47 (R1 validated), plus the 22:44 system setup |
 | result | no playable Byakuya motion yet |
 
+## Tier 2: draft-01 (one generated sheet, 8 crops)
+
+Normalised: `handoff/.../poses-r1/normalized/draft-01/` (contact sheets, report). Blocking previews: `MEDIA_DIR/review/anime-in-bits/motion/pose-drafts-01/`. Nothing registered.
+
 ## Tier 2: request package `aib-byakuya-bankai-002-poses-r1`
 
 Spec [pose-specs/aib-byakuya-bankai-002-poses-r1.json](../../../channels/anime-in-bits/pose-specs/aib-byakuya-bankai-002-poses-r1.json); package `MEDIA_DIR/handoff/anime-in-bits/aib-byakuya-bankai-002-poses-r1/`.
 
-| character | poses requested | reused without new art | attempts | accepted | manual correction | prep time | consistency | motion at playback |
+| character | poses requested | reused without new art | attempts | verdict draft-01 | manual correction | EP time | consistency | motion at playback |
 |---|---|---|---|---|---|---|---|---|
-| Byakuya | 4 (b1 hold, b2 release, b3 open hand, b4 guide) | standing master (idle, entry/exit), procedural falling sword | | | | | | |
-| Ichigo (Bankai) | 4 (i1 stance, i2 anticipation, i3 leap, i4 recovery) | standing master (entry, establishing beat) | | | | | | |
+| Byakuya | 4 | standing master (other shots), falling sword cut from b1 (no procedural duplicate) | 1 (one sheet for all 8 poses) | b1 PASS, b2 PASS, b3 FIXABLE (right-hand guard missing), b4 REGENERATE (hand spread, haori flares forward while hair blows back) | none by hand; deterministic key, 0-2 px islands, palette snap 99.8 % within tol | normalise + verdicts + previews 01:14-01:25 (11 min) | identity, density and stance consistent inside the set; camera is three-quarter front, the master is closer to profile (cut, do not dissolve, between them) | release reads (hold, fingers open, sword falls and sinks); b2 to b3 and b3 to b4 jump: one in-between each requested |
+| Ichigo (Bankai) | 4 | standing master | same sheet | i1-i4 REGENERATE: Shikai-style open robe instead of the closed Bankai coat, silver katana (i1) or no sword (i2-i4), front-facing, leap direction inconsistent; i1 0.69 and i2/i4 0.49 of master height, below the spec ranges | none | (same session) | not consistent with the master | timing blocked only; not judgeable with the wrong costume |
 
-Intermediate poses: decided after the first playback, recorded here with the reason.
+Intermediate poses (after the draft-01 playback): b2b-arm-lowering (the arm jumped from head height to the waist) and b3b-guide-rise (restrained anticipation before the gesture). Round 2: `pose-specs/aib-byakuya-bankai-002-poses-r2.json`, 8 requests (Byakuya b2b, b3 fix, b3b, b4; Ichigo i1-i4), each character in its own conversation.
 
 Reuse across episodes: to be filled when a later episode uses these poses or this spec pattern.
