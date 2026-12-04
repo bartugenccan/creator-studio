@@ -17,7 +17,7 @@ working rules.
 - No paid animation or art services. No publishing. Production rules (snapshot → agent → audit, gates) are unchanged.
 
 ## Getting a character's layers
-Spec (`channels/anime-in-bits/rig-specs/<id>.json`) → `make_handoff.py` package (copy + annotations of the approved master, no new art) → artwork from the user's pipeline (cell sheet preferred) → `ingest_sheet.py` until PASS (`historical` = exact master; `rig-ready` = candidate master for separate approval, old master untouched) → `build-rig.sh`. Never hand-fix ingested layers in place; re-ingest into a new directory.
+Spec (`channels/anime-in-bits/rig-specs/<id>.json`) → `make_handoff.py` package (copy + annotations of the approved master, no new art) → artwork from the user's pipeline (cell sheet preferred) → `ingest_sheet.py` until PASS (`historical` = exact master; `rig-ready` = candidate master for separate approval, old master untouched) → `build-rig.sh`. Never hand-fix ingested layers in place; re-ingest into a new directory. A rig-ready master goes `register_master.py propose` → user reviews `compare-x3.png`/`compare-phone.png` → `approve --by user` only on the user's explicit word; `build-rig.sh` refuses unapproved masters.
 
 ## Skeletal, mesh, or a dedicated drawing?
 | Need | Use |

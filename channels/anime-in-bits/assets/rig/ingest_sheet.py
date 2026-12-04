@@ -211,7 +211,7 @@ def main():
     ap.add_argument('--map')
     ap.add_argument('--layers-dir')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--mode', choices=['historical', 'rig-ready'], default='historical')
+    ap.add_argument('--mode', choices=['historical', 'rig-ready'], help="default: the spec's decided_mode, else historical")
     ap.add_argument('--scale', type=int, default=0, help='0 = detect')
     ap.add_argument('--palette-tol', type=int, default=28)
     ap.add_argument('--min-match', type=float, default=0.55)
@@ -223,6 +223,7 @@ def main():
     if bool(a.sheet) == bool(a.layers_dir):
         sys.exit('give --sheet (+ --map) or --layers-dir')
     spec = json.loads(Path(a.spec).read_text(encoding='utf8'))
+    a.mode = a.mode or spec.get('decided_mode', 'historical')
     W, H = spec['canvas']
     src = Path(a.library) / spec['master']['path']
     if hashlib.sha256(src.read_bytes()).hexdigest() != spec['master']['sha256']:
@@ -384,6 +385,30 @@ def main():
                       '(or ingest with --mode rig-ready to propose a new versioned master)')
     elif a.mode == 'rig-ready':
         notes.append(f'rig-ready candidate master differs from the historical master in {nd} px ({nd / total:.2%}); needs user approval')
+        # identity guards: improvements are allowed, a different silhouette or palette is not
+        g = spec.get('rig_ready', {}).get('identity', {})
+        ma = [mp[x, y][3] >= 128 for y in range(H) for x in range(W)]
+        ca = [cp[x, y][3] >= 128 for y in range(H) for x in range(W)]
+        inter = sum(1 for i, j in zip(ma, ca) if i and j)
+        iou = inter / max(1, sum(1 for i, j in zip(ma, ca) if i or j))
+        lo, warn_at = g.get('min_silhouette_iou', 0.85), g.get('warn_silhouette_iou', 0.92)
+        (errors if iou < lo else warnings if iou < warn_at else notes).append(
+            f'silhouette IoU with the historical master {iou:.3f} (fail < {lo}, review < {warn_at})')
+        changed = {}
+        for l in spec['layers']:
+            x0, y0, x1, y1 = l['region']
+            n_ = d_ = 0
+            for y in range(max(0, y0), min(H, y1)):
+                for x in range(max(0, x0), min(W, x1)):
+                    if mp[x, y][3] >= 128:
+                        n_ += 1
+                        d_ += dp[x, y][3] > 0
+            changed[l['name']] = round(d_ / max(1, n_), 3)
+        notes.append('changed share of master pixels per layer region: ' + ', '.join(f'{k} {v:.0%}' for k, v in changed.items()))
+        lim = g.get('max_changed_share_per_region', 0.6)
+        for k, v in changed.items():
+            if v > lim:
+                warnings.append(f'{k}: {v:.0%} of its master region changed (> {lim:.0%}); confirm identity in the approval review')
 
     out.mkdir(parents=True, exist_ok=False)
     (out / 'parts').mkdir()
@@ -423,8 +448,11 @@ def main():
         ImageDraw.Draw(sheet).text((i * (W + 4) * 2 + 2, 0), n, fill=(255, 255, 255, 255))
     sheet.save(out / 'layers-x2.png')
     joints = dict(spec['joints'])
+    cand = out / ('rig-ready-master-candidate.png' if a.mode == 'rig-ready' else 'composite.png')
     (out / 'parts.json').write_text(json.dumps({'canvas': [W, H], 'order': rig_order, 'joints': joints,
-        'facing': spec['facing'], 'near_side': spec['near_side'], 'spec': spec['id'], 'mode': a.mode}, indent=1))
+        'facing': spec['facing'], 'near_side': spec['near_side'], 'spec': spec['id'], 'mode': a.mode,
+        'historical_master_sha256': spec['master']['sha256'],
+        'master_sha256': hashlib.sha256(cand.read_bytes()).hexdigest() if a.mode == 'rig-ready' else spec['master']['sha256']}, indent=1))
 
     if a.rigby and not errors:
         psd = out / 'rig.psd'

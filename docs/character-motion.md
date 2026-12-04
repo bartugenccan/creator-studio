@@ -126,7 +126,15 @@ Ichigo Shikai and first Bankai get their own specs next, the same way.
      master exactly. `rig-ready` mode writes a candidate master for separate approval and leaves the old
      master untouched. An optional AutoRig dry run checks each layer's role and side.
    - Output: `parts/` + `parts.json`, ready for `build-rig.sh`.
-4. `selftest_ingest.py` exercises all of this on the original mannequin (cells, loose, files, plus
+4. **Rig-ready master lifecycle** (`register_master.py`): `propose --ingest <PASS rig-ready dir> --id <id>`
+   copies the candidate to `revisions/<id>/master.png`, writes the approval review (historical vs candidate ×3,
+   phone size, changed pixels) to `MEDIA_DIR/review/anime-in-bits/masters/<id>/` and registers it
+   `pending_user_review`. `approve --id <id> --by user` is run only after the user approves that review.
+   `build-rig.sh` calls `check` and refuses rig-ready layers whose master is not approved (exit 4; set
+   `RIG_LIBRARY`). The historical master is never modified. Identity guards in rig-ready ingest: silhouette
+   IoU against the historical master (spec `rig_ready.identity`), master palette, per-region change shares.
+   Byakuya Bankai: decided rig-ready (user, 2026-12-04), new master id `byakuya-bankai-rigready-r1`.
+5. `selftest_ingest.py` exercises all of this on the original mannequin (cells, loose, files, plus
    missing, off-palette, joint-gap and edited-master cases). `tools/test/rig-ingest.test.ts` runs it.
 
 Sides: `l`/`r` are the character's own sides. A figure facing **left** shows its left side (`l`) to

@@ -10,6 +10,10 @@ RIGBY_DIR=${RIGBY_DIR:-"$LOCALAPPDATA/creator-studio/rigby2d/v0.6.2"}
 PY=${PYTHON:-python}
 case "$(echo "$OUT" | tr '\\' '/' | tr 'A-Z' 'a-z')" in *creator-studio-media*) echo 'forbidden path' >&2; exit 2;; esac
 [ -e "$OUT" ] && { echo "exists: $OUT" >&2; exit 2; }
+# rig-ready layers need a user-approved master (register_master.py); historical layers pass
+if grep -q '"mode": "rig-ready"' "$LAYERS/parts.json"; then
+  "$PY" "$HERE/register_master.py" check --library "${RIG_LIBRARY:?set RIG_LIBRARY=<MEDIA_DIR>/library/anime-in-bits}" --parts "$LAYERS/parts.json" || exit 4
+fi
 [ "$(git -C "$RIGBY_DIR" rev-parse HEAD)" = 5ff59363a6d85ee125d3dd7f94b84fcc2280ad45 ] || { echo 'Rigby2D is not the pinned v0.6.2 commit' >&2; exit 2; }
 w() { if command -v cygpath >/dev/null; then cygpath -w "$1"; else echo "$1"; fi; }
 mkdir -p "$OUT/parts"

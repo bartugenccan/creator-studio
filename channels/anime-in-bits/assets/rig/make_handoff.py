@@ -200,10 +200,8 @@ One artwork sheet (recommended) or one PNG per layer.
   uniform parts, alternates and pose layers must be canvas-size; the ingest rejects ambiguous placement.
 - Integer pixel scale (x1-x12) is detected and reduced to native; colours are snapped to the master palette.
 
-## Master mode (choose one)
-- **historical**: the rest layers, stacked, reproduce `00-master.png` pixel for pixel.
-- **rig-ready**: improvements are allowed. The stacked result becomes a new master
-  (`{rigready}`), which you approve separately. The historical master is not changed.
+## Master mode
+{mode_block}
 
 ## Canvas, pixels, sides
 - Canvas {W}x{H}, every layer the same size, the figure in the same place as the master.
@@ -281,10 +279,27 @@ def main():
         ar.append(f"| `{x.get('name', n)}` | {x['requirement']}. {x.get('fallback', '')} |")
     pr = '\n'.join(f"- **{p['id']}** ({', '.join('`pose_' + p['id'] + '/' + n + '`' for n in p['layers'])}): {p['requirement']} "
                    f"Joints: {', '.join(f'{k} {v[0]},{v[1]}' for k, v in p['joints'].items())}." for p in spec.get('poses', [])) or 'none'
-    (out / 'README.md').write_text(README.format(
+    rr = spec.get('rig_ready')
+    if spec.get('decided_mode') == 'rig-ready' and rr:
+        g = rr['identity']
+        mode_block = (f"**Decided: rig-ready** ({rr['decision']}).\n\n"
+                      f"The stacked rest layers become the new master `{rr['master_id']}`. It is used only after "
+                      f"{rr['use_only_after']}. `00-master.png` stays the identity reference and is never edited.\n\n"
+                      "- May improve: " + '; '.join(rr['may_improve']) + "\n"
+                      "- Must keep: " + '; '.join(rr['must_keep']) + "\n"
+                      "- Priorities, in order: " + '; '.join(rr['priorities']) + "\n"
+                      f"- Automatic identity guard: silhouette overlap (IoU) with `00-master.png` >= {g['min_silhouette_iou']} "
+                      f"(below {g['warn_silhouette_iou']} is flagged for review); colours from the master palette; every changed "
+                      "region is listed in the approval review.\n"
+                      "- Because the art may differ from the master, deliver every layer aligned (sheet cells or canvas-size files).")
+    else:
+        mode_block = ("Choose one:\n- **historical**: the rest layers, stacked, reproduce `00-master.png` pixel for pixel.\n"
+                      f"- **rig-ready**: improvements are allowed. The stacked result becomes a new master (`{spec['id'].replace('-rig-', '-rigready-')}`), "
+                      "which is approved separately. The historical master is not changed.")
+    (out / 'README.md').write_text(README.format(mode_block=mode_block,
         character=spec['character'], form=spec['form'], id=spec['id'], W=W, H=H, scale=a.sheet_scale,
         cols=smap['cells'][-1]['col'] + 1 if len(smap['cells']) < 6 else 6, rows=smap['cells'][-1]['row'] + 1,
-        rigready=spec['id'].replace('-rig-', '-rigready-'), facing=spec['facing'], sides_note=spec['sides_note'],
+        facing=spec['facing'], sides_note=spec['sides_note'],
         layer_rows=lr, ov=spec['overlap_px'], joint_rows=jr, alt_rows='\n'.join(ar) or '| - | none |',
         wrist=tuple(spec['joints'].get('wrist_' + spec.get('near_side', 'l'), ())),
         pose_rows=pr), encoding='utf8')

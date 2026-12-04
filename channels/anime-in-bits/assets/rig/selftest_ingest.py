@@ -140,9 +140,28 @@ def main():
     res['edit-historical'] = run(base + ['--layers-dir', str(vd), '--out', str(work / 'o-edit-h')])
     res['edit-rigready'] = run(base + ['--layers-dir', str(vd), '--mode', 'rig-ready', '--out', str(work / 'o-edit-r')])
 
+    # rig-ready lifecycle: propose (pending) -> build gate refuses -> user approval -> gate passes
+    reg = work / 'library.json'
+    reg.write_text(json.dumps({'channel': 'anime-in-bits', 'items': [{'id': 'mq-master', 'kind': 'form', 'approval': 'approved_internal',
+        'rights': {'status': 'VERIFIED', 'usage': 'test'}, 'path': 'm/master.png', 'sha256': spec['master']['sha256'], 'dimensions': [W, H]}]}))
+    rm = [sys.executable, str(HERE / 'register_master.py')]
+    common = ['--library', str(lib), '--registry', str(reg)]
+    cyc = {}
+    cyc['propose'] = subprocess.run(rm + ['propose', *common, '--ingest', str(work / 'o-edit-r'), '--id', 'mq-rigready-r1',
+                                          '--review-root', str(work / 'review')], capture_output=True, text=True).returncode == 0
+    gate = lambda: subprocess.run(rm + ['check', *common, '--parts', str(work / 'o-edit-r/parts.json')], capture_output=True, text=True).returncode
+    cyc['gate_blocks_pending'] = gate() != 0
+    cyc['approve_needs_user'] = subprocess.run(rm + ['approve', *common, '--id', 'mq-rigready-r1', '--by', 'claude'], capture_output=True).returncode != 0
+    cyc['approve'] = subprocess.run(rm + ['approve', *common, '--id', 'mq-rigready-r1', '--by', 'user'], capture_output=True).returncode == 0
+    cyc['gate_passes_approved'] = gate() == 0
+    cyc['historical_untouched'] = hashlib.sha256((lib / 'm/master.png').read_bytes()).hexdigest() == spec['master']['sha256']
+    cyc['review_sheets'] = (work / 'review/compare-x3.png').exists() and (work / 'review/compare-phone.png').exists()
+    cyc['iou_reported'] = 'silhouette IoU' in (work / 'o-edit-r/report.md').read_text(encoding='utf8')
+
     expect = {'cells': 0, 'loose': 0, 'files': 0, 'missing': 1, 'offpalette': 1, 'gap': 1, 'edit-historical': 1, 'edit-rigready': 0}
     summary = {k: (res[k][0] == v) for k, v in expect.items()}
     summary['handoff'] = res['handoff']
+    summary.update({'master_' + k: v for k, v in cyc.items()})
     summary['cells_exact'] = res['cells'][0] == 0 and json.loads((work / 'o-cells/report.json').read_text())['composite_diff_px'] == 0
     print(json.dumps({'ok': all(summary.values()), 'checks': summary,
                       'details': {k: v[1] for k, v in res.items() if k != 'handoff'}}))
