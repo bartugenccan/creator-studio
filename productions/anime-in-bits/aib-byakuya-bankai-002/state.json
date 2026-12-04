@@ -1,0 +1,401 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "aib-byakuya-bankai-002",
+  "channel": "anime-in-bits",
+  "title": "Byakuya's Bankai: Senbonzakura Kageyoshi Explained",
+  "format": "anime-explainer",
+  "fixture": false,
+  "stage": 19,
+  "paused": false,
+  "created_at": "2026-12-04T14:37:41.594Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-12-04",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-12-04"
+    },
+    "G2": {
+      "gate": "G2",
+      "approved_at": "2026-12-04T17:13:38.044Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "script.v3.md": "06b453ab2e7cd4d01f0d46fa788ec367401b39aac743e4228724a2461b4e177c",
+        "review-script-doctor.md": "1906f6160ee42ded89f6eaa2179324cb85fb3c74036660b3f94c1cdfa933cca2",
+        "review-viewer.md": "fa2fa2b5669cbc39d8d22a356a8ddc2df8ad00edb87dc584e50c0af9494c29d4",
+        "script-review.md": "8549d10149f679b8761c64d4992aea74d585a2dcab78438153c1bf4edfc5ddb1"
+      },
+      "note": "User approved V2 and storyboard with the specified minor refinements, and directed proceeding through gates once applied. V3 preserves the hook and payoff, adds arc context and the attributed Episode 58 doubling, and keeps the approved release direction."
+    },
+    "G3": {
+      "gate": "G3",
+      "approved_at": "2026-12-04T17:22:32.834Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "words.json": "0b0d595178a9256c7cb938371515c681e33314f33867c59f5fdbb4360089039d",
+        "transcript.md": "1cd29665682f534e888d773aa6224bb961e6df8dd54227db0069c544bf2da290",
+        "narration-deviations.md": "090a7d1d7abc1ad2ad129c71050ba4d759b4013dfbb9a3924d6774e21f66e311",
+        "media:audio/raw/anime-script.v3.wav": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55"
+      },
+      "note": "User approved the full V3-profile 59.953938-second narration for picture editing after listening; provider-aligned 134 canonical words, zero script deviations."
+    }
+  },
+  "waivers": [],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-12-04T14:37:41.594Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-12-04T14:37:41.623Z",
+      "type": "started",
+      "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-04T14:40:12.590Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
+    },
+    {
+      "at": "2026-12-04T14:40:48.113Z",
+      "type": "advance",
+      "detail": "5 → 6 script-draft"
+    },
+    {
+      "at": "2026-12-04T14:40:48.841Z",
+      "type": "advance",
+      "detail": "6 → 7 script-review"
+    },
+    {
+      "at": "2026-12-04T14:42:33.666Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-04T15:25:05.209Z",
+      "type": "audit",
+      "detail": "viewer-critic: rejected (35 değişiklik, 34 ihlal)"
+    },
+    {
+      "at": "2026-12-04T15:28:18.188Z",
+      "type": "audit",
+      "detail": "viewer-critic: rejected (5 değişiklik, 4 ihlal)"
+    },
+    {
+      "at": "2026-12-04T15:32:06.298Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-12-04T16:37:24.792Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-04T16:38:32.691Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-04T17:11:43.073Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-04T17:12:53.411Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-04T17:13:38.044Z",
+      "type": "gate",
+      "detail": "G2 script.v3.md 06b453ab2e7c"
+    },
+    {
+      "at": "2026-12-04T17:13:38.367Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-12-04T17:13:38.682Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-12-04T17:13:39.033Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-12-04T17:13:39.365Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
+    },
+    {
+      "at": "2026-12-04T17:13:55.786Z",
+      "type": "voice_test_generated",
+      "detail": "Anime in Bits · estimated 137, header 55 credits"
+    },
+    {
+      "at": "2026-12-04T17:18:57.223Z",
+      "type": "voice_test_approved",
+      "detail": "Anime audition receipt 9ce64d67e843"
+    },
+    {
+      "at": "2026-12-04T17:19:03.130Z",
+      "type": "voice_generated",
+      "detail": "Anime in Bits · estimated 801, header 320 credits"
+    },
+    {
+      "at": "2026-12-04T17:19:22.314Z",
+      "type": "advance",
+      "detail": "12 → 13 transcription"
+    },
+    {
+      "at": "2026-12-04T17:19:22.630Z",
+      "type": "transcribe",
+      "detail": "Provider alignment imported with canonical name spelling"
+    },
+    {
+      "at": "2026-12-04T17:22:32.836Z",
+      "type": "gate",
+      "detail": "G3 audio/raw/anime-script.v3.wav d39bc1079e64 · sapma 0"
+    },
+    {
+      "at": "2026-12-04T17:22:33.200Z",
+      "type": "advance",
+      "detail": "13 → 14 asset-collection"
+    },
+    {
+      "at": "2026-12-04T17:23:11.503Z",
+      "type": "advance",
+      "detail": "14 → 15 motion-graphics"
+    },
+    {
+      "at": "2026-12-04T17:26:03.380Z",
+      "type": "advance",
+      "detail": "15 → 16 video-assembly"
+    },
+    {
+      "at": "2026-12-04T17:26:39.954Z",
+      "type": "advance",
+      "detail": "16 → 17 audio-post"
+    },
+    {
+      "at": "2026-12-04T17:28:55.261Z",
+      "type": "advance",
+      "detail": "17 → 18 preview"
+    },
+    {
+      "at": "2026-12-04T17:29:13.410Z",
+      "type": "advance",
+      "detail": "18 → 19 quality-control"
+    },
+    {
+      "at": "2026-12-04T17:39:56.297Z",
+      "type": "audit",
+      "detail": "quality-control: rejected (2 değişiklik, 1 ihlal)"
+    },
+    {
+      "at": "2026-12-04T17:59:12.157Z",
+      "type": "audit",
+      "detail": "creative-director: rejected (4 değişiklik, 3 ihlal)"
+    }
+  ],
+  "runs": [
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-04T14-41-01-299Z-32346b",
+      "started_at": "2026-12-04T14:41:01.300Z",
+      "ended_at": "2026-12-04T14:42:33.663Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-04T14-42-34-433Z-a383ac",
+      "started_at": "2026-12-04T14:42:34.434Z",
+      "ended_at": "2026-12-04T15:25:05.208Z",
+      "result": "rejected",
+      "changed": [
+        "repo:.claude/agents/creative-director.md",
+        "repo:.claude/agents/motion-graphics.md",
+        "repo:.claude/agents/quality-control.md",
+        "repo:.claude/agents/research-agent.md",
+        "repo:.claude/agents/script-doctor.md",
+        "repo:.claude/agents/scriptwriter.md",
+        "repo:.claude/agents/sound-designer.md",
+        "repo:.claude/agents/utility-worker.md",
+        "repo:.claude/agents/video-editor.md",
+        "repo:.claude/agents/viewer-critic.md",
+        "repo:.claude/skills/creator-anime-in-bits/SKILL.md",
+        "repo:.claude/skills/produce/SKILL.md",
+        "repo:.codex/agents/creative-director.toml",
+        "repo:.codex/agents/idea-evaluator.toml",
+        "repo:.codex/agents/motion-graphics.toml",
+        "repo:.codex/agents/quality-control.toml",
+        "repo:.codex/agents/research-agent.toml",
+        "repo:.codex/agents/script-doctor.toml",
+        "repo:.codex/agents/scriptwriter.toml",
+        "repo:.codex/agents/sound-designer.toml",
+        "repo:.codex/agents/utility-worker.toml",
+        "repo:.codex/agents/video-editor.toml",
+        "repo:.codex/agents/viewer-critic.toml",
+        "repo:.codex/config.toml",
+        "repo:AGENTS.md",
+        "repo:CLAUDE.md",
+        "repo:config/model-routing.json",
+        "repo:docs/model-routing.md",
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-viewer.md",
+        "repo:tools/src/cli.ts",
+        "repo:tools/src/routing.ts",
+        "repo:tools/src/stages.ts",
+        "repo:tools/src/usage.ts",
+        "repo:tools/test/routing.test.ts",
+        "repo:tools/test/usage.test.ts"
+      ],
+      "violations": [
+        "izin dışı değişiklik: repo:.claude/agents/creative-director.md",
+        "izin dışı değişiklik: repo:.claude/agents/motion-graphics.md",
+        "izin dışı değişiklik: repo:.claude/agents/quality-control.md",
+        "izin dışı değişiklik: repo:.claude/agents/research-agent.md",
+        "izin dışı değişiklik: repo:.claude/agents/script-doctor.md",
+        "izin dışı değişiklik: repo:.claude/agents/scriptwriter.md",
+        "izin dışı değişiklik: repo:.claude/agents/sound-designer.md",
+        "izin dışı değişiklik: repo:.claude/agents/utility-worker.md",
+        "izin dışı değişiklik: repo:.claude/agents/video-editor.md",
+        "izin dışı değişiklik: repo:.claude/agents/viewer-critic.md",
+        "izin dışı değişiklik: repo:.claude/skills/creator-anime-in-bits/SKILL.md",
+        "izin dışı değişiklik: repo:.claude/skills/produce/SKILL.md",
+        "izin dışı değişiklik: repo:.codex/agents/creative-director.toml",
+        "izin dışı değişiklik: repo:.codex/agents/idea-evaluator.toml",
+        "izin dışı değişiklik: repo:.codex/agents/motion-graphics.toml",
+        "izin dışı değişiklik: repo:.codex/agents/quality-control.toml",
+        "izin dışı değişiklik: repo:.codex/agents/research-agent.toml",
+        "izin dışı değişiklik: repo:.codex/agents/script-doctor.toml",
+        "izin dışı değişiklik: repo:.codex/agents/scriptwriter.toml",
+        "izin dışı değişiklik: repo:.codex/agents/sound-designer.toml",
+        "izin dışı değişiklik: repo:.codex/agents/utility-worker.toml",
+        "izin dışı değişiklik: repo:.codex/agents/video-editor.toml",
+        "izin dışı değişiklik: repo:.codex/agents/viewer-critic.toml",
+        "izin dışı değişiklik: repo:.codex/config.toml",
+        "izin dışı değişiklik: repo:AGENTS.md",
+        "izin dışı değişiklik: repo:CLAUDE.md",
+        "izin dışı değişiklik: repo:config/model-routing.json",
+        "izin dışı değişiklik: repo:docs/model-routing.md",
+        "izin dışı değişiklik: repo:tools/src/cli.ts",
+        "izin dışı değişiklik: repo:tools/src/routing.ts",
+        "izin dışı değişiklik: repo:tools/src/stages.ts",
+        "izin dışı değişiklik: repo:tools/src/usage.ts",
+        "izin dışı değişiklik: repo:tools/test/routing.test.ts",
+        "izin dışı değişiklik: repo:tools/test/usage.test.ts"
+      ]
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-04T15-25-29-434Z-2e89ae",
+      "started_at": "2026-12-04T15:25:29.435Z",
+      "ended_at": "2026-12-04T15:28:18.186Z",
+      "result": "rejected",
+      "changed": [
+        "repo:config/model-routing.json",
+        "repo:docs/model-routing.md",
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-viewer.md",
+        "repo:tools/src/usage.ts",
+        "repo:tools/test/usage.test.ts"
+      ],
+      "violations": [
+        "izin dışı değişiklik: repo:config/model-routing.json",
+        "izin dışı değişiklik: repo:docs/model-routing.md",
+        "izin dışı değişiklik: repo:tools/src/usage.ts",
+        "izin dışı değişiklik: repo:tools/test/usage.test.ts"
+      ]
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-04T16-36-20-461Z-b8e010",
+      "started_at": "2026-12-04T16:36:20.462Z",
+      "ended_at": "2026-12-04T16:37:24.790Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-04T16-37-25-317Z-4f27d9",
+      "started_at": "2026-12-04T16:37:25.318Z",
+      "ended_at": "2026-12-04T16:38:32.689Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-04T17-10-34-010Z-d04fbc",
+      "started_at": "2026-12-04T17:10:34.011Z",
+      "ended_at": "2026-12-04T17:11:43.071Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-04T17-11-43-592Z-d7ad05",
+      "started_at": "2026-12-04T17:11:43.593Z",
+      "ended_at": "2026-12-04T17:12:53.409Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "quality-control",
+      "snapshot_id": "2026-12-04T17-36-11-192Z-9e666d",
+      "started_at": "2026-12-04T17:36:11.193Z",
+      "ended_at": "2026-12-04T17:39:56.294Z",
+      "result": "rejected",
+      "changed": [
+        "media:productions/anime-in-bits/aib-byakuya-bankai-002/audio/byakuya-bankai.mp3",
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/qc-report.md"
+      ],
+      "violations": [
+        "izin dışı değişiklik: media:productions/anime-in-bits/aib-byakuya-bankai-002/audio/byakuya-bankai.mp3"
+      ]
+    },
+    {
+      "agent": "creative-director",
+      "snapshot_id": "2026-12-04T17-52-03-912Z-7d0e6d",
+      "started_at": "2026-12-04T17:52:03.913Z",
+      "ended_at": "2026-12-04T17:59:12.155Z",
+      "result": "rejected",
+      "changed": [
+        "repo:channels/anime-in-bits/assets/byakuya-neck-r3.py",
+        "repo:channels/anime-in-bits/library.json",
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/director-notes.md",
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/render-internal-reveal.ts"
+      ],
+      "violations": [
+        "izin dışı değişiklik: repo:channels/anime-in-bits/assets/byakuya-neck-r3.py",
+        "izin dışı değişiklik: repo:channels/anime-in-bits/library.json",
+        "izin dışı değişiklik: repo:productions/anime-in-bits/aib-byakuya-bankai-002/render-internal-reveal.ts"
+      ]
+    }
+  ]
+}

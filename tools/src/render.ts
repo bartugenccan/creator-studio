@@ -16,11 +16,11 @@ import { requireCutsInSilence } from './pauses.ts';
 import { type Config, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
 import type { State } from './state.ts';
 import { fail, fileExists, nowIso, sha256FileSync, toPosix, writeJson } from './util.ts';
-import { FORMAT_PROFILES } from './formats.ts';
+import { FORMAT_PROFILES, formatProfile, type FormatProfile } from './formats.ts';
 
 export const PREVIEW = 'render/preview.mp4';
 export const FINAL = 'render/final.mp4';
-/** Bu ffmpeg montajı uzun 16:9 hattıdır (AI ve C&C uzun video); dikey C&C Remotion'da render edilir. Değerler format profilinden. */
+/** Varsayılan uzun format; Anime in Bits dikey çıktı profilini kullanır. */
 export const FPS = FORMAT_PROFILES['long-16x9'].fps;
 const W = FORMAT_PROFILES['long-16x9'].width;
 const H = FORMAT_PROFILES['long-16x9'].height;
@@ -65,14 +65,16 @@ function perspectiveZoom(z: string, ax: number, ay: number, evalMode: 'init' | '
  * aynı görselde sabit zoom ile push aynı kadraj formülünü kullanır, sahne sınırında sıçrama olmaz).
  * `tag`: blur geçişindeki iç etiketlerin öneki (filtre grafiğinde tekil olmalı).
  */
-export function sceneFilter(vis: Visual, frames: number, opts: { still?: boolean; tag?: string } = {}): string {
+export function sceneFilter(vis: Visual, frames: number, opts: { still?: boolean; tag?: string; profile?: FormatProfile; limitedRange?: boolean } = {}): string {
+  const { width: W, height: H, fps: FPS } = opts.profile ?? FORMAT_PROFILES['long-16x9'];
   const still = !!opts.still;
   const hold = !!vis.freeze || still;
   const big = still || !!vis.push;
   const cw = big ? W * 2 : W;
   const ch = big ? H * 2 : H;
   // hold: yalnız `in` anındaki tek kare alınır (sonraki kareler hiç kullanılmaz), tpad sahne boyunca tutar.
-  const f: string[] = [...(hold ? ['trim=end_frame=1'] : []), `scale=${cw}:${ch}:force_original_aspect_ratio=decrease`, `pad=${cw}:${ch}:(ow-iw)/2:(oh-ih)/2:color=black`, 'setsar=1'];
+  const range = opts.limitedRange ? ':out_range=tv' : '';
+  const f: string[] = [...(hold ? ['trim=end_frame=1'] : []), `scale=${cw}:${ch}:force_original_aspect_ratio=decrease${range}`, `pad=${cw}:${ch}:(ow-iw)/2:(oh-ih)/2:color=black`, 'setsar=1'];
   const [ax, ay] = ANCHORS[vis.anchor ?? 'center'];
   const zoomed = vis.zoom !== undefined && vis.zoom > 1;
   if (!big && zoomed) f.push(`crop=${W}/${vis.zoom}:${H}/${vis.zoom}:(iw-ow)*${ax}:(ih-oh)*${ay}`, `scale=${W}:${H}`, 'setsar=1');
@@ -99,7 +101,8 @@ export function sceneFilter(vis: Visual, frames: number, opts: { still?: boolean
   }
   f.push('format=yuv420p');
   if (vis.letterbox) {
-    f.push(`drawbox=x=0:y=0:w=iw:h=${LETTERBOX_BAR}:color=black:t=fill`, `drawbox=x=0:y=ih-${LETTERBOX_BAR}:w=iw:h=${LETTERBOX_BAR}:color=black:t=fill`);
+    const bar = Math.round((H - W / 2.39) / 2);
+    f.push(`drawbox=x=0:y=0:w=iw:h=${bar}:color=black:t=fill`, `drawbox=x=0:y=ih-${bar}:w=iw:h=${bar}:color=black:t=fill`);
   }
   const pad = vis.freeze ? (frames / FPS + 1).toFixed(3) : '0.2';
   f.push(`tpad=stop_mode=clone:stop_duration=${pad}`, `trim=end_frame=${frames}`, 'setpts=PTS-STARTPTS');
@@ -107,12 +110,15 @@ export function sceneFilter(vis: Visual, frames: number, opts: { still?: boolean
 }
 
 /** Sahne sınırları kareye yuvarlanır; toplam kare = round(total·FPS), kayma birikmez. */
-export function frameSplit(timings: Timing[], total: number): number[] {
-  const edges = [...timings.map((t) => Math.round(t.start * FPS)), Math.round(total * FPS)];
+export function frameSplit(timings: Timing[], total: number, fps = FPS): number[] {
+  const edges = [...timings.map((t) => Math.round(t.start * fps)), Math.round(total * fps)];
   return timings.map((_, i) => edges[i + 1]! - edges[i]!);
 }
 
-export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opts: { preset?: X264Preset; chunkScenes?: number } = {}): RenderResult {
+export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'> & Partial<Pick<State, 'format'>>, opts: { preset?: X264Preset; chunkScenes?: number } = {}): RenderResult {
+  const verticalAnime = s.channel === 'anime-in-bits' && s.format === 'anime-explainer';
+  const profile = verticalAnime ? formatProfile(s.channel, s.format) : FORMAT_PROFILES['long-16x9'];
+  const { width: W, height: H, fps: FPS } = profile;
   const v = validateManifest(cfg, s);
   if (!v.ok || !v.plan) fail(`Render yapılmaz; manifest/edit-plan doğrulaması geçmedi:\n- ${v.problems.join('\n- ')}`);
   const plan = v.plan;
@@ -130,7 +136,7 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
   if (!fileExists(narration)) fail(`Anlatım dosyası yok: ${plan.narration} (önce cs audio-post)`);
   requireCutsInSilence(cfg, s, plan, wr.words.words);
 
-  const frames = frameSplit(t.timings, t.total);
+  const frames = frameSplit(t.timings, t.total, FPS);
   const totalFrames = frames.reduce((a, b) => a + b, 0);
   if (frames.some((f) => f <= 0)) fail(`Bir sahne bir kareden kısa: ${t.timings.filter((_, i) => frames[i]! <= 0).map((x) => x.id).join(', ')}`);
   const durationOf = (i: number): number => frames[i]! / FPS;
@@ -194,7 +200,9 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
         const vis = plan.scenes[i]!.visual;
         const src = vis.type === 'own' ? vis.file : vis.type === 'color' ? undefined : rows.get(vis.asset_id!)?.file;
         const still = !!src && IMAGE_EXT.has(extname(src).toLowerCase());
-        chains.push(`[${k}:v]${sceneFilter(vis.type === 'color' ? { type: 'color' } : vis, frames[i]!, { still, tag: `b${k}` })}[v${k}]`);
+        chains.push(`[${k}:v]${sceneFilter(vis.type === 'color' ? { type: 'color' } : vis, frames[i]!, {
+          still, tag: `b${k}`, profile, limitedRange: verticalAnime,
+        })}[v${k}]`);
       });
       chains.push(`${ids.map((_, k) => `[v${k}]`).join('')}concat=n=${ids.length}:v=1:a=0[v]`);
       const file = join(work, `chunk-${String(chunks.length).padStart(3, '0')}.mkv`);
@@ -263,6 +271,7 @@ export function renderPreview(cfg: Config, s: Pick<State, 'channel' | 'id'>, opt
       '@GRAPH@',
       '-map', vOut, '-map', '[a]',
       '-c:v', 'libx264', '-preset', opts.preset ?? 'medium', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(FPS),
+      ...(verticalAnime ? ['-color_range', 'tv'] : []),
       '-b:v', '8M', '-maxrate', '12M', '-bufsize', '16M', '-g', String(FPS / 2), '-bf', '2',
       '-c:a', 'aac', '-profile:a', 'aac_low', '-b:a', '384k', '-ar', '48000', '-ac', '2',
       '-movflags', '+faststart', '-f', 'mp4', tmp,

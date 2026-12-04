@@ -1,0 +1,46 @@
+{
+  "schema": "creator-studio/anime-internal-reveal@1",
+  "production": "aib-byakuya-bankai-002",
+  "asset_id": "byakuya-bankai-original-dialogue",
+  "file": "audio/byakuya-bankai.mp3",
+  "sha256": "c8bfc4c492a07363339c9aff250afa0ff6b0296023a14517230100c85cff1eef",
+  "source_url": "https://www.youtube.com/watch?v=MFriLc-kufk",
+  "source_start_seconds": 466,
+  "source_end_seconds": 471,
+  "duration_seconds": 5,
+  "rights_status": "PENDING RIGHTS REVIEW",
+  "intended_use": "internal-review-only",
+  "output": "render/internal-review-bankai.mp4",
+  "narrator_cut": {
+    "before_word": 41,
+    "through_word": 42,
+    "start": 18.285,
+    "end": 20.688
+  },
+  "clip_words": [
+    {
+      "w": "Bankai.",
+      "start": 0.55,
+      "end": 1.24
+    },
+    {
+      "w": "Senbonzakura",
+      "start": 2.24,
+      "end": 3.5
+    },
+    {
+      "w": "Kageyoshi.",
+      "start": 3.5,
+      "end": 4.38
+    }
+  ],
+  "lead_seconds": 0.28,
+  "tail_seconds": 0.52,
+  "gain_db": 7,
+  "motion": {
+    "sink_end": 1.06,
+    "rows_start": 1.58,
+    "rows_full": 4.52
+  },
+  "qa": "Original file decoded, locally transcribed with faster-whisper small Japanese, and checked by waveform. Direct audio input unavailable."
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "creator-studio/edit-plan@1",
+  "production": "aib-byakuya-bankai-002",
+  "narration": "audio/post/narration.wav",
+  "tail_seconds": 0.62,
+  "pauses": [
+    {
+      "before_word": 41,
+      "seconds": 0.6,
+      "cut_at": 18.285
+    },
+    {
+      "before_word": 43,
+      "seconds": 0.45,
+      "cut_at": 20.688
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "words": [
+        0,
+        11
+      ],
+      "visual": {
+        "type": "own",
+        "file": "motion/episode-picture-r3.mp4",
+        "in": 0
+      }
+    },
+    {
+      "id": "ritual",
+      "words": [
+        12,
+        42
+      ],
+      "visual": {
+        "type": "own",
+        "file": "motion/episode-picture-r3.mp4",
+        "in": 5.1
+      }
+    },
+    {
+      "id": "blade-rows",
+      "words": [
+        43,
+        69
+      ],
+      "visual": {
+        "type": "own",
+        "file": "motion/episode-picture-r3.mp4",
+        "in": 21.3
+      }
+    },
+    {
+      "id": "defense-and-pursuit",
+      "words": [
+        70,
+        98
+      ],
+      "visual": {
+        "type": "own",
+        "file": "motion/episode-picture-r3.mp4",
+        "in": 34.2
+      }
+    },
+    {
+      "id": "hand-guidance",
+      "words": [
+        99,
+        120
+      ],
+      "visual": {
+        "type": "own",
+        "file": "motion/episode-picture-r3.mp4",
+        "in": 46.8
+      }
+    },
+    {
+      "id": "payoff",
+      "words": [
+        121,
+        133
+      ],
+      "visual": {
+        "type": "own",
+        "file": "motion/episode-picture-r3.mp4",
+        "in": 56.666666666666664
+      }
+    }
+  ]
+}

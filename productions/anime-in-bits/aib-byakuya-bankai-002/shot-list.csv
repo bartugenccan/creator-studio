@@ -1,0 +1,9 @@
+shot_id,scene,narration_ref,visual_type,description,needs_external,fallback,notes
+010,S01,Byakuya drops his sword,own,"Byakuya and Shikai Ichigo orient the duel; match grip to dropping weapon",no,,"Approved Byakuya neck revision and Sōkyoku plate"
+020,S02,In the Soul Society arc,own,"Quick challenge context with existing Shikai silhouette and intact sword",no,,"Soul Society cue; scarf absent"
+021,S02,"On Sōkyoku Hill, Byakuya lets",own,"Overhead right-hand release to ground-level sword sink and two-stage dim",no,,"Dedicated solid katana/guard; ripple and hold"
+030,S03,Two rows of giant swords,own,"Two receding rows, foreground edge cropped, staged rise and full hold",no,,"New blade art; grounded bases and restrained glints"
+031,S03,Light glints off their edges,own,"Fracture sheds an angular edge; follow the glint into a ribbon",no,,"Metallic slivers, petal appearance from light"
+040,S04,Byakuya can move the blades,own,"Hands at rest; compress fragments into a shield and show multidirectional attack",no,,"Ichigo still in Shikai"
+050,S05,Later Ichigo’s own Bankai lets,own,"Later form cue, hand direction and illustrated twofold crossing speed",no,,"Use existing Bankai Ichigo; illustrate Byakuya’s spoken claim"
+060,S06,One sword goes into the ground,own,"Echo the empty hand, reveal incoming paths in one readable wide",no,,"Hold the last beat through narration"

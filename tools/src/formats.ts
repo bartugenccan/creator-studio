@@ -29,6 +29,10 @@ const VERTICAL_FORMATS: Partial<Record<Channel, readonly string[]>> = {
 
 /** Prodüksiyonun (kanal + idea formatı) çıktı profili. Bilinmeyen format uzun 16:9'a düşer (mevcut davranış). */
 export function formatProfile(channel: Channel, format?: string | null): FormatProfile {
+  // Anime Shorts retain narration-led pacing within YouTube's three-minute vertical limit.
+  if (channel === 'anime-in-bits' && format === 'anime-explainer') {
+    return { ...FORMAT_PROFILES['short-9x16'], maxDuration: 180 };
+  }
   return format && VERTICAL_FORMATS[channel]?.includes(format) ? FORMAT_PROFILES['short-9x16'] : FORMAT_PROFILES['long-16x9'];
 }
 

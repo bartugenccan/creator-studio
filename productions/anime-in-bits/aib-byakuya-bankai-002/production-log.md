@@ -1,0 +1,51 @@
+---
+production: aib-byakuya-bankai-002
+date: 2026-12-04
+---
+
+# Production log
+
+| Session | Time recorded | Work | Actual external cost |
+|---|---|---|---|
+| Canon and script through asset review | Opened 17:37:41 TRT; checks finished around 18:36 TRT (~58 minutes elapsed through this checkpoint, including review and waiting) | G1 and start, Episode 58 source pass, scripted seven claims, ran two independent review roles, drafted atmospheric storyboard and pronunciation sample, corrected and registered Byakuya library derivatives, inspected native and phone QA | $0; 0 ElevenLabs credits; 0 PixelLab credits |
+
+| Reuse or new asset | Status |
+|---|---|
+| Episode 58 release stills from the pilot | Reused for research proofing; supplemented with sampled episode frames for the drop, swords and impact. References never enter production media. |
+| Pilot Byakuya pixels and idle algorithm | Reused as the basis for one revised standing sprite and four idle frames. Manual corrections: head lowered, exposed neck shortened, jaw and neck shading redrawn, collar folds rebuilt. |
+| Pilot throat panel and blade | Reused as source of one revised reaction panel and one gap-preserving blade overlay. The neutral portrait is a separate transparent derivative. |
+| Shikai Ichigo, Sōkyoku Hill, existing pixel FX and narration profile | Intended reuse in draft storyboard. The hill was used in the phone QA proof. The script has not reached G2. |
+| New release pose, weapons, dark atmosphere and fragment effects | Specified in the draft storyboard; animation and episode media remain after the script gate. |
+
+No synthesis request or publication activity. Stage 8 is the current checkpoint. The sample text is ready for the normal cost estimate and the later paid-call approval. No background music is planned.
+
+The user approved the shorter Byakuya neck look after seeing the new comparison on 2026-12-04. Use the revised library art for applicable internal scenes.
+
+## Script V2 editorial pass
+
+Read the four-page Tuan Le PDF directly. Rescoped the narration to release, material, defense/offense, hand acceleration and payoff. Supplemented Episode 58 canon evidence and ran both required independent V2 script reviews with clean audits. Updated the storyboard, audition text and channel skill. The voice and art production gates are pending. Actual external cost for the revision: $0 and 0 credits. The independent review panel took approximately two minutes. Earlier editorial reading and writing time was not clocked separately.
+
+## V3 production pass
+
+- User approved the V2 script and storyboard with the Soul Society context and Episode 58 doubling refinement. G2 is bound to script.v3.md. Applied the Tuan Le principles documented in director-notes.md.
+- The short audition used 137 estimated credits and returned 55 credits in the provider response header. After the listening approval, one full take used an 801-credit ceiling and returned 320 credits. Combined reported consumption 375 credits. No extra requests.
+- Full take: 59.953938 s, 48 kHz PCM WAV, 134 canonical provider-aligned words, zero reported deviations. User approved the recording and G3 is bound to the WAV and alignment. Voice remains Flint, approved Multilingual v2 profile. No speed processing.
+- The normal audio-post measured −14.81 LUFS and −1.5 dBTP. Peak-constrained loudness normalization left duration intact. In the edit, holds of 0.85 s and 0.45 s use measured silence at source 18.285 and 20.688 s.
+- Reused pilot Shikai and Bankai Ichigo idles, the Sōkyoku art, the approved compact Byakuya and his four idles, separate neutral portrait, shared pixel canvas, and the existing timed caption style and font.
+- New episode artwork: narrow point-down Senbonzakura with open guard, closed and open pixel right-hand pose, bevelled giant blade, sharp blade sliver, indigo ground and sink layers, and original controlled fragment paths. Manual corrections grounded the boots and near giant blades after the first proof and changed the dissolve into a hard-edged fracture.
+- The earlier voice estimate invocation was rejected by automatic review before execution. The ceiling was calculated from the exact speech payload and the live checked rate. The full paid call ran once after separate explicit authorization.
+
+- The first assembly exposed a landscape canvas and full-range encoding in the legacy FFmpeg renderer. The scoped Anime path now follows its vertical profile and outputs limited-range yuv420p. Cost & Culture keeps its existing short profile. The Anime profile allows the verified longer Shorts format, so this cut keeps its natural duration.
+- Bound the final edit to 0.60 s added silence after the sinking and 0.45 s after the name. The initial 0.85 s hold combined with room already in the voice and exceeded the QC silence threshold. Both cuts remain within the same measured silent intervals.
+- Final phone-scale proof caught a detached-looking katana in the earlier wide frame. Added the right arm’s sleeve and finger connection and held the post-drop shot empty-handed.
+- Root and Remotion type checks passed. Targeted format and rendering test suites passed 27 of 27.
+
+## Bankai release r2 (2026-12-04, Claude Code EP, after the Codex handoff)
+
+- User request: fix the neck in close-ups, keep both characters and the pixel style, and make the release feel like the anime (progressive dark, sword sinks, silence, giant rows rising on both sides, scale/depth/camera/light, pink conversion, sound design).
+- Direction: creative-director re-run on Opus/high via `cs route --escalate` (1/1). It appended "Bankai release r2" to director-notes.md. **Audit rejected that run.** The three flagged files (`byakuya-neck-r3.py`, `library.json`, `render-internal-reveal.ts`) were concurrent EP edits made during the run, not agent writes. This is the same root cause as the earlier quality-control rejection, where the user-supplied MP3 was copied in mid-run. Lesson: no EP writes while a sub-agent runs.
+- Neck r3: shading-only change over r2 (jaw cast shadow along the jawline, darker nape, throat rim). Silhouette, collar and face unchanged. Library id `byakuya-neck-r3`, `pending_user_review`. Used only for the scaled release close-ups; idle frames stay r2.
+- Picture: new `BankaiReleaseR2.tsx` behind the opt-in prop `release: 'r2'`. Without the prop, the existing preview and r1 internal copy reproduce unchanged. Cues A1–A10 are mapped from words (public) or the internal reveal. The dither darkening read as a grid at 6×, so the director's fallback was used: posterized bands plus a closing light pool. Captions move to 1656 px from the A2 cut.
+- Sound: `make-release-sfx.ts` generates free ffmpeg synthesis from the same cues (grind/wind, hard cut to digital silence A1→A2 measured −91 dB, 40 Hz swell, row thuds, R0 boom, shimmer, shing, shatter + tinks, swarm rustle). No music, no paid service.
+- Render: `render-internal-reveal.ts --rev r2` → `render/internal-review-bankai-r2.mp4` (internal only, PENDING RIGHTS REVIEW). r1 copy and public preview untouched.
+- Open: sound-design-plan.md / audio-cue-sheet.csv still say "no SFX" (needs sound-designer pass or user decision); the public-narration r2 preview is not rendered yet; G4 not requested.

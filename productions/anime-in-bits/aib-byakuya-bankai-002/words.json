@@ -1,0 +1,679 @@
+{
+  "schema": "creator-studio/words@1",
+  "audio": "audio/raw/anime-script.v3.wav",
+  "audio_sha256": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55",
+  "model": "eleven_multilingual_v2/with-timestamps",
+  "language": "en",
+  "words": [
+    {
+      "w": "Byakuya",
+      "start": 0,
+      "end": 0.755
+    },
+    {
+      "w": "drops",
+      "start": 0.836,
+      "end": 1.184
+    },
+    {
+      "w": "his",
+      "start": 1.231,
+      "end": 1.358
+    },
+    {
+      "w": "sword.",
+      "start": 1.405,
+      "end": 2.009
+    },
+    {
+      "w": "So",
+      "start": 2.229,
+      "end": 2.403
+    },
+    {
+      "w": "why",
+      "start": 2.461,
+      "end": 2.682
+    },
+    {
+      "w": "is",
+      "start": 2.74,
+      "end": 2.856
+    },
+    {
+      "w": "Ichigo",
+      "start": 2.937,
+      "end": 3.379
+    },
+    {
+      "w": "the",
+      "start": 3.437,
+      "end": 3.506
+    },
+    {
+      "w": "one",
+      "start": 3.587,
+      "end": 3.738
+    },
+    {
+      "w": "in",
+      "start": 3.773,
+      "end": 3.866
+    },
+    {
+      "w": "danger?",
+      "start": 3.947,
+      "end": 4.621
+    },
+    {
+      "w": "In",
+      "start": 5.097,
+      "end": 5.259
+    },
+    {
+      "w": "the",
+      "start": 5.306,
+      "end": 5.387
+    },
+    {
+      "w": "Soul",
+      "start": 5.457,
+      "end": 5.77
+    },
+    {
+      "w": "Society",
+      "start": 5.875,
+      "end": 6.49
+    },
+    {
+      "w": "arc,",
+      "start": 6.571,
+      "end": 6.896
+    },
+    {
+      "w": "Ichigo",
+      "start": 6.931,
+      "end": 7.407
+    },
+    {
+      "w": "breaks",
+      "start": 7.488,
+      "end": 7.825
+    },
+    {
+      "w": "through",
+      "start": 7.872,
+      "end": 8.15
+    },
+    {
+      "w": "Byakuya’s",
+      "start": 8.208,
+      "end": 8.928
+    },
+    {
+      "w": "first",
+      "start": 8.998,
+      "end": 9.288
+    },
+    {
+      "w": "release",
+      "start": 9.369,
+      "end": 9.88
+    },
+    {
+      "w": "and",
+      "start": 9.996,
+      "end": 10.194
+    },
+    {
+      "w": "presses",
+      "start": 10.263,
+      "end": 10.716
+    },
+    {
+      "w": "him",
+      "start": 10.774,
+      "end": 10.971
+    },
+    {
+      "w": "to",
+      "start": 11.157,
+      "end": 11.285
+    },
+    {
+      "w": "use",
+      "start": 11.389,
+      "end": 11.622
+    },
+    {
+      "w": "Bankai.",
+      "start": 11.668,
+      "end": 12.434
+    },
+    {
+      "w": "On",
+      "start": 12.783,
+      "end": 12.968
+    },
+    {
+      "w": "Sōkyoku",
+      "start": 13.05,
+      "end": 13.746
+    },
+    {
+      "w": "Hill,",
+      "start": 13.827,
+      "end": 14.269
+    },
+    {
+      "w": "Byakuya",
+      "start": 14.385,
+      "end": 15.012
+    },
+    {
+      "w": "lets",
+      "start": 15.081,
+      "end": 15.29
+    },
+    {
+      "w": "his",
+      "start": 15.337,
+      "end": 15.441
+    },
+    {
+      "w": "sword",
+      "start": 15.488,
+      "end": 15.882
+    },
+    {
+      "w": "sink",
+      "start": 16.068,
+      "end": 16.358
+    },
+    {
+      "w": "point-first",
+      "start": 16.44,
+      "end": 17.148
+    },
+    {
+      "w": "into",
+      "start": 17.229,
+      "end": 17.461
+    },
+    {
+      "w": "the",
+      "start": 17.531,
+      "end": 17.6
+    },
+    {
+      "w": "ground.",
+      "start": 17.635,
+      "end": 18.204
+    },
+    {
+      "w": "Senbonzakura",
+      "start": 18.506,
+      "end": 19.539
+    },
+    {
+      "w": "Kageyoshi.",
+      "start": 19.632,
+      "end": 20.619
+    },
+    {
+      "w": "Two",
+      "start": 21.037,
+      "end": 21.234
+    },
+    {
+      "w": "rows",
+      "start": 21.316,
+      "end": 21.617
+    },
+    {
+      "w": "of",
+      "start": 21.664,
+      "end": 21.733
+    },
+    {
+      "w": "giant",
+      "start": 21.815,
+      "end": 22.175
+    },
+    {
+      "w": "swords",
+      "start": 22.256,
+      "end": 22.825
+    },
+    {
+      "w": "rise",
+      "start": 22.941,
+      "end": 23.312
+    },
+    {
+      "w": "behind",
+      "start": 23.37,
+      "end": 23.73
+    },
+    {
+      "w": "him,",
+      "start": 23.788,
+      "end": 24.102
+    },
+    {
+      "w": "then",
+      "start": 24.241,
+      "end": 24.555
+    },
+    {
+      "w": "break",
+      "start": 24.694,
+      "end": 24.973
+    },
+    {
+      "w": "apart",
+      "start": 25.031,
+      "end": 25.425
+    },
+    {
+      "w": "into",
+      "start": 25.495,
+      "end": 25.692
+    },
+    {
+      "w": "countless",
+      "start": 25.809,
+      "end": 26.285
+    },
+    {
+      "w": "tiny",
+      "start": 26.331,
+      "end": 26.691
+    },
+    {
+      "w": "blades.",
+      "start": 26.761,
+      "end": 27.434
+    },
+    {
+      "w": "Light",
+      "start": 27.922,
+      "end": 28.212
+    },
+    {
+      "w": "glints",
+      "start": 28.328,
+      "end": 28.723
+    },
+    {
+      "w": "off",
+      "start": 28.804,
+      "end": 28.99
+    },
+    {
+      "w": "their",
+      "start": 29.036,
+      "end": 29.21
+    },
+    {
+      "w": "edges,",
+      "start": 29.257,
+      "end": 29.733
+    },
+    {
+      "w": "making",
+      "start": 29.93,
+      "end": 30.255
+    },
+    {
+      "w": "them",
+      "start": 30.313,
+      "end": 30.453
+    },
+    {
+      "w": "look",
+      "start": 30.499,
+      "end": 30.685
+    },
+    {
+      "w": "like",
+      "start": 30.754,
+      "end": 30.963
+    },
+    {
+      "w": "cherry",
+      "start": 31.021,
+      "end": 31.405
+    },
+    {
+      "w": "blossom",
+      "start": 31.463,
+      "end": 31.881
+    },
+    {
+      "w": "petals.",
+      "start": 31.973,
+      "end": 32.554
+    },
+    {
+      "w": "Byakuya",
+      "start": 33.134,
+      "end": 33.819
+    },
+    {
+      "w": "can",
+      "start": 33.877,
+      "end": 34.005
+    },
+    {
+      "w": "move",
+      "start": 34.075,
+      "end": 34.295
+    },
+    {
+      "w": "the",
+      "start": 34.319,
+      "end": 34.388
+    },
+    {
+      "w": "blades",
+      "start": 34.423,
+      "end": 34.83
+    },
+    {
+      "w": "without",
+      "start": 34.876,
+      "end": 35.178
+    },
+    {
+      "w": "lifting",
+      "start": 35.236,
+      "end": 35.538
+    },
+    {
+      "w": "a",
+      "start": 35.608,
+      "end": 35.631
+    },
+    {
+      "w": "hand.",
+      "start": 35.701,
+      "end": 36.188
+    },
+    {
+      "w": "When",
+      "start": 36.548,
+      "end": 36.746
+    },
+    {
+      "w": "Ichigo",
+      "start": 36.827,
+      "end": 37.315
+    },
+    {
+      "w": "attacks,",
+      "start": 37.373,
+      "end": 38
+    },
+    {
+      "w": "Byakuya",
+      "start": 38.116,
+      "end": 38.754
+    },
+    {
+      "w": "gathers",
+      "start": 38.824,
+      "end": 39.23
+    },
+    {
+      "w": "them",
+      "start": 39.277,
+      "end": 39.428
+    },
+    {
+      "w": "into",
+      "start": 39.486,
+      "end": 39.683
+    },
+    {
+      "w": "a",
+      "start": 39.799,
+      "end": 39.834
+    },
+    {
+      "w": "shield,",
+      "start": 39.904,
+      "end": 40.519
+    },
+    {
+      "w": "then",
+      "start": 40.681,
+      "end": 40.879
+    },
+    {
+      "w": "splits",
+      "start": 40.995,
+      "end": 41.471
+    },
+    {
+      "w": "them",
+      "start": 41.529,
+      "end": 41.668
+    },
+    {
+      "w": "into",
+      "start": 41.715,
+      "end": 41.935
+    },
+    {
+      "w": "streams",
+      "start": 42.028,
+      "end": 42.771
+    },
+    {
+      "w": "that",
+      "start": 42.969,
+      "end": 43.143
+    },
+    {
+      "w": "close",
+      "start": 43.212,
+      "end": 43.619
+    },
+    {
+      "w": "in",
+      "start": 43.665,
+      "end": 43.863
+    },
+    {
+      "w": "from",
+      "start": 43.979,
+      "end": 44.164
+    },
+    {
+      "w": "different",
+      "start": 44.281,
+      "end": 44.664
+    },
+    {
+      "w": "sides.",
+      "start": 44.71,
+      "end": 45.395
+    },
+    {
+      "w": "Later,",
+      "start": 45.755,
+      "end": 46.219
+    },
+    {
+      "w": "Ichigo’s",
+      "start": 46.335,
+      "end": 46.939
+    },
+    {
+      "w": "own",
+      "start": 46.997,
+      "end": 47.171
+    },
+    {
+      "w": "Bankai",
+      "start": 47.253,
+      "end": 47.926
+    },
+    {
+      "w": "lets",
+      "start": 48.007,
+      "end": 48.251
+    },
+    {
+      "w": "him",
+      "start": 48.298,
+      "end": 48.425
+    },
+    {
+      "w": "dodge",
+      "start": 48.518,
+      "end": 48.878
+    },
+    {
+      "w": "the",
+      "start": 48.925,
+      "end": 49.017
+    },
+    {
+      "w": "streams.",
+      "start": 49.075,
+      "end": 49.818
+    },
+    {
+      "w": "Byakuya",
+      "start": 50.051,
+      "end": 50.736
+    },
+    {
+      "w": "guides",
+      "start": 50.817,
+      "end": 51.212
+    },
+    {
+      "w": "the",
+      "start": 51.281,
+      "end": 51.351
+    },
+    {
+      "w": "blades",
+      "start": 51.397,
+      "end": 51.804
+    },
+    {
+      "w": "with",
+      "start": 51.862,
+      "end": 52.013
+    },
+    {
+      "w": "his",
+      "start": 52.048,
+      "end": 52.164
+    },
+    {
+      "w": "hands.",
+      "start": 52.222,
+      "end": 52.86
+    },
+    {
+      "w": "He",
+      "start": 53.22,
+      "end": 53.336
+    },
+    {
+      "w": "says",
+      "start": 53.406,
+      "end": 53.661
+    },
+    {
+      "w": "that",
+      "start": 53.731,
+      "end": 53.894
+    },
+    {
+      "w": "doubles",
+      "start": 53.963,
+      "end": 54.312
+    },
+    {
+      "w": "their",
+      "start": 54.358,
+      "end": 54.544
+    },
+    {
+      "w": "speed.",
+      "start": 54.602,
+      "end": 55.182
+    },
+    {
+      "w": "One",
+      "start": 55.6,
+      "end": 55.867
+    },
+    {
+      "w": "sword",
+      "start": 55.914,
+      "end": 56.262
+    },
+    {
+      "w": "goes",
+      "start": 56.32,
+      "end": 56.541
+    },
+    {
+      "w": "into",
+      "start": 56.587,
+      "end": 56.738
+    },
+    {
+      "w": "the",
+      "start": 56.796,
+      "end": 56.866
+    },
+    {
+      "w": "ground.",
+      "start": 56.912,
+      "end": 57.528
+    },
+    {
+      "w": "Now",
+      "start": 57.887,
+      "end": 58.062
+    },
+    {
+      "w": "you",
+      "start": 58.12,
+      "end": 58.213
+    },
+    {
+      "w": "have",
+      "start": 58.282,
+      "end": 58.422
+    },
+    {
+      "w": "to",
+      "start": 58.445,
+      "end": 58.503
+    },
+    {
+      "w": "watch",
+      "start": 58.572,
+      "end": 58.816
+    },
+    {
+      "w": "every",
+      "start": 58.874,
+      "end": 59.072
+    },
+    {
+      "w": "direction.",
+      "start": 59.13,
+      "end": 59.954
+    }
+  ]
+}

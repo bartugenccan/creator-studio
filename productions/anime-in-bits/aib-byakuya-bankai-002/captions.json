@@ -1,0 +1,142 @@
+{
+  "schema": "creator-studio/captions@1",
+  "source": "script.v3.md",
+  "source_sha256": "06b453ab2e7cd4d01f0d46fa788ec367401b39aac743e4228724a2461b4e177c",
+  "words_sha256": "0b0d595178a9256c7cb938371515c681e33314f33867c59f5fdbb4360089039d",
+  "timeline": {
+    "intro_seconds": 0,
+    "pauses": [
+      {
+        "before_word": 41,
+        "seconds": 0.6,
+        "cut_at": 18.285
+      },
+      {
+        "before_word": 43,
+        "seconds": 0.45,
+        "cut_at": 20.688
+      }
+    ]
+  },
+  "captions": [
+    {
+      "text": "Byakuya drops his sword.",
+      "startMs": 0,
+      "endMs": 2009,
+      "timestampMs": 0,
+      "confidence": null
+    },
+    {
+      "text": "So why is Ichigo the one in danger?",
+      "startMs": 2229,
+      "endMs": 4621,
+      "timestampMs": 2229,
+      "confidence": null
+    },
+    {
+      "text": "In the Soul Society arc, Ichigo breaks\nthrough Byakuya’s first release and",
+      "startMs": 5097,
+      "endMs": 10194,
+      "timestampMs": 5097,
+      "confidence": null
+    },
+    {
+      "text": "presses him to use Bankai.",
+      "startMs": 10263,
+      "endMs": 12434,
+      "timestampMs": 10263,
+      "confidence": null
+    },
+    {
+      "text": "On Sōkyoku Hill, Byakuya lets his sword\nsink point-first into the ground.",
+      "startMs": 12783,
+      "endMs": 18285,
+      "timestampMs": 12783,
+      "confidence": null
+    },
+    {
+      "text": "Senbonzakura Kageyoshi.",
+      "startMs": 19106,
+      "endMs": 21288,
+      "timestampMs": 19106,
+      "confidence": null
+    },
+    {
+      "text": "Two rows of giant swords rise behind him,\nthen break apart into countless tiny",
+      "startMs": 22087,
+      "endMs": 27741,
+      "timestampMs": 22087,
+      "confidence": null
+    },
+    {
+      "text": "blades.",
+      "startMs": 27811,
+      "endMs": 28611,
+      "timestampMs": 27811,
+      "confidence": null
+    },
+    {
+      "text": "Light glints off their edges, making them\nlook like cherry blossom petals.",
+      "startMs": 28972,
+      "endMs": 33604,
+      "timestampMs": 28972,
+      "confidence": null
+    },
+    {
+      "text": "Byakuya can move the blades without\nlifting a hand.",
+      "startMs": 34184,
+      "endMs": 37238,
+      "timestampMs": 34184,
+      "confidence": null
+    },
+    {
+      "text": "When Ichigo attacks, Byakuya gathers them\ninto a shield, then splits them into",
+      "startMs": 37598,
+      "endMs": 42985,
+      "timestampMs": 37598,
+      "confidence": null
+    },
+    {
+      "text": "streams that close in from different\nsides.",
+      "startMs": 43078,
+      "endMs": 46445,
+      "timestampMs": 43078,
+      "confidence": null
+    },
+    {
+      "text": "Later, Ichigo’s own Bankai lets him dodge\nthe streams.",
+      "startMs": 46805,
+      "endMs": 50868,
+      "timestampMs": 46805,
+      "confidence": null
+    },
+    {
+      "text": "Byakuya guides the blades with his hands.",
+      "startMs": 51101,
+      "endMs": 53910,
+      "timestampMs": 51101,
+      "confidence": null
+    },
+    {
+      "text": "He says that doubles their speed.",
+      "startMs": 54270,
+      "endMs": 56232,
+      "timestampMs": 54270,
+      "confidence": null
+    },
+    {
+      "text": "One sword goes into the ground.",
+      "startMs": 56650,
+      "endMs": 58578,
+      "timestampMs": 56650,
+      "confidence": null
+    },
+    {
+      "text": "Now you have to watch every direction.",
+      "startMs": 58937,
+      "endMs": 61004,
+      "timestampMs": 58937,
+      "confidence": null
+    }
+  ]
+}

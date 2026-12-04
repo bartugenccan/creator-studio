@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { animeAlignedWords, animeVoiceEnv, applyAnimeAliases } from '../src/anime-voice.ts';
 import { formatProfile } from '../src/formats.ts';
 import { validateManifest } from '../src/manifest.ts';
+import { sceneFilter } from '../src/render.ts';
 import { CHANNEL_PREFIX, FORMATS, ID_RE } from '../src/vault.ts';
 import { sandbox, write } from './helpers.ts';
 
@@ -11,8 +12,16 @@ test('Anime uses the normal idea schema with a vertical output profile', () => {
   assert.ok(ID_RE.test('aib-byakuya-bankai-002'));
   assert.deepEqual(FORMATS['anime-in-bits'], ['anime-explainer']);
   assert.deepEqual(formatProfile('anime-in-bits', 'anime-explainer'), {
-    key: 'short-9x16', width: 1080, height: 1920, fps: 30, maxDuration: 60,
+    key: 'short-9x16', width: 1080, height: 1920, fps: 30, maxDuration: 180,
   });
+});
+
+test('Anime montage fits the source to its own vertical, limited-range canvas', () => {
+  const profile = formatProfile('anime-in-bits', 'anime-explainer');
+  const filter = sceneFilter({ type: 'own', file: 'motion/picture.mp4' }, 30, { profile, limitedRange: true });
+  assert.match(filter, /scale=1080:1920:force_original_aspect_ratio=decrease:out_range=tv/);
+  assert.match(filter, /pad=1080:1920/);
+  assert.equal(formatProfile('cost-culture', 'narrated-short').maxDuration, 60);
 });
 
 test('Anime aliases retain canonical names in provider-derived alignment', () => {

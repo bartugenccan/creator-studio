@@ -154,6 +154,133 @@
       ]
     },
     {
+      "id": "byakuya-neck-r2",
+      "kind": "form",
+      "anime": "BLEACH",
+      "character": "Byakuya Kuchiki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai active, scarf removed",
+      "weapon": "Senbonzakura Kageyoshi, no sword held",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58ByakuyaRefusesBelieve.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-v3-byakuya-neck-r2",
+      "dimensions": [
+        213,
+        422
+      ],
+      "anchors": {
+        "baseline": 411,
+        "frontFoot": 138,
+        "throat": [
+          70,
+          70
+        ]
+      },
+      "approval": "approved_internal",
+      "source": "Derived from the user-supplied generated master and approved Ichigo V3 pilot sprite. Post-pilot native-grid correction lowers the head 7 px, shortens the exposed neck and restores collar planes. See channels/anime-in-bits/assets/byakuya-neck-r2.py.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "revisions/byakuya-neck-r2/byakuya.png",
+      "sha256": "759dbd76e00bcb1c1268d1ff4c2ed21d0e29dc64db898c5812da194da8687dd6",
+      "frames": [
+        {
+          "path": "revisions/byakuya-neck-r2/byakuya_f0.png",
+          "sha256": "759dbd76e00bcb1c1268d1ff4c2ed21d0e29dc64db898c5812da194da8687dd6"
+        },
+        {
+          "path": "revisions/byakuya-neck-r2/byakuya_f1.png",
+          "sha256": "a70f860f2d4150bf201dfeecf1bc8b92785bc243eb94d10b4f8923cc975d05c2"
+        },
+        {
+          "path": "revisions/byakuya-neck-r2/byakuya_f2.png",
+          "sha256": "a61298832f354ce19694e54ae78892a55f54e9f01d2773f2b26245a1aef9cf00"
+        },
+        {
+          "path": "revisions/byakuya-neck-r2/byakuya_f3.png",
+          "sha256": "bc14f8e9a357d4c8700df64e98339164da50ad715068b90e00765bb31f0e0864"
+        }
+      ],
+      "derived_from": "byakuya",
+      "approval_scope": "User approved the shortened neck look on 2026-12-04 after reviewing the revised visual proof. Limited to internal character art."
+    },
+    {
+      "id": "byakuya-neck-r3",
+      "kind": "form",
+      "anime": "BLEACH",
+      "character": "Byakuya Kuchiki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai active, scarf removed",
+      "weapon": "Senbonzakura Kageyoshi, no sword held",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58ByakuyaRefusesBelieve.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-v3-byakuya-neck-r3",
+      "dimensions": [
+        213,
+        422
+      ],
+      "anchors": {
+        "baseline": 411,
+        "frontFoot": 138,
+        "throat": [
+          70,
+          70
+        ]
+      },
+      "approval": "pending_user_review",
+      "source": "Shading-only correction of byakuya-neck-r2 for scaled close-ups: jaw cast shadow along the jawline, darker nape, throat rim. Silhouette, collar and face unchanged. See channels/anime-in-bits/assets/byakuya-neck-r3.py.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "revisions/byakuya-neck-r3/byakuya.png",
+      "sha256": "464e13cb05a9a9a3bde9fb11e19e4f1f114a8ef5496dea05d5c75d6e6da547fc",
+      "derived_from": "byakuya-neck-r2",
+      "approval_scope": "Requested by the user on 2026-12-04 (neck still reads wrong in close-ups). Used only for the release close-ups; idle frames stay r2. Awaiting user review of the r2 preview."
+    },
+    {
+      "anime": "BLEACH",
+      "character": "Byakuya Kuchiki",
+      "arc": "Soul Society rescue",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58ByakuyaRefusesBelieve.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-v3-byakuya-neck-r2",
+      "approval": "approved_internal",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "id": "byakuya-portrait-neck-r2",
+      "kind": "expression",
+      "form": "Neutral scarf-free profile",
+      "weapon": "None shown in portrait",
+      "dimensions": [
+        120,
+        140
+      ],
+      "anchors": {
+        "throat": [
+          40,
+          70
+        ]
+      },
+      "source": "Derived from the user-supplied generated master and approved Ichigo V3 pilot sprite. Post-pilot native-grid correction lowers the head 7 px, shortens the exposed neck and restores collar planes. See channels/anime-in-bits/assets/byakuya-neck-r2.py. Separate transparent portrait with selective neck and collar highlights.",
+      "derived_from": "byakuya-neck-r2",
+      "path": "revisions/byakuya-neck-r2/byakuya-portrait.png",
+      "sha256": "8b3ed879b7a64c34fbe8cd438be7230b23899bde1901f60dea9139e52fdf4cf1",
+      "approval_scope": "User approved the shortened neck look on 2026-12-04 after reviewing the revised visual proof. Limited to internal character art."
+    },
+    {
       "id": "ichigo-release",
       "kind": "special-movement",
       "anime": "BLEACH",
@@ -283,6 +410,45 @@
           "sha256": "de612c1fd8191d457926bde7f8ace294d0fc02560ac989127a0a9054a17527cf"
         }
       ]
+    },
+    {
+      "id": "byakuya-throat-reaction-neck-r2",
+      "kind": "expression",
+      "anime": "BLEACH",
+      "character": "Byakuya Kuchiki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai active",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58BladeToTheNeck.png"
+      },
+      "style_version": "ichigo-v3-byakuya-neck-r2",
+      "dimensions": [
+        180,
+        320
+      ],
+      "anchors": {
+        "bladeTip": [
+          98,
+          88
+        ]
+      },
+      "approval": "approved_internal",
+      "source": "Derived from the user-supplied generated master and approved Ichigo V3 pilot sprite. Post-pilot native-grid correction lowers the head 7 px, shortens the exposed neck and restores collar planes. See channels/anime-in-bits/assets/byakuya-neck-r2.py. Reaction rebased on the shortened portrait; the blade layer is offset to hold a visible gap.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "revisions/byakuya-neck-r2/cu-surprised.png",
+      "sha256": "0b833aa741205f9a3452aed0a14da1d063450cee7656522cf902a81d436edbdc",
+      "layers": [
+        {
+          "path": "revisions/byakuya-neck-r2/cu-blade.png",
+          "sha256": "a060aa857432621bdffa015d8199820e3e7a0eb910b216ac89d0b6178d4a91eb"
+        }
+      ],
+      "derived_from": "byakuya-throat-reaction",
+      "approval_scope": "User approved the shortened neck look on 2026-12-04 after reviewing the revised visual proof. Limited to internal character art."
     },
     {
       "id": "sokyoku-hill",
@@ -485,6 +651,17 @@
       "id": "bleach-soul-society",
       "source": "channels/anime-in-bits/pronunciation.json",
       "note": "Canonical display names with two audition-proven spoken aliases."
+    },
+    {
+      "kind": "sprite-correction",
+      "id": "byakuya-short-neck-and-collar",
+      "source": "channels/anime-in-bits/assets/byakuya-neck-r2.py",
+      "assets": [
+        "byakuya-neck-r2",
+        "byakuya-portrait-neck-r2",
+        "byakuya-throat-reaction-neck-r2"
+      ],
+      "note": "Use the user-approved short-neck revision for eligible internal work. The original V3 assets remain pinned for pilot reproduction."
     }
   ]
 }

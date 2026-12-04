@@ -9,6 +9,7 @@ import React from 'react';
 import { AbsoluteFill, Composition, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame } from 'remotion';
 import { VIDEO } from './shared/video';
 import { AnimeInBitsCompositions } from './anime-in-bits/compositions';
+import { ByakuyaCompositions } from './productions/aib-byakuya-bankai-002/BankaiEpisode';
 
 const Blank: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#000000' }} />;
 
@@ -35,5 +36,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AlphaSmoke" component={AlphaSmoke} durationInFrames={VIDEO.fps * 5} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     <Composition id="Blank" component={Blank} durationInFrames={VIDEO.fps * 2} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     <AnimeInBitsCompositions />
+    <ByakuyaCompositions />
   </>
 );
