@@ -1,0 +1,22 @@
+{
+  "doc": "Character motion profiles (docs/character-motion.md). A shared clip is adapted per character at export: time_scale stretches the whole clip, hold adds output frames per drawing (stepped cadence), amplitude scales bone offsets, anticipation_scale stretches only the wind-up. Values are direction, not canon claims.",
+  "profiles": {
+    "byakuya": {
+      "temperament": "elegant, precise, ceremonial; economy of movement; long still holds, small amplitude, slow-in",
+      "time_scale": 1.35, "hold": 3, "amplitude": 0.6, "anticipation_scale": 0.5, "overshoot": false,
+      "secondary": ["haori hem", "hair", "scarf when worn"],
+      "never": ["bouncing idle", "wide flailing arcs", "fast head turns"]
+    },
+    "ichigo": {
+      "temperament": "explosive, athletic; short sharp anticipation, overshoot and settle, weight in the legs",
+      "time_scale": 0.85, "hold": 2, "amplitude": 1.15, "anticipation_scale": 1.0, "overshoot": true,
+      "secondary": ["coat tails", "hair spikes"],
+      "never": ["stiff upright dodge", "sliding feet"]
+    },
+    "test-mannequin": {
+      "temperament": "neutral reference for system tests",
+      "time_scale": 1, "hold": 2, "amplitude": 1, "anticipation_scale": 1, "overshoot": true,
+      "secondary": [], "never": []
+    }
+  }
+}

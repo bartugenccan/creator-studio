@@ -608,6 +608,554 @@
         "status": "original_brand_art",
         "usage": "Channel identity and platform profile assets."
       }
+    },
+    {
+      "id": "test-mannequin-r2",
+      "kind": "rig",
+      "character": "test mannequin (original)",
+      "style_version": "test-mannequin-r2",
+      "dimensions": [
+        80,
+        150
+      ],
+      "approval": "system_test",
+      "source": "channels/anime-in-bits/assets/rig/test_mannequin.py --variant a",
+      "rights": {
+        "status": "VERIFIED",
+        "usage": "Original Creator Studio test character drawn by script; no third-party artwork."
+      },
+      "provider": {
+        "name": "rigby2d",
+        "version": "0.6.2",
+        "commit": "5ff59363a6d85ee125d3dd7f94b84fcc2280ad45",
+        "texture_filter": "nearest",
+        "project": {
+          "path": "rigs/test-mannequin-r2/rig.rigby",
+          "sha256": "c2a4381cc25190618cf2ff18527ba3140d37c55d28508e4e89f418dfd0cd4e78"
+        }
+      },
+      "joints": {
+        "neck": [
+          42,
+          33
+        ],
+        "shoulder_l": [
+          44,
+          39
+        ],
+        "shoulder_r": [
+          39,
+          39
+        ],
+        "elbow_l": [
+          45,
+          57
+        ],
+        "elbow_r": [
+          38,
+          57
+        ],
+        "wrist_l": [
+          48,
+          73
+        ],
+        "wrist_r": [
+          37,
+          73
+        ],
+        "hip_l": [
+          44,
+          78
+        ],
+        "hip_r": [
+          40,
+          78
+        ],
+        "knee_l": [
+          45,
+          105
+        ],
+        "knee_r": [
+          39,
+          105
+        ],
+        "ankle_l": [
+          45,
+          131
+        ],
+        "ankle_r": [
+          39,
+          131
+        ]
+      },
+      "anchors": {
+        "foot_lock": [
+          "ik_foot_l",
+          "ik_foot_r"
+        ],
+        "hand": "hand_l",
+        "weapon": "hand_l"
+      },
+      "layers": [
+        {
+          "path": "rigs/test-mannequin-r2/parts/upperarm_r.png",
+          "sha256": "8c8a05733d520744627544596b5ebc845f29333aa797984df30fe6c61c6289ca"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/forearm_r.png",
+          "sha256": "cd652a1badcd2a8901356d82a504e7f6bf59205fb0d0b7c69dd9f5c27b0325d4"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/hand_r.png",
+          "sha256": "284a9197eb51c37c855f227495055c9581d63cebae1e707cea0499b0ba723f50"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/thigh_r.png",
+          "sha256": "cd09be6447eca5790cd9df6eceac0eeb9a3b14503e1682d5dc18086eea9c3bab"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/shin_r.png",
+          "sha256": "4f0de02852c356c8d1a4552f89a5b8ef1763b200a1f50d683ec423799a579b7e"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/foot_r.png",
+          "sha256": "444e7e0b8a6eb6a88d7cf55546422bdbdaa32fdade97e808c7c973bb411f5e92"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/pelvis.png",
+          "sha256": "f60041d6c1fa654e074c22f37b214c94bc2c635691a826e2461bd5c6131033c7"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/torso.png",
+          "sha256": "7cad80c166ce5ea2402a54fcead6ad2cfc8c4c7f90197aa5d2b41599126a4fc2"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/thigh_l.png",
+          "sha256": "70baa8ee29d7194e041498ad63d1714a44d2c2c860f83a2e355cdae2d03e6fbd"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/shin_l.png",
+          "sha256": "69afc2bb0dc3adfb4d2b49d6785907ab97c60820855083023c4bcf178a195d81"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/foot_l.png",
+          "sha256": "6492596d21de86e7ab727bb33eb3ca55836b9de98087cdf073d4f01fddf4e549"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/head.png",
+          "sha256": "c0704bc7017ef9fbd5aabf3d4238b4308e39d2ee98f405d577c4ded03fa3c1ce"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/upperarm_l.png",
+          "sha256": "03e79fee7328817314e345006caa2b1b09a205c0791d00bcc65a345f7e745f7b"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/forearm_l.png",
+          "sha256": "8c7d3a90bf8bc03cf61e72284f69add7e5c879b82a823abacbb9c6cf3c82a14c"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/parts/hand_l.png",
+          "sha256": "d2ce0dc0a438cf2eaa3286914ecf38ef206b21b99e3527561ffd9b9fbf2d7cfb"
+        }
+      ]
+    },
+    {
+      "id": "clip-idle",
+      "kind": "clip",
+      "category": "idle",
+      "approval": "system_test",
+      "rights": {
+        "status": "VERIFIED",
+        "usage": "Motion data written in this repo."
+      },
+      "source": {
+        "file": "channels/anime-in-bits/assets/rig/clips/shared_clips.py",
+        "animation": "idle"
+      },
+      "timing": {
+        "anticipation": 0,
+        "action": 1.0,
+        "follow_through": 1.0,
+        "recovery": 0
+      }
+    },
+    {
+      "id": "test-mannequin-r2-idle",
+      "kind": "motion",
+      "approval": "system_test",
+      "rights": {
+        "status": "VERIFIED",
+        "usage": "Original Creator Studio test character drawn by script; no third-party artwork."
+      },
+      "fps": 12.0,
+      "hold": 2,
+      "dimensions": [
+        234,
+        211
+      ],
+      "derived_from": {
+        "rig": "test-mannequin-r2",
+        "clip": "clip-idle",
+        "profile": "test-mannequin"
+      },
+      "frames": [
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_000.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_001.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_002.png",
+          "sha256": "9d1ea0b5f6c971a4dc7ed586eb3b8eb619eabafdd5fc1339cf8a752decfc2af2"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_003.png",
+          "sha256": "9492574c7361eb77076900cebe6374f6b12fcc108377be1b515f2c508104b8c2"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_004.png",
+          "sha256": "7802d59d4b8f3a47fd3430a474ccf021b714c922ca28c99aa2559605284623ac"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_005.png",
+          "sha256": "63cb3c05155b7281a200d158eff8e152f5003afc16786d490f2d92eae363dd85"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_006.png",
+          "sha256": "4b76f1ba47c563b22d603d793cd7c8d025e33b2b193a8274e0e95ebe906d38f3"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_007.png",
+          "sha256": "db5a16d2e7fdda8a68fa680ed3b3e8c14ca7604f76fd6d5f45ce6c78e8060c7b"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_008.png",
+          "sha256": "9a837d219acd7a1856c89693a8e3c461e0a8533b68a0b1293c3c67008ac32cae"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_009.png",
+          "sha256": "45278bba6df07d16f74fa9c40e8fd8d128b79f8e26804b788b0a8d4c01eebcbf"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_010.png",
+          "sha256": "e267ebbcfac4b0132c2a0f1ce2f31f2f1d39047016d9079a233bb3ede28ae517"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_011.png",
+          "sha256": "0e6734593d78bf839615af7a10152c1520c5d30a5f637a2137487053c13a2352"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_012.png",
+          "sha256": "950f4ca1ea577f3a713b4fbaae9375a6a5928dc92957f8cac6ebba08296aefcf"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_013.png",
+          "sha256": "0e6734593d78bf839615af7a10152c1520c5d30a5f637a2137487053c13a2352"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_014.png",
+          "sha256": "e267ebbcfac4b0132c2a0f1ce2f31f2f1d39047016d9079a233bb3ede28ae517"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_015.png",
+          "sha256": "45278bba6df07d16f74fa9c40e8fd8d128b79f8e26804b788b0a8d4c01eebcbf"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_016.png",
+          "sha256": "9a837d219acd7a1856c89693a8e3c461e0a8533b68a0b1293c3c67008ac32cae"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_017.png",
+          "sha256": "db5a16d2e7fdda8a68fa680ed3b3e8c14ca7604f76fd6d5f45ce6c78e8060c7b"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_018.png",
+          "sha256": "4b76f1ba47c563b22d603d793cd7c8d025e33b2b193a8274e0e95ebe906d38f3"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_019.png",
+          "sha256": "63cb3c05155b7281a200d158eff8e152f5003afc16786d490f2d92eae363dd85"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_020.png",
+          "sha256": "7802d59d4b8f3a47fd3430a474ccf021b714c922ca28c99aa2559605284623ac"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_021.png",
+          "sha256": "9492574c7361eb77076900cebe6374f6b12fcc108377be1b515f2c508104b8c2"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_022.png",
+          "sha256": "9d1ea0b5f6c971a4dc7ed586eb3b8eb619eabafdd5fc1339cf8a752decfc2af2"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_023.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/idle_024.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        }
+      ]
+    },
+    {
+      "id": "clip-dodge",
+      "kind": "clip",
+      "category": "dodge",
+      "approval": "system_test",
+      "rights": {
+        "status": "VERIFIED",
+        "usage": "Motion data written in this repo."
+      },
+      "source": {
+        "file": "channels/anime-in-bits/assets/rig/clips/shared_clips.py",
+        "animation": "dodge"
+      },
+      "timing": {
+        "anticipation": 0.1,
+        "action": 0.12,
+        "follow_through": 0.24,
+        "recovery": 0.54
+      }
+    },
+    {
+      "id": "test-mannequin-r2-dodge",
+      "kind": "motion",
+      "approval": "system_test",
+      "rights": {
+        "status": "VERIFIED",
+        "usage": "Original Creator Studio test character drawn by script; no third-party artwork."
+      },
+      "fps": 12.0,
+      "hold": 2,
+      "dimensions": [
+        234,
+        211
+      ],
+      "derived_from": {
+        "rig": "test-mannequin-r2",
+        "clip": "clip-dodge",
+        "profile": "test-mannequin"
+      },
+      "frames": [
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_000.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_001.png",
+          "sha256": "6ed0037a7ffd9f127eea6217d7bf9d3d612491705d6be5af0cfca4bb4508bad5"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_002.png",
+          "sha256": "ca30ba75922edaeac608c9e3ea7eda5e639b7828578260aff163b5c99c9523e8"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_003.png",
+          "sha256": "f81b525b770fb1718f4cd7c80e1fedb427a8cc284b8a0b6430201de8a8398c16"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_004.png",
+          "sha256": "e19a1b46f6828cba81b99ad7d952380f5f5533ad5cf7739f206f993eb1371155"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_005.png",
+          "sha256": "957c4f98018cae81a2b8151cc3704f2ff4e9fc243a1dee37317362cb2d3142cc"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_006.png",
+          "sha256": "1157806db177fe17c4ab31b9e68601b3cbdec8828beb9554f98c85559b1c997d"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_007.png",
+          "sha256": "cb19738351e82d25caa8624dd14dd8a52c5af37abf9a7a4e9002a221397526b0"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_008.png",
+          "sha256": "f5150782c8103c3c0126b9c895f728d5c9e7fa48cf346789c5668bdd83014db4"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_009.png",
+          "sha256": "d1b484b320709b2a68895d87186956761a052321dcf8814ab7af43371d120322"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_010.png",
+          "sha256": "11e365ae6f9afaac7628d4c33fc21e1c8a5742597a66e4bf8c3abbbf8343f54b"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_011.png",
+          "sha256": "efc4ce3064674523e70e6357f8e92d0494a61bbd29e9ed243c58aafd34de94a5"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/dodge_012.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        }
+      ]
+    },
+    {
+      "id": "clip-guide",
+      "kind": "clip",
+      "category": "guide",
+      "approval": "system_test",
+      "rights": {
+        "status": "VERIFIED",
+        "usage": "Motion data written in this repo."
+      },
+      "source": {
+        "file": "channels/anime-in-bits/assets/rig/clips/shared_clips.py",
+        "animation": "guide"
+      },
+      "timing": {
+        "anticipation": 0.25,
+        "action": 0.7,
+        "follow_through": 0.65,
+        "recovery": 0.8
+      }
+    },
+    {
+      "id": "test-mannequin-r2-guide",
+      "kind": "motion",
+      "approval": "system_test",
+      "rights": {
+        "status": "VERIFIED",
+        "usage": "Original Creator Studio test character drawn by script; no third-party artwork."
+      },
+      "fps": 12.0,
+      "hold": 2,
+      "dimensions": [
+        234,
+        211
+      ],
+      "derived_from": {
+        "rig": "test-mannequin-r2",
+        "clip": "clip-guide",
+        "profile": "test-mannequin"
+      },
+      "frames": [
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_000.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_001.png",
+          "sha256": "f3aad90eab97fa7cab4779320b090d5f6b00ab771c608e74dd3a2404ee296e8b"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_002.png",
+          "sha256": "46385212304bcaab8a01605c6a527f466141177e4ac8a5bc06a390c2c1d8ff67"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_003.png",
+          "sha256": "b5abaa563e7f79f93a7373cf240193c0149ae128edb6dddb486aa3837beb1779"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_004.png",
+          "sha256": "c3be7c9c615f15a0c1c1c93251738bcd3fa512f9112b1a3f21050c864a225030"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_005.png",
+          "sha256": "eaec7c7fd4d857bc08cf4883e0b23697c9d2fbd993a7f9db71a59e8957d38749"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_006.png",
+          "sha256": "edc2e1bc57d2695f1f2adc24c0a4cb766c909b38887c317b37a3be3dee155ea5"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_007.png",
+          "sha256": "29ba3a0dffd6af367ee571ff21d981bf0a22b440e547ad467b785b69e648edb2"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_008.png",
+          "sha256": "5f8da883ed1a4fc691d20a34bd6a496fcb4e3206978d550ecf4434a63c244709"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_009.png",
+          "sha256": "1475ed054e0107b002439600b801006886d98bf7e1df548a1fca95cbb068e7a1"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_010.png",
+          "sha256": "8ce45ef1ea7b987ccecebff919582bec87fcf408e7d22e6caedbd109bfb0fca1"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_011.png",
+          "sha256": "f7288904087cae2ece1f0e2b9c91f655f5297b33a818673d024076c0fda5b4dc"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_012.png",
+          "sha256": "50f3bf3c9d7152a69e7f584fa69dbeea8cea3f4cb56b9c75ce5cc9170015bc62"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_013.png",
+          "sha256": "97dab2523000a3af6bce47213c90f4dab61b53d2ea94de3d011e8c551a653453"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_014.png",
+          "sha256": "8dfdd55b82e281a23334b77979c06a94e9bf21807c3b5b0399199e5b46d9f61f"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_015.png",
+          "sha256": "8dfdd55b82e281a23334b77979c06a94e9bf21807c3b5b0399199e5b46d9f61f"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_016.png",
+          "sha256": "8dfdd55b82e281a23334b77979c06a94e9bf21807c3b5b0399199e5b46d9f61f"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_017.png",
+          "sha256": "8dfdd55b82e281a23334b77979c06a94e9bf21807c3b5b0399199e5b46d9f61f"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_018.png",
+          "sha256": "8dfdd55b82e281a23334b77979c06a94e9bf21807c3b5b0399199e5b46d9f61f"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_019.png",
+          "sha256": "8dfdd55b82e281a23334b77979c06a94e9bf21807c3b5b0399199e5b46d9f61f"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_020.png",
+          "sha256": "e4c86e6db46d119d55ab69c03618b54dd3361297616e4bca44f1a438816dbc37"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_021.png",
+          "sha256": "1a3bce06e90754b20b6fe10d7b921a91e522654759c4aaa74182d259d8eea912"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_022.png",
+          "sha256": "d01e53b2c955b2f4451225415e3f2b52479a1bceffda1357c33ebd1ff39939cb"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_023.png",
+          "sha256": "e03b85eea4e6d60d10663a7d8e39678860e7fd2b90e0e7c316194165e7ef7351"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_024.png",
+          "sha256": "80f35f52b70a07ceeed4d0db1718b45d2237c6f6ded7e4a9ba76746fc444b5a2"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_025.png",
+          "sha256": "78b7fc6104253b0edb9652d8f6bc2b3745037929e38f239ece76895878ece124"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_026.png",
+          "sha256": "0c3446918e84fbf4b473e345ef477845797d54a3135c6f013b5e9c6dc915df60"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_027.png",
+          "sha256": "aa071cab22cb3252a1076b9c373a0d8c2d5350f7f17055803fb667f7762c5035"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_028.png",
+          "sha256": "553ea8a59eeb54207ea47e4f452b7a6e94c30a7e83fec618031a75d8e167d647"
+        },
+        {
+          "path": "rigs/test-mannequin-r2/motion/frames/guide_029.png",
+          "sha256": "f0cf804bfe58726f280b5603fed1934fd4dcb2e531a1671473382d05cf2b6796"
+        }
+      ]
     }
   ],
   "recipes": [

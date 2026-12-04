@@ -1,8 +1,10 @@
+import { spawnSync } from 'node:child_process';
 import { constants, copyFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { ffmpegOk, ffprobe } from './media.ts';
 import { realMotionDeps } from './motion.ts';
+import { type MotionRecord, validateMotionRecords } from './motion-registry.ts';
 import { type Config, CHANNELS, isWithinOrEqual, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
 import { addEvent, findProduction, loadState, newState, saveState } from './state.ts';
 import { fail, fileExists, readJson, sha256FileSync } from './util.ts';
@@ -23,6 +25,7 @@ interface Item extends HashedFile {
   rights: { status: string; usage: string };
   frames?: HashedFile[];
   layers?: HashedFile[];
+  provider?: { project?: HashedFile };
 }
 interface Pilot {
   id: string;
@@ -57,10 +60,14 @@ export function animeLibrary(cfg: Config): { items: Item[]; files: Map<string, s
   const files = new Map<string, string>();
   for (const item of doc.items) {
     if (!item.approval || !item.rights?.status) fail('Missing asset approval or rights: ' + item.id);
-    for (const file of [item, ...(item.frames ?? []), ...(item.layers ?? [])]) {
+    const project = item.kind === 'rig' && item.provider?.project ? [item.provider.project] : [];
+    const own = ['rig', 'clip', 'motion'].includes(item.kind) ? [] : [item];   // rigs/motions are file lists; clips live in the repo
+    for (const file of [...own, ...project, ...(item.frames ?? []), ...(item.layers ?? [])]) {
       files.set(file.path, verifiedFile(root, file));
     }
   }
+  const profiles = Object.keys(readJson<{ profiles: Record<string, unknown> }>(join(cfg.repoRoot, 'channels', CHANNEL, 'motion-profiles.json')).profiles);
+  validateMotionRecords(doc.items as unknown as MotionRecord[], profiles);
   return { items: doc.items, files };
 }
 
@@ -149,5 +156,25 @@ export function renderAnimePilot(cfg: Config, dryRun: boolean) {
   } finally {
     const resolved = realpathSync(tmp);
     if (dirname(resolved) === parent && basename(resolved).startsWith('aib-pilot-')) rmSync(resolved, { recursive: true, force: true });
+  }
+}
+
+/** Review sheets + loop for one registered motion (docs/character-motion.md § Review). Read-only on the library. */
+export function animeMotionPreview(cfg: Config, id: string): { out: string; frames: number } {
+  const lib = animeLibrary(cfg);
+  const item = lib.items.find((i) => i.id === id);
+  if (!item || item.kind !== 'motion' || !item.frames?.length) fail('Not a registered motion: ' + id);
+  const fps = (item as unknown as { fps: number }).fps;
+  const stage = mkdtempSync(join(tmpdir(), 'cs-motion-'));
+  try {
+    item!.frames!.forEach((f, i) => copyFileSync(lib.files.get(f.path)!, join(stage, `m_${String(i).padStart(4, '0')}.png`), constants.COPYFILE_EXCL));
+    const out = join(requireMediaDir(cfg), 'review', CHANNEL, 'motion', id);
+    const py = process.env.PYTHON || 'python';
+    const r = spawnSync(py, [join(cfg.repoRoot, 'channels', CHANNEL, 'assets', 'rig', 'motion_preview.py'),
+      '--frames', stage, '--name', 'm', '--fps', String(fps), '--out', out, '--zoom', '3'], { encoding: 'utf8' });
+    if (r.status !== 0) fail('motion preview failed: ' + (r.stderr || r.error?.message || '').slice(-800));
+    return { out, frames: item!.frames!.length };
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
   }
 }

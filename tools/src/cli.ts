@@ -23,7 +23,7 @@ import { checkFailed, checkText, generate, plan, planText, voiceCheck, voiceEnv 
 import { exportFinal, renderPreview } from './render.ts';
 import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
 import { CHANNELS, DEFAULT_REPO, isChannel, loadConfig, mediaProductionDir, requireMediaDir } from './paths.ts';
-import { animeLibrary, registerAnimePilot, renderAnimePilot } from './anime.ts';
+import { animeLibrary, animeMotionPreview, registerAnimePilot, renderAnimePilot } from './anime.ts';
 import { animeSpeech, animeVoiceEnv, approveAnimeAudition, importAnimeAlignment } from './anime-voice.ts';
 import { SIGNALS_FILE, analyzeFile, signalsPath, signalsSummary } from './signals.ts';
 import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
@@ -255,7 +255,12 @@ export function main(argv: string[]): number | Promise<number> {
         console.log(JSON.stringify(renderAnimePilot(cfg, !!o['dry-run']), null, 2));
         return 0;
       }
-      return fail('Usage: cs anime library | register-pilot | render-pilot [--dry-run]');
+      if (sub === 'motion' && a1 === 'preview' && a2) {
+        const r = animeMotionPreview(cfg, a2);
+        console.log(`${a2} · ${r.frames} drawings · ${r.out}`);
+        return 0;
+      }
+      return fail('Usage: cs anime library | register-pilot | render-pilot [--dry-run] | motion preview <motion-id>');
     }
     case 'doctor': {
       const lines = doctor(cfg);
