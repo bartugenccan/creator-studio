@@ -98,10 +98,11 @@ Hepsi abonelik içinde, küçük salt okunur istemlerle; ücretli API, render ya
 | Claude: ana oturum Sonnet → utility-worker | haiku | [çalıştırıldı] |
 | Codex: `codex exec` proje config'i | ana oturum **gpt-6.1-sol / medium** | [çalıştırıldı] rollout `turn_context` |
 | Codex: adı verilen utility-worker spawn | **gpt-6-luna / low**, rol `utility-worker` | [çalıştırıldı] alt ajan rollout'u, tüm `token_usage_record` luna altında |
-| Codex model erişimi | çalışır: gpt-6.1-sol, gpt-6-astra, gpt-6-luna, gpt-6-sol · **kapalı**: gpt-6.2-sol, gpt-6.2-astra (`model_not_in_accessible_catalog`) | [çalıştırıldı] |
+| Codex model erişimi, kurulu CLI 0.163.0 | çalışır: gpt-6.1-sol, gpt-6-astra, gpt-6-luna, gpt-6-sol · **reddedilir**: gpt-6.2-sol, gpt-6.2-astra (`model_not_in_accessible_catalog`; 2026-12-04'te iki kez) | [çalıştırıldı] |
+| Codex model erişimi, VS Code Codex (gömülü 0.173.0-alpha) | gpt-6.2-sol alt ajanı bu repoda token tüketti | [diskte] rollout; o oturumu kullanıcı başlattı |
 | `cs route sync --check`, `npm test` (routing/usage) | uyumlu, geçti | [çalıştırıldı] |
 
-Not: `~/.codex/models_cache.json` gpt-6.2-* modellerini listeliyor ama hesap kataloğunda yoklar; kaynak `codex debug models` ve gerçek çağrıdır. Kullanıcının genel `~/.codex/config.toml` dosyası `model = "gpt-6.2-sol"` taşıyor; bu repo dışında Codex aynı hatayı verebilir. Genel ayar değiştirilmedi (kullanıcının kararı).
+Not: gpt-6.2-* erişimi istemci sürümüne bağlı. Kurulu CLI 0.163.0 bu modelleri reddediyor, VS Code'daki daha yeni gömülü istemci kullanabiliyor. Politika her iki istemcide çalışan gpt-6.1-sol / gpt-6-astra / gpt-6-luna'yı kullanır; CLI güncellenip 6.2 doğrulanırsa yalnız `config/model-routing.json` değişir ve `cs route sync` çalıştırılır. Kullanıcının genel `~/.codex/config.toml` dosyası `model = "gpt-6.2-sol"` taşıyor; bu repo dışında Codex aynı hatayı verebilir. Genel ayar değiştirilmedi (kullanıcının kararı).
 
 ## Benchmark
 Kaynak: `cs usage` ile bu repodaki tüm Claude Code transcript'leri (2026-11-23 → 2026-12-04, `message.id` ile tekilleştirilmiş) [çalıştırıldı].
@@ -131,6 +132,16 @@ Opus çalıştırmalarının dağılımı: research-agent 9, motion-graphics 7, 
 Önceki hatta (ana oturum Opus) bu görevlerin ilk beşi de Opus'ta koşuyordu (`inherit`).
 
 **Doğrulama çalıştırmalarının ölçülen kullanımı:** utility-worker (Haiku) 4 çalıştırma, 6 çağrı; Codex utility-worker (luna) 3 çağrı, 27,6k input.
+
+## Kabul kontrolü (2026-12-04, merge öncesi)
+Dinamik karar (`cs route --dry-run`) → aynı model/effort Agent çağrısına açıkça verildi → alt ajan transcript'indeki gerçek `message.model` ve satır `effort` alanı okundu [çalıştırıldı]:
+
+| Senaryo | `cs route` | Gerçek |
+|---|---|---|
+| Rutin: scriptwriter, `cc-shrinkflation-001` | t2 sonnet/medium | claude-sonnet-5-5 · medium |
+| Yeni format: creative-director `--new-format` | t4 opus/high | claude-opus-5-5 · high |
+| Eskalasyon: creative-director (rutin t3 sonnet/high) `--escalate` | t4 opus/high | claude-opus-5-5 · high (Sonnet → Opus, ana oturum Sonnet) |
+| Tier-1: utility-worker | t1 haiku/low | claude-haiku-5-5 · low |
 
 ## Ölçülemeyenler
 - Çıktı kalitesi: gerçek prodüksiyon koşulmadan karşılaştırılamaz. Kalite kapıları (G2–G4, script-review, `cs qc`) değişmedi; kalite düşerse eskalasyon tetikleyicileri devreye girer.

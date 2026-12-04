@@ -91,7 +91,7 @@
       }
     },
     "codex": {
-      "verified": "codex-cli 0.163.0, ChatGPT hesabı, 2026-12-04: codex exec ile çalıştığı doğrulandı: gpt-6.1-sol, gpt-6-astra, gpt-6-luna, gpt-6-sol. Erişilemeyen (model_not_in_accessible_catalog): gpt-6.2-sol, gpt-6.2-astra — models_cache.json bunları listelese de. Proje .codex/agents/<ad>.toml: model + model_reasoning_effort.",
+      "verified": "codex-cli 0.163.0, ChatGPT hesabı, 2026-12-04: codex exec ile çalıştığı doğrulandı: gpt-6.1-sol, gpt-6-astra, gpt-6-luna, gpt-6-sol. Kurulu CLI 0.163.0 gpt-6.2-sol ve gpt-6.2-astra'yı reddediyor (model_not_in_accessible_catalog); VS Code'daki gömülü 0.173.0-alpha gpt-6.2-sol kullanabiliyor. Politika her iki istemcide çalışan modelleri kullanır. Proje .codex/agents/<ad>.toml: model + model_reasoning_effort.",
       "tiers": {
         "1": {
           "model": "gpt-6-luna",

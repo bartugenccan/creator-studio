@@ -37,6 +37,10 @@ test('cs usage: Claude ana oturum + alt ajan, message.id ile tekilleştirir; Cod
       [JSON.stringify({ type: 'session_meta', payload: { cwd: sb.cfg.repoRoot, source: { subagent: { thread_spawn: { agent_role: 'utility-worker' } } } } }), JSON.stringify({ type: 'turn_context', payload: { model: 'gpt-6-luna' } }), tok('2026-12-04T11:01:00Z')].join('\n'),
     );
     writeFileSync(
+      join(sessions, 'rollout-d.jsonl'),
+      [JSON.stringify({ type: 'session_meta', payload: { cwd: sb.cfg.repoRoot, source: { subagent: { thread_spawn: { agent_path: '/root/viewer_critic_clean' } } } } }), JSON.stringify({ type: 'turn_context', payload: { model: 'gpt-6.1-sol' } }), tok('2026-12-04T11:02:00Z')].join('\n'),
+    );
+    writeFileSync(
       join(sessions, 'rollout-b.jsonl'),
       [JSON.stringify({ type: 'session_meta', payload: { cwd: 'C:\\başka\\repo' } }), tok('2026-12-04T11:00:00Z')].join('\n'),
     );
@@ -52,7 +56,8 @@ test('cs usage: Claude ana oturum + alt ajan, message.id ile tekilleştirir; Cod
     assert.equal(sub.calls, 1);
     const cx = r.buckets.filter((b) => b.provider === 'codex');
     const cxMain = cx.find((b) => b.agent === 'ana oturum')!;
-    assert.equal(cx.length, 2, 'başka cwd sayılmaz');
+    assert.equal(cx.length, 3, 'başka cwd sayılmaz');
+    assert.ok(cx.some((b) => b.agent === 'subagent:viewer_critic_clean'), 'rolsüz spawn agent_path ile etiketlenir');
     assert.ok(cx.some((b) => b.agent === 'utility-worker' && b.model === 'gpt-6-luna'), 'Codex alt ajan rolü etiketlenir');
     assert.equal(cxMain.model, 'gpt-6.2-sol');
     assert.equal(cxMain.input, 40, 'önbellekli input ayrı sayılır');

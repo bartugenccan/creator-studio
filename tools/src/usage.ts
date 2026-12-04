@@ -180,8 +180,9 @@ function codexAgent(source: unknown): string {
     const s = (source as { subagent: unknown }).subagent;
     if (typeof s === 'string') return `subagent:${s}`;
     if (s && typeof s === 'object') {
-      const spawn = (s as { thread_spawn?: { agent_role?: string } }).thread_spawn;
+      const spawn = (s as { thread_spawn?: { agent_role?: string; agent_path?: string } }).thread_spawn;
       if (spawn?.agent_role) return spawn.agent_role;
+      if (spawn?.agent_path) return `subagent:${spawn.agent_path.split('/').pop()}`;
       const v = Object.values(s)[0];
       return `subagent:${typeof v === 'string' ? v : JSON.stringify(v).slice(0, 60)}`;
     }
