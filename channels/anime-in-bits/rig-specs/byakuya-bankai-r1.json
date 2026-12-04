@@ -138,7 +138,7 @@
    "role": "upperarm",
    "side": "r",
    "z": 2,
-   "required": true,
+   "required": false,
    "region": [
     22,
     80,
@@ -150,14 +150,15 @@
     "elbow_r"
    ],
    "visible": "far kosode sleeve left of the haori front panel",
-   "hidden": "complete far upper sleeve behind the torso, shoulder cap 4 px past the shoulder joint"
+   "hidden": "complete far upper sleeve behind the torso, shoulder cap 4 px past the shoulder joint",
+   "note": "deferred in the first rig (hybrid.deferred): the far arm stays part of the torso layer; no first-rig clip moves it"
   },
   {
    "name": "forearm_r",
    "role": "forearm",
    "side": "r",
    "z": 3,
-   "required": true,
+   "required": false,
    "region": [
     22,
     126,
@@ -169,14 +170,15 @@
     "wrist_r"
    ],
    "visible": "lower far sleeve near the sash",
-   "hidden": "complete lower far sleeve and cuff; 4 px overlap above the elbow"
+   "hidden": "complete lower far sleeve and cuff; 4 px overlap above the elbow",
+   "note": "deferred in the first rig (hybrid.deferred): the far arm stays part of the torso layer; no first-rig clip moves it"
   },
   {
    "name": "hand_r",
    "role": "hand",
    "side": "r",
    "z": 4,
-   "required": true,
+   "required": false,
    "region": [
     22,
     160,
@@ -187,7 +189,8 @@
     "wrist_r"
    ],
    "visible": "not visible in the master",
-   "hidden": "complete relaxed far hand, wrist 3 px into the cuff; shaded as the far side"
+   "hidden": "complete relaxed far hand, wrist 3 px into the cuff; shaded as the far side",
+   "note": "deferred in the first rig (hybrid.deferred): the far arm stays part of the torso layer; no first-rig clip moves it"
   },
   {
    "name": "tail_haori",
@@ -522,5 +525,1107 @@
   }
  ],
  "palette": "master",
- "phone_check": "every layer and the assembled result also reviewed at phone size (~0.35 of 1080x1920, i.e. ~2.1 screen px per native px)"
+ "phone_check": "every layer and the assembled result also reviewed at phone size (~0.35 of 1080x1920, i.e. ~2.1 screen px per native px)",
+ "hybrid": {
+  "doc": "Master-first hybrid composition (hybrid.py, docs/character-motion.md § Hybrid composition). Every visible pixel comes from the historical master byakuya-neck-r2; external artwork only fills the listed requests. Coordinates are native master pixels; polygons contain the pixel centres inside them. Rules claim in order (first match wins).",
+  "decision": "user, 2026-12-05: hybrid composition approved; master-first, mask-based reconstruction; one focused request at a time",
+  "own": [
+   {
+    "layer": "hand_l",
+    "why": "near hand below the cuff opening (skin from y191)",
+    "poly": [
+     [
+      98,
+      191
+     ],
+     [
+      111,
+      191
+     ],
+     [
+      111,
+      199
+     ],
+     [
+      109,
+      199
+     ],
+     [
+      109,
+      208
+     ],
+     [
+      111,
+      208
+     ],
+     [
+      111,
+      221
+     ],
+     [
+      112,
+      221
+     ],
+     [
+      112,
+      227
+     ],
+     [
+      110,
+      227
+     ],
+     [
+      110,
+      229
+     ],
+     [
+      109,
+      229
+     ],
+     [
+      108,
+      230
+     ],
+     [
+      106,
+      231
+     ],
+     [
+      106,
+      233
+     ],
+     [
+      104,
+      233
+     ],
+     [
+      103,
+      236
+     ],
+     [
+      94,
+      236
+     ],
+     [
+      93,
+      234
+     ],
+     [
+      92,
+      233
+     ],
+     [
+      91,
+      229
+     ],
+     [
+      89,
+      226
+     ],
+     [
+      88,
+      225
+     ],
+     [
+      88,
+      212
+     ],
+     [
+      89,
+      210
+     ],
+     [
+      91,
+      208
+     ],
+     [
+      93,
+      206
+     ],
+     [
+      94,
+      205
+     ],
+     [
+      96,
+      203
+     ],
+     [
+      97,
+      200
+     ],
+     [
+      97,
+      192
+     ]
+    ]
+   },
+   {
+    "layer": "forearm_l",
+    "why": "lower near sleeve from the elbow line y140, cuff and cuff opening",
+    "poly": [
+     [
+      86,
+      140
+     ],
+     [
+      134,
+      140
+     ],
+     [
+      134,
+      186
+     ],
+     [
+      131,
+      186
+     ],
+     [
+      131,
+      199
+     ],
+     [
+      109,
+      199
+     ],
+     [
+      109,
+      198
+     ],
+     [
+      92,
+      198
+     ],
+     [
+      92,
+      197
+     ],
+     [
+      91,
+      197
+     ],
+     [
+      91,
+      196
+     ],
+     [
+      87,
+      196
+     ],
+     [
+      87,
+      195
+     ],
+     [
+      86,
+      195
+     ],
+     [
+      86,
+      194
+     ],
+     [
+      85,
+      194
+     ],
+     [
+      85,
+      193
+     ],
+     [
+      84,
+      193
+     ],
+     [
+      84,
+      192
+     ],
+     [
+      83,
+      192
+     ],
+     [
+      83,
+      190
+     ],
+     [
+      81,
+      190
+     ],
+     [
+      81,
+      189
+     ],
+     [
+      79,
+      189
+     ],
+     [
+      79,
+      178
+     ],
+     [
+      81,
+      175
+     ],
+     [
+      83,
+      165
+     ],
+     [
+      84,
+      148
+     ],
+     [
+      86,
+      145
+     ]
+    ]
+   },
+   {
+    "layer": "upperarm_l",
+    "why": "near shoulder and upper sleeve down to the elbow line; seam along the collar lapel and the haori panel edge",
+    "poly": [
+     [
+      103,
+      78
+     ],
+     [
+      107,
+      80
+     ],
+     [
+      110,
+      82
+     ],
+     [
+      113,
+      84
+     ],
+     [
+      116,
+      86
+     ],
+     [
+      117,
+      88
+     ],
+     [
+      117,
+      102
+     ],
+     [
+      119,
+      102
+     ],
+     [
+      123,
+      110
+     ],
+     [
+      126,
+      120
+     ],
+     [
+      131,
+      130
+     ],
+     [
+      134,
+      140
+     ],
+     [
+      86,
+      140
+     ],
+     [
+      86,
+      125
+     ],
+     [
+      84,
+      124
+     ],
+     [
+      84,
+      114
+     ],
+     [
+      90,
+      113
+     ],
+     [
+      93,
+      110
+     ],
+     [
+      96,
+      101
+     ],
+     [
+      98,
+      94
+     ],
+     [
+      101,
+      88
+     ],
+     [
+      102,
+      84
+     ]
+    ]
+   },
+   {
+    "layer": "head",
+    "why": "neck skin inside the collar V",
+    "box": [
+     68,
+     69,
+     92,
+     75
+    ],
+    "class": [
+     "skin"
+    ]
+   },
+   {
+    "layer": "head",
+    "why": "face, front hair, ornaments; the long back hair right of this line is hair_back",
+    "poly": [
+     [
+      20,
+      0
+     ],
+     [
+      116,
+      0
+     ],
+     [
+      116,
+      24
+     ],
+     [
+      106,
+      44
+     ],
+     [
+      97,
+      56
+     ],
+     [
+      93,
+      69
+     ],
+     [
+      20,
+      69
+     ]
+    ]
+   },
+   {
+    "layer": "torso",
+    "why": "collar, chest, haori front panel top, far shoulder and far sleeve (far arm deferred), sash area",
+    "poly": [
+     [
+      0,
+      69
+     ],
+     [
+      96,
+      69
+     ],
+     [
+      99,
+      74
+     ],
+     [
+      101,
+      77
+     ],
+     [
+      102,
+      84
+     ],
+     [
+      101,
+      88
+     ],
+     [
+      98,
+      94
+     ],
+     [
+      96,
+      101
+     ],
+     [
+      93,
+      110
+     ],
+     [
+      90,
+      113
+     ],
+     [
+      84,
+      114
+     ],
+     [
+      84,
+      124
+     ],
+     [
+      86,
+      125
+     ],
+     [
+      86,
+      145
+     ],
+     [
+      84,
+      148
+     ],
+     [
+      83,
+      165
+     ],
+     [
+      81,
+      175
+     ],
+     [
+      79,
+      178
+     ],
+     [
+      79,
+      187
+     ],
+     [
+      80,
+      188
+     ],
+     [
+      82,
+      191
+     ],
+     [
+      84,
+      200
+     ],
+     [
+      0,
+      200
+     ]
+    ]
+   },
+   {
+    "layer": "torso",
+    "why": "light haori parts below: front panel down to the hem, far haori edge, bow",
+    "poly": [
+     [
+      0,
+      140
+     ],
+     [
+      47,
+      140
+     ],
+     [
+      47,
+      200
+     ],
+     [
+      84,
+      200
+     ],
+     [
+      100,
+      352
+     ],
+     [
+      100,
+      370
+     ],
+     [
+      0,
+      370
+     ]
+    ],
+    "lum": [
+     95,
+     999
+    ]
+   },
+   {
+    "layer": "foot_l",
+    "why": "front sandal and sock below the hakama hem",
+    "poly": [
+     [
+      96,
+      382
+     ],
+     [
+      150,
+      382
+     ],
+     [
+      150,
+      422
+     ],
+     [
+      96,
+      422
+     ]
+    ]
+   },
+   {
+    "layer": "foot_r",
+    "why": "far sandal and sock below the hakama hem",
+    "poly": [
+     [
+      0,
+      384
+     ],
+     [
+      76,
+      384
+     ],
+     [
+      76,
+      422
+     ],
+     [
+      0,
+      422
+     ]
+    ]
+   },
+   {
+    "layer": "pelvis_hakama",
+    "why": "dark hakama left of the panel fold and below the flare edge",
+    "poly": [
+     [
+      0,
+      200
+     ],
+     [
+      84,
+      200
+     ],
+     [
+      100,
+      352
+     ],
+     [
+      104,
+      352
+     ],
+     [
+      126,
+      342
+     ],
+     [
+      143,
+      332
+     ],
+     [
+      156,
+      327
+     ],
+     [
+      161,
+      326
+     ],
+     [
+      161,
+      336
+     ],
+     [
+      164,
+      341
+     ],
+     [
+      167,
+      346
+     ],
+     [
+      171,
+      349
+     ],
+     [
+      175,
+      349
+     ],
+     [
+      186,
+      341
+     ],
+     [
+      200,
+      330
+     ],
+     [
+      213,
+      320
+     ],
+     [
+      213,
+      422
+     ],
+     [
+      0,
+      422
+     ]
+    ]
+   },
+   {
+    "layer": "tail_haori",
+    "why": "haori flare right of the panel fold, down to its edge and the lavender lining (hakama below was claimed first)",
+    "poly": [
+     [
+      79,
+      182
+     ],
+     [
+      213,
+      182
+     ],
+     [
+      213,
+      362
+     ],
+     [
+      100,
+      362
+     ],
+     [
+      84,
+      200
+     ]
+    ]
+   },
+   {
+    "layer": "hair_back",
+    "why": "long hair behind the head and shoulder",
+    "box": [
+     0,
+     0,
+     213,
+     110
+    ]
+   }
+  ],
+  "borrow": [
+   {
+    "layer": "upperarm_l",
+    "from": "forearm_l",
+    "box": [
+     84,
+     140,
+     134,
+     145
+    ],
+    "why": "elbow: the upper sleeve continues 4 px under the forearm (same fabric)"
+   },
+   {
+    "layer": "forearm_l",
+    "from": "upperarm_l",
+    "box": [
+     84,
+     136,
+     134,
+     140
+    ],
+    "why": "elbow: the forearm sleeve starts 4 px above the elbow line under the upper arm"
+   },
+   {
+    "layer": "head",
+    "from": "torso",
+    "box": [
+     66,
+     69,
+     96,
+     78
+    ],
+    "why": "neck under the collar: collar pixels copied as a hidden band; replace with neck artwork if a clip turns the head"
+   },
+   {
+    "layer": "hair_back",
+    "from": [
+     "torso",
+     "head"
+    ],
+    "box": [
+     72,
+     70,
+     81,
+     79
+    ],
+    "why": "hair root under head and collar (hidden band)"
+   },
+   {
+    "layer": "pelvis_hakama",
+    "from": "torso",
+    "box": [
+     50,
+     200,
+     74,
+     212
+    ],
+    "why": "hakama top under the sash and panel at the hips (torso and pelvis move together in the first rig)"
+   },
+   {
+    "layer": "torso",
+    "from": "pelvis_hakama",
+    "box": [
+     60,
+     200,
+     76,
+     212
+    ],
+    "why": "hip_l: hakama top under the panel edge (torso and pelvis move together in the first rig)"
+   },
+   {
+    "layer": "hand_l_half_open",
+    "from": "hand_l",
+    "source": "layer",
+    "box": [
+     96,
+     182,
+     113,
+     193
+    ],
+    "why": "same hidden wrist under the cuff as the rest hand (from r2)"
+   },
+   {
+    "layer": "hand_l_open",
+    "from": "hand_l",
+    "source": "layer",
+    "box": [
+     96,
+     182,
+     113,
+     193
+    ],
+    "why": "same hidden wrist under the cuff as the rest hand (from r2)"
+   }
+  ],
+  "requests": [
+   {
+    "id": "r1-behind-near-arm",
+    "priority": 1,
+    "kind": "fill",
+    "hole_owners": [
+     "upperarm_l",
+     "forearm_l",
+     "hand_l"
+    ],
+    "margin": 18,
+    "assign": [
+     {
+      "layer": "torso",
+      "poly": [
+       [
+        60,
+        60
+       ],
+       [
+        140,
+        60
+       ],
+       [
+        140,
+        186
+       ],
+       [
+        100,
+        352
+       ],
+       [
+        84,
+        200
+       ],
+       [
+        60,
+        352
+       ]
+      ]
+     },
+     {
+      "layer": "tail_haori",
+      "poly": [
+       [
+        82,
+        182
+       ],
+       [
+        213,
+        182
+       ],
+       [
+        213,
+        340
+       ],
+       [
+        100,
+        352
+       ],
+       [
+        84,
+        200
+       ]
+      ]
+     }
+    ],
+    "min_fill": {
+     "torso": 0.4,
+     "tail_haori": 0.4
+    },
+    "prompt": "The magenta area is where the character's near arm (shoulder, wide sleeve, cuff and hand) was removed. Paint what is behind it, as if the arm were not there: the body side under the arm with a closed, continuous shoulder line and armhole (dark kosode at the shoulder and armpit), the white sleeveless haori continuing from the front panel on the left around the body, and below the old cuff the top of the white haori flare continuing the flare on the right (same folds, same lavender shading). Where the body or haori would not reach, paint the green background colour."
+   },
+   {
+    "id": "r2-wrist-under-cuff",
+    "priority": 2,
+    "kind": "fill",
+    "hole_owners": [
+     "forearm_l"
+    ],
+    "hole": {
+     "box": [
+      96,
+      182,
+      113,
+      191
+     ]
+    },
+    "margin": 14,
+    "assign": [
+     {
+      "layer": "hand_l",
+      "box": [
+       97,
+       182,
+       112,
+       192
+      ]
+     }
+    ],
+    "min_fill": {
+     "hand_l": 0.3
+    },
+    "prompt": "The small magenta area is the white cuff right above the visible wrist, removed. Paint the hidden wrist: the forearm continuing straight up from the visible wrist into the sleeve, the same width as the wrist below, skin tone shaded darker as it goes into the sleeve. Fill the magenta left and right of the wrist with the dark inside of the sleeve."
+   },
+   {
+    "id": "r3-hand-half-open",
+    "priority": 3,
+    "kind": "part",
+    "draw": {
+     "box": [
+      84,
+      191,
+      123,
+      239
+     ]
+    },
+    "hide_owners": [
+     "hand_l"
+    ],
+    "keep_owners": [
+     "forearm_l"
+    ],
+    "margin": 16,
+    "assign": [
+     {
+      "layer": "hand_l_half_open",
+      "box": [
+       80,
+       186,
+       126,
+       242
+      ]
+     }
+    ],
+    "prompt": "Draw only the near hand, coming out of the cuff at the same wrist position, in the moment of letting go of a sword: fingers loosening and starting to open, the hilt just leaving the palm (do not draw the sword). Same size and pixel style as the hand in the original. Leave the rest of the magenta area magenta."
+   },
+   {
+    "id": "r4-hand-open",
+    "priority": 4,
+    "kind": "part",
+    "draw": {
+     "box": [
+      84,
+      191,
+      123,
+      243
+     ]
+    },
+    "hide_owners": [
+     "hand_l"
+    ],
+    "keep_owners": [
+     "forearm_l"
+    ],
+    "margin": 16,
+    "assign": [
+     {
+      "layer": "hand_l_open",
+      "box": [
+       80,
+       186,
+       126,
+       246
+      ]
+     }
+    ],
+    "prompt": "Draw only the near hand, coming out of the cuff at the same wrist position, after letting go of a sword: fingers relaxed and open, pointing down and slightly forward, palm toward the body, calm. Same size and pixel style as the hand in the original. Leave the rest of the magenta area magenta."
+   },
+   {
+    "id": "r5-guide-pose",
+    "priority": 5,
+    "kind": "part",
+    "draw": {
+     "poly": [
+      [
+       96,
+       76
+      ],
+      [
+       124,
+       84
+      ],
+      [
+       128,
+       118
+      ],
+      [
+       112,
+       150
+      ],
+      [
+       90,
+       172
+      ],
+      [
+       60,
+       172
+      ],
+      [
+       34,
+       152
+      ],
+      [
+       24,
+       128
+      ],
+      [
+       30,
+       108
+      ],
+      [
+       56,
+       104
+      ],
+      [
+       80,
+       96
+      ]
+     ]
+    },
+    "margin": 10,
+    "assign": [
+     {
+      "layer": "pose_guide/upperarm_l",
+      "poly": [
+       [
+        78,
+        70
+       ],
+       [
+        134,
+        70
+       ],
+       [
+        134,
+        180
+       ],
+       [
+        78,
+        180
+       ]
+      ]
+     },
+     {
+      "layer": "pose_guide/forearm_l",
+      "poly": [
+       [
+        48,
+        90
+       ],
+       [
+        88,
+        90
+       ],
+       [
+        88,
+        180
+       ],
+       [
+        48,
+        180
+       ]
+      ]
+     },
+     {
+      "layer": "pose_guide/hand_l",
+      "poly": [
+       [
+        0,
+        90
+       ],
+       [
+        57,
+        90
+       ],
+       [
+        57,
+        180
+       ],
+       [
+        0,
+        180
+       ]
+      ]
+     }
+    ],
+    "prompt": "Draw only the near arm in a hand-guide gesture, over the magenta area: the shoulder stays where it is, the arm is raised forward (to the left of the picture) to chest height, the forearm nearly horizontal, the open palm facing forward and down with the fingers together and extended, the wrist slightly bent so the hand leads. The wide dark sleeve hangs from the raised forearm under gravity, with the white cuff at the wrist. The old hanging arm is already removed (the body behind it is shown). Leave the rest of the magenta area magenta.",
+    "base_from": [
+     "r1-behind-near-arm"
+    ]
+   }
+  ],
+  "alias": [
+   {
+    "layer": "hand_l_grip",
+    "from": "hand_l",
+    "why": "candidate: the master's resting hand is already a closed hand at the grip point; with the blade under the fingers it may read as the grip. If it does not read at the motion review, add a grip request"
+   }
+  ],
+  "deferred": [
+   {
+    "layer": "upperarm_r, forearm_r, hand_r",
+    "why": "far arm: no first-rig clip moves it; its visible sleeve stays in the torso layer and the far hand is hidden in the master (layers set to required: false; the spec's far elbow and wrist points also lie outside the silhouette)"
+   },
+   {
+    "layer": "thigh_l, shin_l, thigh_r, shin_r",
+    "why": "optional; Byakuya's first clips do not step"
+   },
+   {
+    "layer": "sword",
+    "why": "attachment fallback: the production's procedural blade at grip_l"
+   }
+  ]
+ }
 }

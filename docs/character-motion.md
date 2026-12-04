@@ -137,6 +137,43 @@ Ichigo Shikai and first Bankai get their own specs next, the same way.
 5. `selftest_ingest.py` exercises all of this on the original mannequin (cells, loose, files, plus
    missing, off-palette, joint-gap and edited-master cases). `tools/test/rig-ingest.test.ts` runs it.
 
+## Hybrid composition (master-first, default when an approved master exists)
+
+User decision 2026-12-05, after two artwork batches of separately regenerated parts came back with wrong scale,
+position, palette and anatomy: **the approved master is the source of every visible pixel**; external artwork only
+fills regions the master cannot supply. `assets/rig/hybrid.py`, driven by the spec's `hybrid` block:
+
+| Block | Meaning |
+|---|---|
+| `own` | ordered rules (poly / box / mask png, optional `lum` and `class` filters) cut the master into layers; first match claims; every visible pixel must be claimed |
+| `borrow` | hidden overlap bands copied from the master (or from another final layer, e.g. a shared wrist under the cuff); listed in the README so the user knows which hidden pixels are copies |
+| `requests` | the few regions that need new artwork. `fill`: what is hidden behind `hole_owners` (pixels go only to layers behind the master owner, so the rest pose never changes). `part`: a new drawing (alternate hand, pose) in `draw`; `base_from` builds the request on an earlier request's result |
+| `alias` | a layer that starts as a copy of another (Byakuya: the grip hand is the master hand) |
+| `deferred` | layers left out of the first rig, with the reason |
+
+Commands: `check` (ownership, borrow counts, joint forecast: which joints pass on master pixels and which request
+fixes the rest) → `masks --out <dir>` (per request: `request.png` for the generator, `mask.png`, `reference.png`
+with preserve / reconstruct / joints / overlap / boundaries, `prompt.md`; plus `ownership-x3.png`, `README.md`) →
+the user's generator answers **one request at a time**, saved as `<generated>/<request id>.png` at any size →
+`compose --generated <dir> --out <layers dir>` → `ingest_sheet.py --layers-dir <layers dir>`.
+
+The generator is not trusted with coordinates or pixel density. `compose` estimates scale and offset from the
+unchanged context pixels (uniform scale first, separate x/y scales only when they clearly match better, then a
+stretch warning), resamples each native pixel from its cell centre (weighted vote when blended, chroma-key spill
+removed), snaps to the master palette within the same tolerance as ingest, discards every generated pixel outside
+the hole, and rejects an answer whose context does not match (`--min-align`, default 0.7). A layer with only
+borrowed pixels is not written, so ingest still reports it missing. Validation and approval gates are unchanged:
+with fills only behind front layers the rest composite equals the historical master pixel for pixel, so
+`--mode historical` passes and no new master needs approval; visible improvements still go through rig-ready.
+`selftest_hybrid.py` (in `tools/test/rig-ingest.test.ts`) runs the whole path on the original mannequin with a
+simulated generator (non-integer rescale, bicubic blur, padding, colour shift).
+
+Byakuya Bankai (`byakuya-bankai-r1.json` § hybrid, package `MEDIA_DIR/handoff/anime-in-bits/byakuya-bankai-hybrid-r1`):
+44,506 master pixels cut into 10 layers, none unclaimed; with no new artwork the rest composite equals the master
+(0 px). Five requests remain, in order: r1 body and haori behind the near arm (5,252 px; fixes torso/shoulder_l),
+r2 wrist under the cuff (153 px), r3 half-open hand, r4 open hand, r5 guide pose (built on r1). The far arm, legs
+and sword are deferred (far-arm points in the spec lie outside the silhouette; no first clip moves them).
+
 Sides: `l`/`r` are the character's own sides. A figure facing **left** shows its left side (`l`) to
 the viewer; a figure facing **right** shows `r`. The test mannequin's `l` labels are names only.
 

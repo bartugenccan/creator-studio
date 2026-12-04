@@ -103,7 +103,7 @@ def downscale(im, s):
 def snap_palette(im, palette, tol):
     px = im.load()
     off = set()
-    cache = {}
+    cache = {c: (c, 0) for c in palette}   # exact master colours need no search (large generated palettes)
     for y in range(im.height):
         for x in range(im.width):
             p = px[x, y]
