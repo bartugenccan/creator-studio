@@ -1,0 +1,131 @@
+# Character Motion System (Anime in Bits)
+
+Articulated 2D character motion for retro-pixel episodes: layered artwork is rigged and animated in
+**Rigby2D**, exported as provider-independent transparent PNG drawings, registered in
+`channels/anime-in-bits/library.json`, and played back in **Remotion** (the only final renderer).
+There is no in-house skeletal engine; replacing Rigby needs a separate architecture decision.
+
+Skill: [creator-character-motion](../.claude/skills/creator-character-motion/SKILL.md).
+
+## Setup (pinned)
+
+| Item | Value |
+|---|---|
+| Rigby2D | v0.6.2, commit `5ff59363a6d85ee125d3dd7f94b84fcc2280ad45`, MIT OR Apache-2.0, public beta |
+| Install | `%LOCALAPPDATA%\creator-studio\rigby2d\v0.6.2` (outside the repo): `git clone --branch v0.6.2 https://github.com/jaisurya-dev-art/rigby2d` then `npm ci --ignore-scripts` |
+| Chromium | not needed for `autorig`, `run`, `export --format spritesheet` (verified); only for `rigby render` |
+| Python | Pillow for layer scripts (`PYTHON=/c/Python314/python` on this machine) |
+| ffmpeg | for loop previews (9.1 on this machine; prepend its `bin` to PATH) |
+
+`build-rig.sh` refuses any other Rigby commit. Global Claude/Codex/MCP settings are untouched: the
+CLI is driven directly (`node bin/rigby.js …`).
+
+## Pipeline
+
+```
+layers (same canvas, transparent, AutoRig names)      channels/anime-in-bits/assets/rig/<script>.py
+  → PSD                                               pack_psd.mjs (ag-psd from the Rigby install)
+  → rigby autorig → Textures=Nearest                  build-rig.sh + set_nearest.py
+  → shared clips (rigby run --script)                 assets/rig/clips/shared_clips.py
+  → export frames twice, sha256 compared              build-rig.sh (fails on any difference)
+  → MEDIA_DIR/library/anime-in-bits/rigs/<id>/{parts,rig.psd,rig.rigby,motion/frames}
+  → library.json rig / clip / motion records          register_rig.py; `cs anime library` validates
+  → review                                            `cs anime motion preview <motion-id>`
+  → Remotion playback                                 remotion/src/anime-in-bits/MotionClip.tsx
+```
+
+One command for a new layer set:
+
+```bash
+PYTHON=/c/Python314/python bash channels/anime-in-bits/assets/rig/build-rig.sh <layer-dir> \
+  "$MEDIA_DIR/library/anime-in-bits/rigs/<id>" 12
+python channels/anime-in-bits/assets/rig/register_rig.py --library "$MEDIA_DIR/library/anime-in-bits" \
+  --rig-dir rigs/<id> --id <id> --character "<name>" --profile <profile> --fps 12 --hold 2 \
+  --approval pending_user_review --rights-status "PENDING RIGHTS REVIEW" --rights-usage "<scope>" --source "<how made>"
+```
+
+A layer dir holds `parts/<name>.png` + `parts/<name>.rgba` (raw RGBA, same canvas) and `parts.json`
+(`canvas`, `order` back→front, `joints`). Outputs are versioned directories; nothing is overwritten.
+
+## Registry
+
+`library.json` kinds (rules in `tools/src/motion-registry.ts`, run by `cs anime library`):
+
+| kind | required |
+|---|---|
+| `rig` | `provider{name, version, commit, project{path, sha256}}`, `layers[]` (hashed), `joints`, approval, rights |
+| `clip` | `category` (idle, hold, raise, drop, hand-raise, guide, defend, dodge, dash, attack-prep, attack, recover, react), `source{file, animation}`, `timing{anticipation, action, follow_through, recovery}` |
+| `motion` | `frames[]` (hashed), `fps` ≤ 60, whole-number `hold`, `derived_from{rig, clip, profile}` pointing at a real rig, clip and profile in `motion-profiles.json` |
+
+Character personality lives in `channels/anime-in-bits/motion-profiles.json` (time scale, hold,
+amplitude, anticipation, overshoot, secondary motion, "never" list), not in the clips.
+
+## Remotion
+
+`MotionClip` shows one drawing per step (`motionFrame`: once / loop / pingpong, `hold` = output
+frames per drawing). It lays the image out at **native size × a whole number** with
+`image-rendering: pixelated`. A CSS `transform: scale()` was tried first and Chromium filtered it;
+explicit width/height keeps the grid. `integerScale` throws on any fractional scale (mixed pixel
+density). `anchors` pin a planted foot or hand to one screen point. The preview composition is
+`AIBMotionPreview` (props: `frames`, `fps`, `hold`, `size`, `scale`, `at`, `anchor`). Stage frames
+into a temporary `--public-dir` the same way `render-internal-reveal.ts` does.
+
+## Benchmark results (2026-12-04, original test mannequin)
+
+| Check | Result |
+|---|---|
+| AutoRig from named PSD layers | 20 bones, 16 slots, 4 two-bone IK chains (hands, feet); names detected 16/16 |
+| Prop in hand | a rod drawn along the forearm made AutoRig misplace the wrist (forearm bone 5.5 px). Drawn pointing away from the forearm, it was fine. **Rig config, not a Rigby limit.** |
+| Shoulder–elbow–wrist continuity | continuous through dodge and guide (joint overlap in the layers) |
+| Legs / weight | foot IK keeps the far foot planted while the near foot steps back (onion skin) |
+| Reuse | the same `shared_clips.py` ran unchanged on variant B (legs +12 %, wider shoulders) |
+| Pixel integrity | default `Linear` export blended 758–1784 colours with partial alpha. With `textureFilter: nearest`: 25–29 colours, 0 partial alpha |
+| Determinism | two exports of 68 drawings: identical sha256 (`build-rig.sh` enforces it) |
+| Remotion playback | `AIBMotionPreview` still and MP4 rendered; crisp ×6 grid after the width/height fix |
+
+Not yet exercised: mesh deformation (`--meshes all`), physics secondary motion, `retarget_animation`
+between differently named rigs, and smear/impact drawings. The shared clips rely on matching
+AutoRig bone names instead of retargeting.
+
+## What is automated, reusable, or needs artwork
+
+| Automated | Reusable across characters | Needs character-specific artwork |
+|---|---|---|
+| PSD packing, AutoRig, Nearest filter, clip authoring, export, determinism check, registration, validation, review sheets/loop, Remotion playback | shared clips (`idle`, `dodge`, `guide`), motion profiles, review tooling, `MotionClip` | the **layer set** for each character/form: separate body parts on one canvas, including the parts the flattened sprite hides |
+
+## Byakuya / Ichigo: missing layered artwork
+
+The approved Byakuya and Ichigo sprites are single flattened images. A rig needs what they never
+contained: the upper arm under the sleeve, the torso behind the arm, legs under the hakama, and
+hands in other poses. A locally assembled Byakuya arm (benchmark 2, 2026-12-04) failed the artwork
+gate: hand ghosts, a lavender patch, and a sleeve reading as a wing at native zoom. Claude does not
+paint new artwork of these franchise characters. The layers come from the user's own asset pipeline,
+the same way the approved master sprites did ([decision 21](architecture.md#açık-kararlar)).
+
+Layer specification for each character/form (Byakuya Bankai, Ichigo Shikai, Ichigo first Bankai):
+
+| Requirement | Value |
+|---|---|
+| Canvas | the approved master's canvas (Byakuya neck-r3: 213×422; Ichigo Shikai: 401×424; Ichigo Bankai: 389×420), every layer the same size, figure in the same place |
+| Format | RGBA PNG, fully transparent outside the part, no partial alpha (hard pixel edges), master palette only |
+| Layers (AutoRig names) | `head`, `torso`, `pelvis`, `upperarm_l/r`, `forearm_l/r`, `hand_l/r`, `thigh_l/r`, `shin_l/r`, `foot_l/r`; optional `hair_*`, `sleeve_*`, `robe_tail_*`, accessory layers (role `none` or bound in Rigby) |
+| Sides | `l`/`r` are the character's own sides; the near side for a figure facing right is `l` |
+| Hidden anatomy | every part complete where other parts cover it (shoulder under the sleeve, torso behind the arm, legs under the robe) |
+| Joint overlap | each part extends 3–5 px past its joint under the neighbouring part, so rotation never opens a gap |
+| Pivots | shoulder, elbow, wrist, hip, knee and ankle centres listed in `parts.json` `joints` |
+| Weapon | drawn into the hand layer pointing away from the forearm, or as its own layer with role `none` |
+| Key-pose alternates | extra layers sharing a bone (e.g. `hand_l_open`, `hand_l_fist`) for pose changes rigid parts cannot express |
+| Hold-out test | composite of all layers equals the approved master pixel for pixel (checked before rigging) |
+
+With such a layer set, `build-rig.sh` → `register_rig.py` → `cs anime motion preview` works the same
+way it does for the mannequin. The Byakuya episode revision (sword release, hand guide, Ichigo dodge
+via `MotionClip`) waits on these layers. Release r2 (darkening, rising rows, vortex) is unaffected.
+
+## Adding a character
+
+1. Prepare the layer set above (user asset pipeline); put it in a layer dir with `parts.json`.
+2. Run `build-rig.sh`; fix AutoRig detection with `--role/--side` if needed (dry run: `rigby autorig x.psd --dry-run`).
+3. Add or choose a profile in `motion-profiles.json`; register with `register_rig.py`.
+4. `cs anime motion preview <id>-<clip>`: check the native sheet, phone sheet, onion skin and loop
+   for joint gaps, sliding feet, popping, palette drift and weak timing.
+5. Use the motion in a production through `MotionClip` behind an opt-in prop; old renders stay reproducible.

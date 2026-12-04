@@ -64,6 +64,8 @@ The historical asset scripts expect the original D: pack and coordinates. V1 als
 
 ## Produce the next episode with the normal Creator Studio stages
 
+Characters that must move their limbs (dodge, sword release, hand guide) use the Character Motion System: layered art → Rigby2D → registered PNG drawings → `MotionClip` ([docs/character-motion.md](../../docs/character-motion.md), skill `creator-character-motion`). Do not drag flattened sprites for body motion.
+
 1. Create or select the vault idea. Use the shared research, claims, script reviews and G2. Reference library assets by ID, with per-episode approval and clearance. Keep separate source records for new forms and motions.
 2. At stage 12 place a short `pronunciation-test.txt` in the production directory. Use `cs voice check --channel anime-in-bits` and dry-run `cs voice test <id>`. Run the same command with `--confirm --max-credits <approved ceiling>` only with explicit cost authorization. After the user listens and approves, use `cs voice approve-test <id>`. Dry-run `cs voice generate <id>`, then confirm one take with a separately authorized cap. The channel reads the separately configured `ANIME_IN_BITS_ELEVENLABS_VOICE_ID`; it never falls back to the Cost & Culture voice. An optional dedicated API key uses `ANIME_IN_BITS_ELEVENLABS_API_KEY`.
 3. At stage 13 run `cs voice align <id>` then `cs narration-diff <id>`. Review playback and canonical spelling, then request G3. If a local take replaced the provider take, use the existing transcription and G3 flow instead.

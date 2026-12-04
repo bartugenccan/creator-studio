@@ -17,3 +17,6 @@ Read the [channel brief](../../../channels/anime-in-bits/CHANNEL.md) and [episod
 Routing: `anime-explainer` is an established format, so `cs route` keeps the shared stage agents on their routine tier. Reuse the approved pilot's compositions, effects, caption style and voice profile; do not regenerate them or call a stronger creative model unless the episode needs a new form of visual language (`cs route <agent> --new-format`). See [model routing](../../../docs/model-routing.md).
 
 Pilot lessons worth carrying forward: use an opaque prior-form inset if a comparison helps, and a dedicated reveal pose and standoff for the iconic action. Keep authoring on the retained pixel grid. Match proof to the exact episode. Leave otherwise clear Japanese names alone. Preserve speech pauses when revising picture timing.
+
+## Character motion
+Articulated body motion (limbs, weight, weapon in hand) goes through [creator-character-motion](../creator-character-motion/SKILL.md): rigged layers, stepped drawings, profiles per character. Moving a whole flattened sprite is only for camera-style moves, never for a dodge or a hand gesture.
