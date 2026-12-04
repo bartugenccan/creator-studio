@@ -1,6 +1,6 @@
 ---
 name: creator-character-motion
-description: Rig, animate, review and place articulated 2D pixel characters for Anime in Bits with the pinned Rigby2D backend and Remotion playback. Use when a scene needs a character to move its limbs (dodge, sword release, hand guide, dash) instead of sliding a flattened sprite.
+description: Choose the animation tier for an Anime in Bits character and prepare its motion. Default for action is Tier 2 pose-first limited animation (complete poses from the approved master, played in Remotion); Tier 3 articulated Rigby2D rigs only when continuous motion or heavy reuse justifies them. Use when a scene needs a character to act (sword release, hand guide, dodge, dash) instead of sliding a flattened sprite.
 ---
 
 # Character motion (Anime in Bits)
@@ -9,7 +9,14 @@ The setup, commands, registry rules, benchmark and layer spec are in
 [docs/character-motion.md](../../../docs/character-motion.md). Read it first. This skill holds the
 working rules.
 
-## Hard rules
+## Pick the tier first (user decision 2026-12-05)
+- **Tier 1** master + idle + staging when the character only stands, reacts or is framed.
+- **Tier 2 (default for action)** pose-first: `pose-specs/<id>.json` → `poses.py request` (one folder per pose, `batch.md` per character, template [POSE_REQUEST_TEMPLATE.md](../../../channels/anime-in-bits/POSE_REQUEST_TEMPLATE.md)) → user generates complete poses → normalise density and palette (hybrid key/palette functions), place by ground line and the pose's height range, never the standing silhouette → register `pose` items → `MotionClip`. No parts, ownership masks, hidden anatomy or skeleton.
+- **Tier 3** articulated rig (everything below) only with a stated reason: continuous limb motion poses cannot carry, or a character reused often enough to pay back the layer artwork. Rigby2D stays the optional backend.
+- Tier 2 must not become a slideshow: anticipation, weight transfer, action pose, intermediates where the jump does not read, follow-through, recovery, smear/impact frames, secondary hair and cloth, profile timing, holds and fast frames, camera and environment reaction. Effects never hide a weak pose. Ask for intermediate poses after watching playback, not before.
+- Record effort in the production's `pose-benchmark.md`; do not call Tier 2 scalable before real episode assets pass.
+
+## Hard rules (Tier 3)
 - Rigby2D **v0.6.2 @ 5ff5936** only, outside the repo. No in-house skeletal engine. Remotion renders.
 - Rigby is used only through `build-rig.sh` (Nearest filter, double export with hash compare).
 - Library outputs are versioned directories; never overwrite one. Register with `register_rig.py`, validate with `cs anime library`.

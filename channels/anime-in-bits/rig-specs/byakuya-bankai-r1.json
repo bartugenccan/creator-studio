@@ -1642,6 +1642,11 @@
     "layer": "sword",
     "why": "attachment fallback: the production's procedural blade at grip_l"
    }
+  ],
+  "status": "stopped after r1 (user 2026-12-05): Tier 2 pose-first is the default; this rig is kept as the optional Tier 3 path. r1 accepted with the corrected hand_l ownership; r2-r5 not requested.",
+  "qa_nonblocking": [
+   "r1: ~4 px step in the right silhouette at y199 where the generated flare edge meets the master flare; revisit at animation playback if it shows",
+   "r1: master lavender shadow row under the old cuff (y199, x110-117) stays on the flare; reads as haori shading; revisit at playback"
   ]
  }
 }

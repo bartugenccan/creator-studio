@@ -7,6 +7,51 @@ There is no in-house skeletal engine; replacing Rigby needs a separate architect
 
 Skill: [creator-character-motion](../.claude/skills/creator-character-motion/SKILL.md).
 
+## Animation tiers
+
+User decision 2026-12-05 ([open decision 34](architecture.md#açık-kararlar)). The goal is scalable, high-quality
+episodes, not a sophisticated animation engine. Everything below this section that concerns rigs, handoff sheets and
+hybrid composition is **Tier 3**.
+
+| Tier | What | Pick it when | Artwork per character |
+|---|---|---|---|
+| 1 | Approved master, idle (breathing, hair/cloth sway), cinematic staging (camera, light, environment) | The character stands, reacts, or is framed; no limb action | none beyond the master |
+| 2 (**default for action**) | Pose-first limited animation: complete full-body poses drawn from the master reference, played with timing | Any action beat: release, gesture, strike, dodge, dash, landing | one full image per key pose (often 3–6 per scene); no parts, masks, hidden anatomy or skeleton |
+| 3 | Articulated Rigby2D rig (this document's pipeline, hybrid composition) | Continuous limb motion that poses cannot carry, or a character reused in many episodes so the rig pays back | master cut into layers + hidden-region and new-pose requests |
+
+A scene may mix tiers (Tier 1 wide, Tier 2 action). Moving to Tier 3 needs a stated reason in the director notes.
+
+### Tier 2 workflow
+
+1. **Pose spec** `channels/anime-in-bits/pose-specs/<id>.json`: per character the registered master, identity,
+   camera, facing, motion profile; per pose the template fields (action, posture, limbs, weapon, clothing, purpose,
+   entry and exit pose), expected height relative to the master and ground contact. Reuse approved artwork first
+   and list it under `reuse`.
+2. **Requests** `poses.py request --spec … --library … --out <new dir>`: one folder per pose (`reference.png` =
+   master on #00FF00, `prompt.md` from [POSE_REQUEST_TEMPLATE.md](../channels/anime-in-bits/POSE_REQUEST_TEMPLATE.md),
+   `request.json`), plus `batch.md` per character for one generator conversation. The master must be approved in the
+   registry and match its hash. No paid generation calls.
+3. **Normalise** each returned pose to the master's pixel density and palette (the hybrid key, spill and palette
+   functions). Placement uses the ground line and the pose's expected height range, never the standing master's
+   silhouette: crouching, leaning, airborne and turned poses keep their own height and outline.
+4. **Register** accepted poses as `pose` items in the library and play them with `MotionClip` (stepped cadence,
+   per-pose anchors, motion profile timing).
+
+### Tier 2 quality bar
+
+Pose-first is not a slideshow. Each action has anticipation, weight transfer, the action pose, intermediate poses
+where the jump between two poses does not read, follow-through and recovery. Use smear and impact frames, secondary
+hair and cloth motion, character timing from `motion-profiles.json`, variable cadence, dramatic holds and fast
+transitional frames, camera movement and environmental reaction. Effects support the acting; they do not hide a
+weak pose. The number of poses follows the action, not a fixed count.
+
+### Benchmark (Byakuya episode r3)
+
+Recorded per character in the production's `pose-benchmark.md`: artwork requests, failed generation attempts,
+manual correction effort, preparation time, pose consistency, motion quality at playback, reuse across episodes,
+compared with the Tier 3 preparation of the same character. Tier 2 is called scalable only after real episode
+assets pass.
+
 ## Setup (pinned)
 
 | Item | Value |

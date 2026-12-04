@@ -49,3 +49,8 @@ Read the four-page Tuan Le PDF directly. Rescoped the narration to release, mate
 - Sound: `make-release-sfx.ts` generates free ffmpeg synthesis from the same cues (grind/wind, hard cut to digital silence A1→A2 measured −91 dB, 40 Hz swell, row thuds, R0 boom, shimmer, shing, shatter + tinks, swarm rustle). No music, no paid service.
 - Render: `render-internal-reveal.ts --rev r2` → `render/internal-review-bankai-r2.mp4` (internal only, PENDING RIGHTS REVIEW). r1 copy and public preview untouched.
 - Open: sound-design-plan.md / audio-cue-sheet.csv still say "no SFX" (needs sound-designer pass or user decision); the public-narration r2 preview is not rendered yet; G4 not requested.
+
+## 2026-12-05 · Pose-first pivot (Tier 2)
+- User decision (open decision 34): pose-first limited animation is the default; Byakuya rig preparation stopped after R1 (R1 accepted, two non-blocking QA items in the rig spec). Rig, R1, masks, Rigby2D and tests kept.
+- Request package `MEDIA_DIR/handoff/anime-in-bits/aib-byakuya-bankai-002-poses-r1/` from `pose-specs/aib-byakuya-bankai-002-poses-r1.json`: Byakuya b1 hold (right hand above the head, point down, canon C2), b2 release (sword not drawn), b3 open hand, b4 hand guide; Ichigo Bankai i1 stance, i2 anticipation, i3 leap, i4 recovery. No paid calls.
+- Effort tracking: `pose-benchmark.md`. Next: normalise returned poses, register, `MotionClip` timing, blade-fragment macro, playback review.
