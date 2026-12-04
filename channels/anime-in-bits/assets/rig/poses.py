@@ -233,7 +233,7 @@ def cmd_normalize(a):
     out.mkdir(parents=True, exist_ok=False)
     rep = {'spec': spec['id'], 'generated': str(gen), 'status': 'draft, not registered', 'characters': {}}
     shared = None
-    order = sorted(spec['characters'], key=lambda c: not any(p['ground_contact'] and p['height_ratio'][0] <= 1 <= p['height_ratio'][1]
+    order = sorted(spec['characters'], key=lambda c: not c.get('scale') and not any(p['ground_contact'] and p['height_ratio'][0] <= 1 <= p['height_ratio'][1]
                                                              for p in c['poses']))
     for ch in order:
         it, src = master_of(ch, items, library)
@@ -251,7 +251,9 @@ def cmd_normalize(a):
             removed = components(im, a.keep_share)
             keyed[p['id']] = (im.crop(im.getbbox()), removed)
         refs = [p for p in ch['poses'] if p['id'] in keyed and p['ground_contact'] and p['height_ratio'][0] <= 1 <= p['height_ratio'][1]]
-        if refs:
+        if ch.get('scale'):                             # measured elsewhere (e.g. head size) and stated in the spec
+            s, scale_from = ch['scale']['value'], ch['scale']['why']
+        elif refs:
             ref = min(refs, key=lambda p: p['height_ratio'][1])
             s = mh / keyed[ref['id']][0].height
             scale_from = f"{ref['id']} standing height = master height {mh}"

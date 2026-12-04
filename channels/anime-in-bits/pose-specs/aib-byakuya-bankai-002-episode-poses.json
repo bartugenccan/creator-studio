@@ -1,0 +1,178 @@
+{
+ "id": "aib-byakuya-bankai-002-episode-poses",
+ "production": "aib-byakuya-bankai-002",
+ "decision": "user 2026-12-05: episode r3 uses the delivered poses as they are (no further generation); Shikai Ichigo for the activation and the early defence/offence, Bankai Ichigo only for the later beat",
+ "doc": "Every pose used by episode r3, as delivered by the user (draft-01 b1/b2, round 2 Byakuya, Shikai s1-s4, Bankai r2 i1-i4). Sets from different generations are separate entries so each keeps its own density.",
+ "characters": [
+  {
+   "key": "byakuya-r1",
+   "name": "Kuchiki Byakuya",
+   "form": "Bankai release",
+   "master": "byakuya-neck-r2",
+   "facing": "left",
+   "poses": [
+    {
+     "id": "b1-sword-hold",
+     "title": "holds the sword",
+     "height_ratio": [
+      0.95,
+      1.15
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "b2-sword-release",
+     "title": "fingers open",
+     "height_ratio": [
+      0.95,
+      1.15
+     ],
+     "ground_contact": true
+    }
+   ]
+  },
+  {
+   "key": "byakuya-r2",
+   "name": "Kuchiki Byakuya",
+   "form": "Bankai release",
+   "master": "byakuya-neck-r2",
+   "facing": "left",
+   "poses": [
+    {
+     "id": "b2b-arm-lowering",
+     "title": "hand sinks",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "b3-open-hand",
+     "title": "open hand",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "b3b-guide-rise",
+     "title": "hand rises",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "b4-hand-guide",
+     "title": "guides",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    }
+   ]
+  },
+  {
+   "key": "ichigo-shikai",
+   "name": "Kurosaki Ichigo",
+   "form": "Shikai",
+   "master": "ichigo-shikai",
+   "facing": "right",
+   "scale": {
+    "value": 0.34,
+    "why": "median of the hair-blob area ratio to the ichigo-shikai master over s1-s4 (0.347, 0.386, 0.332, 0.332); no standing pose in the set"
+   },
+   "poses": [
+    {
+     "id": "s1-defensive-stance",
+     "title": "guard",
+     "height_ratio": [
+      0.75,
+      0.95
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "s2-attack-anticipation",
+     "title": "loads",
+     "height_ratio": [
+      0.6,
+      0.85
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "s3-evasive-motion",
+     "title": "airborne lunge",
+     "height_ratio": [
+      0.55,
+      0.9
+     ],
+     "ground_contact": false
+    },
+    {
+     "id": "s4-recovery",
+     "title": "recovers",
+     "height_ratio": [
+      0.7,
+      0.95
+     ],
+     "ground_contact": true
+    }
+   ]
+  },
+  {
+   "key": "ichigo-bankai",
+   "name": "Kurosaki Ichigo",
+   "form": "Bankai",
+   "master": "ichigo-bankai",
+   "facing": "right",
+   "scale": {
+    "value": 0.353,
+    "why": "median of the hair-blob area ratio to the ichigo-bankai master over i1-i4 (0.346, 0.345, 0.360, 0.363); no standing pose in the set"
+   },
+   "poses": [
+    {
+     "id": "i1-defensive-stance",
+     "title": "guard",
+     "height_ratio": [
+      0.75,
+      0.95
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "i2-dodge-anticipation",
+     "title": "loads",
+     "height_ratio": [
+      0.55,
+      0.8
+     ],
+     "ground_contact": true
+    },
+    {
+     "id": "i3-evasive-leap",
+     "title": "leap",
+     "height_ratio": [
+      0.55,
+      0.9
+     ],
+     "ground_contact": false
+    },
+    {
+     "id": "i4-recovery",
+     "title": "lands",
+     "height_ratio": [
+      0.5,
+      0.8
+     ],
+     "ground_contact": true
+    }
+   ]
+  }
+ ]
+}
