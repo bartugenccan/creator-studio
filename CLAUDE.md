@@ -10,9 +10,11 @@
 Claude çelişkide sessizce seçim yapmaz; çelişkiyi raporlar ve karar ister.
 
 ## Proje
-İki aktif İngilizce YouTube markası için çok ajanlı, onay kapılı video üretim sistemi (portföy kararı 2026-12-01, [açık karar 27](docs/architecture.md#açık-kararlar)):
+Üç aktif İngilizce marka için çok ajanlı, onay kapılı video üretim sistemi:
 - `ai-product-building` — AI & Product Building: "AI meets real life. What happens when you actually try it?" — dört sütun: AI in Real Life · I Built It · Hype vs Reality · Behind the Intelligence; gerçek deneyler, başarısızlıklar, maliyetler ve ölçülebilir sonuçlar, geliştirici olmayana anlaşılır ama teknik olarak doğru (kullanıcı kararı 2026-12-02, [açık karar 32](docs/architecture.md#açık-kararlar); klasör, handle, logo ve marka değişmedi). Lansman hedefi tanımlı değil.
 - `cost-culture` — Cost & Culture (`@costandculture`): gündelik fiyatların ekonomisi; anlatımlı dikey Short (kullanıcının ElevenLabs ses klonu, [açık karar 29](docs/architecture.md#açık-kararlar)) ve uzun açıklayıcı video (kanal 2026-11-29; `cs` kaydı ve anlatımlı 9:16 format 2026-11-30, [açık karar 26](docs/architecture.md#açık-kararlar)). Hareket çerçevesi: [docs/motion-playbook.md](docs/motion-playbook.md). Premium editoryal kimlik (Money · Culture · Luxury · Business); toplam portföy hedefi 20 Short · 5 Carousel · 3 uzun video, ilk lansman eşiği 10 Short · 3 Carousel · 2 uzun (15 içerik onaylı stok, portföy belgesi §0), ilk yayın CC-009 V4 (kullanıcı 2026-12-02; [CHANNEL.md](channels/cost-culture/CHANNEL.md)).
+
+- `anime-in-bits` — Anime in Bits (`@animeinbitshq`): İngilizce anime açıklayıcıları, detaylı retro piksel sanat ve sinematik RPG sahneleri. YouTube Shorts ve Instagram Reels için `anime-explainer` formatı. [Kanal](channels/anime-in-bits/CHANNEL.md) · [kanal skill’i](.claude/skills/creator-anime-in-bits/SKILL.md).
 
 **Kaldırılan kanallar (kullanıcı kararı 2026-12-01, [açık karar 28](docs/architecture.md#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` repodan tamamen çıkarıldı (kanal belgeleri, prodüksiyonlar, Remotion bileşenleri, ajan ve skill'ler, `cs footage`/`cs shorts`). Geçmiş git tarihindedir. `MEDIA_DIR` altındaki eski medyaları kullanıcı yerinde bıraktı; repo ve `cs` onlara dokunmaz.
 
@@ -58,7 +60,8 @@ Claude (ve hiçbir model ya da ajan) `cs gate approve G5` komutunu ve `--preview
 - AI & Product Building: anlatım kullanıcının kendi kaydıdır (Audacity).
 - Cost & Culture (kullanıcı kararı 2026-12-01, [açık karar 29](docs/architecture.md#açık-kararlar)): anlatım kullanıcının ElevenLabs'teki kişisel ses klonuyla `cs voice generate` üzerinden üretilir; elle kayıt yoktur. Önce `cs voice check` (ücretsiz). Voice ID API'de doğrulanmadan ve model/kredi çarpanı API'den okunmadan ses üretilmez; başka ses kullanılmaz. Ücretli üretim geçerli G2 ve o çalıştırma için kullanıcının açık onayını ister.
 - `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID` yalnız `.env`'den okunur; anahtar kaynak koda, Git'e, vault'a, terminal çıktısına ve raporlara yazılmaz.
-- Bunun dışında ElevenLabs yalnız gerektiğinde SFX ve Voice Isolator içindir. Ücretli her ElevenLabs çağrısı önce kullanıcının açık onayını ister.
+- Anime in Bits: ayrı `ANIME_IN_BITS_ELEVENLABS_VOICE_ID`, onaylı [V3 profili](channels/anime-in-bits/pronunciation.json), `cs voice` üzerinden test, dinleme onayı, kredi tavanı ve tek anlatım üretimi. Orijinal anime sesi iç pilotla sınırlıdır. [İş akışı](channels/anime-in-bits/WORKFLOW.md)
+- Diğer ElevenLabs kullanımları SFX ve Voice Isolator ile sınırlıdır. Ücretli her ElevenLabs çağrısı önce kullanıcının açık onayını ister.
 - OBS: AI kanalında ekran kaydı.
 
 ## Yollar

@@ -113,8 +113,8 @@ export function requireMediaDir(cfg: Config, realpath?: RealpathFn): string {
   return r.media!;
 }
 
-/** Portföy (kullanıcı kararı, 2026-12-01; açık karar 27): yalnız iki marka. */
-export const CHANNELS = ['ai-product-building', 'cost-culture'] as const;
+/** Current production channels. Removed channels remain in Git history. */
+export const CHANNELS = ['ai-product-building', 'cost-culture', 'anime-in-bits'] as const;
 export type Channel = (typeof CHANNELS)[number];
 
 export function isChannel(c: string): c is Channel {

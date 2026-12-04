@@ -1,0 +1,19 @@
+{
+  "channel": {
+    "id": "anime-in-bits",
+    "name": "Anime in Bits",
+    "handle": "@animeinbitshq",
+    "tagline": "Big stories. Small pixels.",
+    "language": "en",
+    "platforms": ["youtube-shorts", "instagram-reels"],
+    "format": "anime-explainer"
+  },
+  "identity": {
+    "direction": "Ember Pixel",
+    "colors": { "ink": "#101426", "cream": "#FBF2DF", "ember": "#FFB56D", "rust": "#994218", "mist": "#C7D3ED" },
+    "logo_dark": "brand/wordmark-for-dark.svg",
+    "logo_light": "brand/wordmark-for-light.svg",
+    "avatar": "brand/avatar.svg"
+  },
+  "video": { "width": 1080, "height": 1920, "fps": 30, "background_music_default": false }
+}

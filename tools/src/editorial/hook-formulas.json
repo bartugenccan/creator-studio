@@ -10,7 +10,8 @@
    "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "careful"
    },
    "match": [
     "\\b\\d+(\\.\\d+)?\\s?%",
@@ -26,7 +27,8 @@
    "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "careful"
    },
    "match": [
     "\\bthis (channel|guy|creator|account)\\b",
@@ -42,7 +44,8 @@
    "fails_when": "Only works if the mistake is common and the viewer can check it in one second.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "careful"
    },
    "match": [
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
@@ -58,7 +61,8 @@
    "fails_when": "Needs evidence in the next 15 seconds or it reads as contrarian for its own sake.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\beveryone (says|thinks|tells you)\\b",
@@ -74,7 +78,8 @@
    "fails_when": "You have to actually show it, early. A reveal at 8:00 is a retention cliff at 1:00.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\bI('m| am) going to show you\\b",
@@ -90,7 +95,8 @@
    "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "avoid"
    },
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
@@ -105,7 +111,8 @@
    "fails_when": "The clock has to be true. Overrun it and the next video's hook is not believed.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "careful"
    },
    "match": [
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
@@ -121,7 +128,8 @@
    "fails_when": "Needs a real cost - time, money, risk - or there is no stake.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "avoid"
    },
    "match": [
     "\\bI (tried|spent|tested|let|gave)\\b",
@@ -137,7 +145,8 @@
    "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "core"
    },
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
@@ -152,7 +161,8 @@
    "fails_when": "Only works with a visual. Do not use it on a talking-head-only video.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\bbefore\\b.*\\bafter\\b",
@@ -168,7 +178,8 @@
    "fails_when": "Name what you pulled and how many. A teardown of one example is an anecdote.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\b(broke|break|breaking) (it )?down\\b",
@@ -185,7 +196,8 @@
    "fails_when": "Both tools must be nameable and the outcome must need both.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "careful"
    },
    "match": [
     "\\b\\w+ (plus|\\+) \\w+\\b",
@@ -201,7 +213,8 @@
    "fails_when": "If the cost is small the hook is a lie. Reserve it.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "careful"
    },
    "match": [
     "\\bdo not\\b",
@@ -218,7 +231,8 @@
    "fails_when": "The count must be exact and every item must be different in kind.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "careful"
    },
    "match": [
     "^\\d+ \\w+",
@@ -233,7 +247,8 @@
    "fails_when": "Requires a real screenshot. A described receipt is not a receipt.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\bthis is (the|my)\\b",
@@ -250,7 +265,8 @@
    "fails_when": "Do not claim insider access you do not have.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "avoid"
    },
    "match": [
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
@@ -266,7 +282,8 @@
    "fails_when": "The proof has to start within 20 seconds or it reads as clickbait.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "avoid"
    },
    "match": [
     "\\bwithout\\b",
@@ -283,7 +300,8 @@
    "fails_when": "Say the losing option out loud. A comparison with no loser is an advert.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\bvs\\.?\\b",
@@ -300,7 +318,8 @@
    "fails_when": "Works once per channel. It is a reveal about you, and you only have one.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\bevery (video|post) .* starts\\b",
@@ -316,7 +335,8 @@
    "fails_when": "Only use with a real, checkable date. This is the fastest formula to lose trust with.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "avoid"
    },
    "match": [
     "\\b(this|next) (week|month|year)\\b",
@@ -333,7 +353,8 @@
    "fails_when": "Narrow beats broad. 'If you make videos' addresses nobody.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "careful"
    },
    "match": [
     "^if you\\b",
@@ -349,7 +370,8 @@
    "fails_when": "Both facts need a ledger claim, and the video must resolve the tension.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\btwo (prices|numbers|answers|versions)\\b",
@@ -365,7 +387,8 @@
    "fails_when": "Without evidence for the mechanism it is a slogan. Label interpretation as interpretation.",
    "fit": {
     "cost-culture": "core",
-    "ai-product-building": "careful"
+    "ai-product-building": "careful",
+    "anime-in-bits": "core"
    },
    "match": [
     "\\bis the (easy|hard) part\\b",
@@ -381,7 +404,8 @@
    "fails_when": "Needs the real failure on screen, not a hypothetical one.",
    "fit": {
     "cost-culture": "avoid",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "careful"
    },
    "match": [
     "\\b(broke|fails?|failed|crash(ed|es)?|stopped working|kept (failing|breaking))\\b"
@@ -395,7 +419,8 @@
    "fails_when": "The measurement must be your own and reproducible; say what was measured and how.",
    "fit": {
     "cost-culture": "careful",
-    "ai-product-building": "core"
+    "ai-product-building": "core",
+    "anime-in-bits": "avoid"
    },
    "match": [
     "\\bI (built|ran|measured|shipped|replaced|automated)\\b"

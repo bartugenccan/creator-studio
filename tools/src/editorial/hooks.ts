@@ -68,6 +68,15 @@ export const PROFILES: Record<Channel, Profile> = {
       'Gösterilmeyen sonuç ya da abartılı AI iddiası yok.',
     ],
   },
+  'anime-in-bits': {
+    composite: false,
+    weights: { concreteness: 0.4, tension: 0.3, brevity: 0.3, stakes: 0, address: 0 },
+    lens: [
+      'Name the character and the ability early enough for a new viewer.',
+      'Build curiosity from a canonical contrast or mechanic.',
+      'Use a specific episode moment to pay off the explanation.',
+    ],
+  },
 };
 
 const VAGUE = new Set('amazing incredible insane crazy huge massive ultimate best powerful secret revolutionary mindblowing unbelievable epic perfect shocking'.split(' '));

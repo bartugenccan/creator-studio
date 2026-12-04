@@ -24,6 +24,7 @@ export const FORMAT_PROFILES: Record<FormatKey, FormatProfile> = {
 /** Dikey formatlar (vault idea `format` alanı). Gerisi uzun 16:9'dur. */
 const VERTICAL_FORMATS: Partial<Record<Channel, readonly string[]>> = {
   'cost-culture': ['narrated-short'],
+  'anime-in-bits': ['anime-explainer'],
 };
 
 /** Prodüksiyonun (kanal + idea formatı) çıktı profili. Bilinmeyen format uzun 16:9'a düşer (mevcut davranış). */

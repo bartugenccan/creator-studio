@@ -87,6 +87,9 @@ export interface ManifestValidation extends CheckResult {
  */
 export function validateManifest(cfg: Config, s: Pick<State, 'channel' | 'id'>): ManifestValidation {
   const dir = productionDir(cfg, s.channel, s.id);
+  if (s.channel === 'anime-in-bits' && fileExists(join(dir, 'pilot-review.json'))) {
+    return { ok: false, used: [], problems: ['Pilot V3 is an approved internal review with restricted original episode audio. Use a separately cleared production cut for G4/export.'] };
+  }
   const problems: string[] = [];
   const ep = loadEditPlan(dir);
   if (!ep.plan) return { ok: false, problems: ep.problems, used: [] };
@@ -104,7 +107,9 @@ export function validateManifest(cfg: Config, s: Pick<State, 'channel' | 'id'>):
 
   const media = checkMediaDir(cfg);
   const mediaRoot = media.ok ? media.media! : undefined;
-  if (!mediaRoot && (external.length || own.length)) problems.push(`dosya denetimi yapılamadı: ${media.errors.join('; ')}`);
+  if (!mediaRoot && (external.length || own.length || (s.channel === 'anime-in-bits' && plan.music?.length))) {
+    problems.push(`dosya denetimi yapılamadı: ${media.errors.join('; ')}`);
+  }
   const prodMedia = mediaRoot ? mediaProductionDir(mediaRoot, s.channel, s.id) : undefined;
 
   for (const sc of own) {
@@ -173,6 +178,21 @@ export function validateManifest(cfg: Config, s: Pick<State, 'channel' | 'id'>):
         }
         if (!used.includes(row)) used.push(row);
       }
+    }
+  }
+  if (s.channel === 'anime-in-bits' && prodMedia && mediaRoot && plan.music?.length) {
+    const manifest = readManifest(dir);
+    if (manifest) problems.push(...manifest.problems);
+    const prefix = `productions/${s.channel}/${s.id}/`;
+    for (const cue of plan.music) {
+      const row = [...(manifest?.rows.values() ?? [])].find((entry) => toPosix(entry.file) === prefix + cue.file);
+      const audio = join(prodMedia, cue.file);
+      const from = cue.in ?? 0;
+      if (!row || row.rights_status !== 'VERIFIED' || row.verified_by !== 'user' || !row.verified_at || !row.permission_evidence ||
+          !fileExists(audio) || row.sha256 !== sha256FileSync(audio) ||
+          cue.duration === undefined || !(parseTime(row.segment_start) <= from && from + cue.duration <= parseTime(row.segment_end) + 1e-6)) {
+        problems.push(`Audio cue ${cue.id}: record the user's rights approval, evidence, hash, and approved time range in the asset manifest.`);
+      } else if (!used.includes(row)) used.push(row);
     }
   }
   return { ok: problems.length === 0, problems, used, plan };

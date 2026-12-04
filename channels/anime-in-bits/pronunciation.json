@@ -1,0 +1,16 @@
+{
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "speed": 1.05,
+    "stability": 0.45,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "use_speaker_boost": true
+  },
+  "aliases": [
+    { "term": "Bankai", "speak_as": "Bahnkai" },
+    { "term": "Kuchiki", "speak_as": "Koochiki" }
+  ],
+  "canonical_only": ["Ichigo Kurosaki", "Byakuya", "Sōkyoku", "Tensa Zangetsu"],
+  "provenance": "V3 alternate-voice and focused Kuchiki auditions; aliases apply only to speech."
+}

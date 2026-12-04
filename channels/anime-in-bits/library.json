@@ -1,0 +1,490 @@
+{
+  "channel": "anime-in-bits",
+  "root": "${MEDIA_DIR}/library/anime-in-bits",
+  "items": [
+    {
+      "id": "ichigo-shikai",
+      "kind": "form",
+      "anime": "BLEACH",
+      "character": "Ichigo Kurosaki",
+      "arc": "Soul Society rescue",
+      "form": "Shikai",
+      "weapon": "Zangetsu",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58IchigoPreparesActivate.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-pilot-v3",
+      "dimensions": [
+        401,
+        424
+      ],
+      "anchors": {
+        "baseline": 413,
+        "frontFoot": 204
+      },
+      "approval": "approved_internal",
+      "source": "User-supplied generated master, locally corrected in the pilot and visually reviewed in V3.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "pilot/sprites/ichigo-shikai.png",
+      "sha256": "bd8b96c0e0e8f1053e7acd9036775752aadd7ac8dac48a9b24db828c0ad5d238",
+      "frames": [
+        {
+          "path": "pilot/sprites/idle/ichigo-shikai_f0.png",
+          "sha256": "bd8b96c0e0e8f1053e7acd9036775752aadd7ac8dac48a9b24db828c0ad5d238"
+        },
+        {
+          "path": "pilot/sprites/idle/ichigo-shikai_f1.png",
+          "sha256": "3a4a4e2331a4fbdcfa5cb0f6c0fd0c03caf9046f7cc52763b171a98b5b94067b"
+        },
+        {
+          "path": "pilot/sprites/idle/ichigo-shikai_f2.png",
+          "sha256": "48c27bba54bdbf9e010eec13d7651dd8fce0d6551a228b1da18f1e5e6ec1dd91"
+        },
+        {
+          "path": "pilot/sprites/idle/ichigo-shikai_f3.png",
+          "sha256": "0564ba5a1d05135ce7230a72fa342d2b21033810c7f8d0dcb9a189fa4a9af05a"
+        }
+      ]
+    },
+    {
+      "id": "ichigo-bankai",
+      "kind": "form",
+      "anime": "BLEACH",
+      "character": "Ichigo Kurosaki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai",
+      "weapon": "Tensa Zangetsu",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58IchigoRevealsBankai.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-pilot-v3",
+      "dimensions": [
+        389,
+        420
+      ],
+      "anchors": {
+        "baseline": 410,
+        "frontFoot": 202
+      },
+      "approval": "approved_internal",
+      "source": "User-supplied generated master, locally corrected in the pilot and visually reviewed in V3.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "pilot/sprites/ichigo-bankai.png",
+      "sha256": "1624f79ab6654698b9631100b250e60fc387c06898112aec30b40c03a6ca9566",
+      "frames": [
+        {
+          "path": "pilot/sprites/idle/ichigo-bankai_f0.png",
+          "sha256": "1624f79ab6654698b9631100b250e60fc387c06898112aec30b40c03a6ca9566"
+        },
+        {
+          "path": "pilot/sprites/idle/ichigo-bankai_f1.png",
+          "sha256": "5db993808e31462b201b61d668861f81aefda2bb452c12bd553a03b0bc898ec8"
+        },
+        {
+          "path": "pilot/sprites/idle/ichigo-bankai_f2.png",
+          "sha256": "a858d01846102149d74119060914bc0ecaa34338d157bc36f3620849f3711983"
+        },
+        {
+          "path": "pilot/sprites/idle/ichigo-bankai_f3.png",
+          "sha256": "aee425ebce2fd75fcf59865ea9876c7d66fc5b57a76cf3fddf6b0da2969d6ae9"
+        }
+      ]
+    },
+    {
+      "id": "byakuya",
+      "kind": "form",
+      "anime": "BLEACH",
+      "character": "Byakuya Kuchiki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai active, scarf removed",
+      "weapon": "Senbonzakura Kageyoshi, no sword held",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58ByakuyaRefusesBelieve.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-pilot-v3",
+      "dimensions": [
+        213,
+        422
+      ],
+      "anchors": {
+        "baseline": 411,
+        "frontFoot": 138,
+        "throat": [
+          68,
+          66
+        ]
+      },
+      "approval": "approved_internal",
+      "source": "User-supplied generated master, locally corrected in the pilot and visually reviewed in V3.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "pilot/sprites/byakuya.png",
+      "sha256": "93c165472b47cb275b6c4aa9a32203124ae888cb2122dd0e72e4b259e2941524",
+      "frames": [
+        {
+          "path": "pilot/sprites/idle/byakuya_f0.png",
+          "sha256": "93c165472b47cb275b6c4aa9a32203124ae888cb2122dd0e72e4b259e2941524"
+        },
+        {
+          "path": "pilot/sprites/idle/byakuya_f1.png",
+          "sha256": "e7d5cfe7ab9f1c9e5545531b50382f3d07bb5fbf388a1f1b8a898c78c80a9b8d"
+        },
+        {
+          "path": "pilot/sprites/idle/byakuya_f2.png",
+          "sha256": "fbb7eb4d20aa7a3bf10261fc55a7d3a2dbe5342228e22a5c5e4c033f1d6e4643"
+        },
+        {
+          "path": "pilot/sprites/idle/byakuya_f3.png",
+          "sha256": "0aaaf4f62881286b818805e125783f5ad5593d1e16a8f3ba4c5569fc28d457ec"
+        }
+      ]
+    },
+    {
+      "id": "ichigo-release",
+      "kind": "special-movement",
+      "anime": "BLEACH",
+      "character": "Ichigo Kurosaki",
+      "arc": "Soul Society rescue",
+      "form": "Shikai release pose",
+      "weapon": "Zangetsu",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58IchigoPreparesActivate.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-pilot-v3",
+      "dimensions": [
+        601,
+        424
+      ],
+      "anchors": {
+        "baseline": 413,
+        "frontFoot": 244
+      },
+      "approval": "approved_internal",
+      "source": "User-supplied generated master, locally corrected in the pilot and visually reviewed in V3.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "pilot/sprites/release/ichigo-release_f3.png",
+      "sha256": "a993ccf6ca7f6b769461cc8d4aae0e58c2256a70a8a481fe9d21a0c752c4beac",
+      "frames": [
+        {
+          "path": "pilot/sprites/release/ichigo-release_f0.png",
+          "sha256": "d64e785532fe612fe97933b9612f8b0a957ee9591c370cd9399cb3545ad6ba0a"
+        },
+        {
+          "path": "pilot/sprites/release/ichigo-release_f1.png",
+          "sha256": "1a6a741b8248ea3d24e246d34923c6b7dfea3b2a0e3bd9d58c0962811c306809"
+        },
+        {
+          "path": "pilot/sprites/release/ichigo-release_f2.png",
+          "sha256": "3119acb834fa23efa2d28125b5013fec40c2b4317e7be7047508861b43b7acca"
+        },
+        {
+          "path": "pilot/sprites/release/ichigo-release_f3.png",
+          "sha256": "a993ccf6ca7f6b769461cc8d4aae0e58c2256a70a8a481fe9d21a0c752c4beac"
+        }
+      ]
+    },
+    {
+      "id": "ichigo-bankai-throat",
+      "kind": "pose",
+      "anime": "BLEACH",
+      "character": "Ichigo Kurosaki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai standoff",
+      "weapon": "Tensa Zangetsu",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58BladeToTheNeck.png",
+        "access": "internal QA still; exact episode timestamp unrecorded"
+      },
+      "style_version": "ichigo-pilot-v3",
+      "dimensions": [
+        469,
+        420
+      ],
+      "anchors": {
+        "baseline": 410,
+        "frontFoot": 202,
+        "tip": [
+          435,
+          68
+        ]
+      },
+      "approval": "approved_internal",
+      "source": "User-supplied generated master, locally corrected in the pilot and visually reviewed in V3.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "pilot/sprites/ichigo-bankai-throat.png",
+      "sha256": "5520ad231ca93659fed02f051cb081da6a38ccc9e92763ed1f68bd6299c96544",
+      "frames": [
+        {
+          "path": "pilot/sprites/idle/ichigo-bankai-throat_f0.png",
+          "sha256": "5520ad231ca93659fed02f051cb081da6a38ccc9e92763ed1f68bd6299c96544"
+        },
+        {
+          "path": "pilot/sprites/idle/ichigo-bankai-throat_f1.png",
+          "sha256": "b5d4e3d0b8e371ae52a320a87a3514dafefdd74ab27faf2a274749735ed4a779"
+        }
+      ]
+    },
+    {
+      "id": "byakuya-throat-reaction",
+      "kind": "expression",
+      "anime": "BLEACH",
+      "character": "Byakuya Kuchiki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai active",
+      "canon": {
+        "episode": 58,
+        "reference": "Ep58BladeToTheNeck.png"
+      },
+      "style_version": "ichigo-pilot-v3",
+      "dimensions": [
+        180,
+        320
+      ],
+      "anchors": {
+        "bladeTip": [
+          103,
+          84
+        ]
+      },
+      "approval": "approved_internal",
+      "source": "User-supplied generated master, locally corrected in the pilot and visually reviewed in V3.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "pilot/sprites/closeup/cu-surprised.png",
+      "sha256": "501c1f28a22f23f07333dba81d850e520f5beee2b087feae2c44b7368879225f",
+      "layers": [
+        {
+          "path": "pilot/sprites/closeup/cu-blade.png",
+          "sha256": "de612c1fd8191d457926bde7f8ace294d0fc02560ac989127a0a9054a17527cf"
+        }
+      ]
+    },
+    {
+      "id": "sokyoku-hill",
+      "kind": "environment",
+      "anime": "BLEACH",
+      "arc": "Soul Society rescue",
+      "canon": {
+        "episode": 58,
+        "reference": "Sōkyoku Hill, original stylized reconstruction"
+      },
+      "style_version": "ichigo-pilot-v3",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "approval": "approved_internal",
+      "source": "User-supplied generated pilot background, reused in V3.",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "pilot/sokyoku-background.png",
+      "sha256": "8ed667982b2cfca6fd22152f88a9139d9190de0aa6359b91441b9e47388a2aeb"
+    },
+    {
+      "id": "brand-instagram-avatar",
+      "kind": "brand",
+      "path": "brand/instagram-avatar.png",
+      "sha256": "e79177bc6df3f3e5376a9781e8c333c238a28be0ac3a637f8e4e0b4f8537429c",
+      "dimensions": [
+        1080,
+        1080
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    },
+    {
+      "id": "brand-youtube-avatar",
+      "kind": "brand",
+      "path": "brand/youtube-avatar.png",
+      "sha256": "70f99bf91ba6a81b1f0c862a9dcbb40d6dbe9c0f1ba4dc5377c6bcf09b078415",
+      "dimensions": [
+        800,
+        800
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    },
+    {
+      "id": "brand-youtube-banner",
+      "kind": "brand",
+      "path": "brand/youtube-banner.png",
+      "sha256": "bfdc6a88ff782bec7451315f91d968c4a5ef36082f87168a63fb8ab4fb31e394",
+      "dimensions": [
+        2560,
+        1440
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    },
+    {
+      "id": "brand-watermark",
+      "kind": "brand",
+      "path": "brand/watermark.png",
+      "sha256": "5bb27687096d6e5c091ea61b40d5974ab211f72a9c110fd08b21d7f0f8fd5c0d",
+      "dimensions": [
+        150,
+        150
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    },
+    {
+      "id": "brand-wordmark-for-dark",
+      "kind": "brand",
+      "path": "brand/wordmark-for-dark.png",
+      "sha256": "1c7bf131b259d7262611cafb0c5f6b06d65da0371edfd13babb4c3c0e4e51ca6",
+      "dimensions": [
+        1400,
+        222
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    },
+    {
+      "id": "brand-wordmark-for-light",
+      "kind": "brand",
+      "path": "brand/wordmark-for-light.png",
+      "sha256": "c4f8c934f603ad7ac8e7f4f0f5770712ee6a177d5476ae3a9b1961b34cda6867",
+      "dimensions": [
+        1400,
+        222
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    },
+    {
+      "id": "brand-favicon",
+      "kind": "brand",
+      "path": "brand/favicon.png",
+      "sha256": "ec06a90106d8ca4e55b9df200e02d0c17bf353372c33e0c26dd3bd9ca77dd92f",
+      "dimensions": [
+        64,
+        64
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    },
+    {
+      "id": "brand-favicon-ico",
+      "kind": "brand",
+      "path": "brand/favicon.ico",
+      "sha256": "d4630689dd8ad03d6cfd43def7931264c89b15442a11913ab7ba771945f1bd02",
+      "dimensions": [
+        64,
+        64
+      ],
+      "style_version": "ember-pixel-1",
+      "approval": "selected_identity",
+      "source": "Anime in Bits brand kit, original lettering and ImageGen landscape.",
+      "rights": {
+        "status": "original_brand_art",
+        "usage": "Channel identity and platform profile assets."
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "kind": "weapon",
+      "id": "zangetsu",
+      "assets": [
+        "ichigo-shikai",
+        "ichigo-release"
+      ],
+      "note": "Preserve the wide blade and white cloth; weapon is part of the approved sprite."
+    },
+    {
+      "kind": "weapon",
+      "id": "tensa-zangetsu",
+      "assets": [
+        "ichigo-bankai",
+        "ichigo-bankai-throat",
+        "byakuya-throat-reaction"
+      ],
+      "note": "Slim blade, short pommel chain and manji tsuba. The guard detail relies on the canon brief."
+    },
+    {
+      "kind": "power-effect",
+      "id": "ichigo-reiatsu-reveal",
+      "source": "remotion/src/anime-in-bits/fxPixel.tsx",
+      "note": "Pixel-grid pillar, opaque dust, ring burst, staged transformation."
+    },
+    {
+      "kind": "power-effect",
+      "id": "bankai-speed",
+      "source": "remotion/src/anime-in-bits/fxPixel.tsx",
+      "assets": [
+        "ichigo-bankai-throat",
+        "byakuya-throat-reaction"
+      ],
+      "note": "Deterministic pixels and a dedicated contact pose. The inherited image is a Bankai speed afterimage, never a Shikai overlay."
+    },
+    {
+      "kind": "pronunciation",
+      "id": "bleach-soul-society",
+      "source": "channels/anime-in-bits/pronunciation.json",
+      "note": "Canonical display names with two audition-proven spoken aliases."
+    }
+  ]
+}

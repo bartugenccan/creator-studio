@@ -4,7 +4,7 @@ Fikir notları vault'ta `C:\Users\bartu\Desktop\personal\workflowsetup\icerik\fi
 
 ## Dosya adı ve id
 - Dosya adı = `id` + `.md`. ASCII, küçük harf, kelimeler `-` ile ayrılır, sonda 3 haneli sıra numarası.
-- Biçim: `<kanal-kısa>-<konu>-<NNN>`. Kanal kısaltmaları: `ai` (ai-product-building), `cc` (cost-culture). Kaldırılan kanalların notları vault'ta `fikirler/arsiv/` altındadır; `cs` onları okumaz ([açık karar 28](architecture.md#açık-kararlar)).
+- Biçim: `<kanal-kısa>-<konu>-<NNN>`. Kanal kısaltmaları: `ai` (ai-product-building), `cc` (cost-culture), `aib` (anime-in-bits). Kaldırılan kanalların notları vault'ta `fikirler/arsiv/` altındadır; `cs` onları okumaz ([açık karar 28](architecture.md#açık-kararlar)).
 - Örnek: `cc-costco-hot-dog-001`.
 
 ## Frontmatter
@@ -12,7 +12,7 @@ Fikir notları vault'ta `C:\Users\bartu\Desktop\personal\workflowsetup\icerik\fi
 ---
 id: cc-costco-hot-dog-001                 # zorunlu, dosya adıyla aynı
 title: "Why Costco Protects Its $1.50 Hot Dog Price"  # zorunlu, İngilizce video başlığı adayı
-channel: cost-culture                     # zorunlu: ai-product-building | cost-culture
+channel: cost-culture                     # zorunlu: ai-product-building | cost-culture | anime-in-bits
 format: narrated-short                    # zorunlu, bkz. "Formatlar"
 status: inbox                             # zorunlu, bkz. "Durumlar"
 priority: 1                               # isteğe bağlı, 1 = en yüksek
@@ -43,6 +43,7 @@ EP geçişlerde şunları ekler: `## Değerlendirme` (hüküm + rapor yolu), `##
 |---|---|
 | ai-product-building | `how-to`, `fact-or-hype` |
 | cost-culture | `narrated-short`, `long-explainer` |
+| anime-in-bits | `anime-explainer` |
 
 ## Durumlar
 `inbox | evaluated | selected | in-production | published | deferred | rejected`

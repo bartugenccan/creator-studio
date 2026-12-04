@@ -176,7 +176,7 @@ function renderProd(p, d) {
       <div class="prod-head">
         <div>
           <div class="t">${esc(p.title)}</div>
-          <div class="meta">${esc(p.id)} · ${esc(p.channel)} · ${esc(p.format)}${p.fixture ? ' · fixture' : ''}${p.paused ? ' · <span class="err">duraklatıldı</span>' : ''}</div>
+          <div class="meta">${esc(p.id)} · ${esc(p.channel)} · ${esc(p.format)}${p.fixture ? ' · fixture' : ''}${p.internal_review ? ' · onaylı iç inceleme' : ''}${p.paused ? ' · <span class="err">duraklatıldı</span>' : ''}</div>
         </div>
         <div class="kpis">
           <div class="kpi"><div class="v">${p.stage}<span style="font-size:14px;color:var(--dim)">/23</span></div><div class="l">aşama</div></div>

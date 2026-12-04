@@ -4,12 +4,14 @@ Ayrıntılı gerekçeler ve tüm kurallar: [plan.md](plan.md) (v1, rev. 4). Bu b
 
 > **2026-12-01 ([açık karar 28](#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` repodan kaldırıldı. Aşağıdaki faz kayıtlarında ve kapanmış kararlarda geçen Gaming/Short adları tarihseldir; güncel ajan ve skill listesi: [agents-and-skills.md](agents-and-skills.md).
 
+> **2026-12-04:** [Anime in Bits](../channels/anime-in-bits/CHANNEL.md) üçüncü aktif kanaldır. `anime-explainer` dikey profili, aynı vault şemasını ve G1–G5 hattını kullanır. Ichigo V3, yayınlanmamış onaylı iç inceleme kopyası olarak kayıtlıdır. [Kanal üretim tarifi](../channels/anime-in-bits/WORKFLOW.md)
+
 ## Bileşenler
 | Katman | Ne | Nerede |
 |---|---|---|
 | Executive Producer (EP) | Ana Claude Code oturumu: aşama makinesi, kapılar, kabul/ret | `CLAUDE.md` + `/produce` skill'i (Faz 2) |
 | Alt ajanlar | 10 uzman | `.claude/agents/*.md` (Faz 2 ve 4) |
-| Skill'ler | 10 skill, her birinin tek sahibi var | `.claude/skills/<ad>/SKILL.md` (Faz 2 ve 4) |
+| Skill'ler | Ortak üretim skill’leri ve Anime in Bits kanal skill’i | `.claude/skills/<ad>/SKILL.md` |
 | `cs` CLI | durum, kapılar, snapshot/audit, transkripsiyon, manifest, QC, yayın | `tools/` (TypeScript) + `tools/transcribe/` (Python 3.12 + faster-whisper, uv) |
 | Remotion | motion graphics ve render | `remotion/` (Faz 4) |
 | Fikir kuyruğu | fikir durumunun tek kaynağı | vault `icerik/fikirler/` ([idea-schema.md](idea-schema.md)) |
@@ -34,7 +36,7 @@ Alt ajanlar başka alt ajan çağıramaz; bu yüzden EP ana oturumdur.
 | quality-control | ortak | qc-report.md | 4 |
 | screen-recording-agent | AI | recording-guide.md (OBS) | AI pilotu |
 
-İncelemeler iki kanalda da sıralı ve birbirinden bağımsızdır: Script Doctor → Viewer Critic (`stages.ts` → `REVIEWS`). Her biri yalnız aynı `script.vN.md` + `claim-ledger.md` + kanal belgesini görür. EP sentezi (`script-review.md`) ikisi bitince yapılır.
+İncelemeler aktif kanallarda sıralı ve birbirinden bağımsızdır: Script Doctor → Viewer Critic (`stages.ts` → `REVIEWS`). Her biri yalnız aynı `script.vN.md` + `claim-ledger.md` + kanal belgesini görür. EP sentezi (`script-review.md`) ikisi bitince yapılır.
 
 Faz 2'de yazılanlar [diskte]: 8 ajan (`.claude/agents/`), 5 skill (`produce`, `story-research`, `scriptwriting`, `script-review`, `gaming-video-essay`), `templates/`, `fixtures/gaming-toy-fixture-001/`. Sorumluluk, girdi, çıktı ve sahip tablosu: [agents-and-skills.md](agents-and-skills.md). Hiçbir alt ajanın Bash aracı yoktur.
 

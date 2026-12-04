@@ -27,7 +27,7 @@ export interface Stage {
   outputs: string[];
   /** Bu aşamaya GİRİŞ koşulları (cs advance denetler). */
   requires: Requirement[];
-  /** Yalnız bu kanallarda geçerli (yoksa ikisi). */
+  /** Yalnız bu kanallarda geçerli (yoksa tüm kanallar). */
   channels?: Channel[];
 }
 
@@ -53,7 +53,7 @@ export const STAGES: Stage[] = [
     requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'files', paths: ['repo:{prod}/storyboard.md'] }],
   },
   {
-    n: 12, key: 'voice-recording', name: 'VOICE RECORDING', owner: 'user (AI: Audacity · C&C: cs voice generate, ElevenLabs klonu)', outputs: ['media:{prod}/audio/raw/*.wav'],
+    n: 12, key: 'voice-recording', name: 'VOICE RECORDING', owner: 'user / EP (AI: Audacity · C&C ve Anime in Bits: cs voice)', outputs: ['media:{prod}/audio/raw/*.wav'],
     requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'files', paths: ['repo:{prod}/shot-list.csv'] }],
   },
   { n: 13, key: 'transcription', name: 'TRANSCRIPTION & TIMING', owner: 'EP (cs narration-diff)', outputs: ['transcript.md', 'words.json', 'narration-deviations.md'], requires: [{ kind: 'gate', gate: 'G2' }, { kind: 'glob', pattern: 'media:{prod}/audio/raw/*.wav' }] },
@@ -119,6 +119,10 @@ export const REVIEWS: Record<Channel, { agent: string; file: string; role: strin
     { agent: 'script-doctor', file: 'review-script-doctor.md', role: 'Script Doctor' },
     { agent: 'viewer-critic', file: 'review-viewer.md', role: 'Viewer Critic' },
   ],
+  'anime-in-bits': [
+    { agent: 'script-doctor', file: 'review-script-doctor.md', role: 'Script Doctor' },
+    { agent: 'viewer-critic', file: 'review-viewer.md', role: 'Viewer Critic' },
+  ],
 };
 
 /**
@@ -129,6 +133,7 @@ export const REVIEWS: Record<Channel, { agent: string; file: string; role: strin
 export const INTERIM_REVIEWS: Record<Channel, string[]> = {
   'ai-product-building': ['script-doctor', 'viewer-critic'],
   'cost-culture': ['script-doctor', 'viewer-critic'],
+  'anime-in-bits': ['script-doctor', 'viewer-critic'],
 };
 
 export const ALL_REVIEW_FILES = [...new Set(Object.values(REVIEWS).flat().map((r) => r.file))];

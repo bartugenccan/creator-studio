@@ -10,7 +10,8 @@ Bu dosya **talimat katmanıdır, güvenlik sınırı değildir**. Kuralları bur
 | Üretim hattını yönetme (EP) | [produce](.claude/skills/produce/SKILL.md) |
 | Görev standartları (düz Markdown; slash komutu gerekmez) | [.claude/skills/](.claude/skills/) `*/SKILL.md` |
 | Rol tanımları ve yazma sınırları | [.claude/agents/](.claude/agents/) · `AGENT_WRITES` ([stages.ts](tools/src/stages.ts)) |
-| Marka belgeleri | [cost-culture](channels/cost-culture/CHANNEL.md) · [ai-product-building](channels/ai-product-building/CHANNEL.md) |
+| Marka belgeleri | [cost-culture](channels/cost-culture/CHANNEL.md) · [ai-product-building](channels/ai-product-building/CHANNEL.md) · [anime-in-bits](channels/anime-in-bits/CHANNEL.md) |
+| Anime in Bits bölüm üretimi | [creator-anime-in-bits](.claude/skills/creator-anime-in-bits/SKILL.md) |
 
 ## Komutlar
 `npm run cs -- --help` tüm listeyi verir. `npm run typecheck`, `npm test`.

@@ -97,6 +97,26 @@ export interface ModelInfo {
 
 export type VoiceSettings = Record<string, number | boolean | null>;
 
+/** Share the provider request between standard narration and timestamped narration. */
+export async function requestSpeech(
+  env: VoiceEnv,
+  body: { text: string; model_id: string; voice_settings?: VoiceSettings },
+  options: { timestamps?: boolean; fetch?: FetchFn } = {},
+): Promise<Awaited<ReturnType<FetchFn>>> {
+  const f = options.fetch ?? (fetch as unknown as FetchFn);
+  const endpoint = options.timestamps ? '/with-timestamps' : '';
+  const r = await f(`${API}/v1/text-to-speech/${encodeURIComponent(env.voiceId)}${endpoint}?output_format=${OUTPUT_FORMAT}`, {
+    method: 'POST',
+    headers: { 'xi-api-key': env.key, 'content-type': 'application/json', accept: options.timestamps ? 'application/json' : 'audio/mpeg' },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    if (options.timestamps) fail(`ElevenLabs TTS: HTTP ${r.status}. Check the local request record before any retry.`);
+    return apiError(r, 'TTS', env.key);
+  }
+  return r;
+}
+
 export interface CheckResult {
   /** Her okuma ayrı denenir; anahtarda izin eksikse ilgili alan boş kalır, hata `errors`a yazılır. */
   subscription?: Subscription;
@@ -255,12 +275,7 @@ export async function generate(
   const wav = join(media, p.out.wav);
   if (!opts.replace && (fileExists(mp3) || fileExists(wav))) fail(`Çıktı zaten var: ${p.out.mp3} (üzerine yazmak için --replace; yeniden üretim yeni kredi harcar).`);
   const before = await getJson<Subscription>(f, env, '/v1/user/subscription', 'abonelik okuma');
-  const r = await f(`${API}/v1/text-to-speech/${encodeURIComponent(env.voiceId)}?output_format=${OUTPUT_FORMAT}`, {
-    method: 'POST',
-    headers: { 'xi-api-key': env.key, 'content-type': 'application/json', accept: 'audio/mpeg' },
-    body: JSON.stringify({ text: p.text, model_id: p.model.model_id, voice_settings: p.settings }),
-  });
-  if (!r.ok) return apiError(r, 'TTS', env.key);
+  const r = await requestSpeech(env, { text: p.text, model_id: p.model.model_id, voice_settings: p.settings }, { fetch: f });
   const buf = Buffer.from(await r.arrayBuffer());
   if (buf.length < 1024) fail(`TTS yanıtı beklenenden küçük (${buf.length} bayt); dosya yazılmadı.`);
   mkdirSync(join(media, 'audio', 'raw'), { recursive: true });

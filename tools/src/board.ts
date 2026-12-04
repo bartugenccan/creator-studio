@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { type Config, localDir } from './paths.ts';
+import { CHANNELS, type Config, localDir } from './paths.ts';
 import { STAGES } from './stages.ts';
 
 const HTML = join(dirname(fileURLToPath(import.meta.url)), '..', 'board', 'index.html');
@@ -125,6 +125,7 @@ function productions(cfg: Config): unknown[] {
         fixture: !!s.fixture,
         stage: s.stage,
         paused: !!s.paused,
+        internal_review: ch === 'anime-in-bits' && existsSync(join(dir, 'pilot-review.json')),
         gates: Object.keys(s.gates ?? {}),
         publish_status: s.publish_status,
         open_critical_gaps: ocg != null && ocg !== '' ? Number(ocg) : null,
@@ -164,6 +165,7 @@ function pending(cfg: Config): unknown[] {
 export function boardData(cfg: Config): Record<string, unknown> {
   return {
     generated_at: new Date().toISOString(),
+    channels: [...CHANNELS],
     stages: STAGES.map((s) => ({ n: s.n, name: s.name, owner: s.owner })),
     gate_stages: gateStages(),
     pending: pending(cfg),

@@ -1,7 +1,7 @@
 # AI & Product Building — kanal belgesi
 
 > Kanal adı **seçilmedi**. Kullanıcı [BRANDING.md](BRANDING.md)'deki adayları beğenmedi (2026-11-25). "Applied Curiosity" ve "Life in Beta" yalnız **aday**dır (2026-12-02); klasör (`ai-product-building`), handle, logo ve marka değişmedi.
-> **Odak (kullanıcı kararı, 2026-12-01; [açık karar 27](../../docs/architecture.md#açık-kararlar)):** iki aktif markadan biri. Lansman hedefi henüz tanımlanmadı.
+> **Odak (kullanıcı kararı, 2026-12-01; [açık karar 27](../../docs/architecture.md#açık-kararlar)):** aktif marka. Lansman hedefi henüz tanımlanmadı.
 > **Konumlandırma (kullanıcı kararı, 2026-12-02; [açık karar 32](../../docs/architecture.md#açık-kararlar)):** aşağıdaki bölüm. Önceki kavram [§ Geçmiş](#geçmiş)'te.
 > AI kanalının ajan ve skill'leri (`screen-recording-agent`, `ai-tool-tutorial`) ve OBS akışı plan gereği ertelendi.
 

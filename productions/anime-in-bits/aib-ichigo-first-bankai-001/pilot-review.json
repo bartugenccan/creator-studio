@@ -1,0 +1,55 @@
+{
+  "id": "aib-ichigo-first-bankai-001",
+  "channel": "anime-in-bits",
+  "title": "Ichigo’s First Bankai: Tensa Zangetsu Explained",
+  "format": "anime-explainer",
+  "approval": "approved_internal",
+  "publication": "not_uploaded",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1732,
+    "duration": 57.749
+  },
+  "inputs": {
+    "approved_video": {
+      "path": "inbox/anime-explained-poc-01/work/out/anime-explained-poc-01-v3.mp4",
+      "sha256": "faafb0d42ff60b0cbef06e404345d77cae8bf84c0983e14c2b490d7c377bbbf3"
+    },
+    "narration": {
+      "path": "inbox/anime-explained-poc-01/work/audio-v3/narration-v3.mp3",
+      "sha256": "527ac49db9b90d59948f36c34691f362917a7968d06d3b60351b698bb109ac43"
+    },
+    "alignment": {
+      "path": "inbox/anime-explained-poc-01/work/audio-v3/narration-v3.alignment.json",
+      "sha256": "6cfe7500709a6e47ceeb3ffbab794f6c4b22fb6c6adaa9928f26db0866c2ae60"
+    },
+    "props": {
+      "path": "inbox/anime-explained-poc-01/work/props-v3.json",
+      "sha256": "dcb7b5d18a07aa2bb2ad7459ace03e1472ac29f19b3b2b545106204aa58689af"
+    },
+    "original_audio": {
+      "path": "inbox/anime-explained-poc-01/ichigo-bankai.mp3",
+      "sha256": "00c1f964c8969faddd6b606d63132227d6c8d412c664fa47279486ba764ce3ca"
+    },
+    "master_reference": {
+      "path": "inbox/anime-explained-poc-01/references/master-reference.png",
+      "sha256": "521f3572e2083b1ff36f4a0fad04ca3dd2ba7431816c56ca73cd30075aff96f4"
+    }
+  },
+  "use_restrictions": {
+    "original_audio": "User-authorized internal PoC only. Replace or obtain explicit clearance before an ordinary export."
+  },
+  "reproduction": {
+    "composition": "AIBIchigoBankaiInternal",
+    "gain_db": 4.9,
+    "narration_seconds": 49.226304,
+    "clip_start_seconds": 12.733333333333333
+  },
+  "source_reports": {
+    "canon": "inbox/anime-explained-poc-01/work/reports/canon-audit-v2.md",
+    "visual": "inbox/anime-explained-poc-01/work/reports/final-v3.md",
+    "rights": "inbox/anime-explained-poc-01/work/reports/rights-risks.md"
+  }
+}

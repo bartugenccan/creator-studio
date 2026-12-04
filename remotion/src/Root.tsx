@@ -1,5 +1,5 @@
 /**
- * Ana kompozisyon kaydı (src/index.ts): ortak duman testleri ve AI & Product Building kompozisyonları.
+ * Ana kompozisyon kaydı (src/index.ts): ortak duman testleri, AI & Product Building ve Anime in Bits.
  * Cost & Culture kendi giriş noktasındadır: src/cost-culture/index.ts (K3, kullanıcı 2026-11-29).
  * Prodüksiyon kompozisyonunu motion-graphics ajanı `src/productions/<id>/` içinde export eder;
  * buraya kaydı EP ekler (ajan bu dosyayı yazamaz).
@@ -8,6 +8,7 @@
 import React from 'react';
 import { AbsoluteFill, Composition, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame } from 'remotion';
 import { VIDEO } from './shared/video';
+import { AnimeInBitsCompositions } from './anime-in-bits/compositions';
 
 const Blank: React.FC = () => <AbsoluteFill style={{ backgroundColor: '#000000' }} />;
 
@@ -33,5 +34,6 @@ export const RemotionRoot: React.FC = () => (
     {/* Windows render duman testleri (plan §4). Prodüksiyon çıktısı değildir. */}
     <Composition id="AlphaSmoke" component={AlphaSmoke} durationInFrames={VIDEO.fps * 5} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
     <Composition id="Blank" component={Blank} durationInFrames={VIDEO.fps * 2} fps={VIDEO.fps} width={VIDEO.width} height={VIDEO.height} />
+    <AnimeInBitsCompositions />
   </>
 );

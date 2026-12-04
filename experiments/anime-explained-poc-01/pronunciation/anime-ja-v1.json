@@ -1,0 +1,21 @@
+{
+  "name": "anime-explainer-ja-names",
+  "version": 1,
+  "description": "Anime Explained PoC: Japanese names for English narration. Alias rules (eleven_multilingual_v2 ignores phoneme rules). IPA kept for reference only. Not used by Cost & Culture.",
+  "model": "eleven_multilingual_v2",
+  "terms": [
+    { "display": "Bankai", "ipa": "baŋkai", "alias": "Bahn-kai" },
+    { "display": "Byakuya", "ipa": "bʲakɯja", "alias": "Byah-koo-yah" },
+    { "display": "Kuchiki", "ipa": "kɯtɕiki", "alias": "Koo-chee-kee" },
+    { "display": "Ichigo", "ipa": "itɕiɡo", "alias": "Ee-chee-go" },
+    { "display": "Kurosaki", "ipa": "kɯɾosaki", "alias": "Koo-roh-sah-kee" },
+    { "display": "Tensa Zangetsu", "ipa": "tensa zaŋɡetsɯ", "alias": "Ten-sah Zahn-geh-tsoo" },
+    { "display": "Zangetsu", "ipa": "zaŋɡetsɯ", "alias": "Zahn-geh-tsoo" },
+    { "display": "Shikai", "ipa": "ɕikai", "alias": "Shee-kai" },
+    { "display": "Sōkyoku", "ipa": "soːkʲokɯ", "alias": "Soh-kyoh-koo" },
+    { "display": "Reiatsu", "ipa": "ɾeːatsɯ", "alias": "Ray-ah-tsoo" },
+    { "display": "Senbonzakura", "ipa": "sembonzakɯɾa", "alias": "Sen-bon-zah-koo-rah" },
+    { "display": "Shihakushō", "ipa": "ɕihakɯɕoː", "alias": "Shee-hah-koo-shoh" }
+  ],
+  "test_text": "Ichigo Kurosaki faced Byakuya Kuchiki on Sōkyoku Hill. His Shikai gave way to Bankai: Tensa Zangetsu. The reiatsu rose, Senbonzakura scattered, and his torn shihakushō hung loose."
+}

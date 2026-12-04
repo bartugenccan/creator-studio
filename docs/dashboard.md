@@ -5,6 +5,8 @@ Durum: **yalnız ön hazırlık** (kullanıcı, 2026-11-26). Dashboard pilot yay
 ## İlke
 Dashboard yeni bir durum kaynağı değildir: mevcut dosyaları okur, işlemleri `cs` komutlarıyla yapar. Kapılar kullanıcı eylemi olarak kalır; G5'i yine kullanıcı kendisi çalıştırır.
 
+Mevcut salt okunur karar panosu `cs board` ile açılır. `/api/data` aktif kanal listesini ortak kayıttan alır; Anime in Bits pilot kartı onaylı iç inceleme durumunu ve ayrı yayın durumunu gösterir.
+
 ## Okuyacağı kaynaklar
 | Veri | Tek kaynak |
 |---|---|

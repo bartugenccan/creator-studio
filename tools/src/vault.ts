@@ -14,11 +14,13 @@ export const FORMATS: Record<Channel, string[]> = {
   'ai-product-building': ['how-to', 'fact-or-hype'],
   // Cost & Culture (2026-11-30): anlatımlı 9:16 Short (kullanıcının sesi) ve uzun açıklayıcı video. Carousel video hattı değildir.
   'cost-culture': ['narrated-short', 'long-explainer'],
+  'anime-in-bits': ['anime-explainer'],
 };
 
 export const CHANNEL_PREFIX: Record<Channel, string> = {
   'ai-product-building': 'ai',
   'cost-culture': 'cc',
+  'anime-in-bits': 'aib',
 };
 
 export const VERDICTS = ['ACCEPT', 'DEVELOP FURTHER', 'REFRAME', 'DEFER', 'REJECT'] as const;
@@ -35,7 +37,7 @@ export const TRANSITIONS: Record<IdeaStatus, IdeaStatus[]> = {
   rejected: [],
 };
 
-export const ID_RE = /^(ai|cc)-[a-z0-9]+(-[a-z0-9]+)*-\d{3}$/;
+export const ID_RE = new RegExp(`^(${Object.values(CHANNEL_PREFIX).join('|')})-[a-z0-9]+(-[a-z0-9]+)*-\\d{3}$`);
 
 const BODY_SECTIONS = [
   'Thesis',

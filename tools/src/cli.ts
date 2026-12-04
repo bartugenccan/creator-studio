@@ -22,7 +22,9 @@ import { transcribe } from './transcribe.ts';
 import { checkFailed, checkText, generate, plan, planText, voiceCheck, voiceEnv } from './voice.ts';
 import { exportFinal, renderPreview } from './render.ts';
 import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
-import { DEFAULT_REPO, isChannel, loadConfig, mediaProductionDir, requireMediaDir } from './paths.ts';
+import { CHANNELS, DEFAULT_REPO, isChannel, loadConfig, mediaProductionDir, requireMediaDir } from './paths.ts';
+import { animeLibrary, registerAnimePilot, renderAnimePilot } from './anime.ts';
+import { animeSpeech, animeVoiceEnv, approveAnimeAudition, importAnimeAlignment } from './anime-voice.ts';
 import { SIGNALS_FILE, analyzeFile, signalsPath, signalsSummary } from './signals.ts';
 import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
 import { publishPreview, publishRun } from './publish/upload.ts';
@@ -48,6 +50,10 @@ import { CsError, fail, sha256FileSync, writeJson } from './util.ts';
 import { VERDICTS, type Verdict, createIdea, deferIdea, listIdeas, readIdea, recordEvaluation, rejectIdea, reopenIdea } from './vault.ts';
 
 const HELP = `cs — Creator Studio
+  channels                                          (active production channels)
+  anime library                                     (validate local Anime in Bits library and rights labels)
+  anime register-pilot                              (register the approved internal review; no publishing gates)
+  anime render-pilot [--dry-run]                     (internal-only reproduction, never a publishing export)
 
   doctor
   idea new --id <id> --title <t> --channel <kanal> --format <f> [--priority N] [--source-report <yol>]
@@ -66,8 +72,12 @@ const HELP = `cs — Creator Studio
   review-info <id>                                   (senaryo sha256 + inceleme hash'leri + ara / son taslak paneli; yazmaz)
   transcribe <id> [--file audio/raw/<dosya>] [--model small.en]
                                                      (aşama ≥13, G3 öncesi; faster-whisper CPU int8 → words.json)
-  voice check                                        (ElevenLabs: kredi, ses klonu, TTS modelleri; ücretsiz okuma, ses üretmez)
+  voice check [--channel anime-in-bits]               (ElevenLabs: kredi, ses, model; üretmez)
   voice generate <id> --model <model_id> [--confirm] [--replace]
+  voice test <id> [--max-credits N --confirm]          (Anime in Bits, listening sample)
+  voice approve-test <id>                            (Anime in Bits, explicit user listening approval)
+  voice generate <id> [--max-credits N --confirm]      (Anime in Bits, approved test, channel model)
+  voice align <id>                                   (Anime in Bits, import provider timestamps)
                                                      (geçerli G2; varsayılan kuru çalıştırma: karakter × API çarpanı, kalan kredi.
                                                       --confirm: tek ücretli TTS → audio/raw/*.mp3 + .wav; açık karar 29)
   narration-diff <id>                         (G2 senaryosu ↔ words.json → transcript.md, narration-deviations.md)
@@ -136,9 +146,6 @@ function need(v: string | undefined, name: string): string {
 }
 
 export function main(argv: string[]): number | Promise<number> {
-  loadDotEnv();
-  const ytEnv = captureYoutubeEnv();
-  const cfg = loadConfig();
   const { values: o, positionals: pos } = parseArgs({
     args: argv,
     allowPositionals: true,
@@ -169,6 +176,8 @@ export function main(argv: string[]): number | Promise<number> {
       method: { type: 'string' },
       evidence: { type: 'string' },
       model: { type: 'string' },
+      'max-credits': { type: 'string' },
+      'dry-run': { type: 'boolean' },
       port: { type: 'string' },
       browser: { type: 'string' },
       preview: { type: 'boolean' },
@@ -210,7 +219,32 @@ export function main(argv: string[]): number | Promise<number> {
     console.log(HELP);
     return 0;
   }
+  if (cmd !== 'anime' && cmd !== 'channels') loadDotEnv();
+  const ytEnv = captureYoutubeEnv();
+  const cfg = loadConfig();
   switch (cmd) {
+    case 'channels': {
+      for (const channel of CHANNELS) console.log(channel);
+      return 0;
+    }
+    case 'anime': {
+      if (sub === 'library') {
+        const result = animeLibrary(cfg);
+        for (const item of result.items) console.log(`${item.id} · ${item.kind} · ${item.rights.status}`);
+        console.log(`${result.files.size} files verified`);
+        return 0;
+      }
+      if (sub === 'register-pilot') {
+        const s = registerAnimePilot(cfg);
+        console.log(`${s.id} · approved internal review · paused · ${s.publish_status}`);
+        return 0;
+      }
+      if (sub === 'render-pilot') {
+        console.log(JSON.stringify(renderAnimePilot(cfg, !!o['dry-run']), null, 2));
+        return 0;
+      }
+      return fail('Usage: cs anime library | register-pilot | render-pilot [--dry-run]');
+    }
     case 'doctor': {
       const lines = doctor(cfg);
       for (const l of lines) console.log(`${l.ok ? 'OK  ' : l.required ? 'HATA' : 'yok '} ${l.name.padEnd(14)} ${l.detail}`);
@@ -343,15 +377,33 @@ export function main(argv: string[]): number | Promise<number> {
       return 0;
     }
     case 'voice': {
-      const env = voiceEnv();
       if (sub === 'check') {
+        const env = o.channel === 'anime-in-bits' ? animeVoiceEnv() : voiceEnv();
         return voiceCheck(env).then((r) => {
           console.log(checkText(env, r));
           return checkFailed(r, env) ? 1 : 0;
         });
       }
-      if (sub === 'generate') {
+      if (sub === 'test' || sub === 'generate' || sub === 'approve-test' || sub === 'align') {
         const s = loadState(cfg, need(a1, '<id>'));
+        if (s.channel === 'anime-in-bits') {
+          if (sub === 'align') {
+            const r = importAnimeAlignment(cfg, s);
+            console.log(`words.json: ${r.words.length} canonical words from the provider alignment`);
+            return 0;
+          }
+          const env = animeVoiceEnv();
+          if (sub === 'approve-test') {
+            approveAnimeAudition(cfg, s, env);
+            console.log('Listening approval recorded for the exact audition.');
+            return 0;
+          }
+          if (o.replace) fail('Anime narration takes are immutable. Review the existing local request.');
+          if (o.model && o.model !== 'eleven_multilingual_v2') fail('Anime in Bits uses its approved Multilingual v2 profile.');
+          return animeSpeech(cfg, s, env, { test: sub === 'test', confirm: !!o.confirm, maxCredits: Number(o['max-credits']) }).then(() => 0);
+        }
+        if (sub !== 'generate') fail('This voice operation applies only to Anime in Bits.');
+        const env = voiceEnv();
         const model = need(o.model, '--model');
         return voiceCheck(env).then(async (chk) => {
           const p = plan(cfg, s, env, model, chk);

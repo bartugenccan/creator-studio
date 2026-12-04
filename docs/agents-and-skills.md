@@ -2,7 +2,7 @@
 
 Her alt ajan yalnız kendi çıktı yollarına yazar (`tools/src/stages.ts` → `AGENT_WRITES`). PreToolUse hook'u (`tools/src/hook-guard.ts`) başka yazmaları reddeder; EP her çalıştırmadan sonra `cs audit` ile denetler. Hiçbir alt ajanın Bash aracı yoktur; `cs` yalnız EP'nindir.
 
-> **Portföy (2026-12-01, [açık karar 27](architecture.md#açık-kararlar)):** aktif kanallar `ai-product-building` ve `cost-culture`. Gaming ve beat-explainers kanalları, onlara özgü ajan ve skill'lerle birlikte 2026-12-01'de repodan kaldırıldı ([açık karar 28](architecture.md#açık-kararlar)). Kapılar ve üretim hızı kuralları değişmedi.
+> **Aktif kanallar:** `ai-product-building`, `cost-culture` ve `anime-in-bits`. [creator-anime-in-bits](../.claude/skills/creator-anime-in-bits/SKILL.md) ortak skill’leri animenin kanon, piksel sanat ve telaffuz ihtiyaçlarına uyarlar. Gaming ve beat-explainers, kendilerine özgü ajan ve skill’lerle birlikte 2026-12-01’de repodan kaldırıldı.
 
 ## Ajanlar (Faz 2)
 
@@ -15,7 +15,7 @@ Her alt ajan yalnız kendi çıktı yollarına yazar (`tools/src/stages.ts` → 
 | viewer-critic | Hedef izleyici gözünden anlaşılırlık ve ilgiyi inceler (AI ve C&C: Viewer Critic). | `script.vN.md`, `claim-ledger.md`, kanal belgesi | `review-viewer.md` | script-review |
 | script-doctor | Yapı, tez, ilerleme ve sonucu inceler (AI ve C&C: Script Doctor). | aynı | `review-script-doctor.md` | script-review |
 
-İnceleme sırası (`stages.ts` → `REVIEWS`): iki kanalda da script-doctor → viewer-critic. Eleştirmenler birbirinin çıktısını görmez.
+İnceleme sırası (`stages.ts` → `REVIEWS`): script-doctor → viewer-critic. Eleştirmenler birbirinin çıktısını görmez.
 
 ## Ajanlar (Faz 4)
 

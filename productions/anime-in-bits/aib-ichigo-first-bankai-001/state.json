@@ -1,0 +1,27 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "aib-ichigo-first-bankai-001",
+  "channel": "anime-in-bits",
+  "title": "Ichigo’s First Bankai: Tensa Zangetsu Explained",
+  "format": "anime-explainer",
+  "fixture": false,
+  "stage": 19,
+  "paused": true,
+  "created_at": "2026-12-04T12:18:07.852Z",
+  "gates": {},
+  "waivers": [],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-12-04T12:18:07.852Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-12-04T12:18:07.853Z",
+      "type": "internal_review_imported",
+      "detail": "User approved the pilot as a production format. Approved internal V3: faafb0d42ff60b0cbef06e404345d77cae8bf84c0983e14c2b490d7c377bbbf3. Original episode audio is internal-only. No retrospective publishing gate entries."
+    }
+  ],
+  "runs": []
+}
