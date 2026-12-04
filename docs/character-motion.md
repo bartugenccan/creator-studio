@@ -102,29 +102,46 @@ gate: hand ghosts, a lavender patch, and a sleeve reading as a wing at native zo
 paint new artwork of these franchise characters. The layers come from the user's own asset pipeline,
 the same way the approved master sprites did ([decision 21](architecture.md#açık-kararlar)).
 
-Layer specification for each character/form (Byakuya Bankai, Ichigo Shikai, Ichigo first Bankai):
+## Artwork handoff and ingestion (any character)
 
-| Requirement | Value |
-|---|---|
-| Canvas | the approved master's canvas (Byakuya neck-r3: 213×422; Ichigo Shikai: 401×424; Ichigo Bankai: 389×420), every layer the same size, figure in the same place |
-| Format | RGBA PNG, fully transparent outside the part, no partial alpha (hard pixel edges), master palette only |
-| Layers (AutoRig names) | `head`, `torso`, `pelvis`, `upperarm_l/r`, `forearm_l/r`, `hand_l/r`, `thigh_l/r`, `shin_l/r`, `foot_l/r`; optional `hair_*`, `sleeve_*`, `robe_tail_*`, accessory layers (role `none` or bound in Rigby) |
-| Sides | `l`/`r` are the character's own sides; the near side for a figure facing right is `l` |
-| Hidden anatomy | every part complete where other parts cover it (shoulder under the sleeve, torso behind the arm, legs under the robe) |
-| Joint overlap | each part extends 3–5 px past its joint under the neighbouring part, so rotation never opens a gap |
-| Pivots | shoulder, elbow, wrist, hip, knee and ankle centres listed in `parts.json` `joints` |
-| Weapon | drawn into the hand layer pointing away from the forearm, or as its own layer with role `none` |
-| Key-pose alternates | extra layers sharing a bone (e.g. `hand_l_open`, `hand_l_fist`) for pose changes rigid parts cannot express |
-| Hold-out test | composite of all layers equals the approved master pixel for pixel (checked before rigging) |
+Each character form gets a spec in `channels/anime-in-bits/rig-specs/<id>.json`: approved master (library id + sha256),
+canvas, facing, joints, layers (AutoRig name, role, side, z, expected region, visible and hidden parts),
+alternates, attachments and extra pose layers. Byakuya Bankai: `rig-specs/byakuya-bankai-r1.json`.
+Ichigo Shikai and first Bankai get their own specs next, the same way.
 
-With such a layer set, `build-rig.sh` → `register_rig.py` → `cs anime motion preview` works the same
-way it does for the mannequin. The Byakuya episode revision (sword release, hand guide, Ichigo dodge
-via `MotionClip`) waits on these layers. Release r2 (darkening, rising rows, vortex) is unaffected.
+1. **Handoff package:** `python make_handoff.py --spec <spec> --library "$MEDIA_DIR/library/anime-in-bits" --out "$MEDIA_DIR/handoff/anime-in-bits/<id>"`.
+   It writes a byte copy of the master, a nearest-neighbour ×4 copy, labelled region boxes, joint and overlap rings,
+   stacking order, line-only pose schematics, an empty cell sheet template with `sheet.json`, and a README of
+   exact requirements. It only copies and annotates the master; it draws no character art.
+2. **Artwork** comes back from the user's pipeline (an image generator or an artist). The recommended format is
+   one cell sheet. Separate per-layer files also work.
+3. **Ingestion and validation:** `python ingest_sheet.py --spec <spec> --library … (--sheet s.png --map sheet.json | --layers-dir d) --out <new dir> [--mode historical|rig-ready] [--rigby <install>]`.
+   - Cleanup: background removal (transparent, key colour, or auto), hard alpha, integer pixel-scale
+     detection with block-majority downscale, snap to the master palette.
+   - Placement: cropped visible parts are placed by matching against the master. A placement must be
+     unique, otherwise it is rejected. Hidden, uniform, alternate and pose parts must arrive aligned:
+     a sheet cell, a canvas-size file, or `"at"` in a loose map.
+   - Checks: required and unknown names, region, solid pixels at each joint, and palette (off-palette
+     pixels are an error only where they show). In `historical` mode the rest composite must equal the
+     master exactly. `rig-ready` mode writes a candidate master for separate approval and leaves the old
+     master untouched. An optional AutoRig dry run checks each layer's role and side.
+   - Output: `parts/` + `parts.json`, ready for `build-rig.sh`.
+4. `selftest_ingest.py` exercises all of this on the original mannequin (cells, loose, files, plus
+   missing, off-palette, joint-gap and edited-master cases). `tools/test/rig-ingest.test.ts` runs it.
+
+Sides: `l`/`r` are the character's own sides. A figure facing **left** shows its left side (`l`) to
+the viewer; a figure facing **right** shows `r`. The test mannequin's `l` labels are names only.
+
+With an ingested layer set, `build-rig.sh` → `register_rig.py` → `cs anime motion preview` works the
+same way it does for the mannequin. The Byakuya episode revision (sword release, hand guide, Ichigo
+dodge via `MotionClip`) waits on these layers. Release r2 (darkening, rising rows, vortex) is unaffected.
+`shared_clips.py` keys bones such as thighs and shins; a rig without optional legs needs its own clip
+set (not written yet).
 
 ## Adding a character
 
-1. Prepare the layer set above (user asset pipeline); put it in a layer dir with `parts.json`.
-2. Run `build-rig.sh`; fix AutoRig detection with `--role/--side` if needed (dry run: `rigby autorig x.psd --dry-run`).
+1. Write a spec (copy `byakuya-bankai-r1.json`), generate the handoff package, get the artwork, ingest until PASS.
+2. Run `build-rig.sh` on the ingest output; fix AutoRig detection with `--role/--side` if needed (dry run: `rigby autorig x.psd --dry-run`).
 3. Add or choose a profile in `motion-profiles.json`; register with `register_rig.py`.
 4. `cs anime motion preview <id>-<clip>`: check the native sheet, phone sheet, onion skin and loop
    for joint gaps, sliding feet, popping, palette drift and weak timing.

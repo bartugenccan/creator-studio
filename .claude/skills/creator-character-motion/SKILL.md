@@ -16,6 +16,9 @@ working rules.
 - Claude does not paint new artwork of franchise characters. Character layer sets come from the user's asset pipeline. Claude can test with the original `test_mannequin.py`.
 - No paid animation or art services. No publishing. Production rules (snapshot → agent → audit, gates) are unchanged.
 
+## Getting a character's layers
+Spec (`channels/anime-in-bits/rig-specs/<id>.json`) → `make_handoff.py` package (copy + annotations of the approved master, no new art) → artwork from the user's pipeline (cell sheet preferred) → `ingest_sheet.py` until PASS (`historical` = exact master; `rig-ready` = candidate master for separate approval, old master untouched) → `build-rig.sh`. Never hand-fix ingested layers in place; re-ingest into a new directory.
+
 ## Skeletal, mesh, or a dedicated drawing?
 | Need | Use |
 |---|---|

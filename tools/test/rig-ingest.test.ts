@@ -1,0 +1,25 @@
+/** Artwork ingestion (channels/anime-in-bits/assets/rig/ingest_sheet.py + make_handoff.py) on the original test mannequin.
+ *  Needs Python with Pillow: PYTHON env, else `python`. Skipped when unavailable. */
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+const py = process.env.PYTHON || 'python';
+const hasPillow = spawnSync(py, ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
+
+test('ingest_sheet: cells/loose/files pass, broken artwork fails, rig-ready keeps the master', { skip: !hasPillow && 'Python with Pillow not found', timeout: 600_000 }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cs-ingest-'));
+  try {
+    const r = spawnSync(py, [join('channels', 'anime-in-bits', 'assets', 'rig', 'selftest_ingest.py'), join(dir, 'w')], { encoding: 'utf8' });
+    const out = JSON.parse(r.stdout.trim().split('\n').at(-1) || '{}') as { ok?: boolean; checks?: Record<string, boolean> };
+    assert.equal(r.status, 0, JSON.stringify(out.checks ?? r.stderr.slice(-500)));
+    for (const k of ['cells', 'loose', 'files', 'missing', 'offpalette', 'gap', 'edit-historical', 'edit-rigready', 'handoff', 'cells_exact']) {
+      assert.equal(out.checks?.[k], true, k);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
