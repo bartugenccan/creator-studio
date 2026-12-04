@@ -532,7 +532,7 @@
   "own": [
    {
     "layer": "hand_l",
-    "why": "near hand below the cuff opening (skin from y191)",
+    "why": "near hand below the cuff opening (skin from y191); right outline included (fix 2026-12-05 after r1 QA: it was left on tail_haori as a ghost line)",
     "poly": [
      [
       98,
@@ -547,16 +547,16 @@
       199
      ],
      [
-      109,
+      110,
       199
      ],
      [
-      109,
-      208
+      110,
+      207
      ],
      [
       111,
-      208
+      207
      ],
      [
       111,
@@ -571,24 +571,40 @@
       227
      ],
      [
-      110,
+      111,
       227
      ],
      [
+      111,
+      229
+     ],
+     [
       110,
       229
      ],
      [
-      109,
-      229
-     ],
-     [
-      108,
+      110,
       230
      ],
      [
-      106,
+      109,
+      230
+     ],
+     [
+      109,
       231
+     ],
+     [
+      107,
+      231
+     ],
+     [
+      107,
+      232
+     ],
+     [
+      106,
+      232
      ],
      [
       106,
