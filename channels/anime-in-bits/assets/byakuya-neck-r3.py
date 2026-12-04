@@ -53,6 +53,8 @@ def main():
     ap.add_argument('--library', required=True, help='MEDIA_DIR/library/anime-in-bits')
     args = ap.parse_args()
     lib = Path(args.library)
+    if str(lib.resolve()).replace('\\', '/').lower().startswith('d:/creator-studio-media'):
+        raise SystemExit('refusing forbidden media path')
     src = lib / 'revisions' / 'byakuya-neck-r2' / 'byakuya.png'
     dest = lib / 'revisions' / 'byakuya-neck-r3'
     dest.mkdir(parents=True, exist_ok=False)
