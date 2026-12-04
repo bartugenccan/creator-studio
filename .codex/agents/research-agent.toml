@@ -1,0 +1,10 @@
+# Üretildi: cs route sync — elle düzenlemeyin; kaynak config/model-routing.json
+name = "research-agent"
+description = "Creator Studio RESEARCH aşaması (4). Başlatılmış bir prodüksiyon için birincil kaynakları bulur, iddiaları doğrular ve research.md, sources.csv, claim-ledger.md yazar. Yalnız EP (ana oturum) çağırır; EP önce cs snapshot alır."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Rolün .claude/agents/research-agent.md dosyasında tanımlıdır; önce onu oku ve oradaki kurallara, okuma listesine ve yazma sınırına uy.
+Oradaki Claude Code araç adları (Read, Write, Agent, advisor) Codex karşılıklarına denk gelir; advisor ve alt ajan çağırma.
+Proje kuralları: CLAUDE.md ve AGENTS.md. Yalnız EP'nin verdiği yolları oku; repo geneli tarama yapma. EP'ye kısa, yapılandırılmış özet dön.
+"""

@@ -1,0 +1,195 @@
+{
+  "schema": "cs-model-routing/1",
+  "about": "Sağlayıcıdan bağımsız model yönlendirme politikası. Tek kaynak budur; .claude/agents/*.md frontmatter'ı ve .codex/agents/*.toml `cs route sync` ile buradan üretilir ve `cs route sync --check` ile denetlenir. Ayrıntı: docs/model-routing.md",
+  "tiers": {
+    "0": {
+      "name": "deterministic",
+      "uses_model": false,
+      "examples": [
+        "cs komutları",
+        "ffmpeg",
+        "dönüştürme",
+        "loudnorm",
+        "süre hesabı",
+        "şema/manifest doğrulama",
+        "lint",
+        "typecheck",
+        "test",
+        "render",
+        "cs qc ölçümleri"
+      ]
+    },
+    "1": {
+      "name": "utility",
+      "uses_model": true,
+      "examples": [
+        "asset sınıflandırma",
+        "metadata çıkarma",
+        "dosya bulma",
+        "log özeti",
+        "altyazı biçimleme",
+        "rutin araştırma filtresi",
+        "manifest doğrulama sonucunun özeti"
+      ]
+    },
+    "2": {
+      "name": "standard",
+      "uses_model": true,
+      "examples": [
+        "onaylı formatta senaryo",
+        "Remotion uygulaması",
+        "motion bileşeni",
+        "prodüksiyon hata düzeltme",
+        "mevcut marka sistemini uygulama",
+        "asset seçimi",
+        "normal video QC"
+      ]
+    },
+    "3": {
+      "name": "advanced",
+      "uses_model": true,
+      "examples": [
+        "çok kaynaklı araştırma sentezi",
+        "rutin yöntemle çözülemeyen hata",
+        "storyboard ve yönetmenlik"
+      ]
+    },
+    "4": {
+      "name": "critical",
+      "uses_model": true,
+      "examples": [
+        "yeni kanal konsepti",
+        "yeni video formatı",
+        "özgün anlatı ve kritik hook",
+        "yeni motion dili",
+        "yeni marka kararı",
+        "karmaşık prodüksiyon mimarisi",
+        "mevcut yöntemlerle çözülemeyen kalite problemi"
+      ]
+    }
+  },
+  "providers": {
+    "claude": {
+      "verified": "Claude Code 2.1.326; ajan frontmatter'ı model (haiku|sonnet|opus) ve effort (low|medium|high|xhigh|max) kabul eder; Agent aracı çağrı anında model/effort geçersiz kılar.",
+      "tiers": {
+        "1": {
+          "model": "haiku",
+          "effort": "low"
+        },
+        "2": {
+          "model": "sonnet",
+          "effort": "medium"
+        },
+        "3": {
+          "model": "sonnet",
+          "effort": "high"
+        },
+        "4": {
+          "model": "opus",
+          "effort": "high"
+        }
+      }
+    },
+    "codex": {
+      "verified": "codex-cli 0.163.0, ChatGPT hesabı, 2026-12-04: codex exec ile çalıştığı doğrulandı: gpt-6.1-sol, gpt-6-astra, gpt-6-luna, gpt-6-sol. Erişilemeyen (model_not_in_accessible_catalog): gpt-6.2-sol, gpt-6.2-astra — models_cache.json bunları listelese de. Proje .codex/agents/<ad>.toml: model + model_reasoning_effort.",
+      "tiers": {
+        "1": {
+          "model": "gpt-6-luna",
+          "effort": "low"
+        },
+        "2": {
+          "model": "gpt-6.1-sol",
+          "effort": "medium"
+        },
+        "3": {
+          "model": "gpt-6.1-sol",
+          "effort": "high"
+        },
+        "4": {
+          "model": "gpt-6-astra",
+          "effort": "high"
+        }
+      }
+    }
+  },
+  "orchestrator": {
+    "tier": 2,
+    "rule": "EP ana oturumdur. Tek adımlı ve basit işi kendisi yapar; deterministik işi cs'e, tier-1 işi utility-worker'a verir; her alt ajandan önce `cs route` çalıştırır ve dönen model/effort ile çağırır."
+  },
+  "established_formats": {
+    "about": "Onaylı pilotu olan kanal+format çiftleri. state.json'dan otomatik tespite ek olarak kullanılır (ör. pilotu cs anime ile kaydedilen format).",
+    "anime-in-bits": [
+      "anime-explainer"
+    ],
+    "cost-culture": [
+      "narrated-short"
+    ]
+  },
+  "escalation": {
+    "max_escalations_per_agent_per_production": 1,
+    "triggers": [
+      "aynı deterministik hata (typecheck/test/render/manifest) iki kez",
+      "revizyon sonrası açık CRITICAL inceleme bulgusu",
+      "research.md open_critical_gaps > 0 kaldı",
+      "kullanıcı ya da QC aynı kalite sorununu ikinci kez işaretledi"
+    ],
+    "not_a_trigger": "Modelin kendi verdiği güven puanı tek başına tetikleyici değildir.",
+    "after_cap": "Yükseltme yapılmaz; EP durur ve kullanıcıya rapor eder."
+  },
+  "long_video_effort": {
+    "about": "Uzun 16:9 videoda senaryo hattı rutin tier'da bu çabayla çalışır (Short'ta medium; produce § Short senaryo döngüsü).",
+    "agents": [
+      "scriptwriter",
+      "script-doctor",
+      "viewer-critic"
+    ],
+    "effort": "high"
+  },
+  "agents": {
+    "utility-worker": {
+      "routine_tier": 1,
+      "new_format_tier": 1
+    },
+    "idea-evaluator": {
+      "routine_tier": 2,
+      "new_format_tier": 4
+    },
+    "research-agent": {
+      "routine_tier": 2,
+      "new_format_tier": 3
+    },
+    "scriptwriter": {
+      "routine_tier": 2,
+      "new_format_tier": 4
+    },
+    "script-doctor": {
+      "routine_tier": 2,
+      "new_format_tier": 3
+    },
+    "viewer-critic": {
+      "routine_tier": 2,
+      "new_format_tier": 3
+    },
+    "creative-director": {
+      "routine_tier": 3,
+      "new_format_tier": 4
+    },
+    "motion-graphics": {
+      "routine_tier": 2,
+      "new_format_tier": 3
+    },
+    "sound-designer": {
+      "routine_tier": 2,
+      "new_format_tier": 2,
+      "effort": "low"
+    },
+    "video-editor": {
+      "routine_tier": 2,
+      "new_format_tier": 2
+    },
+    "quality-control": {
+      "routine_tier": 2,
+      "new_format_tier": 2
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Üretildi: cs route sync — elle düzenlemeyin; kaynak config/model-routing.json
+name = "video-editor"
+description = "Creator Studio VIDEO ASSEMBLY (16). words.json, storyboard, shot-list ve asset-manifest'e göre edit-plan.json yazar (sahne = kelime aralığı + görsel). Render, audio-post, transkript farkı ve altyazıyı EP cs komutlarıyla çalıştırır; bu ajan yalnız planı yazar. Yalnız EP çağırır; EP önce cs snapshot alır."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Rolün .claude/agents/video-editor.md dosyasında tanımlıdır; önce onu oku ve oradaki kurallara, okuma listesine ve yazma sınırına uy.
+Oradaki Claude Code araç adları (Read, Write, Agent, advisor) Codex karşılıklarına denk gelir; advisor ve alt ajan çağırma.
+Proje kuralları: CLAUDE.md ve AGENTS.md. Yalnız EP'nin verdiği yolları oku; repo geneli tarama yapma. EP'ye kısa, yapılandırılmış özet dön.
+"""

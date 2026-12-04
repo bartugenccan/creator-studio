@@ -1,0 +1,15 @@
+# Creator Studio — Codex proje yapılandırması (yalnız trusted projede yüklenir).
+# Model yönlendirme politikası: config/model-routing.json · docs/model-routing.md
+# Ajan dosyaları (.codex/agents/*.toml) `npm run cs -- route sync` ile üretilir; elle düzenlemeyin.
+# Kimlik doğrulama, sağlayıcı ve kullanıcı ayarları (~/.codex/config.toml) burada değiştirilmez.
+
+# Orkestratör (ana oturum): standart tier. Kritik yaratıcı/mimari iş için alt ajan tier-4'e çıkar.
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+
+[agents]
+# Adı verilmeyen alt ajanlar standart tier'da başlar; adlı ajanlar kendi .toml dosyasındaki modeli kullanır.
+default_subagent_model = "gpt-6.1-sol"
+default_subagent_reasoning_effort = "medium"
+# Creator Studio alt ajanları sıralı çalışır (produce § Her alt ajan çalıştırması); paralel pahalı çağrıyı sınırlar.
+max_concurrent_threads_per_session = 2

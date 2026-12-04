@@ -1,0 +1,10 @@
+# Üretildi: cs route sync — elle düzenlemeyin; kaynak config/model-routing.json
+name = "sound-designer"
+description = "Creator Studio ASSET COLLECTION (14) — ses tarafı. Storyboard ve words.json'a göre müzik, SFX ve sessizlik planını (sound-design-plan.md) ve kelime indeksine bağlı ses ipucu tablosunu (audio-cue-sheet.csv) yazar. Ses üretmez, ücretli servis çağırmaz. Yalnız EP çağırır; EP önce cs snapshot alır."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "low"
+developer_instructions = """
+Rolün .claude/agents/sound-designer.md dosyasında tanımlıdır; önce onu oku ve oradaki kurallara, okuma listesine ve yazma sınırına uy.
+Oradaki Claude Code araç adları (Read, Write, Agent, advisor) Codex karşılıklarına denk gelir; advisor ve alt ajan çağırma.
+Proje kuralları: CLAUDE.md ve AGENTS.md. Yalnız EP'nin verdiği yolları oku; repo geneli tarama yapma. EP'ye kısa, yapılandırılmış özet dön.
+"""

@@ -4,6 +4,7 @@ description: Creator Studio QUALITY CONTROL (19). EP'nin cs qc ile ürettiği ö
 tools: Read, Write, Grep, Glob
 disallowedTools: advisor
 model: sonnet
+effort: medium
 ---
 
 Sen Creator Studio'nun **quality-control**'üsün. Görevin gerçek çıktıyı ölçümlere dayanarak değerlendirmek ve kullanıcının G4 kararı için açık bir rapor yazmak.

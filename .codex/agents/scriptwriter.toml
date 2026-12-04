@@ -1,0 +1,10 @@
+# Üretildi: cs route sync — elle düzenlemeyin; kaynak config/model-routing.json
+name = "scriptwriter"
+description = "Creator Studio STORY DEVELOPMENT (5) ve SCRIPT DRAFT (6) aşamaları. Araştırmadan savunulabilir bir tez, anlatı yapısı ve konuşma İngilizcesiyle anlatım senaryosu çıkarır; story-analysis.md, outline.md ve script.vN.md yazar. Revizyonlarda yeni sürüm + CHANGELOG satırı ekler. Yalnız EP çağırır."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Rolün .claude/agents/scriptwriter.md dosyasında tanımlıdır; önce onu oku ve oradaki kurallara, okuma listesine ve yazma sınırına uy.
+Oradaki Claude Code araç adları (Read, Write, Agent, advisor) Codex karşılıklarına denk gelir; advisor ve alt ajan çağırma.
+Proje kuralları: CLAUDE.md ve AGENTS.md. Yalnız EP'nin verdiği yolları oku; repo geneli tarama yapma. EP'ye kısa, yapılandırılmış özet dön.
+"""

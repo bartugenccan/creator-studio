@@ -40,6 +40,8 @@ import { clipsRun } from './editorial/clips.ts';
 import { locateRun } from './locate.ts';
 import { musicAlignRun } from './musicalign.ts';
 import { prefsRun } from './prefs.ts';
+import { routeRun } from './routing.ts';
+import { usageRun } from './usage.ts';
 import { hooksRun } from './editorial/hooks.ts';
 import { packagingRun } from './editorial/packaging.ts';
 import { retentionRun } from './editorial/retention.ts';
@@ -125,6 +127,10 @@ const HELP = `cs — Creator Studio
   claims <id>                                        (senaryonun <!-- claims --> iddiaları ledger'da destekli mi; araştırma turu / 3; salt okunur)
   timing <id>                                       (state.json olaylarından aşama / kapı / tur süreleri → timing.md; salt okunur)
   analytics <id>                                     (yalnız okur: izlenme, trafik, tutma eğrisi → analytics/report.md; sahnelere eşler)
+  route <ajan> [--production <id> | --channel <k> --format <f>] [--new-format] [--escalate "<neden>"] [--provider claude|codex] [--json] [--dry-run]
+                                                     (model yönlendirme: tier → model + effort; config/model-routing.json; model çağırmaz)
+  route sync [--check] | route table                 (politika → .claude/agents frontmatter + .codex/agents/*.toml; --check yazmaz)
+  usage [--since <ISO tarih>] [--production <id>] [--json]   (yerel Claude/Codex transcript'lerinden gerçek token kullanımı; salt okunur)
 
 G5'i ve --preview dışındaki publish'i yalnız kullanıcı çalıştırır; etkileşimsiz ya da bilinen ajan oturumu cs içinde reddedilir (cs doctor).`;
 
@@ -211,6 +217,12 @@ export function main(argv: string[]): number | Promise<number> {
       suggestions: { type: 'boolean' },
       performance: { type: 'boolean' },
       all: { type: 'boolean' },
+      'new-format': { type: 'boolean' },
+      escalate: { type: 'string' },
+      provider: { type: 'string' },
+      json: { type: 'boolean' },
+      check: { type: 'boolean' },
+      since: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -651,6 +663,14 @@ export function main(argv: string[]): number | Promise<number> {
       const id = need(sub, '<id>');
       if (a1) fail('Kullanım: clips <id>');
       return clipsRun(cfg, id, { min: o.min, max: o.max, out: o.out }, (l: string) => console.log(l));
+    }
+    case 'route': {
+      if (a1) fail('Kullanım: route <ajan> | route sync [--check] | route table');
+      return routeRun(cfg, sub, { production: o.production, channel: o.channel, format: o.format, 'new-format': o['new-format'], escalate: o.escalate, provider: o.provider, json: o.json, check: o.check, 'dry-run': o['dry-run'] }, (l: string) => console.log(l));
+    }
+    case 'usage': {
+      if (sub) fail('Kullanım: usage [--since <ISO tarih>] [--production <id>] [--json]');
+      return usageRun(cfg, { since: o.since, production: o.production, json: o.json }, (l: string) => console.log(l));
     }
     case 'publish': {
       const id = need(sub, '<id>');

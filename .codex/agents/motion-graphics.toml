@@ -1,0 +1,10 @@
+# Üretildi: cs route sync — elle düzenlemeyin; kaynak config/model-routing.json
+name = "motion-graphics"
+description = "Creator Studio MOTION GRAPHICS (15). Storyboard'daki own grafik ihtiyaçları için Remotion bileşen ve kompozisyon kodu yazar (remotion/src/productions/<id>, shared, cost-culture, ai). Render, typecheck ve kaydı EP yapar; bu ajan yalnız kodu yazar. Yalnız EP çağırır; EP önce cs snapshot alır."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Rolün .claude/agents/motion-graphics.md dosyasında tanımlıdır; önce onu oku ve oradaki kurallara, okuma listesine ve yazma sınırına uy.
+Oradaki Claude Code araç adları (Read, Write, Agent, advisor) Codex karşılıklarına denk gelir; advisor ve alt ajan çağırma.
+Proje kuralları: CLAUDE.md ve AGENTS.md. Yalnız EP'nin verdiği yolları oku; repo geneli tarama yapma. EP'ye kısa, yapılandırılmış özet dön.
+"""

@@ -68,7 +68,7 @@ Yerleşik kanal ve formatta varsayılan hızlı üretimdir. Doğrulama ve kapıl
 ### Short senaryo döngüsü (narrated-short; kullanıcı kararı 2026-11-30)
 - **Hook istisnası (kullanıcı, 2026-12-01; açık karar 31):** scriptwriter `story-analysis.md`'ye 3 tek satırlık hook adayı + tek satır seçim yazar. Model marka, doğruluk ve anlatıya göre seçip devam eder: uzun hook analizi, ayrı değerlendirme raporu, ek inceleme turu ya da kullanıcı onayı **yok**. Diğer "alternatif yazılmaz" kuralları aynen geçerlidir.
 Hedef: araştırması hazır bir Short'ta yazım + inceleme + revizyon toplam 2–4 dk. Ölçülen neden (Costco, 17 dk 24 sn): süre okumada değil, her ajanın tek dev düşünme turundaydı (draft 337 sn, revizyon 323 sn); ardından ikinci revizyon ve yeniden inceleme geldi. Uzun video bu bölümden etkilenmez.
-- **Çaba:** scriptwriter, script-doctor ve viewer-critic Agent çağrılarında `effort: "medium"` verilir (kullanıcının açık kararı). Frontmatter'a yazılmaz; uzun video varsayılan çabada kalır.
+- **Çaba:** scriptwriter, script-doctor ve viewer-critic Short'ta `effort: "medium"` ile çalışır (kullanıcının açık kararı). 2026-12-04'ten beri bu değer `cs route` ve frontmatter'dan gelir; uzun 16:9 videoda aynı üç ajan `long_video_effort` ile `high` alır ([model-routing](../../../docs/model-routing.md)).
 - **İstem yalnız yol + kısa liste:** `claim-ledger.md`, `channels/<channel>/CHANNEL.md`, hedef saniye/kelime, kapalı kararlar (madde başı tek satır). Değerlendirme raporu, `research.md` içeriği, Playbook ve proje geçmişi isteme konmaz; claim-ledger'daki doğrulanmış iddialar yeniden araştırılmaz.
 - **Akış:** v1 → script-doctor → viewer-critic (sırayla; tek snapshot) → iki hüküm READY ise sentez → G2. Değilse **tek revizyon** (v2) → iki inceleme yalnız **değişen bölümler** modunda (§ numaraları istemde) → sentez → G2. G2 hash kuralı değişmez; feragat yalnız kullanıcıya seçenek olarak söylenir.
 - **İkinci revizyon yalnız CRITICAL için** (yanlış olgu, ledger dışı iddia, savunulamayan tez). HIGH/MEDIUM artığı sentezde kullanıcıya liste olarak gider. EP küçük düzeltme için SendMessage ile ara sürüm açmaz.
@@ -82,12 +82,23 @@ Hedef: araştırması hazır bir Short'ta yazım + inceleme + revizyon toplam 2�
 - `cs analytics` değerlendirme için kendiliğinden çalıştırılmaz.
 - Kabul: `cs audit` + raporu **tek okumada** kontrol (hüküm, açı, kanıt tablosu, sınır). EP ek arama yapmaz.
 - Hedef süre 30–90 sn (mevcut kanıtlı sıradan fikir).
-- **Tırmandırma:** teslimde `escalate:` listesi varsa EP kullanıcıya bildirir ve yalnız o iddialarla ikinci tur açar (`effort: high`; yeni snapshot → audit). Liste yoksa ikinci tur yok.
+- **Tırmandırma:** teslimde `escalate:` listesi varsa EP kullanıcıya bildirir ve yalnız o iddialarla ikinci tur açar (`cs route idea-evaluator --escalate "<neden>"` → dönen model/effort; yeni snapshot → audit). Liste yoksa ikinci tur yok.
+
+## Model yönlendirme (2026-12-04)
+Kullanıcı model ya da çaba belirtmez; EP seçer. Politika: [config/model-routing.json](../../../config/model-routing.json) · ayrıntı [docs/model-routing.md](../../../docs/model-routing.md).
+- **Önce tier-0:** `cs`, ffmpeg, typecheck, test, render, manifest/şema doğrulama, `cs qc` model çağırmaz. Tek adımlı basit işi (kısa düzeltme, tek dosya okuma, sonuç özetleme) EP kendisi yapar; alt ajan açılmaz.
+- **Tier-1** (dosya bulma, sınıflandırma, metadata, log/test/render çıktısı özeti, manifest sonucu özeti): `utility-worker` (salt okunur). Yalnız çıktı ana bağlamı şişirecekse kullanılır; birkaç satırlık iş EP'de kalır.
+- **Proje ajanı çağrısından önce:** `npm run cs -- route <ajan> --production <id>` (fikirde `--channel <k> --format <f>`). Dönen model ve effort Agent çağrısına **açıkça** verilir (`model`, `effort`). Rutin formatta bu, frontmatter değeriyle aynıdır; yeni format/ilk videoda politika yükseltir.
+- **Yeni kanal, yeni format, yeni marka ya da motion dili kararı:** `--new-format` (zorunlu tier-4). Oturmuş formatta güçlü yaratıcı ajan çağrılmaz; onaylı intro/outro, altyazı ve animasyon kuralları yeniden üretilmez, onaylı kararlar yeniden tartışılmaz.
+- **Eskalasyon** (`--escalate "<somut neden>"`): yalnız aynı deterministik hata 2 kez, revizyon sonrası açık CRITICAL, `open_critical_gaps > 0` ya da aynı kalite sorunu ikinci kez. Önce deterministik düzeltme denenir. Bir tier yükselir, ajan başına prodüksiyonda 1 kez; güçlü model çözümü/talimatı yazar, uygulama rutin ajana döner. Çıkış 3 (tavan) → EP durur, kullanıcıya bildirir. Modelin kendi güven puanı ölçüt değildir.
+- **Devir istemi:** görev özeti + artefakt yolları + kapalı kararlar (madde başı tek satır). Konuşma geçmişi, büyük log ya da dosya içeriği isteme konmaz; büyük çıktıyı EP süzer.
+- **Ölçüm:** `npm run cs -- usage [--since <tarih>] [--production <id>]` gerçek token kullanımını yerel transcript'lerden okur.
 
 ## Her alt ajan çalıştırması
 ```
+npm run cs -- route <ajan> --production <id>                 # model + effort (tier-0)
 npm run cs -- snapshot --agent <ajan> --production <id>     # (fikir için --idea <id>)
-<Agent aracı: subagent_type = <ajan>, istemde yalnız gerekli girdiler>
+<Agent aracı: subagent_type = <ajan>, model/effort = route çıktısı, istemde yalnız gerekli girdiler>
 npm run cs -- audit
 ```
 - Aynı anda tek snapshot açık olur → alt ajanlar **sırayla** çalışır, paralel değil.

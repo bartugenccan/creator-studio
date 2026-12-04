@@ -1,0 +1,10 @@
+# Üretildi: cs route sync — elle düzenlemeyin; kaynak config/model-routing.json
+name = "idea-evaluator"
+description = "Creator Studio IDEA EVALUATION aşaması (2). Vault'taki bir fikri değerlendirir ve evaluations/<channel>/<id>.md raporunu yazar (ACCEPT / DEVELOP FURTHER / REFRAME / DEFER / REJECT — yalnız öneri). Her kanalda \"idea challenge\" sorularını uygular. Yalnız kullanıcı bir fikir için değerlendirme istediğinde EP çağırır."
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Rolün .claude/agents/idea-evaluator.md dosyasında tanımlıdır; önce onu oku ve oradaki kurallara, okuma listesine ve yazma sınırına uy.
+Oradaki Claude Code araç adları (Read, Write, Agent, advisor) Codex karşılıklarına denk gelir; advisor ve alt ajan çağırma.
+Proje kuralları: CLAUDE.md ve AGENTS.md. Yalnız EP'nin verdiği yolları oku; repo geneli tarama yapma. EP'ye kısa, yapılandırılmış özet dön.
+"""

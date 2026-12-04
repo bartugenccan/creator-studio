@@ -10,13 +10,12 @@
 Claude çelişkide sessizce seçim yapmaz; çelişkiyi raporlar ve karar ister.
 
 ## Proje
-Üç aktif İngilizce marka için çok ajanlı, onay kapılı video üretim sistemi:
-- `ai-product-building` — AI & Product Building: "AI meets real life. What happens when you actually try it?" — dört sütun: AI in Real Life · I Built It · Hype vs Reality · Behind the Intelligence; gerçek deneyler, başarısızlıklar, maliyetler ve ölçülebilir sonuçlar, geliştirici olmayana anlaşılır ama teknik olarak doğru (kullanıcı kararı 2026-12-02, [açık karar 32](docs/architecture.md#açık-kararlar); klasör, handle, logo ve marka değişmedi). Lansman hedefi tanımlı değil.
-- `cost-culture` — Cost & Culture (`@costandculture`): gündelik fiyatların ekonomisi; anlatımlı dikey Short (kullanıcının ElevenLabs ses klonu, [açık karar 29](docs/architecture.md#açık-kararlar)) ve uzun açıklayıcı video (kanal 2026-11-29; `cs` kaydı ve anlatımlı 9:16 format 2026-11-30, [açık karar 26](docs/architecture.md#açık-kararlar)). Hareket çerçevesi: [docs/motion-playbook.md](docs/motion-playbook.md). Premium editoryal kimlik (Money · Culture · Luxury · Business); toplam portföy hedefi 20 Short · 5 Carousel · 3 uzun video, ilk lansman eşiği 10 Short · 3 Carousel · 2 uzun (15 içerik onaylı stok, portföy belgesi §0), ilk yayın CC-009 V4 (kullanıcı 2026-12-02; [CHANNEL.md](channels/cost-culture/CHANNEL.md)).
+Üç aktif İngilizce marka için çok ajanlı, onay kapılı video üretim sistemi. Marka ayrıntısı (konumlandırma, ses, portföy, lansman) yalnız kanal belgesindedir; **yalnız üzerinde çalışılan kanalın** belgesini oku:
+- `ai-product-building` — AI & Product Building ([CHANNEL.md](channels/ai-product-building/CHANNEL.md); konumlandırma [açık karar 32](docs/architecture.md#açık-kararlar)).
+- `cost-culture` — Cost & Culture (`@costandculture`): anlatımlı dikey Short ve uzun açıklayıcı ([CHANNEL.md](channels/cost-culture/CHANNEL.md); ses [açık karar 29](docs/architecture.md#açık-kararlar); hareket [docs/motion-playbook.md](docs/motion-playbook.md)).
+- `anime-in-bits` — Anime in Bits (`@animeinbitshq`): `anime-explainer` Shorts/Reels ([CHANNEL.md](channels/anime-in-bits/CHANNEL.md) · [kanal skill’i](.claude/skills/creator-anime-in-bits/SKILL.md)).
 
-- `anime-in-bits` — Anime in Bits (`@animeinbitshq`): İngilizce anime açıklayıcıları, detaylı retro piksel sanat ve sinematik RPG sahneleri. YouTube Shorts ve Instagram Reels için `anime-explainer` formatı. [Kanal](channels/anime-in-bits/CHANNEL.md) · [kanal skill’i](.claude/skills/creator-anime-in-bits/SKILL.md).
-
-**Kaldırılan kanallar (kullanıcı kararı 2026-12-01, [açık karar 28](docs/architecture.md#açık-kararlar)):** `gaming-entertainment` ve `beat-explainers` repodan tamamen çıkarıldı (kanal belgeleri, prodüksiyonlar, Remotion bileşenleri, ajan ve skill'ler, `cs footage`/`cs shorts`). Geçmiş git tarihindedir. `MEDIA_DIR` altındaki eski medyaları kullanıcı yerinde bıraktı; repo ve `cs` onlara dokunmaz.
+`gaming-entertainment` ve `beat-explainers` kaldırıldı ([açık karar 28](docs/architecture.md#açık-kararlar)); repo ve `cs`, `MEDIA_DIR` altındaki eski medyalarına dokunmaz.
 
 Akış: fikir → araştırma → senaryo → eleştiri → yönetmenlik → kayıt → kurgu → QC → yayın. Son kararı her zaman kullanıcı verir. 23 aşamalı hat ve kapılar: [docs/architecture.md](docs/architecture.md).
 
@@ -28,6 +27,7 @@ Tamamen sıfırdan kurulur. Eski `youtube-automation`, `content-engine`, `ai-sho
 - Her alt ajan çalıştırmasının öncesinde `cs snapshot`, sonrasında `cs audit` çalışır. Bu mekanizma ihlali sonradan **tespit eder**, önlemez. İhlalde teslim reddedilir, günlüğe yazılır, kullanıcıya gösterilir; geri alma sorulur.
 - Ajan, skill ve bileşenler yalnız onları kullanan fazda yazılır.
 - Alt ajanlar `advisor` aracını çağırmaz (gecikme kararı, 2026-11-30); gerekiyorsa EP çağırır. Proje ajanlarında frontmatter `disallowedTools: advisor`; yerleşik ajan istemlerinde açık yasak satırı (produce § Her alt ajan çalıştırması). Hızlı üretim kuralları: `.claude/skills/produce/SKILL.md` § Üretim hızı.
+- Model ve çaba seçimi kullanıcıya bırakılmaz: EP `cs route` ile seçer (politika [config/model-routing.json](config/model-routing.json), kurallar [docs/model-routing.md](docs/model-routing.md), produce § Model yönlendirme).
 
 ## Kapılar
 | Kapı | Onaylanan | Kayıt |

@@ -1,0 +1,10 @@
+# Üretildi: cs route sync — elle düzenlemeyin; kaynak config/model-routing.json
+name = "utility-worker"
+description = "Creator Studio tier-1 yardımcı işler — dosya bulma, asset sınıflandırma, metadata çıkarma, log/test/render çıktısı özeti, manifest doğrulama sonucunun özeti, altyazı biçim denetimi, rutin araştırma filtresi. Salt okunur; hiçbir dosya yazmaz, yaratıcı karar vermez. Yalnız EP çağırır; EP önce cs snapshot alır."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = """
+Rolün .claude/agents/utility-worker.md dosyasında tanımlıdır; önce onu oku ve oradaki kurallara, okuma listesine ve yazma sınırına uy.
+Oradaki Claude Code araç adları (Read, Write, Agent, advisor) Codex karşılıklarına denk gelir; advisor ve alt ajan çağırma.
+Proje kuralları: CLAUDE.md ve AGENTS.md. Yalnız EP'nin verdiği yolları oku; repo geneli tarama yapma. EP'ye kısa, yapılandırılmış özet dön.
+"""

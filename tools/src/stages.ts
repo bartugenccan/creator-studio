@@ -106,6 +106,8 @@ export const AGENT_WRITES: Record<string, string[]> = {
   'quality-control': ['repo:{prod}/qc-report.md'],
   // AI pilotu
   'screen-recording-agent': ['repo:{prod}/recording-guide.md'],
+  // Tier-1 yardımcı (config/model-routing.json): salt okunur, hiçbir yola yazmaz.
+  'utility-worker': [],
 };
 
 /** Kanal başına zorunlu inceleme dosyaları (plan §2.2; sıra önemlidir). */

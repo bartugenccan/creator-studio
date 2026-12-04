@@ -18,13 +18,11 @@ Bu dosya **talimat katmanıdır, güvenlik sınırı değildir**. Kuralları bur
 Editoryal sinyaller (salt okunur, danışma; ayrıntı: [docs/editorial-signals.md](docs/editorial-signals.md)): `cs hooks` · `cs packaging` · `cs retention` · `cs clips`.
 Yaratıcı yön yardımcıları (salt okunur, danışma, kapı değil; ayrıntı: [docs/adaptive-creative-direction.md](docs/adaptive-creative-direction.md)): `cs prefs --channel <kanal> [--format <f>]` (kaynaklı, kapsamlı tercihler; model önerisi ve performans varsayılan dışı) · `cs review locate <id> --at <sn>` (not → sahne/blok/kaynak) · `cs music align --beats <om-beats.json> --cuts <sn,…>` (müziği anlatım kesimlerine hizalama önerisi; anlatım kilitli) · `cs qc signals <id>` (ADVISORY görüntü sinyalleri). Yerel araçlar (ağ yok; **uv Python 3.12 venv yorumlayıcısıyla** çalışır, sistem Python 3.14'te numpy/soundfile/numba yok; venv ve `om beats` klonu repo dışında kurulur, Hermes'ten çağrı yok; en küçük el devri önerisi [docs/hermes-handoff-offrepo-tools.md](docs/hermes-handoff-offrepo-tools.md), uygulamak Hermes sahibinin kararı): `tools/audio/sfx_forge.py` (Earshot üretimi varsayılan kapalı; yalnız `--sound` + `tools/audio/earshot-allowlist.json` Tier A kimliği; var olan çıktı üzerine yazılmaz), `tools/motion/motion_ref.py`. Hepsi Hermes/Codex/Sonnet/Opus tarafından dosya tabanlı çağrılır; slash komutu gerekmez.
 
-## Görev dağılımı (planlanan)
-| Model | Alan |
-|---|---|
-| Hermes | araştırma, görsel araştırma, orkestrasyon (bu repoda yalnız okunan raporlar üretir) |
-| Codex | senaryo, planlama, teknik implementasyon |
-| Opus | yaratıcı yön, anlatı kalitesi, yaratıcı QC |
-| Sonnet | asset hazırlığı, kurgu, prodüksiyon |
+## Model yönlendirme
+Kullanıcı model ya da reasoning effort belirtmez. Ortak, sağlayıcıdan bağımsız politika [config/model-routing.json](config/model-routing.json); kurallar [docs/model-routing.md](docs/model-routing.md).
+- Codex: proje [.codex/config.toml](.codex/config.toml) (orkestratör gpt-6.1-sol/medium) ve [.codex/agents/](.codex/agents/) (rol başına model + effort, `cs route sync` ile üretilir; elle düzenlenmez).
+- Bir rolü çalıştırmadan önce `npm run cs -- route <ajan> --production <id> --provider codex`; çıkan model/effort o alt ajanın değeriyle aynı değilse (yeni format, eskalasyon) spawn isteğinde açıkça ver.
+- Deterministik iş (`cs`, test, typecheck, render, doğrulama) model çağırmaz; basit tek adımlı işi orkestratör kendisi yapar. Hermes bu politikanın dışında kalır (yalnız okunan raporlar).
 
 ## Otonom çalışmada sınır
 CLAUDE.md'ye ek olarak bu dosyanın getirdiği worker kuralları: `.env` / `.cs-local/` açılmaz ve API'ler `cs` dışından çağrılmaz.
