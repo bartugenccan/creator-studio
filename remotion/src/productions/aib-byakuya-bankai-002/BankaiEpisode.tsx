@@ -5,6 +5,7 @@ import {Captions, usePixelFont} from '../../anime-in-bits/PocV2';
 import {PixelCanvas} from '../../anime-in-bits/fxPixel';
 import {BankaiRelease, type ReleaseCues} from './BankaiRelease';
 import {BankaiReleaseR2, type ReleaseCuesR2} from './BankaiReleaseR2';
+import {Actor, BladeMacro, Cam, Impact, SpeedLines, SwordFall, Trail, arc, shake, st} from './MotionR3';
 import brand from '../../../../channels/anime-in-bits/brand-tokens.json';
 
 const grid = {w: 180, h: 320};
@@ -22,7 +23,7 @@ type InternalReveal = {
   rowsStart: number;
   rowsFull: number;
 };
-type EpisodeProps = { assetRoot: string; words: Word[]; duration: number; internalReveal?: InternalReveal; release?: 'r2' };
+type EpisodeProps = { assetRoot: string; words: Word[]; duration: number; internalReveal?: InternalReveal; release?: 'r2'; motion?: 'r3' };
 const bounds = (n: number) => Math.max(0, Math.min(1, n));
 const look = (n: number, a: number, b: number) => bounds((n - a) / Math.max(.0001, b - a));
 const smooth = (n: number) => Easing.inOut(Easing.quad)(bounds(n));
@@ -147,7 +148,155 @@ const Grip: React.FC<{root: string; mix: number; withoutSword?: boolean}> = ({ro
   </AbsoluteFill>;
 };
 
-export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, internalReveal, release}) => {
+/**
+ * Episode r3 (open decision 34): pose-first scenes outside the release sequence. Ichigo is in Shikai during the
+ * activation and the first demonstrations, in Bankai only from "Later". Byakuya stays still while the blades move,
+ * and moves his hand only on "guides the blades with his hands".
+ */
+const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; idle: number; tick: number}> = ({root, t, at, idle, tick}) => {
+  const B = {x: 146, floor: 236, h: 110};
+  if (t < at(4)) {
+    // "Byakuya drops his sword.": hold, the hand opens, the sword falls and sinks point-first.
+    const rel = at(1);
+    const pose = t < rel ? 'b1' : t < rel + .55 ? 'b2' : 'b2b';
+    const z = 1 + .12 * smooth(look(t, 0, at(4)));
+    return <Cam zoom={z} cx={132} cy={196}>
+      <Hill root={root} push={1.03}/>
+      <Actor root={root} pose="s1" x={40} floor={234} height={113}/>
+      <Actor root={root} pose={pose} x={B.x} floor={B.floor} height={B.h}/>
+      <SwordFall root={root} x={B.x} floor={B.floor} height={B.h} since={t - rel}/>
+    </Cam>;
+  }
+  if (t < at(12)) {
+    // "So why is Ichigo the one in danger?": close on Ichigo while the first petals gather behind him.
+    const z = 1.62 + .1 * smooth(look(t, at(4), at(12)));
+    return <Cam zoom={z} cx={52} cy={176}>
+      <Hill root={root} push={1.03} dim={.9}/>
+      <Trajectories mode="showcase" time={tick} mix={.15 + .45 * look(t, at(9), at(11) + .4)}/>
+      <Actor root={root} pose="s1" x={40} floor={234} height={113}/>
+      <Actor root={root} pose="b2b" x={B.x} floor={B.floor} height={B.h}/>
+      <SwordFall root={root} x={B.x} floor={B.floor} height={B.h} since={t - at(1)}/>
+    </Cam>;
+  }
+  if (t < at(29)) {
+    // "Ichigo breaks through Byakuya's first release and presses him to use Bankai."
+    const brk = at(18), go = brk + .25, land = go + .5;
+    const flight = arc(t, go, land - go, 36, 64, 12);
+    const skid = 4 * (1 - (1 - look(t, land, land + .3)) ** 2);
+    const pose = t < brk ? 's1' : t < go ? 's2' : t < land ? 's3' : t < at(24) ? 's4' : 's1';
+    const x = t < brk ? 40 : t < go ? 36 : t < land ? flight.x : 64 + skid;
+    const press = smooth(look(t, at(24), at(28) + .3));
+    const [dx, dy] = shake(t, land, 2);
+    const stream = t < go ? .8 : .8 * (1 - look(t, go, land + .2));
+    return <Cam zoom={1 + press * .2} cx={112} cy={190} dx={dx} dy={dy}>
+      <Hill root={root} push={1.04 + press * .1}/>
+      {t >= go && t < land && <SpeedLines t={t} y0={150} y1={226} dir={-1} seed="r3/breaks"/>}
+      <Trajectories mode="split" time={tick} mix={stream}/>
+      <Trail root={root} pose="s3" t={t} t0={go} dur={land - go} x0={36} x1={64} h={12} floor={234} height={118}/>
+      <Actor root={root} pose={pose} x={x} floor={234} lift={t >= go && t < land ? flight.lift : 0} height={118}/>
+      <Actor root={root} pose="mb" idle={idle} x={B.x} floor={B.floor} height={115}/>
+      <Impact t={t} at={go + .2} x={70} y={190} life={.33}/>
+      {t < at(19) && <Tag>SOUL SOCIETY ARC</Tag>}
+    </Cam>;
+  }
+  if (t < at(C.sink)) {
+    // "On Sōkyoku Hill, Byakuya lets his sword": close on the hand; the sword drops out of frame and the release takes over.
+    const rel = at(33) + .1;
+    const pose = t < rel ? 'b1' : t < at(35) ? 'b2' : 'b2b';
+    const h = 236 + 10 * smooth(look(t, at(29), at(C.sink)));
+    return <AbsoluteFill>
+      <Hill root={root} dim={.72} push={1.23}/>
+      <Actor root={root} pose={pose} x={112} floor={345} height={h}/>
+      <SwordFall root={root} x={112} floor={345} height={h} since={t - rel}/>
+    </AbsoluteFill>;
+  }
+  if (t < at(C.later)) {
+    // Defence: Byakuya never moves; Ichigo attacks, the shield takes the hit, the streams close in.
+    const hit = at(81) + .5;
+    const flight = arc(t, at(81), hit - at(81), 20, 88, 14);
+    const back = 1 - (1 - look(t, hit, hit + .5)) ** 2;
+    const split = t >= at(88);
+    const pose = t < at(80) ? 's1' : t < at(81) ? 's2' : t < hit ? 's3' : t < hit + .7 ? 's4' : split && t >= at(93) ? 's2' : 's1';
+    const x = t < at(81) ? 20 : t < hit ? flight.x : 88 - 42 * back;
+    const [sx, sy] = shake(t, hit, 3);
+    const [cx2, cy2] = t >= at(93) ? [(Math.floor(t * 12) % 2) * .6, 0] : [0, 0];
+    const shield = t < at(81) ? .55 : t < hit ? .55 + .45 * look(t, at(81), hit) : 1;
+    const flash = t >= hit && t < hit + 2 / 30;
+    return <Cam zoom={1.04 + .08 * smooth(look(t, at(93), at(C.later)))} cx={90} cy={196} dx={sx + cx2} dy={sy + cy2}>
+      <Hill root={root} push={1.09} dim={.89}/>
+      {t >= at(81) && t < hit && <SpeedLines t={t} y0={150} y1={228} dir={-1} seed="r3/attack"/>}
+      <Actor root={root} pose="mb" idle={idle} x={137} floor={234} height={108} flash={flash}/>
+      <Trail root={root} pose="s3" t={t} t0={at(81)} dur={hit - at(81)} x0={20} x1={88} h={14} floor={236} height={106}/>
+      <Actor root={root} pose={pose} x={x} floor={236} lift={t >= at(81) && t < hit ? flight.lift : 0} height={106} flash={flash}/>
+      <Trajectories mode={split ? 'split' : 'defense'} time={tick} mix={split ? 1 : shield}/>
+      <Impact t={t} at={hit} x={102} y={190} life={.4}/>
+      {t >= hit && t < hit + .7 && <Trajectories mode="spark" time={tick} mix={look(t, hit, hit + .7)}/>}
+    </Cam>;
+  }
+  if (t < at(108)) {
+    // "Later, Ichigo's own Bankai lets him dodge the streams."
+    const d0 = at(105) - .12, go = d0 + .2, land = go + .45;
+    const flight = arc(t, go, land - go, 50, 24, 22);
+    const skid = 5 * (1 - (1 - look(t, land, land + .3)) ** 2);
+    const pose = t < d0 ? 'i1' : t < go ? 'i2' : t < land ? 'i3' : t < land + .55 ? 'i4' : 'i1';
+    const x = t < go ? 50 : t < land ? flight.x : 24 - skid;
+    const [dx, dy] = shake(t, land, 2);
+    return <Cam zoom={1.08} cx={80} cy={196} dx={dx} dy={dy}>
+      <Hill root={root} push={1.13} dim={.79}/>
+      {t >= go && t < land && <SpeedLines t={t} y0={140} y1={226} dir={1} seed="r3/dodge"/>}
+      <Actor root={root} pose="mb" idle={idle} x={141} floor={234} height={111}/>
+      <Trail root={root} pose="i3" t={t} t0={go} dur={land - go} x0={50} x1={24} h={22} floor={233} height={112}/>
+      <Actor root={root} pose={pose} x={x} floor={233} lift={t >= go && t < land ? flight.lift : 0} height={112}/>
+      <Trajectories mode="split" time={tick} mix={1}/>
+      {t < d0 && <Tag>LATER · ICHIGO’S BANKAI</Tag>}
+    </Cam>;
+  }
+  if (t < at(C.doubles)) {
+    // "Byakuya guides the blades with his hands.": the only time he moves his hand.
+    const pose = t < at(110) - .1 ? 'b3' : t < at(112) ? 'b3b' : 'b4';
+    const z = 1 + .06 * smooth(look(t, at(112), at(C.doubles)));
+    return <Cam zoom={z} cx={70} cy={150}>
+      <Hill root={root} push={1.27} dim={.55}/>
+      <div style={{position: 'absolute', inset: 0, transform: 'translateY(-' + 14 * 6 + 'px)'}}>
+        <Trajectories mode={t >= at(112) ? 'fast' : 'showcase'} time={tick} mix={t >= at(112) ? 1 : .5}/>
+      </div>
+      <Actor root={root} pose={pose} x={122} floor={300} height={190}/>
+    </Cam>;
+  }
+  if (t < at(C.last)) {
+    // "...that doubles their speed.": the hand stays out, Ichigo hops between faster streams.
+    const e = st(t) - at(C.doubles);
+    const cyc = e % .42, n = Math.floor(e / .42);
+    const dir = n % 2 ? 1 : -1;
+    const base = 36 + dir * -6;
+    const pose = cyc < .08 ? 'i2' : cyc < .28 ? 'i3' : 'i4';
+    const hop = cyc >= .08 && cyc < .28 ? Math.sin((cyc - .08) / .2 * Math.PI) : 0;
+    return <Cam zoom={1.06} cx={90} cy={196}>
+      <Hill root={root} push={1.13} dim={.74}/>
+      <SpeedLines t={t} y0={150} y1={226} dir={-1} seed="r3/double" n={14}/>
+      <Actor root={root} pose="b4" x={141} floor={234} height={111}/>
+      <Actor root={root} pose={pose} x={base + dir * 12 * hop} floor={233} lift={hop * 14} height={112}/>
+      <Trajectories mode="fast" time={Math.max(0, e)} mix={1}/>
+      <Tag>2× BLADE SPEED</Tag>
+    </Cam>;
+  }
+  if (t < at(C.payoff)) {
+    // "One sword goes into the ground.": recap of the opening, closer and lower.
+    const rel = at(122);
+    return <Cam zoom={1} cx={90} cy={200}>
+      <Hill root={root} push={1.2} dim={.7}/>
+      <Actor root={root} pose={t < rel ? 'b1' : 'b2'} x={118} floor={268} height={170}/>
+      <SwordFall root={root} x={118} floor={268} height={170} since={t - rel}/>
+    </Cam>;
+  }
+  return <AbsoluteFill>
+    <Art root={root} src="release/row-ground"/>
+    <Actor root={root} pose="mb" idle={idle} x={68 + 69 * 110 / 422} floor={249} height={110}/>
+    <Trajectories mode="showcase" time={tick} mix={1}/>
+  </AbsoluteFill>;
+};
+
+export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, internalReveal, release, motion}) => {
   usePixelFont();
   const frame=useCurrentFrame();
   const {fps}=useVideoConfig();
@@ -180,7 +329,12 @@ export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, interna
   const cross=smooth(look(t,at(C.counter),at(C.counter+4)));
   let scene: React.ReactNode;
 
-  if (t<at(C.context)) {
+  const isR3 = motion === 'r3';
+  const releasing = frame>=from && t<at(C.defense);
+
+  if (isR3 && !releasing) {
+    scene=<EpisodeR3 root={assetRoot} t={t} at={at} idle={idle} tick={tick}/>;
+  } else if (t<at(C.context)) {
     if (t>=.66 && t<2.21) {
       scene=<Grip root={assetRoot} mix={look(t,.94,2.15)*.62}/>;
     } else {
@@ -209,8 +363,10 @@ export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, interna
       {macro && <AbsoluteFill>
         <Hill root={assetRoot} dim={.32}/>
         <Trajectories mode="showcase" time={tick} mix={.78}/>
-        <Art root={assetRoot} src="release/blade-fragment" x={55} y={114} w={78} h={47}
-          rotate={-17+Math.round(19*look(t,at(C.glint),at(C.glint+6)))}/>
+        {isR3
+          ? <BladeMacro p={look(st(t),at(C.glint),at(C.glint+6))}/>
+          : <Art root={assetRoot} src="release/blade-fragment" x={55} y={114} w={78} h={47}
+            rotate={-17+Math.round(19*look(t,at(C.glint),at(C.glint+6)))}/>}
       </AbsoluteFill>}
     </AbsoluteFill>;
   } else if (t<at(C.later)) {

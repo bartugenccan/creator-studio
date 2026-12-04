@@ -60,3 +60,10 @@ Read the four-page Tuan Le PDF directly. Rescoped the narration to release, mate
 - Verdicts: b1 PASS, b2 PASS, b3 FIXABLE (guard), b4 REGENERATE; i1-i4 REGENERATE (Shikai-style robe, wrong or missing sword, front view).
 - Blocking previews (draft only): `MEDIA_DIR/review/anime-in-bits/motion/pose-drafts-01/` byakuya-release-draft.mp4, ichigo-dodge-draft.mp4 + key strips. Falling sword cut from b1, not duplicated.
 - Round 2 package `MEDIA_DIR/handoff/anime-in-bits/aib-byakuya-bankai-002-poses-r2/`: b2b and b3b in-betweens, b3 guard fix, b4, Ichigo i1-i4; Byakuya requests carry draft b2 as reference-2.
+
+## 2026-12-05 · Round 2 poses + episode r3 internal render
+- Delivered: Byakuya r2 (b2b, b3 with guard, b3b, b4), Ichigo Bankai r2 (i1-i4, closed coat, black Tensa Zangetsu with chain) and Ichigo Shikai s1-s4 (bandages, torn shoulder piece, Zangetsu with white wrap). All PASS visual QA; normalised with `pose-specs/aib-byakuya-bankai-002-episode-poses.json` (Shikai scale 0.340 and Bankai 0.353 from the hair-blob ratio, spec `scale` override in `poses.py`), palette 99.8-100 %.
+- Registered as `pose` items `bankai-002-*` (15, incl. the b1 sword cut) with approval `pending_user_review`: episode r3 internal review only, not approved.
+- Choreography: Ichigo in Shikai for the activation and the demonstrations, Bankai only from "Later". Byakuya never moves his hand except on "guides the blades with his hands". S3 used as the forward lunge (QA-NOTES), not as a backward dodge.
+- `motion: 'r3'` (opt-in prop, older renders unchanged): `MotionR3.tsx` places poses by their ground anchor; falling sword cut with stepped gravity, sinking and ripple; lunges with afterimages, speed lines, impact frame and shake; procedural glint macro (crack, bevelled shard breaks off, glints, turns pink, petals) replaces the ambiguous blade fragment.
+- `render-internal-reveal.ts --rev r3` → `MEDIA_DIR/.../render/internal-review-bankai-r3.mp4` (internal only, not publishable; r2 SFX bed reused because the release timing is unchanged). Public preview and G3 unchanged (checked by the script).

@@ -31,3 +31,15 @@ Spec [pose-specs/aib-byakuya-bankai-002-poses-r1.json](../../../channels/anime-i
 Intermediate poses (after the draft-01 playback): b2b-arm-lowering (the arm jumped from head height to the waist) and b3b-guide-rise (restrained anticipation before the gesture). Round 2: `pose-specs/aib-byakuya-bankai-002-poses-r2.json`, 8 requests (Byakuya b2b, b3 fix, b3b, b4; Ichigo i1-i4), each character in its own conversation.
 
 Reuse across episodes: to be filled when a later episode uses these poses or this spec pattern.
+
+## Tier 2: round 2 + Shikai (episode r3)
+
+Spec [pose-specs/aib-byakuya-bankai-002-episode-poses.json](../../../channels/anime-in-bits/pose-specs/aib-byakuya-bankai-002-episode-poses.json); normalised `MEDIA_DIR/handoff/anime-in-bits/aib-byakuya-bankai-002-episode-poses/normalized/`.
+
+| character | poses used | attempts | verdict | manual correction | EP time | motion at playback |
+|---|---|---|---|---|---|---|
+| Byakuya | b1, b2 (draft-01), b2b, b3, b3b, b4 (round 2), b1 sword cut | 2 | all PASS | none | normalise + register + r3 scenes + render: 01:25-02:10 (shared with Ichigo) | hold → release → sword falls and sinks reads at playback; guide b3 → b3b → b4 reads; three-quarter poses cut (not dissolved) against the profile master |
+| Ichigo Shikai | s1-s4 | 1 | all PASS (S3 used as forward lunge per QA-NOTES) | none | (same) | break-through lunge and shield hit with afterimage, impact frame, recoil |
+| Ichigo Bankai | i1-i4 (round 2) | 2 | all PASS | none | (same) | dodge arc and "2×" hops read |
+
+Result: one internal episode render (`internal-review-bankai-r3.mp4`) with every acting beat driven by poses, about 45 min EP time from delivered poses to render, versus Tier 3's ~1.5 h for one accepted rig region and no playable motion. Scalability is still claimed only for this episode; reuse across episodes is not yet shown.

@@ -46,8 +46,13 @@ if (rev && !/^r[2-9]$/.test(rev)) throw Error('--rev must be r2..r9');
 const suffix = rev ? '-' + rev : '';
 const clip = join(work, spec.file);
 const output = join(work, spec.output.replace(/\.mp4$/, suffix + '.mp4'));
-const sfxBed = rev ? join(work, 'audio/sfx/bankai-release-' + rev + '.wav') : '';
-const withSfx = Boolean(sfxBed && existsSync(sfxBed));
+// r3 changes only the scenes around the release (pose-first motion, open decision 34); the release itself and its
+// SFX timing are unchanged, so without its own bed r3 reuses the r2 bed.
+const sfxName = !rev ? '' : ['bankai-release-' + rev + '.wav', 'bankai-release-r2.wav']
+  .find((name) => existsSync(join(work, 'audio/sfx', name))) ?? '';
+const sfxBed = sfxName ? join(work, 'audio/sfx', sfxName) : '';
+const withSfx = Boolean(sfxBed);
+const poseMotion = Boolean(rev && rev >= 'r3');
 const publicPreview = join(work, 'render/preview.mp4');
 const revertHash = sha256FileSync(publicPreview);
 if (existsSync(output)) throw Error('Internal review output already exists; keep that review copy and choose a new revision.');
@@ -83,7 +88,8 @@ const cues = {
   rowsStart: clipAt + spec.motion.rows_start,
   rowsFull: clipAt + spec.motion.rows_full,
 };
-const props = { assetRoot: 'bankai-002', words, duration, internalReveal: cues, ...(rev ? { release: 'r2' } : {}) };
+const props = { assetRoot: 'bankai-002', words, duration, internalReveal: cues, ...(rev ? { release: 'r2' } : {}),
+  ...(poseMotion ? { motion: 'r3' } : {}) };
 if (process.argv.includes('--props-only')) {
   writeFileSync(join(work, 'motion', 'internal-' + (rev || 'r1') + '.props.json'), JSON.stringify(props));
   console.log('props written'); process.exit(0);
@@ -114,6 +120,11 @@ for (let i = 0; i < 4; i++) {
   fromLibrary('revisions/byakuya-neck-r2/byakuya_f' + i + '.png', 'byakuya-' + i + '.png');
   fromLibrary('pilot/sprites/idle/ichigo-shikai_f' + i + '.png', 'shikai-' + i + '.png');
   fromLibrary('pilot/sprites/idle/ichigo-bankai_f' + i + '.png', 'ichigo-bankai-' + i + '.png');
+}
+if (poseMotion) {
+  const poses = [...verified.keys()].filter((relative) => relative.startsWith('poses/aib-byakuya-bankai-002/'));
+  if (poses.length < 15) throw Error('Episode r3 poses are not registered in the channel library.');
+  for (const relative of poses) fromLibrary(relative, 'poses/' + relative.split('/').at(-1));
 }
 const font = join(motion.remotionDir, 'public', 'fonts', 'pressstart2p', 'PressStart2P-Regular.ttf');
 save(font, 'fonts/pressstart2p/PressStart2P-Regular.ttf');
@@ -161,7 +172,7 @@ if (video?.width !== profile.width || video.height !== profile.height || video.p
 copyFileSync(tempOutput, output, constants.COPYFILE_EXCL);
 writeJson(join(work, 'render/internal-review-bankai' + suffix + '.json'), {
   output: spec.output.replace(/\.mp4$/, suffix + '.mp4'), revision: rev || 'r1', internal_review_only: true,
-  sfx_bed: withSfx ? { file: 'audio/sfx/bankai-release-' + rev + '.wav', sha256: sha256FileSync(sfxBed) } : null, publishable: false, rights_status: row.rights_status,
+  sfx_bed: withSfx ? { file: 'audio/sfx/' + sfxName, sha256: sha256FileSync(sfxBed) } : null, publishable: false, rights_status: row.rights_status,
   output_sha256: sha256FileSync(output), source_sha256: spec.sha256, narration_sha256: received.words.audio_sha256,
   public_preview_sha256: revertHash, source_seconds: [spec.source_start_seconds, spec.source_end_seconds],
   replacement: { narrator_removed: [start, end], clip_starts: clipAt, clip_ends: clipAt + spec.duration_seconds,
