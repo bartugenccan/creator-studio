@@ -1,0 +1,37 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "aib-what-is-a-hollow-008",
+  "channel": "anime-in-bits",
+  "title": "What Is a Hollow?",
+  "format": "anime-explainer",
+  "fixture": false,
+  "stage": 4,
+  "paused": false,
+  "created_at": "2026-12-05T18:23:10.372Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-12-05",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-12-05"
+    }
+  },
+  "waivers": [],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-12-05T18:23:10.372Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-12-05T18:23:10.399Z",
+      "type": "started",
+      "detail": "stage 4"
+    }
+  ],
+  "runs": []
+}

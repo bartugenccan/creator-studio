@@ -1,5 +1,5 @@
 ---
-idea: aib-renji-zabimaru-004
+idea: aib-renji-zabimaru-005
 channel: anime-in-bits
 evaluated_at: 2026-12-05
 evaluator: idea-evaluator

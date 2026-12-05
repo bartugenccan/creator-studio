@@ -1,0 +1,37 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "aib-ikkaku-hozukimaru-003",
+  "channel": "anime-in-bits",
+  "title": "Ikkaku's Hōzukimaru: The Spear That Isn't a Spear",
+  "format": "anime-explainer",
+  "fixture": false,
+  "stage": 4,
+  "paused": false,
+  "created_at": "2026-12-05T18:23:00.072Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-12-05",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-12-05"
+    }
+  },
+  "waivers": [],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-12-05T18:23:00.072Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-12-05T18:23:00.101Z",
+      "type": "started",
+      "detail": "stage 4"
+    }
+  ],
+  "runs": []
+}

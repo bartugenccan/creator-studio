@@ -1,0 +1,37 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "aib-ichigo-hollow-mask-009",
+  "channel": "anime-in-bits",
+  "title": "Ichigo's Hollow Mask: The Fight Where His Hollow Broke Through",
+  "format": "anime-explainer",
+  "fixture": false,
+  "stage": 4,
+  "paused": false,
+  "created_at": "2026-12-05T18:23:12.392Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-12-05",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-12-05"
+    }
+  },
+  "waivers": [],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-12-05T18:23:12.392Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-12-05T18:23:12.419Z",
+      "type": "started",
+      "detail": "stage 4"
+    }
+  ],
+  "runs": []
+}

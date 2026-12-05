@@ -1,5 +1,5 @@
 ---
-idea: aib-shikai-vs-bankai-005
+idea: aib-shikai-vs-bankai-004
 channel: anime-in-bits
 evaluated_at: 2026-12-05
 evaluator: idea-evaluator
