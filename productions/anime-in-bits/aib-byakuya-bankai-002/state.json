@@ -5,7 +5,7 @@
   "title": "Byakuya's Bankai: Senbonzakura Kageyoshi Explained",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 12,
+  "stage": 17,
   "paused": false,
   "created_at": "2026-12-04T14:37:41.594Z",
   "gates": {
@@ -20,14 +20,26 @@
     },
     "G2": {
       "gate": "G2",
-      "approved_at": "2026-12-05T14:15:24.719Z",
+      "approved_at": "2026-12-05T14:41:41.570Z",
       "approved_by": "user",
       "recorded_by": "EP",
       "files": {
-        "script.v4.md": "4fd702af84c424b9c3a78211a559583989641a8933978df5bee9db16dd01bc2e",
-        "review-script-doctor.md": "117dfd28b7dfad60b75be7a46bcfed28fd48df8104e3df4bb9009fb4710f0d19",
-        "review-viewer.md": "d9981f70d25da681d8158444999ad2a74f7ec76bf7da7d2256da3c8b97b58a5c",
-        "script-review.md": "b1d707b672a523e2eb7f04a84e9b250c37cab41c8311638826a8d84b18056400"
+        "script.v5.md": "7c9561a740e0374e75549fd81f061b04bafe8c790b3e24057b100dc9f992dab0",
+        "review-script-doctor.md": "5bfc6f64054283f72fcdf47e44667c6963bd1beb4eaff77fc920a482231242a0",
+        "review-viewer.md": "fbb7274fdeb513105b8c7674e730dfc6f5c43a20004ed2023338a4c3d0b87abf",
+        "script-review.md": "2db288d37744f7534598eb74e0c0c84c24c761f56530e336067207bb6dfb769b"
+      }
+    },
+    "G3": {
+      "gate": "G3",
+      "approved_at": "2026-12-05T14:42:33.940Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "words.json": "c6c7c67a4ab92dbc0d974e28711906039aeb6a95a717d4fc83d8694f14eff515",
+        "transcript.md": "bd5b88130432a0fb361effa3c312f26b6bd12e3946881bd35cf5364afdba4590",
+        "narration-deviations.md": "793059aa3638c8b22fe7ae269bc2176403646652a980eff6fafc33d5a238a960",
+        "media:audio/raw/anime-script.v5.wav": "3d956f501e895f01224b90306e1b8cf3f9d3874a264fb871f8e088201e555c87"
       }
     }
   },
@@ -243,6 +255,111 @@
       "at": "2026-12-05T14:33:39.700Z",
       "type": "voice_test_generated",
       "detail": "Anime in Bits · estimated 98, header 39 credits"
+    },
+    {
+      "at": "2026-12-05T14:39:12.341Z",
+      "type": "voice_test_generated",
+      "detail": "Anime in Bits · estimated 98, header 39 credits"
+    },
+    {
+      "at": "2026-12-05T14:39:13.450Z",
+      "type": "voice_test_approved",
+      "detail": "Anime audition receipt c5ec4bc5549c"
+    },
+    {
+      "at": "2026-12-05T14:39:52.669Z",
+      "type": "script-reopen",
+      "detail": "12 → 7 · script.v4.md → script.v5.md"
+    },
+    {
+      "at": "2026-12-05T14:40:32.052Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T14:41:16.638Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T14:41:18.014Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-12-05T14:41:41.571Z",
+      "type": "gate",
+      "detail": "G2 script.v5.md 7c9561a740e0"
+    },
+    {
+      "at": "2026-12-05T14:41:42.758Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-12-05T14:41:43.902Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-12-05T14:41:45.053Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-12-05T14:41:46.190Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
+    },
+    {
+      "at": "2026-12-05T14:41:50.501Z",
+      "type": "voice_test_generated",
+      "detail": "Anime in Bits · estimated 98, header 39 credits"
+    },
+    {
+      "at": "2026-12-05T14:41:51.628Z",
+      "type": "voice_test_approved",
+      "detail": "Anime audition receipt 299f47ff006b"
+    },
+    {
+      "at": "2026-12-05T14:42:05.581Z",
+      "type": "voice_generated",
+      "detail": "Anime in Bits · estimated 638, header 255 credits"
+    },
+    {
+      "at": "2026-12-05T14:42:21.984Z",
+      "type": "advance",
+      "detail": "12 → 13 transcription"
+    },
+    {
+      "at": "2026-12-05T14:42:23.236Z",
+      "type": "transcribe",
+      "detail": "Provider alignment imported with canonical name spelling"
+    },
+    {
+      "at": "2026-12-05T14:42:33.941Z",
+      "type": "gate",
+      "detail": "G3 audio/raw/anime-script.v5.wav 3d956f501e89 · sapma 0"
+    },
+    {
+      "at": "2026-12-05T14:42:40.101Z",
+      "type": "advance",
+      "detail": "13 → 14 asset-collection"
+    },
+    {
+      "at": "2026-12-05T14:42:41.181Z",
+      "type": "advance",
+      "detail": "14 → 15 motion-graphics"
+    },
+    {
+      "at": "2026-12-05T14:42:42.313Z",
+      "type": "advance",
+      "detail": "15 → 16 video-assembly"
+    },
+    {
+      "at": "2026-12-05T14:42:43.390Z",
+      "type": "advance",
+      "detail": "16 → 17 audio-post"
     }
   ],
   "runs": [
@@ -454,6 +571,28 @@
         "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-viewer.md"
       ],
       "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-05T14-39-56-708Z-05889c",
+      "started_at": "2026-12-05T14:39:56.709Z",
+      "ended_at": "2026-12-05T14:40:32.050Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-05T14-40-33-806Z-c246c9",
+      "started_at": "2026-12-05T14:40:33.807Z",
+      "ended_at": "2026-12-05T14:41:16.637Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-viewer.md"
+      ],
+      "violations": []
     }
   ],
   "script_revisions": [
@@ -487,6 +626,27 @@
             "media:audio/raw/anime-script.v3.wav": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55"
           },
           "note": "User approved the full V3-profile 59.953938-second narration for picture editing after listening; provider-aligned 134 canonical words, zero script deviations."
+        }
+      },
+      "recording_sha256": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55",
+      "preview_sha256": "b8b7e2797c5fe749b35e115bb3925b188a77eeb375ccbdc733c035ea498c9278"
+    },
+    {
+      "at": "2026-12-05T14:39:52.547Z",
+      "from_stage": 12,
+      "minimum_version": 5,
+      "gates": {
+        "G2": {
+          "gate": "G2",
+          "approved_at": "2026-12-05T14:15:24.719Z",
+          "approved_by": "user",
+          "recorded_by": "EP",
+          "files": {
+            "script.v4.md": "4fd702af84c424b9c3a78211a559583989641a8933978df5bee9db16dd01bc2e",
+            "review-script-doctor.md": "117dfd28b7dfad60b75be7a46bcfed28fd48df8104e3df4bb9009fb4710f0d19",
+            "review-viewer.md": "d9981f70d25da681d8158444999ad2a74f7ec76bf7da7d2256da3c8b97b58a5c",
+            "script-review.md": "b1d707b672a523e2eb7f04a84e9b250c37cab41c8311638826a8d84b18056400"
+          }
         }
       },
       "recording_sha256": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55",

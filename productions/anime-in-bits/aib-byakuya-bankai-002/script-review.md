@@ -1,15 +1,19 @@
 ---
 production: aib-byakuya-bankai-002
-script: script.v4.md
-script_sha256: 4fd702af84c424b9c3a78211a559583989641a8933978df5bee9db16dd01bc2e
+script: script.v5.md
+script_sha256: 7c9561a740e0374e75549fd81f061b04bafe8c790b3e24057b100dc9f992dab0
 reviews:
-  review-script-doctor.md: 117dfd28b7dfad60b75be7a46bcfed28fd48df8104e3df4bb9009fb4710f0d19
-  review-viewer.md: d9981f70d25da681d8158444999ad2a74f7ec76bf7da7d2256da3c8b97b58a5c
+  review-script-doctor.md: 5bfc6f64054283f72fcdf47e44667c6963bd1beb4eaff77fc920a482231242a0
+  review-viewer.md: fbb7274fdeb513105b8c7674e730dfc6f5c43a20004ed2023338a4c3d0b87abf
 synthesized_at: 2026-12-05
 synthesized_by: EP
 ---
 
-# Script V4 review synthesis
+# Script V5 review synthesis
+
+v5 = v4 spoken text unchanged; the changelog moved to `CHANGELOG.md` (it would otherwise have been sent to TTS). Both reviewers confirmed the identical text and carried their READY verdicts forward. Decisions below are unchanged from v4.
+
+## v4 synthesis (carried forward)
 
 Both independent reviews returned READY with clean audits: 0 CRITICAL, 0 HIGH, 2 MEDIUM each. The opening two sentences are the user's verbatim hook and the dialogue in §2 is the original clip; neither reviewer asked to change their wording. The v3 synthesis is in git history.
 

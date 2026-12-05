@@ -1,14 +1,17 @@
 ---
 reviewer: script-doctor
 role: Script Doctor
-script: script.v4.md
-script_sha256: 4fd702af84c424b9c3a78211a559583989641a8933978df5bee9db16dd01bc2e
+script: script.v5.md
+script_sha256: 7c9561a740e0374e75549fd81f061b04bafe8c790b3e24057b100dc9f992dab0
 reviewed_at: 2026-12-05
 verdict: READY
 counts: { critical: 0, high: 0, medium: 2, low: 0 }
 ---
 
 # Script Doctor incelemesi
+
+## v4'ten devir notu
+v5, v4'ün teknik revizyonudur. `script.v4.md` ile satır satır karşılaştırdım. Frontmatter, §1–§6 konuşulan metin, `claims:` yorumları, `delivery:` notu ve VISUAL notları aynıdır. Tek fark, `## CHANGELOG` bölümünün senaryodan çıkıp `CHANGELOG.md` dosyasına taşınmasıdır. Bu, TTS'e giden metne liste satırlarının karışmasını önler. Metin değişmediği için v4 hükmü ve bulgularım geçerli kalır. Aşağıda yalnız v5 satırlarına göre yeniden referanslandı.
 
 ## Genel hüküm
 Beklenti → ters yüz → ikonik an → açıklama yapısı çalışıyor. Hook'un vaadini §6 ("One sword goes into the ground. Now you have to watch every direction.") kapatıyor. §2'deki sessizlik ve orijinal replik, anlatıma ihtiyaç duymadan hook'un vuruşunu taşıyor. §3–6 zinciri bozulmamış. CRITICAL ve HIGH yok. Silinen cümlelerin taşıdığı bağlam yalnız görsel notlarda duruyor ve yazılı garantisi yok. §1'deki kullanıcı hook'unun sözcüklerine dokunulmadı. Yalnız ses ve görsel desteği yorumlandı.

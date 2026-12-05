@@ -219,7 +219,7 @@ writeJson(join(work, 'render/internal-review-bankai' + suffix + '.json'), {
   output_sha256: sha256FileSync(output), source_sha256: spec.sha256, narration_sha256: received.words.audio_sha256,
   public_preview_sha256: revertHash, source_seconds: [spec.source_start_seconds, spec.source_end_seconds],
   replacement: isV4
-    ? { script: 'script.v4.md', segments, clip_starts: clipAt, clip_ends: clipAt + spec.duration_seconds,
+    ? { script: Object.keys(state.gates.G2?.files ?? {}).find((f) => /^script\.v\d+\.md$/.test(f)) ?? null, segments, clip_starts: clipAt, clip_ends: clipAt + spec.duration_seconds,
         sink_end: cues.sinkEnd, rows_start: cues.rowsStart, rows_full: cues.rowsFull, sfx_duck_db: spec.v4!.sfx_duck_db }
     : { narrator_removed: [start, end], clip_starts: clipAt, clip_ends: clipAt + spec.duration_seconds,
         narration_resumes: clipAt + spec.duration_seconds + spec.tail_seconds,
