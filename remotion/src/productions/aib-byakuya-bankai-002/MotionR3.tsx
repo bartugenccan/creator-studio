@@ -11,6 +11,8 @@ type Canvas = {w: number; h: number; gx: number; gy: number; mh: number};
 // Normalised pose canvases (normalize-report.json) and the idle masters they were scaled to.
 const R1: Canvas = {w: 293, h: 428, gx: 141, gy: 420, mh: 422};
 const R2: Canvas = {w: 304, h: 428, gx: 152, gy: 420, mh: 422};
+// b4v2 (request poses-r3): replaces the salute-like b4 in the v4 cut
+const R3: Canvas = {w: 269, h: 428, gx: 117, gy: 420, mh: 422};
 const SK: Canvas = {w: 583, h: 430, gx: 318, gy: 422, mh: 424};
 const BK: Canvas = {w: 427, h: 427, gx: 170, gy: 419, mh: 420};
 const MASTER = {
@@ -22,6 +24,7 @@ const POSES = {
   b1: ['byakuya-r1-b1-sword-hold', R1], b2: ['byakuya-r1-b2-sword-release', R1], cut: ['byakuya-r1-b1-sword-cut', R1],
   b2b: ['byakuya-r2-b2b-arm-lowering', R2], b3: ['byakuya-r2-b3-open-hand', R2],
   b3b: ['byakuya-r2-b3b-guide-rise', R2], b4: ['byakuya-r2-b4-hand-guide', R2],
+  b4v2: ['byakuya-r3-b4v2-hand-guide', R3],
   s1: ['ichigo-shikai-s1-defensive-stance', SK], s2: ['ichigo-shikai-s2-attack-anticipation', SK],
   s3: ['ichigo-shikai-s3-evasive-motion', SK], s4: ['ichigo-shikai-s4-recovery', SK],
   i1: ['ichigo-bankai-i1-defensive-stance', BK], i2: ['ichigo-bankai-i2-dodge-anticipation', BK],

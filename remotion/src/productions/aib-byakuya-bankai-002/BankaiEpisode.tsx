@@ -155,7 +155,9 @@ const Grip: React.FC<{root: string; mix: number; withoutSword?: boolean}> = ({ro
  * activation and the first demonstrations, in Bankai only from "Later". Byakuya stays still while the blades move,
  * and moves his hand only on "guides the blades with his hands".
  */
-const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; idle: number; tick: number}> = ({root, t, at, idle, tick}) => {
+const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; idle: number; tick: number; v4?: boolean}> = ({root, t, at, idle, tick, v4}) => {
+  // v4: the guide gesture is b4v2 (bent elbow, open palm), reached straight from b3; b3b and b4 are not used.
+  const guide = v4 ? 'b4v2' : 'b4';
   const B = {x: 146, floor: 236, h: 110};
   if (t < at(4)) {
     // "Byakuya drops his sword.": hold, the hand opens, the sword falls and sinks point-first.
@@ -255,7 +257,7 @@ const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; i
   }
   if (t < at(C.doubles)) {
     // "Byakuya guides the blades with his hands.": the only time he moves his hand.
-    const pose = t < at(110) - .1 ? 'b3' : t < at(112) ? 'b3b' : 'b4';
+    const pose = t < at(110) - .1 ? 'b3' : v4 ? guide : t < at(112) ? 'b3b' : 'b4';
     const z = 1 + .06 * smooth(look(t, at(112), at(C.doubles)));
     return <Cam zoom={z} cx={70} cy={150}>
       <Hill root={root} push={1.27} dim={.55}/>
@@ -276,7 +278,7 @@ const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; i
     return <Cam zoom={1.06} cx={90} cy={196}>
       <Hill root={root} push={1.13} dim={.74}/>
       <SpeedLines t={t} y0={150} y1={226} dir={-1} seed="r3/double" n={14}/>
-      <Actor root={root} pose="b4" x={141} floor={234} height={111}/>
+      <Actor root={root} pose={guide} x={141} floor={234} height={111}/>
       <Actor root={root} pose={pose} x={base + dir * 12 * hop} floor={233} lift={hop * 14} height={112}/>
       <Trajectories mode="fast" time={Math.max(0, e)} mix={1}/>
       <Tag>2× BLADE SPEED</Tag>
@@ -287,7 +289,7 @@ const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; i
     const rel = at(122);
     return <Cam zoom={1} cx={90} cy={200}>
       <Hill root={root} push={1.2} dim={.7}/>
-      <Actor root={root} pose={t < rel ? 'b1' : 'b2'} x={118} floor={268} height={170}/>
+      <Actor root={root} pose={t < rel ? 'b1' : v4 ? 'b3' : 'b2'} x={118} floor={268} height={170}/>
       <SwordFall root={root} x={118} floor={268} height={170} since={t - rel}/>
     </Cam>;
   }
@@ -326,8 +328,9 @@ const HookR3: React.FC<{root: string; t: number; h: Word[]; idle: number; tick: 
     </Cam>;
   }
   // "For Byakuya... it's a declaration of power.": close on the hand; it opens on "declaration".
+  // no straight-arm open-hand poses in v4 (user, 2026-12-05): the hand opens straight into b3, arm lowered and relaxed
   const rel = at(12);
-  const pose = t < rel ? 'b1' : t < rel + .55 ? 'b2' : 'b2b';
+  const pose = t < rel ? 'b1' : 'b3';
   const h2 = 236 + 14 * smooth(look(t, at(8), sinkAt));
   return <AbsoluteFill>
     <Hill root={root} dim={.72 - .12 * look(t, at(8), sinkAt)} push={1.23}/>
@@ -375,7 +378,7 @@ export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, interna
   if (isR3 && !releasing) {
     scene=hook && frame<from
       ? <HookR3 root={assetRoot} t={t} h={hook} idle={idle} tick={tick} sinkAt={from/fps}/>
-      : <EpisodeR3 root={assetRoot} t={t} at={at} idle={idle} tick={tick}/>;
+      : <EpisodeR3 root={assetRoot} t={t} at={at} idle={idle} tick={tick} v4={Boolean(hook)}/>;
   } else if (t<at(C.context)) {
     if (t>=.66 && t<2.21) {
       scene=<Grip root={assetRoot} mix={look(t,.94,2.15)*.62}/>;

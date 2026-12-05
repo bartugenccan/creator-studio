@@ -1356,6 +1356,39 @@
       "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
     },
     {
+      "id": "bankai-002-byakuya-r3-b4v2-hand-guide",
+      "kind": "pose",
+      "anime": "BLEACH",
+      "character": "Byakuya Kuchiki",
+      "arc": "Soul Society rescue",
+      "form": "Bankai active, empty-handed",
+      "weapon": "none held",
+      "canon": {
+        "episode": 58,
+        "reference": "production research.md (C2-C9)",
+        "access": "internal QA; exact episode timestamp unrecorded"
+      },
+      "style_version": "pose-first-tier2-r1",
+      "dimensions": [
+        269,
+        428
+      ],
+      "anchors": {
+        "baseline": 420,
+        "frontFoot": 117
+      },
+      "approval": "pending_user_review",
+      "source": "User-generated pose (b4v2-hand-guide, request aib-byakuya-bankai-002-poses-r3), normalised with poses.py normalize: density, palette and ground matched to byakuya-neck-r2. No hand repaint. Replaces b4-hand-guide (salute-like gesture, user correction 2026-12-05).",
+      "rights": {
+        "status": "review_required",
+        "usage": "Internal reuse and proofing. Publication requires separate rights clearance for franchise artwork."
+      },
+      "path": "poses/aib-byakuya-bankai-002/byakuya-r3-b4v2-hand-guide.png",
+      "sha256": "d20bcd12c00221b7cd004478d7eb1fc1bc6048fd6aa45d3b9a08f611cdc14a4c",
+      "derived_from": "byakuya-neck-r2",
+      "approval_scope": "Registered 2026-12-05 for the episode r4 internal review only. Not approved."
+    },
+    {
       "id": "bankai-002-ichigo-shikai-s1-defensive-stance",
       "kind": "pose",
       "anime": "BLEACH",
