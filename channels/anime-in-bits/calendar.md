@@ -5,6 +5,7 @@ Daily Shorts/Reels from 2026-12-06 ([decision 35](../../docs/architecture.md#aç
 - **The vault is the only source of idea status.** Each row maps to `icerik/fikirler/<id>.md` with `series: bleach` and `episode: N`. This file holds order, dates and asset plans only.
 - **Titles are working titles.** Every arc, episode and form here is unverified until research checks it against canon. A title that fails the check changes, or the row moves.
 - **Reuse rule:** at most four new characters a week. Neighbouring episodes reuse the same cast and pose sets (see [library.json](library.json)); a new form of a known character counts as an asset, not a new character.
+- **Returning characters (user decision, 2026-12-05):** a character is not explained once and done. Each episode explains them *as of that point in the story* and uses time-anchored wording that signals more is coming, without spoiling it: “Ichigo first used his Bankai on Sōkyoku Hill”, “for now, Kenpachi doesn’t even know his sword’s name”. Fast-developing characters return as new episodes in later arcs (see *Planned returns*).
 - **Inputs that may reorder rows:** the monthly `ig-viral` / `yt-viral` swipe file in `research/` and real retention exports. Evaluation, G1, start and every gate still follow the normal flow, batched by week.
 
 | # | Date | Arc | Working title | Idea ID | New assets | Reused |
@@ -41,3 +42,13 @@ Daily Shorts/Reels from 2026-12-06 ([decision 35](../../docs/architecture.md#aç
 | 30 | 2027-01-02 | Arrancar | Ulquiorra's Segunda Etapa: The Form Only He Had | `aib-ulquiorra-segunda-etapa-030` | Ulquiorra Segunda Etapa form | ulquiorra |
 | 31 | 2027-01-03 | Arrancar | Ichigo's Full Hollow Form: The Fight He Doesn't Remember | `aib-ichigo-full-hollow-031` | Ichigo Hollow form | ulquiorra |
 | 32 | 2027-01-04 | Primer | Hueco Mundo and Las Noches Explained | `aib-las-noches-032` | Las Noches background | grimmjow, ulquiorra |
+
+## Planned returns (after episode 032, not yet in the vault)
+
+| Character | Return topic | Arc |
+|---|---|---|
+| Kenpachi | Nozarashi: the name he finally hears · his Bankai | Thousand-Year Blood War |
+| Ichigo | Mugetsu, the Final Getsuga Tenshō · his true Zanpakutō | Fake Karakura · TYBW |
+| Byakuya | Byakuya after Soul Society: Senkei in later fights | Arrancar · TYBW |
+| Renji | Sōō Zabimaru, the true Bankai | TYBW |
+| Uryū | Quincy powers regained · Vollständig | Arrancar · TYBW |

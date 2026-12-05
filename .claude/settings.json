@@ -76,5 +76,9 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "instagram-agent@instagram-agent-skill": true,
+    "youtube-agent@youtube-agent-skill": true
   }
 }
