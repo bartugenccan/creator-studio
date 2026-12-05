@@ -1,0 +1,51 @@
+{
+ "id": "aib-byakuya-bankai-002-poses-r3",
+ "production": "aib-byakuya-bankai-002",
+ "decision": "user 2026-12-05: pose-first limited animation (Tier 2) is the default; episode r3 is its first benchmark",
+ "doc": "User correction 2026-12-05: b4-hand-guide (and the b3b in-between) resemble a salute (straight extended arm, joined fingers, downward palm). Only b4 is replaced; the episode cuts b3 → b4v2 and stops using b3b. Everything else stays approved.",
+ "reuse": [
+  {
+   "what": "b3-open-hand (round 2, PASS)",
+   "why": "entry pose and reference-2 for camera and scale"
+  },
+  {
+   "what": "all other episode poses and animations",
+   "why": "approved; unchanged"
+  }
+ ],
+ "characters": [
+  {
+   "key": "byakuya",
+   "name": "Kuchiki Byakuya",
+   "form": "moment of the Bankai release, captain's outfit, sealed sword",
+   "master": "byakuya-neck-r2",
+   "facing": "left",
+   "motion_profile": "byakuya",
+   "camera": "Same camera, scale and rendering as reference-2.png (the accepted open-hand pose of this set: three-quarter view at eye level, full body). Attach reference-2.png together with reference.png; identity comes from reference.png.",
+   "identity": "Long straight black hair past the shoulders with loose strands; white kenseikan hair ornaments on the side of the head; pale calm face, narrow grey eyes, no smile. Bare neck, no scarf. Black robes with wide black sleeves, white captain's haori (no sleeves, wide white front panel and back with the dark diamond marks near the hem), white sash tied at the waist, black hakama, white tabi socks and straw sandals. Keep proportions, line weight and colours exactly as in the reference.",
+   "extra_reference": {
+    "path": "D:/creator-studio/handoff/anime-in-bits/aib-byakuya-bankai-002-episode-poses/normalized/byakuya-r2-b3-open-hand.png",
+    "why": "b3 open hand (PASS, round 2): camera, scale, rendering and the entry pose of this gesture"
+   },
+   "poses": [
+    {
+     "id": "b4v2-hand-guide",
+     "title": "an elegant wrist gesture directs the blades",
+     "action": "Byakuya directs the swarm of blade fragments with one small, effortless gesture of the wrist toward the direction he faces: precise control, aristocratic restraint.",
+     "posture": "Upright and still, same stance as reference-2.png; the torso turns slightly toward the gesture, eyes following the hand.",
+     "limbs": "Right arm (the same arm as in reference-2.png) raised forward with the ELBOW CLEARLY BENT (not a straight arm), forearm angled forward and slightly up; the hand sits naturally BETWEEN CHEST AND SHOULDER HEIGHT, not above the shoulder. The wrist turns so the PALM FACES SIDEWAYS OR SLIGHTLY UPWARD (never flat and facing down). Fingers relaxed, slightly curved and slightly separated, as if lightly guiding something; the gesture reads as a graceful wrist turn, not a rigid arm extension and not a pointing or saluting arm. White guard at the wrist visible. Left arm relaxed at his side.",
+     "weapon": "None.",
+     "clothing": "Haori, sleeves and hair either hang naturally or drift slightly BACKWARD (away from the direction he faces), all in the same direction. The haori must not flare forward.",
+     "purpose": "The cue that doubles the blades' speed: precise, effortless control and aristocratic poise. Replaces b4-hand-guide, whose straight arm with joined fingers and a downward palm must not be repeated.",
+     "entry": "b3-open-hand",
+     "exit": "b3-open-hand or the standing master pose",
+     "height_ratio": [
+      0.95,
+      1.08
+     ],
+     "ground_contact": true
+    }
+   ]
+  }
+ ]
+}

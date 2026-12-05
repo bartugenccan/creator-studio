@@ -1,19 +1,30 @@
 ---
 reviewer: script-doctor
 role: Script Doctor
-script: script.v3.md
-script_sha256: 06b453ab2e7cd4d01f0d46fa788ec367401b39aac743e4228724a2461b4e177c
-reviewed_at: 2026-12-04
+script: script.v4.md
+script_sha256: 4fd702af84c424b9c3a78211a559583989641a8933978df5bee9db16dd01bc2e
+reviewed_at: 2026-12-05
 verdict: READY
-counts: { critical: 0, high: 0, medium: 0, low: 0 }
+counts: { critical: 0, high: 0, medium: 2, low: 0 }
 ---
 
-# Script Doctor
+# Script Doctor incelemesi
 
-## 1. Genel hüküm
+## Genel hüküm
+Beklenti → ters yüz → ikonik an → açıklama yapısı çalışıyor. Hook'un vaadini §6 ("One sword goes into the ground. Now you have to watch every direction.") kapatıyor. §2'deki sessizlik ve orijinal replik, anlatıma ihtiyaç duymadan hook'un vuruşunu taşıyor. §3–6 zinciri bozulmamış. CRITICAL ve HIGH yok. Silinen cümlelerin taşıdığı bağlam yalnız görsel notlarda duruyor ve yazılı garantisi yok. §1'deki kullanıcı hook'unun sözcüklerine dokunulmadı. Yalnız ses ve görsel desteği yorumlandı.
 
-§2, Soul Society bağlamını Ichigo'nun karşı hamlesine bağlıyor ve Byakuya'nın neden Bankai'ye geçtiğini açıklıyor. §5'te Ichigo'nun kaçışı, §4'te görülen el hareketi olmadan kontrol ile Byakuya'nın eliyle yönlendirdiği takip arasındaki farkı görünür kılıyor. Hızın iki katına çıktığını Byakuya'ya atfeden kısa cümle C9'un kaynak sınırına uyuyor. Açılıştaki tehlike sorusu, aynı bıçakların birden fazla yönden yaklaşabilmesiyle kapanıyor.
+## Bulgular
 
-## 4. Bulgular
+### F1 · MEDIUM · Silinen bağlamı ekran etiketi taşımalı
+- ref: §4 — "When Ichigo attacks, Byakuya gathers them into a shield"
+- problem: Ichigo ilk kez §4'te, tanıtılmadan geçiyor. "Bankai" §2'de Japonca replikte duyuluyor ama hiçbir yerde adlandırılmıyor, yine de §5'te "Ichigo’s own Bankai" ile geri dönüyor. Soul Society ve Sōkyoku Hill bağlamı yalnızca §1'in VISUAL notunda duruyor. Ledger C1 artık hiçbir bölüme bağlı değil.
+- why it matters: Bleach bilmeyen izleyici "kim, hangi savaş, Bankai ne" sorularında takılır. Tezi kaçırtmaz ama anlaşılırlığı zayıflatır.
+- suggestion: Yazıya dokunmadan üç ekran etiketi ekle. §1'de "Ichigo vs. Byakuya · Soul Society arc · Sōkyoku Hill" (C1'e bağla). §2'de replik altyazısı ve "Bankai: Senbonzakura Kageyoshi" (C3'e bağla). §4'te Ichigo'ya ad etiketi. Etiketler VISUAL notlarına ve `claims:` yorumlarına yazılsın.
+- expected benefit: Anlatım süresi artmaz, anlaşılırlık artar, C1 bağı geri gelir.
 
-Bulgum yok.
+### F2 · MEDIUM · "Drop = power" bağı örtük, §1 claim bağı fazla geniş
+- ref: §3 — "Two rows of giant swords rise behind him, then break apart into countless tiny blades."
+- problem: Tez "bir kılıcı bırakıp bir bıçak alanı kazanmak" (frontmatter thesis). Bırakılan kılıçla Bankai'nin ilişkisi §3'te söylenmiyor, yalnızca §1 ve §2'nin ardışıklığından anlaşılıyor. §1'in `claims: C2, C7` bağında C7 (çok yönlü baskı), hook'ta geçmeyen bir iddiayı kapsıyor.
+- why it matters: Hook ters yüzü vaat ediyor ama mekanizma ancak §6'da, geç ve geriye dönük açılıyor.
+- suggestion: §3 VISUAL'ında yere batan kılıçtan ilk sıranın yükseldiği kadrajı koru. Metne eklemek istenirse tek kısa bağ cümlesi önerisi olarak (örn. "The sword he gave up becomes the field."); karar kullanıcının. §1 bağını C2 + C1 olarak daralt. "Declaration of power" yorumdur, ledger iddiası taşımıyor.
+- expected benefit: Hook, mekanizma ve payoff tek zincirde bağlanır.

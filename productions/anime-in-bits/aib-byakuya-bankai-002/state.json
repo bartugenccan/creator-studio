@@ -5,7 +5,7 @@
   "title": "Byakuya's Bankai: Senbonzakura Kageyoshi Explained",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 19,
+  "stage": 12,
   "paused": false,
   "created_at": "2026-12-04T14:37:41.594Z",
   "gates": {
@@ -20,29 +20,15 @@
     },
     "G2": {
       "gate": "G2",
-      "approved_at": "2026-12-04T17:13:38.044Z",
+      "approved_at": "2026-12-05T14:15:24.719Z",
       "approved_by": "user",
       "recorded_by": "EP",
       "files": {
-        "script.v3.md": "06b453ab2e7cd4d01f0d46fa788ec367401b39aac743e4228724a2461b4e177c",
-        "review-script-doctor.md": "1906f6160ee42ded89f6eaa2179324cb85fb3c74036660b3f94c1cdfa933cca2",
-        "review-viewer.md": "fa2fa2b5669cbc39d8d22a356a8ddc2df8ad00edb87dc584e50c0af9494c29d4",
-        "script-review.md": "8549d10149f679b8761c64d4992aea74d585a2dcab78438153c1bf4edfc5ddb1"
-      },
-      "note": "User approved V2 and storyboard with the specified minor refinements, and directed proceeding through gates once applied. V3 preserves the hook and payoff, adds arc context and the attributed Episode 58 doubling, and keeps the approved release direction."
-    },
-    "G3": {
-      "gate": "G3",
-      "approved_at": "2026-12-04T17:22:32.834Z",
-      "approved_by": "user",
-      "recorded_by": "EP",
-      "files": {
-        "words.json": "0b0d595178a9256c7cb938371515c681e33314f33867c59f5fdbb4360089039d",
-        "transcript.md": "1cd29665682f534e888d773aa6224bb961e6df8dd54227db0069c544bf2da290",
-        "narration-deviations.md": "090a7d1d7abc1ad2ad129c71050ba4d759b4013dfbb9a3924d6774e21f66e311",
-        "media:audio/raw/anime-script.v3.wav": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55"
-      },
-      "note": "User approved the full V3-profile 59.953938-second narration for picture editing after listening; provider-aligned 134 canonical words, zero script deviations."
+        "script.v4.md": "4fd702af84c424b9c3a78211a559583989641a8933978df5bee9db16dd01bc2e",
+        "review-script-doctor.md": "117dfd28b7dfad60b75be7a46bcfed28fd48df8104e3df4bb9009fb4710f0d19",
+        "review-viewer.md": "d9981f70d25da681d8158444999ad2a74f7ec76bf7da7d2256da3c8b97b58a5c",
+        "script-review.md": "b1d707b672a523e2eb7f04a84e9b250c37cab41c8311638826a8d84b18056400"
+      }
     }
   },
   "waivers": [],
@@ -207,6 +193,51 @@
       "at": "2026-12-04T17:59:12.157Z",
       "type": "audit",
       "detail": "creative-director: rejected (4 değişiklik, 3 ihlal)"
+    },
+    {
+      "at": "2026-12-05T14:11:01.932Z",
+      "type": "script-reopen",
+      "detail": "19 → 7 · script.v3.md → script.v4.md"
+    },
+    {
+      "at": "2026-12-05T14:13:39.000Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T14:14:40.120Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T14:14:53.224Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-12-05T14:15:24.719Z",
+      "type": "gate",
+      "detail": "G2 script.v4.md 4fd702af84c4"
+    },
+    {
+      "at": "2026-12-05T14:15:25.820Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-12-05T14:15:26.950Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-12-05T14:15:27.993Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-12-05T14:15:29.096Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
     }
   ],
   "runs": [
@@ -396,6 +427,65 @@
         "izin dışı değişiklik: repo:channels/anime-in-bits/library.json",
         "izin dışı değişiklik: repo:productions/anime-in-bits/aib-byakuya-bankai-002/render-internal-reveal.ts"
       ]
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-05T14-11-30-062Z-7e1810",
+      "started_at": "2026-12-05T14:11:30.063Z",
+      "ended_at": "2026-12-05T14:13:38.998Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-05T14-13-40-903Z-99ef1e",
+      "started_at": "2026-12-05T14:13:40.904Z",
+      "ended_at": "2026-12-05T14:14:40.117Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-byakuya-bankai-002/review-viewer.md"
+      ],
+      "violations": []
+    }
+  ],
+  "script_revisions": [
+    {
+      "at": "2026-12-05T14:11:01.809Z",
+      "from_stage": 19,
+      "minimum_version": 4,
+      "gates": {
+        "G2": {
+          "gate": "G2",
+          "approved_at": "2026-12-04T17:13:38.044Z",
+          "approved_by": "user",
+          "recorded_by": "EP",
+          "files": {
+            "script.v3.md": "06b453ab2e7cd4d01f0d46fa788ec367401b39aac743e4228724a2461b4e177c",
+            "review-script-doctor.md": "1906f6160ee42ded89f6eaa2179324cb85fb3c74036660b3f94c1cdfa933cca2",
+            "review-viewer.md": "fa2fa2b5669cbc39d8d22a356a8ddc2df8ad00edb87dc584e50c0af9494c29d4",
+            "script-review.md": "8549d10149f679b8761c64d4992aea74d585a2dcab78438153c1bf4edfc5ddb1"
+          },
+          "note": "User approved V2 and storyboard with the specified minor refinements, and directed proceeding through gates once applied. V3 preserves the hook and payoff, adds arc context and the attributed Episode 58 doubling, and keeps the approved release direction."
+        },
+        "G3": {
+          "gate": "G3",
+          "approved_at": "2026-12-04T17:22:32.834Z",
+          "approved_by": "user",
+          "recorded_by": "EP",
+          "files": {
+            "words.json": "0b0d595178a9256c7cb938371515c681e33314f33867c59f5fdbb4360089039d",
+            "transcript.md": "1cd29665682f534e888d773aa6224bb961e6df8dd54227db0069c544bf2da290",
+            "narration-deviations.md": "090a7d1d7abc1ad2ad129c71050ba4d759b4013dfbb9a3924d6774e21f66e311",
+            "media:audio/raw/anime-script.v3.wav": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55"
+          },
+          "note": "User approved the full V3-profile 59.953938-second narration for picture editing after listening; provider-aligned 134 canonical words, zero script deviations."
+        }
+      },
+      "recording_sha256": "d39bc1079e64043a0af62bb4160958035ffa04ca17097f5e46ddf789bda55c55",
+      "preview_sha256": "b8b7e2797c5fe749b35e115bb3925b188a77eeb375ccbdc733c035ea498c9278"
     }
   ]
 }

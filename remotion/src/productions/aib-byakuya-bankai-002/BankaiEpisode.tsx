@@ -23,7 +23,9 @@ type InternalReveal = {
   rowsStart: number;
   rowsFull: number;
 };
-type EpisodeProps = { assetRoot: string; words: Word[]; duration: number; internalReveal?: InternalReveal; release?: 'r2'; motion?: 'r3' };
+type EpisodeProps = { assetRoot: string; words: Word[]; duration: number; internalReveal?: InternalReveal; release?: 'r2'; motion?: 'r3';
+  /** script v4: the 15 hook words and the words shown as captions (hook, original dialogue, explanation). */
+  hook?: Word[]; captionWords?: Word[] };
 const bounds = (n: number) => Math.max(0, Math.min(1, n));
 const look = (n: number, a: number, b: number) => bounds((n - a) / Math.max(.0001, b - a));
 const smooth = (n: number) => Easing.inOut(Easing.quad)(bounds(n));
@@ -296,7 +298,45 @@ const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; i
   </AbsoluteFill>;
 };
 
-export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, internalReveal, release, motion}) => {
+/**
+ * v4 opening (user, 2026-12-05): "In most battles, dropping your weapon means surrender. For Byakuya... it's a
+ * declaration of power." `h` = the 15 hook words. Sentence 1 establishes the confrontation (Shikai Ichigo presses,
+ * Byakuya holds his sword and does not move), "For Byakuya..." closes in on the hand, "it's a declaration of power"
+ * opens it; the release sequence takes over at `from` (the sink), and the original dialogue rides the darkening.
+ */
+const HookR3: React.FC<{root: string; t: number; h: Word[]; idle: number; tick: number; sinkAt: number}> = ({root, t, h, idle, tick, sinkAt}) => {
+  const at = (i: number) => h[i]!.start;
+  const B = {x: 146, floor: 236, h: 115};
+  if (t < at(8)) {
+    // "In most battles, dropping your weapon means surrender."
+    const go = at(2) + .05, land = go + .5;
+    const flight = arc(t, go, land - go, 36, 64, 12);
+    const skid = 4 * (1 - (1 - look(t, land, land + .3)) ** 2);
+    const pose = t < at(1) ? 's1' : t < go ? 's2' : t < land ? 's3' : t < land + .6 ? 's4' : 's1';
+    const x = t < go ? (t < at(1) ? 40 : 36) : t < land ? flight.x : 64 + skid;
+    const press = smooth(look(t, land, at(8)));
+    const [dx, dy] = shake(t, land, 2);
+    return <Cam zoom={1 + press * .16} cx={120} cy={190} dx={dx} dy={dy}>
+      <Hill root={root} push={1.04 + press * .08}/>
+      {t >= go && t < land && <SpeedLines t={t} y0={150} y1={226} dir={-1} seed="r4/hook"/>}
+      <Trail root={root} pose="s3" t={t} t0={go} dur={land - go} x0={36} x1={64} h={12} floor={234} height={118}/>
+      <Actor root={root} pose={pose} x={x} floor={234} lift={t >= go && t < land ? flight.lift : 0} height={118}/>
+      <Actor root={root} pose="b1" x={B.x} floor={B.floor} height={B.h}/>
+      <Tag>ICHIGO VS. BYAKUYA · SOUL SOCIETY ARC</Tag>
+    </Cam>;
+  }
+  // "For Byakuya... it's a declaration of power.": close on the hand; it opens on "declaration".
+  const rel = at(12);
+  const pose = t < rel ? 'b1' : t < rel + .55 ? 'b2' : 'b2b';
+  const h2 = 236 + 14 * smooth(look(t, at(8), sinkAt));
+  return <AbsoluteFill>
+    <Hill root={root} dim={.72 - .12 * look(t, at(8), sinkAt)} push={1.23}/>
+    <Actor root={root} pose={pose} x={112} floor={345} height={h2}/>
+    <SwordFall root={root} x={112} floor={345} height={h2} since={t - rel}/>
+  </AbsoluteFill>;
+};
+
+export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, internalReveal, release, motion, hook, captionWords: shown}) => {
   usePixelFont();
   const frame=useCurrentFrame();
   const {fps}=useVideoConfig();
@@ -333,7 +373,9 @@ export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, interna
   const releasing = frame>=from && t<at(C.defense);
 
   if (isR3 && !releasing) {
-    scene=<EpisodeR3 root={assetRoot} t={t} at={at} idle={idle} tick={tick}/>;
+    scene=hook && frame<from
+      ? <HookR3 root={assetRoot} t={t} h={hook} idle={idle} tick={tick} sinkAt={from/fps}/>
+      : <EpisodeR3 root={assetRoot} t={t} at={at} idle={idle} tick={tick}/>;
   } else if (t<at(C.context)) {
     if (t>=.66 && t<2.21) {
       scene=<Grip root={assetRoot} mix={look(t,.94,2.15)*.62}/>;
@@ -409,9 +451,9 @@ export const BankaiEpisode: React.FC<EpisodeProps> = ({assetRoot, words, interna
     </AbsoluteFill>;
   }
 
-  const captionWords = internalReveal
+  const captionWords = shown ?? (internalReveal
     ? [...words.slice(0, C.name), internalReveal.bankai, ...words.slice(C.name)]
-    : words;
+    : words);
   return <AbsoluteFill style={{overflow:'hidden', backgroundColor:colors.ink}}>
     {scene}
     <Captions words={captionWords} top={isR2

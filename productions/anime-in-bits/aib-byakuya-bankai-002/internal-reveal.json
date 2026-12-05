@@ -42,5 +42,18 @@
     "rows_start": 1.58,
     "rows_full": 4.52
   },
-  "qa": "Original file decoded, locally transcribed with faster-whisper small Japanese, and checked by waveform. Direct audio input unavailable."
+  "qa": "Original file decoded, locally transcribed with faster-whisper small Japanese, and checked by waveform. Direct audio input unavailable.",
+  "v4": {
+    "plan": {
+      "pause_after_surrender": 0.8,
+      "pause_after_byakuya": 0.75,
+      "power_to_bankai": 1.6,
+      "sink_after_declaration": 0.5,
+      "sink_end_before_bankai": 0.9,
+      "tail_seconds": 0.52
+    },
+    "gain_db": 10,
+    "sfx_duck_db": -4,
+    "note": "User 2026-12-05: dialogue +3 dB over the v3 cut (7 → 10 dB) as a starting point, matched by measurement and listening; competing SFX -4 dB under the announcement; true peak below -1 dBTP. Pauses are minimum gaps; the take is never time-stretched."
+  }
 }

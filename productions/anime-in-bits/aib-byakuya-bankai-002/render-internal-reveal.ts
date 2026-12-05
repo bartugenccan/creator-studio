@@ -12,6 +12,7 @@ import { realMotionDeps } from '../../../tools/src/motion.ts';
 import { loadConfig, mediaProductionDir, productionDir, requireMediaDir } from '../../../tools/src/paths.ts';
 import { loadState } from '../../../tools/src/state.ts';
 import { readJson, sha256FileSync, writeJson } from '../../../tools/src/util.ts';
+import { type HookPlan, type Segment, v4Timeline } from './v4-timeline.ts';
 
 type Reveal = {
   asset_id: string; file: string; sha256: string; intended_use: string; output: string;
@@ -20,6 +21,8 @@ type Reveal = {
   clip_words: [Word, Word, Word];
   lead_seconds: number; tail_seconds: number; gain_db: number;
   motion: { sink_end: number; rows_start: number; rows_full: number };
+  // script v4 (user, 2026-12-05): hook pauses, dialogue gain and SFX ducking for the r4+ internal cut
+  v4?: { plan: HookPlan; gain_db: number; sfx_duck_db: number };
 };
 
 const id = 'aib-byakuya-bankai-002';
@@ -63,33 +66,48 @@ if (sha256FileSync(clip) !== spec.sha256 || !Number.isFinite(measuredClip) ||
 const received = loadWords(repoDir);
 if (!received.words) throw Error('Approved provider alignment unavailable.');
 const canonical = received.words.words;
-const { start, end, before_word, through_word } = spec.narrator_cut;
-if (before_word !== 41 || through_word !== 42 || canonical[before_word]?.w !== 'Senbonzakura' ||
-    canonical[through_word]?.w !== 'Kageyoshi.' || !(end > start) ||
-    (canonical[before_word-1]?.end ?? Infinity) > start ||
-    (canonical[through_word+1]?.start ?? 0) < end) {
-  throw Error('Name substitution would affect approved narration outside the canonical name.');
-}
-const clipAt = start + spec.lead_seconds;
-const returnAt = clipAt + spec.duration_seconds + spec.tail_seconds;
-const delta = returnAt - end;
-const shiftClipWord = (word: Word): Word => ({ w: word.w, start: clipAt + word.start, end: clipAt + word.end });
-const words = canonical.map((word, index) => {
-  if (index < before_word) return word;
-  if (index <= through_word) return shiftClipWord(spec.clip_words[index - before_word + 1]!);
-  return { ...word, start: word.start + delta, end: word.end + delta };
-});
+const isV4 = canonical.length === 106;
+if (isV4 && (!rev || rev < 'r4' || !spec.v4)) throw Error('Script v4 narration renders only as r4 or later with the v4 mix record.');
 const profile = formatProfile(channel, state.format);
-const frames = Math.round((words.at(-1)!.end + .62) * profile.fps);
+let words: Word[], clipAt: number, cues: { bankai: Word; sinkEnd: number; rowsStart: number; rowsFull: number };
+let segments: Segment[] = [], v4Extra: Record<string, unknown> = {};
+const { start, end, before_word, through_word } = spec.narrator_cut;
+if (isV4) {
+  const v4 = v4Timeline(canonical, spec.clip_words, spec.duration_seconds, spec.v4!.plan);
+  ({ segments, clipAt } = v4);
+  words = v4.cueWords;
+  cues = { bankai: v4.bankai, sinkEnd: clipAt + spec.motion.sink_end, rowsStart: clipAt + spec.motion.rows_start,
+    rowsFull: clipAt + spec.motion.rows_full };
+  v4Extra = { hook: v4.hook, captionWords: v4.captionWords };
+  console.log('v4 pauses ' + JSON.stringify(v4.pauses) + ' · clip at ' + clipAt.toFixed(3));
+} else {
+  if (before_word !== 41 || through_word !== 42 || canonical[before_word]?.w !== 'Senbonzakura' ||
+      canonical[through_word]?.w !== 'Kageyoshi.' || !(end > start) ||
+      (canonical[before_word-1]?.end ?? Infinity) > start ||
+      (canonical[through_word+1]?.start ?? 0) < end) {
+    throw Error('Name substitution would affect approved narration outside the canonical name.');
+  }
+  clipAt = start + spec.lead_seconds;
+  const returnAt = clipAt + spec.duration_seconds + spec.tail_seconds;
+  const delta = returnAt - end;
+  const shiftClipWord = (word: Word): Word => ({ w: word.w, start: clipAt + word.start, end: clipAt + word.end });
+  words = canonical.map((word, index) => {
+    if (index < before_word) return word;
+    if (index <= through_word) return shiftClipWord(spec.clip_words[index - before_word + 1]!);
+    return { ...word, start: word.start + delta, end: word.end + delta };
+  });
+  cues = {
+    bankai: shiftClipWord(spec.clip_words[0]),
+    sinkEnd: clipAt + spec.motion.sink_end,
+    rowsStart: clipAt + spec.motion.rows_start,
+    rowsFull: clipAt + spec.motion.rows_full,
+  };
+}
+const lastWord = isV4 ? (v4Extra.captionWords as Word[]).at(-1)! : words.at(-1)!;
+const frames = Math.round((lastWord.end + .62) * profile.fps);
 const duration = frames / profile.fps;
-const cues = {
-  bankai: shiftClipWord(spec.clip_words[0]),
-  sinkEnd: clipAt + spec.motion.sink_end,
-  rowsStart: clipAt + spec.motion.rows_start,
-  rowsFull: clipAt + spec.motion.rows_full,
-};
 const props = { assetRoot: 'bankai-002', words, duration, internalReveal: cues, ...(rev ? { release: 'r2' } : {}),
-  ...(poseMotion ? { motion: 'r3' } : {}) };
+  ...(poseMotion ? { motion: 'r3' } : {}), ...v4Extra };
 if (process.argv.includes('--props-only')) {
   writeFileSync(join(work, 'motion', 'internal-' + (rev || 'r1') + '.props.json'), JSON.stringify(props));
   console.log('props written'); process.exit(0);
@@ -147,16 +165,41 @@ const videoCodec = pictureTrack?.pix_fmt === 'yuv420p'
      '-crf', '16', '-profile:v', 'high', '-color_range', 'tv',
      '-colorspace', 'bt709', '-color_trc', 'bt709', '-color_primaries', 'bt709'];
 const tempOutput = join(tmp, 'review.mp4');
+const gainDb = isV4 ? spec.v4!.gain_db : spec.gain_db;
+const clipChain = '[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration=' + spec.duration_seconds +
+  ',asetpts=PTS-STARTPTS,afade=t=in:d=0.018,afade=t=out:st=4.93:d=0.07,volume=' + gainDb + 'dB';
+const narrationParts = isV4 ? segments.filter((x) => x.kind === 'narration').length : 2;
+const parts: string[] = ['[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit=' + narrationParts +
+  Array.from({ length: narrationParts }, (_, i) => '[n' + i + ']').join('')];
+const order: string[] = [];
+if (isV4) {
+  let n = 0;
+  segments.forEach((seg, i) => {
+    if (seg.kind === 'narration') {
+      parts.push('[n' + n++ + ']atrim=start=' + seg.from + (Number.isFinite(seg.to) ? ':end=' + seg.to : '') + ',asetpts=PTS-STARTPTS[g' + i + ']');
+    } else if (seg.kind === 'clip') {
+      parts.push(clipChain + '[g' + i + ']');
+    } else {
+      parts.push('anullsrc=r=48000:cl=stereo,atrim=duration=' + seg.seconds.toFixed(4) + '[g' + i + ']');
+    }
+    order.push('[g' + i + ']');
+  });
+} else {
+  parts.push('[n0]atrim=end=' + start + ',asetpts=PTS-STARTPTS[before]', '[n1]atrim=start=' + end + ',asetpts=PTS-STARTPTS[after]',
+    'anullsrc=r=48000:cl=stereo,atrim=duration=' + spec.lead_seconds + '[lead]', clipChain + '[voice]',
+    'anullsrc=r=48000:cl=stereo,atrim=duration=' + spec.tail_seconds + '[tail]');
+  order.push('[before]', '[lead]', '[voice]', '[tail]', '[after]');
+}
+// v4: competing SFX dip under the original dialogue (ramped, from just before "Bankai." to after "Kageyoshi.")
+const duck = isV4 ? (() => {
+  const a0 = cues.bankai.start - .2, a1 = clipAt + spec.clip_words[2].end + .3, r = .12;
+  const g = Math.pow(10, spec.v4!.sfx_duck_db / 20);
+  return ",volume='1-(1-" + g.toFixed(4) + ")*max(0,min(1,min((t-" + a0.toFixed(3) + ")/" + r + ",(" + a1.toFixed(3) + "-t)/" + r + ")))':eval=frame";
+})() : '';
 const audioFilter = [
-  '[1:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[first][last]',
-  '[first]atrim=end=' + start + ',asetpts=PTS-STARTPTS[before]',
-  '[last]atrim=start=' + end + ',asetpts=PTS-STARTPTS[after]',
-  'anullsrc=r=48000:cl=stereo,atrim=duration=' + spec.lead_seconds + '[lead]',
-  '[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration=' + spec.duration_seconds +
-    ',asetpts=PTS-STARTPTS,afade=t=in:d=0.018,afade=t=out:st=4.93:d=0.07,volume=' + spec.gain_db + 'dB[voice]',
-  'anullsrc=r=48000:cl=stereo,atrim=duration=' + spec.tail_seconds + '[tail]',
-  '[before][lead][voice][tail][after]concat=n=5:v=0:a=1,apad,atrim=duration=' + duration +
-    (withSfx ? '[dry];[3:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration=' + duration +
+  ...parts,
+  order.join('') + 'concat=n=' + order.length + ':v=0:a=1,apad,atrim=duration=' + duration +
+    (withSfx ? '[dry];[3:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration=' + duration + duck +
       '[sfx];[dry][sfx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=disabled[a]' : '[a]'),
 ].join(';');
 ffmpegOk(['-nostdin', '-n', '-i', picture, '-i', post, '-i', clip, ...(withSfx ? ['-i', sfxBed] : []), '-filter_complex', audioFilter,
@@ -175,9 +218,13 @@ writeJson(join(work, 'render/internal-review-bankai' + suffix + '.json'), {
   sfx_bed: withSfx ? { file: 'audio/sfx/' + sfxName, sha256: sha256FileSync(sfxBed) } : null, publishable: false, rights_status: row.rights_status,
   output_sha256: sha256FileSync(output), source_sha256: spec.sha256, narration_sha256: received.words.audio_sha256,
   public_preview_sha256: revertHash, source_seconds: [spec.source_start_seconds, spec.source_end_seconds],
-  replacement: { narrator_removed: [start, end], clip_starts: clipAt, clip_ends: clipAt + spec.duration_seconds,
-    narration_resumes: returnAt, timing_offset: delta, sink_end: cues.sinkEnd, rows_start: cues.rowsStart,
-    rows_full: cues.rowsFull },
-  gain_db: spec.gain_db, background_music: false, duration, temporary_picture: picture,
+  replacement: isV4
+    ? { script: 'script.v4.md', segments, clip_starts: clipAt, clip_ends: clipAt + spec.duration_seconds,
+        sink_end: cues.sinkEnd, rows_start: cues.rowsStart, rows_full: cues.rowsFull, sfx_duck_db: spec.v4!.sfx_duck_db }
+    : { narrator_removed: [start, end], clip_starts: clipAt, clip_ends: clipAt + spec.duration_seconds,
+        narration_resumes: clipAt + spec.duration_seconds + spec.tail_seconds,
+        timing_offset: clipAt + spec.duration_seconds + spec.tail_seconds - end, sink_end: cues.sinkEnd,
+        rows_start: cues.rowsStart, rows_full: cues.rowsFull },
+  gain_db: gainDb, background_music: false, duration, temporary_picture: picture,
 });
 console.log(output);
