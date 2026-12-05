@@ -1,0 +1,10 @@
+{"intents":[
+{"id":"hook_tag_hold","beat_id":"B1","block":"PriceTag","region":"middle","stable":true,"hold_s":1.5,"statement":"$4 tag lands on cue 'price' and does not move for the rest of B1"},
+{"id":"hook_qty_focus","beat_id":"B1","block":"DepthHeadline","region":"middle","stable":true,"hold_s":1.2,"statement":"Quantity line is the only lime element on cue 'number'"},
+{"id":"pattern_stamp","beat_id":"B2","block":"SourceStamp","region":"lower","stable":true,"hold_s":2.5,"statement":"SourceStamp strip with claimId C1 visible from cue 'UK statistics office' to beat end"},
+{"id":"math_part_whole","beat_id":"B3","block":"PartOfWhole","region":"middle","stable":true,"hold_s":2.0,"statement":"Bar shows 360 of 400 at true proportion; ILLUSTRATIVE label on screen throughout"},
+{"id":"math_unit_price","beat_id":"B3","block":"DataCard","region":"middle","stable":true,"hold_s":1.5,"statement":"Per-100 g value ends at $1.11, equal to final series point"},
+{"id":"stats_stamp","beat_id":"B4","block":"SourceStamp","region":"lower","stable":true,"hold_s":2.5,"statement":"SourceStamp shows C2 then C5 aligned to cues 'America's' and 'Britain's'"},
+{"id":"read_caption","beat_id":"B5","block":"KineticCaption","region":"middle","stable":true,"hold_s":1.5,"statement":"Single lime focus on 'many prices'; page has at most one focus"},
+{"id":"close_formula","beat_id":"B6","block":"PriceTag","region":"middle","stable":true,"hold_s":1.0,"statement":"Tag shows '$ ÷ g' with lime on ÷ before the ~2 s signature"}
+]}

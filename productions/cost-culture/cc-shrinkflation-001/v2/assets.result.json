@@ -1,0 +1,11 @@
+{
+ "schema": 2,
+ "code_only": true,
+ "imported": [],
+ "failed": [],
+ "excluded": [],
+ "needs": [],
+ "blockers": [],
+ "note": "Only 'imported' files exist: staticFile('assets/<name>'). Originals (read-only): /review/assets/<name>; thumbnails /review/thumbs/<name>.jpg; video strips /review/thumbs/<name>.strip.jpg; contact sheet /review/assets-sheet.jpg. Every right stays PENDING RIGHTS REVIEW until the user verifies it.",
+ "code_only_reason": "Illustrative economics and methodology explainer, no actual product case, footage evidence or reproduced official document. Use the Opus plan's authorized own graphic and typographic institutional/source-card fallback after the Commons file host reported HTTP 429 on archival context. Official BLS an"
+}

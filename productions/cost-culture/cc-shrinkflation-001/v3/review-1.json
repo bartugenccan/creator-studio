@@ -1,0 +1,133 @@
+{
+  "production": "cc-shrinkflation-001",
+  "version": "v3",
+  "round": 1,
+  "verdict": "revise",
+  "publishable": false,
+  "frames_reviewed": [60, 112, 232, 345, 492, 600, 676, 770, 792, 900, 985, 1040, 1054],
+  "context_note": "All 13 stills in /review/stills match the ROUND-1 staging. They show the paper bench, the n6 ghost print, lime outlines for G1, the 'counted as a price increase' stamp, the old S06 crop and the old lip crop. The current art-direction.md (round 2) and scenes.json already prescribe fixes for every defect below. The source tree under remotion/src/productions/cc-shrinkflation-001/v3 is only half-migrated: cues.ts, assets.json, types.ts and the G1Block in carriers.tsx are round 2, while Bench.tsx, Shelf.tsx (Lip, S06, S09) and Record.tsx are still round 1. The root cause now sits in the build, so every high issue is routed 'build'. No real material is missing or wrong, so no acquisition or selection route is needed.",
+  "issues": [
+    {
+      "frame": "all (render blocker); evidence in Bench.tsx, Shelf.tsx, carriers.tsx, Record.tsx",
+      "severity": "high",
+      "route": "build",
+      "problem": "The current tree cannot produce the round-2 cut, and it will most likely fail the type-check. Bench.tsx reads EV.creep and EV.morph (lines 59, 64), but cues.ts no longer defines them (it has open0 and strip). Bench.tsx reads a.nist (line 93), but ProdAssets has no nist entry. Shelf.tsx Lip destructures anchors.labelBand (line 36), but LipAnchors now has quad/sharpSrc/labelBlur/labelInk and no labelBand. Pack still draws the round-1 G1 as a border outline (carriers.tsx lines 198-209). The stills under review therefore come from an older build, and re-rendering the current tree will not show the round-2 fixes.",
+      "change": "Finish the round-2 implementation from art-direction.md §5-§7 before the next render. (1) Rewrite Bench.tsx as the shelf composite: remove the paper AbsoluteFill, the NIST print and the top-down morph, use EV.open0 and EV.strip, and add the aisleWall back plane. (2) Rewrite Lip against LipAnchors as specified in issue 3. (3) Remove the P1 mini bar and its G1 outline from Pack. (4) Update S06, S09 and Record.tsx as specified in issues 5-8. (5) Grep the folder for creep|morph|nist|labelBand and make sure no matches remain. Update the Production.tsx header comment, which still lists 'n6 NIST print (S04)'.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "232, 345, 492 (S02-S04, f131-511)",
+      "severity": "high",
+      "route": "build",
+      "problem": "For 12.7 s (36% of the narration), the frame is a flat paper infographic with no real material: a #F4F1E8 field, two vector boxes and ink bars. At f232 the band from y 1050 to 1920 (about 45% of the frame) is empty paper, so the frame is top-heavy. At f492 the n6 NIST guide is an 18% ghost: P1 cuts its text ('Retail Pric… nit Price'), and the ILLUSTRATIVE chip sits on its frame line. It also names a different product ('Best Brand Filtered Water 500 mL') inside the ice-cream example, so it reads as a stray bug. This hits criteria 1 and 6 and preferences cc-not-instagram-post and cc-real-material-first, and it repeats the brief's V2 rejection cause.",
+      "change": "Implement art-direction §7 S02-S04. On 'Picture' (f131), only the n3 wide plane drops (translateY 0→1920, 14 f, blur 14→30). This reveals the n3 freezer-wall crop [2700,600,1332,2368] ×0.811 at 16 px blur with saturate 0.70. The lip, P1 and T1 stay in their shelf positions (P1 x400-700 y742-1172, T1 x150-420 y1186-1336). They must not morph to a top-down view. The ink data strip rises to y 1352-1488 over f133-149. Row A is a paper bar from x 120, W 680, at y 1368-1408, drawn over f146-152. Row B (per-gram) is at y 1432-1472. Move the chips to the top band (x 72, y 262 / 334) as specified. Delete the n6 layer entirely.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "60, 112, 770, 792, 1040, 1054 (S01, S06, S09 lip)",
+      "severity": "high",
+      "route": "build",
+      "problem": "The real n4 rail strip carries a sharp band, about 25-30 px tall, of real tub bottoms above the rail. Pack text is close to legible at phone size: 'CASHEWMILK', 'Dairy-Free', 'VANILLA BEAN' and 'DEEP DARK CHOCOLATE'. Our illustrative '$4' tag is clipped directly under those real branded products, so a viewer can read $4 as their price (criterion 7, wrong product identity; claim C4 says no real product or brand may be implied).",
+      "change": "Render the lip from rail.anchors as specified in art-direction §7.0. Rotate -1.844° and crop [1695, 2549.5, 3202, 260], so the crop's top edge is the lip_quad top line (y 2498 at x 1700), into an output rect (0,1172,1080,88). Apply a hard top mask with no feather. Keep the top 60 source px (about 20 output px) sharp. Below that, apply a 12 px blur plus a 30% ink multiply and 25% desaturation. On the first still, zoom into the lip's top 6 output px. If any tub pixel shows, move both top corners down in 6 source-px steps, never up. Real rail price digits ($6.59, $7.19) must not be readable next to $4.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "345, 770, 792, 1040, 1054 (S03 G1 on the bench; S06/S09 mini-bar G1)",
+      "severity": "high",
+      "route": "build",
+      "problem": "G1, the 'missing 40 g' mark that carries the whole idea, is drawn as a thin lime outline on paper. In S03 it is a 3 px lime border on the paper bench, at very low contrast. In S06 and S09 it is a roughly 22x10 px lime outline inside P1's paper band, which is invisible at phone size. In S09 it is supposed to be the payoff's single lime focus. This is criterion 6 ('lime text on paper') and breaks art-direction §3.",
+      "change": "Use the existing G1Block (solid lime fill, 2 px ink outline) everywhere. On the data strip it is x 732-800, y 1368-1408 (68×40 = 0.100 W). In S04 it fills ash over f432-440 while the 75.6 px per-gram extension (x 800-875.6, y 1432-1472) takes the lime. It relights lime at f511 for #36f. In S06 it fills on the row A retraction at f714-722. In S09 the strip is row A only (y 1352-1424) with the 612 px bar and G1 lime, pulsing 1.00→1.12→1.00 over f1022-1027 with its peak on 'fewer' (f1025). In S07 it is a 40×16 solid block on the small P1. Remove the P1 band mini bar.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "770, 792 (S06, f689-815)",
+      "severity": "medium",
+      "route": "build",
+      "problem": "The S06 back plane is the old wall crop at about 26 px blur. It is a grey smear that cannot be identified as a freezer aisle, so the frame becomes code objects on grey. The 'easier sell' chip (x 604-860, y 690-764) overlaps P1's lid (y 742-780).",
+      "change": "Use a.aisleTight (crop [800,504,1418,2520] ×0.7616, the lower-left camera with the shoppers). Blur 14 px and rack to a 16 px cap over f696-714. Keep the lip, P1 and T1 at their fixed positions, and add the data strip with row A at full 680 px. Put the 'Photo: Pokemonprime · CC BY 4.0' credit inside strip row B (x 120, y 1436-1470) and remove the floating credit at y 1462. Move the 'easier sell' chip to x 620-900, y 636-700 so it clears the lid by 42 px.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "900 (S07)",
+      "severity": "medium",
+      "route": "build",
+      "problem": "The small carriers read as pasted stickers. T1 is an empty paper rectangle (about 120x66) that looks like a broken box. P1's bottom (about y 1408) almost touches the caption strip (top about y 1414). The ruler tick on G1 ('record', f871) cannot be seen, so 'Size change recorded' is carried only by the chip (criterion 4, partial).",
+      "change": "As specified in art-direction §7 S07: put P1 (110×158) at x 300-410, y 1142-1300 and T1 (120×66, 3 px ink border, clip tab) at x 160-280, y 1234-1300, both standing on the plinth line at y 1300 with a 14 px ink contact shadow at 30%. Draw the ruler tick in ink at 4×60 on a 16×76 paper backing, sliding 30 px onto a solid lime 40×16 G1 at x 335-375, y 1262-1278, and landing at f867.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "985 (S08)",
+      "severity": "medium",
+      "route": "build",
+      "problem": "The headline 'Counted as a price increase' and the stamp 'counted as a price increase' say the same thing at the same time. The headline chip (x 72-566, 68 px) crosses the x 540 seam by about 26 px. 'UK · ONS adjusts too' ends at x ≈932, 2 px past the 930 safe edge. The two-line credit chip ends at y ≈1503, past 1500. The frame holds seven text blocks for about 2.7 s.",
+      "change": "Change the stamp to 'PRICE ↑' (Space Grotesk 600, 48 px, ink) pressing onto T1 (240×134, x 420-660, y 1250-1384) at f940. Set the headline in 52 px in a chip limited to x 72-520 (two lines, or three if it measures wider than 520). Right-align 'UK · ONS adjusts too' (34 px) to x 926. Split the credits into two one-line chips: y 1424-1458 'Photo L: AgnosticPreachersKid · CC BY-SA 3.0' and y 1462-1496 'Photo R: M J Roscoe · CC BY-SA 2.0'. Put 'Sources: BLS 2023 · ONS 2019' on its own chip at y 1366-1400.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "1040, 1054 (S09)",
+      "severity": "medium",
+      "route": "build",
+      "problem": "The serif payoff chip 'Same $4. Fewer bites.' sits at about y 1396-1512, 12 px below the safe-box bottom (1500), close to the platform caption zone. The data strip from art-direction §7 S09 is missing, so the bookend's one visible change (the lime 40 g gap) does not read; only '360 g' on P1 changed.",
+      "change": "Place the serif chip at x 72-≤912, y 400-520 (96 px, or 88 px if wider than 840). Keep the current early landing (EV.serif = f1007, 1.6 s on screen), which is a reasonable readability choice. Add the row-A-only strip (y 1352-1424, 612 px bar, solid-lime G1) and the G1 pulse peaking at f1025.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "60, 112 (S01 hook)",
+      "severity": "medium",
+      "route": "build",
+      "problem": "The first 2 s show no event. Pack and tag are centred on a soft aisle, and the only motion is a ≤3% creep from 'charge'. Comparing f60 and f112 confirms it: P1's top moves only from y 738 to y 724. The Stop beat in the brief needs an interruption inside the first 2 s.",
+      "change": "Implement the round-2 opening event (EV.open0, f0-36). With the origin at the T1 centre (285,1261), move the foreground (lip, P1, T1) 1.10→1.00 and the back plane 1.07→1.00 with easing_out, then a locked hold to f131. The lime bracket around T1 closes by f88 (on 'price', f90.6).",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "600, 676 (S05)",
+      "severity": "low",
+      "route": "build",
+      "problem": "The plane-A cut-out edge shows a hard doubled diagonal seam from about (215,0) to (380,1920) against the blurred tub plane. It reads as a compositing line.",
+      "change": "Feather the plane-A mask by 8 px (freezer.anchors.frameFeather). Blur plane A including its feathered edge to 16 px during the f568-586 rack focus so the edge and the interior blur match.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    }
+  ],
+  "measured_findings": [
+    "Build provenance: the stills match the round-1 code paths. The paper bench comes from Bench.tsx lines 100-107. The chips at top 1250/1336 come from Bench.tsx lines 173-183. The NIST print comes from lines 110-114. The stamp text 'counted as / a price / increase' comes from Record.tsx line 112. The 68 px headline comes from Record.tsx line 137. The S06 chip at left 604 / top 690 comes from Shelf.tsx line 157. cues.ts no longer exports EV.creep or EV.morph, types.ts has no 'nist' entry, and LipAnchors has no 'labelBand', yet Bench.tsx and Shelf.tsx still use them. The tree is half-migrated, and a fresh render requires finishing the round-2 build.",
+    "Timing (words.json at 30 fps, cue = start×30): 'price' 3.02 s = f90.6, and the T1 bracket is fully closed at f112. '360,' 11.16 s = f334.8, and the odometer reads 360 at f345. '11' 14.76 s = f442.8, and the per-gram bar, its lime extension and '≈ +11% per gram' are present at f492. 'higher' 20.40 s = f612, and 'PRICE ↑ · bigger reaction' is mid fade-in at f600 (landing f609). 'smaller' 21.76 s = f652.8, and 'SIZE ↓' is present at f676. 'easier' 25.26 s = f757.8, and the chip is present at f770. 'higher' 26.28 s = f788.4, and '↑' is on T1 at f792. 'record' 29.02 s = f870.6, and the chip is present at f900 but the tick is not visible. 'price' 31.44 s = f943.2, and the headline and stamp are present at f985. 'Same' 33.22 s = f996.6 and 'fewer' 34.18 s = f1025.4, and the serif line is present at f1040. No late number was found in the sampled frames. Timing between samples is unverified.",
+    "Ratio honesty: at f345 the quantity bar spans x 143-830 (687 px) with a gap at x 762-830 (68 px), which is 0.099 W. At f492 (after the 1.06 push), the top bar spans x 100-828 (728 px) with a gap of 73 px = 0.100 W, and the bottom bar spans x 100-909 with an extension of 81 px = 0.111 W. These match 400→360 g and 4/3.6 − 1 = 11.1% (C4). The new strip spec (68 px / 75.6 px on W 680) is also exact.",
+    "Facts against claim-ledger.md: '$4', '400 g → 360 g', '−10% in the pack' and '≈ +11% per gram' match C4 and carry ILLUSTRATIVE in every frame showing them (S01-S04, S06, S09). 'Chicago bulk ice cream · 1998–2007' and 'Study: Çakir & Balagtas, 2014' match C11. 'PRICE ↑ · bigger reaction / SIZE ↓ · smaller reaction' is directional only, consistent with C11 (no magnitude shown). 'Size change recorded' and 'Counted as a price increase' match C2. 'UK · ONS adjusts too' matches C5. 'Postal Square Building, Washington DC · 2008' is dated and does not say 'HQ', as the brief requires. No unsourced number was found.",
+    "Safe box x 72-930 / y 240-1500: the S08 'UK · ONS adjusts too' chip ends at x ≈932 (+2 px). The S08 headline chip crosses the x 540 seam (ends ≈566). The S08 credit chip ends at y ≈1503. The S09 serif chip ends at y ≈1512. Everything else is inside. The ILLUSTRATIVE chip is at x 653-930, y 248-293.",
+    "Asset presence and identity: n3 is on screen in S01, S06 and S09. n4 is on screen in S05 (full frame) and as the lip in S01, S06 and S09. n6 appears in S04 as a ghost. n2 appears in S07 and S08 (left half), and n1 in S08 (right half, red-brick ONS Newport). All match their declared subjects in /review/assets-sheet.jpg. n5 and both n7 files are correctly unused. No temp or placeholder material is on screen. Brand legibility: tub packaging on the lip is near-legible at f60/112/770/792/1040/1054. The S05 tubs and the S01 aisle are unreadable.",
+    "Text length and size: the longest chip is 'Postal Square Building, Washington DC · 2008' (44 chars, within the ≤46 rule). The smallest type is about 30 px mono. Credits are ash on ink: low contrast but legible."
+  ],
+  "creative_observation": [
+    "Criterion 1 (slide/infographic): hit in S02-S04 in the rendered stills, where 12.7 s of paper bench has no real plane. Round-2 direction removes this. S07's pan inside a 4:5 window has foreground carriers and a sky-mask plane, so it is not a plain Ken Burns, but this cannot be confirmed from one still.",
+    "Criterion 2 (single movement language): not hit. The cut uses a creep, a world drop, a static top-down view, a shape-mask push, a rack focus, a zoom-through, a pan, a hard split and a pull-back.",
+    "Criterion 3 (decorative transition): not hit. #36f goes through the G1 gap into the freezer. #16 goes through T1's paper into the white marble. #18 is the two-office verdict. All are motivated by an object or an idea.",
+    "Criterion 4 (concept only in a text card): partial. 'The record sees the gap' is carried only by the 'Size change recorded' chip because the ruler tick is invisible at f900. The S08 verdict is said twice in text (headline plus stamp).",
+    "Criterion 5 (sync): no late number or label word in the sampled frames.",
+    "Criterion 6 (composition): hit. Lime appears as a thin line on paper (S03 G1, and the P1 mini-bar G1 in S06/S09). S02 is top-heavy with an empty lower half. The S06 carriers float on an unreadable grey field. There is no double lime focus, because S04 dims G1 when the extension lights.",
+    "Criterion 7 (honesty): the ratios are exact and every number is sourced. However, the illustrative $4 tag sits under near-legible real branded tubs on the lip, which risks implied product identity. The evidence photos are cropped, graded and blurred only, not altered. The n6 ghost names a water product inside an ice-cream example, which is confusing rather than dishonest.",
+    "Criterion 8 (CC-009 template copy): not hit. The carriers are a shelf tag clipped to a rail and a tub, not hanging tags or a watch. The S08 stamp echoes CC-009's ESTIMATE stamp but is motivated by the 'record' beat.",
+    "Criterion 9 (cinematic mistaken for texture): not hit in the dark/grain sense, because the piece is daylight. Against proto-ref and CC-009 V4, which have a sharp real hero object, the hero here is always the flat vector P1, and the real world is mostly blur wallpaper except the S07/S08 buildings. The round-2 strip-on-real-shelf staging should help. If the next render still feels flat, the art direction's lever (a slow lateral move on the wall plane) is the right next step, not more graphics.",
+    "Strengths to keep: the S05 shape-mask entry and chip choreography; the S07 marble zoom-through with its dated caption; the S08 honest scoping ('adjusts too'); the true-scale S04 asymmetry; and the exact S01/S09 bookend."
+  ],
+  "method_note": "judged from frame strips, not watched at normal speed; audio not listened to"
+}

@@ -1,0 +1,11 @@
+shot_id,scene,narration_ref,visual_type,description,needs_external,fallback,notes
+S01,B1,"The price didn't change.",own,Generic pack + PriceTag $4 lands and holds,no,,Direction B illustration
+S02,B1,"The number on the pack did.",own,Quantity line ticks down; lime focus,no,,
+S03,B2,"In a UK statistics office sample...",own,KineticCaption + SourceStamp C1 over ghosted pack,no,,
+S04,B2,"...when a pack changed size...",clip,Optional low-contrast supermarket aisle as context only; not evidence,yes,S03 own ghosted pack only,Context only; user supplies or skip
+S05,B3,"An illustrative pack: still four dollars...",own,ILLUSTRATIVE label + PartOfWhole 360/400 true scale,no,,Invented values
+S06,B3,"...each gram costs about eleven percent more.",own,DataCard per 100 g $1.00→$1.11,no,,source = script illustrative calc C4
+S07,B4,"Official statistics treat that as a price rise.",own,DepthHeadline stack "A PRICE RISE",no,,
+S08,B4,"America's... Britain's...",own,Labels US·BLS / UK·ONS + SourceStamp C2/C5,no,,
+S09,B5,"My read: one pack isn't inflation...",color,MY READ tag + KineticCaption,no,,
+S10,B6,"So read the pack: price divided by quantity.",own,Pack returns; tag shows $ ÷ g; then ~2 s signature,no,,

@@ -1,0 +1,118 @@
+{
+  "production": "cc-shrinkflation-001",
+  "version": "v3",
+  "script": "script.v3.md",
+  "words": "words.json (97 words, 0-based inclusive indices 0-96)",
+  "audio": "audio/raw/cc-shrinkflation-001-script.v3-elevenlabs.wav (35.155 s); do NOT use the v2 audio/post/narration.wav",
+  "close": "CCShortClose 2 s after 35.16 s",
+  "scenes": [
+    {
+      "id": "S01",
+      "word_start": 0,
+      "word_end": 12,
+      "start_s": 0.0,
+      "end_s": 3.84,
+      "beat": "Hook: a brand wants more, so why leave the price tag alone? (contradiction + orientation; question opened, answer held to S06)",
+      "visual": "Act I, macro with plane separation. Real defocused grocery aisle (n3) as the back plane; real shelf lip (n4 rail, cut at/below the rail top edge so no tub packaging is in the strip) as the foreground at y 1172-1260; T1 shelf-edge tag clipped to the lip (no string), P1 generic pack standing on it in the middle third. Real-material opening event: camera settles 1.10 -> 1.00 on T1 over f0-36 (parallax <=3% between planes), then a locked hold. Lime bracket closes around T1 on 'price' (3.02 s), the only lime. CCShortOpen 0-1.6 s; T1 kept outside its region. Hold to 4.36 s.",
+      "on_screen_text": ["$4 (T1 face)", "400 g (P1 band)", "ILLUSTRATIVE"],
+      "asset_need": ["n3", "n5 (covered by n4 rail crop; n5 file rejected)", "own:T1", "own:P1", "lib:ccshortopen"],
+      "rea": []
+    },
+    {
+      "id": "S02",
+      "word_start": 13,
+      "word_end": 20,
+      "start_s": 4.36,
+      "end_s": 7.78,
+      "beat": "Picture a $4 pack: same shape, same tag (we enter an imagined worked example)",
+      "visual": "#7 (rebound in v3 art direction, round 2): on 'Picture' (4.36 s) the wide aisle plane drops away behind the unmoved T1/P1/lip and reveals the real freezer wall of the same aisle (n3 right-wall crop, 16 px) - from the shop to one shelf. No paper bench: the real shelf stays the world for S02-S04. An ink data strip rises under the lip (y 1356-1496) and draws the true-scale quantity bar (400 g) by 'pack.' (5.14 s). Act II camera: locked. Paper outline traces P1 on 'shape' (6.44 s) and T1 on 'tag' (7.40 s); nothing changes size. Hold to 8.36 s.",
+      "on_screen_text": ["ILLUSTRATIVE (from '$4' 4.74 s)", "$4", "400 g"],
+      "asset_need": ["n3", "n5 (covered by n4 rail crop; n5 file rejected)", "own:T1", "own:P1", "own:data-strip"],
+      "rea": ["7"]
+    },
+    {
+      "id": "S03",
+      "word_start": 21,
+      "word_end": 29,
+      "start_s": 8.36,
+      "end_s": 11.84,
+      "beat": "But the weight drops from 400 g to 360 g (the loss, same tag)",
+      "visual": "Same real shelf composite, locked. True-scale quantity bar (paper on the ink data strip under the lip), W = 680 px = 400 g; on 'drops' (8.86 s) it retracts to 0.90 W; the vacated 0.10 W (68 px) becomes G1, a SOLID lime block with ink outline. #26 odometer on P1 band 400 g -> 360 g settles on '360' (11.16 s). T1 and P1 unchanged. Round 3: the wall plane alone drifts +40 px sideways (linear, 8.36-12.60 s) for parallax, with the foreground locked. Hold to 12.60 s.",
+      "on_screen_text": ["ILLUSTRATIVE", "$4", "400 g -> 360 g"],
+      "asset_need": ["n3", "n5 (covered by n4 rail crop)", "own:T1", "own:P1", "own:bars"],
+      "rea": ["26"]
+    },
+    {
+      "id": "S04",
+      "word_start": 30,
+      "word_end": 41,
+      "start_s": 12.6,
+      "end_s": 16.4,
+      "beat": "10% less in the pack, about 11% more per gram (the asymmetry surprise)",
+      "visual": "On '10' (12.60 s) G1 labelled '-10% in the pack'. On '11' (14.76 s) a second bar on the same scale/baseline: price per gram, W -> 1.111 W; extension 0.111 W takes the lime, G1 dims to neutral. #26 counter settles on '≈ +11%' on '11'. One <=6% isolating push onto the bar ends, then hold to 17.04 s. Ratio honesty: gap 0.100 W, extension 0.111 W exactly. Both bars sit on the ink data strip under the real lip, in front of the real freezer wall (n3). n6 not used (rejected in round 2: a ghost print read as a bug, and its only figure-free part is a header strip).",
+      "on_screen_text": ["ILLUSTRATIVE", "-10% in the pack", "≈ +11% per gram"],
+      "asset_need": ["n3", "n5 (covered by n4 rail crop)", "own:T1", "own:P1", "own:bars"],
+      "rea": ["26"]
+    },
+    {
+      "id": "S05",
+      "word_start": 42,
+      "word_end": 57,
+      "start_s": 17.04,
+      "end_s": 22.68,
+      "beat": "In one study, Chicago ice cream buyers reacted more to higher prices than to smaller tubs (motive, with scoped evidence, separate from the illustration)",
+      "visual": "#36f: on 'In' (17.04 s) camera pushes into the G1 gap; its outline becomes a shape mask opening onto the real supermarket ice-cream freezer (n4), full frame by 'Chicago' (18.42 s). Act III depth: glass/frame foreground, tubs subject plane; rack focus on 'buyers' (19.06 s) from the glass frame to the bare top edge of the middle shelf rail (plane C, sharp, no tags or digits), with the tubs at the 14 px floor. Brands illegible. No P1/T1, no illustrative figures. Chip 'PRICE ↑ · bigger reaction' sits on the rail with its lime underline as the rail edge, on 'higher' (20.40 s); neutral chip 'SIZE ↓ · smaller reaction' on 'smaller' (21.76 s). Typographic only, no bars (no magnitude). Hold to 22.98 s.",
+      "on_screen_text": ["Chicago bulk ice cream · 1998–2007", "Study: Çakir & Balagtas, 2014", "PRICE ↑ · bigger reaction", "SIZE ↓ · smaller reaction", "Representative photo"],
+      "asset_need": ["n4"],
+      "rea": ["36f"]
+    },
+    {
+      "id": "S06",
+      "word_start": 58,
+      "word_end": 73,
+      "start_s": 22.98,
+      "end_s": 27.16,
+      "beat": "For a brand, a smaller tub can be an easier sell than a higher price tag (answer to the hook: the tag stays alone)",
+      "visual": "Hard cut on 'For' (22.98 s) into the real aisle from a lower, left-shifted camera (n3 crop with the shoppers and the left freezer doors), 14 px, capped at 16 px after the rack focus so the aisle stays readable; T1/P1 on the shelf lip, data strip under it. Rack focus aisle -> carriers on 'brand' (23.30 s). On 'smaller tub' (24.18 s) P1 band flicks to 360 g, the strip bar retracts and G1 relights as a solid lime block. 'easier sell' label by P1 on 'easier' (25.26 s). #36b: on 'higher' (26.28 s) an '↑' types in beside T1's $4, collides with a hard stop, back-deletes by 'tag.' (26.78 s); T1 face untouched. Lime on the '↑' only during the collision.",
+      "on_screen_text": ["ILLUSTRATIVE", "$4", "360 g", "easier sell"],
+      "asset_need": ["n3", "n7 (optional)", "n5 (covered by n4 rail crop; n5 file rejected)", "own:T1", "own:P1"],
+      "rea": ["36b"]
+    },
+    {
+      "id": "S07",
+      "word_start": 74,
+      "word_end": 82,
+      "start_s": 27.16,
+      "end_s": 30.22,
+      "beat": "When U.S. statisticians record a cut like that (authority: the record sees the gap)",
+      "visual": "#16: zoom-through T1's paper face from 27.16 s; paper white resolves into the bright facade of the Postal Square Building (n2). Act IV: documentary horizontal pan along the long wing to the corner pavilion (round 3: source x 0-1433 only, no 'National Postal Museum' banner at any frame; saturate 0.75), building mid plane / sky back plane (<=3% scale difference), 4:5 window (1080x1350, downscale) between ink bands. Small T1 (blank face) and P1 stand on a static paper plinth strip (y 1300-1316) with visible contact shadows; thin ink ruler tick slides onto G1 on 'record' (29.02 s). Hold to 30.48 s.",
+      "on_screen_text": ["US · BLS", "Size change recorded", "Postal Square Building, Washington DC · 2008"],
+      "asset_need": ["n2", "own:T1", "own:P1"],
+      "rea": ["16"]
+    },
+    {
+      "id": "S08",
+      "word_start": 83,
+      "word_end": 92,
+      "start_s": 30.48,
+      "end_s": 32.68,
+      "beat": "They count it as a price increase for that item (verdict, on the carrier)",
+      "visual": "#18: hard vertical split wipe on 'count' (30.66 s): BLS (n2, the S07 end frame slid 540 px left: corner pavilion, banner-free) left half, real ONS Newport building (n1) right half; seam lands behind T1 (y 1200-1334) so the tag straddles both. No P1 in S08 (round 3). Halves locked (verdict is still). On 'price' (31.44 s) small ink stamp 'counted as a price increase' presses onto T1's blank face; headline top band on ink chip, lime on 'increase' only. One combined source strip as top-most layer with its own backing chip, above the seam. Hold to 33.22 s.",
+      "on_screen_text": ["Counted as a price increase", "US · BLS", "UK · ONS adjusts too", "Sources: BLS 2023 · ONS 2019"],
+      "asset_need": ["n2", "n1", "own:T1"],
+      "rea": ["18"]
+    },
+    {
+      "id": "S09",
+      "word_start": 93,
+      "word_end": 96,
+      "start_s": 33.22,
+      "end_s": 34.72,
+      "beat": "Same $4. Fewer bites. (payoff: back at the opening shelf)",
+      "visual": "Hard cut back to the S01 composition (n3 aisle, n4 rail lip, T1 $4, P1). What changed: P1 band 360 g, and the data strip under the lip shows the 360 g bar with G1 as the single solid-lime block (a 5 f lime pulse on 'fewer'). Act V: slow pull-back from T1 to the aisle starts on 'fewer' (34.18 s), then hold to 35.16 s; CCShortClose 2 s follows.",
+      "on_screen_text": ["ILLUSTRATIVE", "$4", "360 g", "Same $4. Fewer bites."],
+      "asset_need": ["n3", "n5 (covered by n4 rail crop; n5 file rejected)", "own:T1", "own:P1", "lib:ccshortclose"],
+      "rea": []
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "production": "cc-shrinkflation-001",
+  "version": "v2",
+  "script": "script.v2.md",
+  "script_sha256": "107afddf1ddf51fb624d4581c80baf7ba242205416d7ec112af43d7c5a943e87",
+  "words": "words.json",
+  "words_sha256": "97eb624b6a5dee93e5d598e7c03f87a9ce71ff6ed47eb935e1b562d3b2366fa2",
+  "timing_note": "word_start/word_end are 0-based inclusive indices into words.json (93 words, 0-92). start_s = words[word_start].start, end_s = words[word_end].end. Each scene's picture holds through the pause until the next scene's start_s; S10 holds to the audio end (41.749 s), then CCShortClose runs 2 s (total ≈ 43.75 s).",
+  "carriers": [
+    "P1 own generic pack (unbranded, outline never changes)",
+    "T1 the price tag (fixed value, never moves once landed)",
+    "Q1 the net-quantity line on the pack"
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "act": "I · The shelf",
+      "word_start": 0,
+      "word_end": 9,
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "beat": "Hook: the price stays the same and the quantity changes.",
+      "visual": "Own generic pack and fixed $4 price tag, ILLUSTRATIVE label from first display of any example value, ink ground.",
+      "on_screen_text": [
+        "$4",
+        "400 g → 360 g",
+        "ILLUSTRATIVE"
+      ],
+      "claims": [
+        "C4"
+      ],
+      "rea": [],
+      "camera": "locked-off macro, no movement (deliberate stillness)",
+      "transition_out": "hard cut (macro → wide architectural scale)",
+      "sound": "narration only",
+      "asset_need": "own: authored typography, editorial illustrations and brand grounds"
+    },
+    {
+      "id": "S02",
+      "act": "I · The shelf",
+      "word_start": 10,
+      "word_end": 18,
+      "start_s": 3.86,
+      "end_s": 8.58,
+      "beat": "Source: this pattern comes from a real statistics office's sample with a date range, not from opinion.",
+      "visual": "On the Act I ink ground (art-direction.md: Act I is one ink world so the #7 change to the paper workbench stays visible), a wide own-drawn shelf of generic unbranded silhouettes in three planes stands for 'a sample'; reveal UK · ONS and period on the spoken cues, with C1 source stamp. Own graphic only; no institution picture or invented evidence.",
+      "on_screen_text": [
+        "UK · ONS SAMPLE",
+        "2015–2017",
+        "Source: ONS 2019 · C1"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "rea": [],
+      "camera": "slow lateral truck with plane separation",
+      "transition_out": "the truck continues; P1 slides in as a foreground plane from the left and the building plate gives way to the shelf plate behind it",
+      "sound": "narration only",
+      "asset_need": "own: authored typography, editorial illustrations and brand grounds"
+    },
+    {
+      "id": "S03",
+      "act": "I · The shelf",
+      "word_start": 19,
+      "word_end": 29,
+      "start_s": 9.06,
+      "end_s": 12.72,
+      "beat": "The pattern: when a pack changes size, its price usually holds that month.",
+      "visual": "Own pack, tag and quantity plane. Let the label clarify net quantity; keep pack volume visually constant.",
+      "on_screen_text": [
+        "Size changed.",
+        "Price usually held.",
+        "Source: ONS 2019 · C1"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "rea": [],
+      "camera": "lateral truck decelerates to a hold",
+      "transition_out": "REA #7: the cut-out P1 stays exactly in place while the real shelf drops away and the clean top-down paper ground of Act II rises behind it (real world → illustrative workbench)",
+      "sound": "narration only",
+      "asset_need": "own: authored typography, editorial illustrations and brand grounds"
+    },
+    {
+      "id": "S04",
+      "act": "II · The workbench (illustrative)",
+      "word_start": 30,
+      "word_end": 34,
+      "start_s": 13.24,
+      "end_s": 15.34,
+      "beat": "Enter the illustrative lab: one pack, still $4.",
+      "visual": "Own flat brand ground and fixed $4 tag. Reveal the exact 400 g → 360 g illustrative change with cue timing.",
+      "on_screen_text": [
+        "ILLUSTRATIVE",
+        "$4"
+      ],
+      "claims": [
+        "C4"
+      ],
+      "rea": [
+        "7"
+      ],
+      "camera": "top-down, static; only the objects move",
+      "transition_out": "none; the same frame continues",
+      "sound": "narration only",
+      "asset_need": "own: authored typography, editorial illustrations and brand grounds"
+    },
+    {
+      "id": "S05",
+      "act": "II · The workbench (illustrative)",
+      "word_start": 35,
+      "word_end": 39,
+      "start_s": 15.94,
+      "end_s": 18.4,
+      "beat": "The quantity drops: 400 g becomes 360 g at the same price.",
+      "visual": "Q1 on the pack reads '400 g' on '400' (16.18 s), then an odometer roll lands on '360 g' at '360' (17.78 s). Under the pack, a true-scale quantity bar: the full width W stands for 400 g. On '360' it retracts to exactly 0.90 W. The vacated 0.10 W segment remains as a lime FILL with a 2 px ink border (the missing product; lime is never a line on paper, brand rule). T1 '$4' does not move. The pack outline does not change size.",
+      "on_screen_text": [
+        "ILLUSTRATIVE",
+        "$4",
+        "400 g → 360 g"
+      ],
+      "claims": [
+        "C4"
+      ],
+      "rea": [
+        "26"
+      ],
+      "camera": "top-down, static",
+      "transition_out": "none; the same frame continues",
+      "sound": "narration only",
+      "asset_need": "own (code-drawn bar and counter)."
+    },
+    {
+      "id": "S06",
+      "act": "II · The workbench (illustrative)",
+      "word_start": 40,
+      "word_end": 51,
+      "start_s": 19.48,
+      "end_s": 24.0,
+      "beat": "The reveal: 10% less product makes each gram about 11% dearer, not 10%.",
+      "visual": "On '10' (19.48 s), the lime gap segment gets its label '−10% product'. On 'each gram' (21.40 s), panel isolation: the quantity bar dims to neutral, and a second bar on the same baseline shows price per 100 g. It starts at width W for $1.00 and, on '11' (22.82 s), extends to 1.111 W. The added 0.111 W segment is the only lime and carries '≈ +11% per gram'. A counter runs once, from '$1.00' to '≈ $1.11 / 100 g', landing on '11'. Both bars use one scale, so the 0.10 gap and the 0.111 extension really differ.",
+      "on_screen_text": [
+        "ILLUSTRATIVE",
+        "−10% product",
+        "$1.00 → ≈ $1.11 / 100 g",
+        "≈ +11% per gram"
+      ],
+      "claims": [
+        "C4"
+      ],
+      "rea": [
+        "26",
+        "36l"
+      ],
+      "camera": "top-down; a small isolating push (≤6%) onto the second bar on 'each gram', then hold",
+      "transition_out": "REA #16: zoom-through the solid lime +0.111 W extension segment; the full-frame lime becomes the lime band behind 'RISE' in S07",
+      "sound": "narration only",
+      "asset_need": "own (code-drawn bars, counter, labels)."
+    },
+    {
+      "id": "S07",
+      "act": "III · The record",
+      "word_start": 52,
+      "word_end": 59,
+      "start_s": 24.82,
+      "end_s": 27.02,
+      "beat": "The institutions agree: official statistics treat this as a price rise.",
+      "visual": "Brand paper ground and stacked A PRICE RISE headline, no faux scan or document.",
+      "on_screen_text": [
+        "A PRICE RISE",
+        "Sources: BLS 2023 · ONS 2019 · C2 C5"
+      ],
+      "claims": [
+        "C2",
+        "C5"
+      ],
+      "rea": [
+        "16"
+      ],
+      "rea_dropped": {
+        "11": "dropped by art direction: no footage or official page exists in this code-only render, so a darkened-footage info-card ground has nothing to darken and serves no narrative need"
+      },
+      "camera": "slow vertical tilt (documentary)",
+      "transition_out": "hard cut on 'America's' to the US half, full frame",
+      "sound": "narration only",
+      "asset_need": "own: authored typography, editorial illustrations and brand grounds"
+    },
+    {
+      "id": "S08",
+      "act": "III · The record",
+      "word_start": 60,
+      "word_end": 72,
+      "start_s": 27.02,
+      "end_s": 32.34,
+      "beat": "Two countries, two methods: the US adjusts for size when the change is recorded, and the UK uses quality adjustment.",
+      "visual": "Own typographic split on brand ground. US · BLS and UK · ONS on narration cues, corresponding C2/C5 source stamps; typography carries matched methods. No building or official seal.",
+      "on_screen_text": [
+        "US · BLS",
+        "adjusts for size",
+        "UK · ONS",
+        "quality adjustment",
+        "Source: BLS 2023 · C2",
+        "Source: ONS 2019 · C5"
+      ],
+      "claims": [
+        "C2",
+        "C5"
+      ],
+      "rea": [
+        "18"
+      ],
+      "camera": "opposing vertical pans in the two halves",
+      "transition_out": "hard cut to dark ground with P1 alone (Act IV)",
+      "sound": "narration only",
+      "asset_need": "own: authored typography, editorial illustrations and brand grounds"
+    },
+    {
+      "id": "S09",
+      "act": "IV · Scale",
+      "word_start": 73,
+      "word_end": 84,
+      "start_s": 32.92,
+      "end_s": 38.0,
+      "beat": "Opinion, clearly marked: one pack is not inflation, because the headline rate averages many prices.",
+      "visual": "Own editorial dot grid and interpretation marker. No third-party supermarket photo.",
+      "on_screen_text": [
+        "MY READ",
+        "One pack ≠ inflation",
+        "The headline rate averages many prices"
+      ],
+      "claims": [
+        "C7"
+      ],
+      "rea": [
+        "36i"
+      ],
+      "camera": "pull-back / zoom-out from object to field",
+      "transition_out": "the lime dot itself is the anchor for S10's push-in",
+      "sound": "narration only",
+      "asset_need": "own: authored typography, editorial illustrations and brand grounds"
+    },
+    {
+      "id": "S10",
+      "act": "IV · Scale",
+      "word_start": 85,
+      "word_end": 92,
+      "start_s": 38.72,
+      "end_s": 41.22,
+      "beat": "The viewer's tool: read the pack as price divided by quantity.",
+      "visual": "On 'So read the pack' (38.72 s), a push-in on the lime dot, which grows back into P1 (the bookend of S09's pull-back, so S09 and S10 share one camera arc rather than repeating a transition). T1 returns with a BLANK face (no '$4' outside the ILLUSTRATIVE spans). On 'price' (40.08 s) '$' lands, on 'divided' the '÷' lands on a lime fill chip (ink glyph; lime is never text on paper), and 'g' settles on 'quantity' (40.90 s). Hold to the audio end (41.75 s), then CCShortClose (2 s).",
+      "on_screen_text": [
+        "$ ÷ g"
+      ],
+      "claims": [
+        "C10"
+      ],
+      "rea": [],
+      "camera": "push-in that settles, then a held frame",
+      "transition_out": "cut to CCShortClose signature (channel fixed block)",
+      "sound": "narration only; ≈0.5 s silent tail before the signature",
+      "asset_need": "own P1/T1; library ccshortclose."
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "schema": "creator-studio/state@1",
+  "id": "cc-shrinkflation-001",
+  "channel": "cost-culture",
+  "title": "Same Price, Less Product",
+  "format": "narrated-short",
+  "fixture": false,
+  "stage": 13,
+  "paused": false,
+  "created_at": "2026-12-02T22:29:14.444Z",
+  "gates": {
+    "G1": {
+      "gate": "G1",
+      "approved_at": "2026-12-03",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {},
+      "note": "vault selected (cs gate approve G1)",
+      "vault_selected_at": "2026-12-03"
+    },
+    "G2": {
+      "gate": "G2",
+      "approved_at": "2026-12-03T09:20:56.223Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "script.v3.md": "c2fea31c831e019475bf571a1bab92ca2f7081c9889d46c3f1b84170dfd2fcce",
+        "review-script-doctor.md": "3db3e60b3e5c6ae03a6cdcf3eeed856aad7e374f22512ef0baa45abf74b28202",
+        "review-viewer.md": "7dc040ea636cf067adf8e88d25d4e42dd3bbf529e3597d0aea8849dad5a169a9",
+        "script-review.md": "8aee1b8786a3207bb1a5f794f0ccc2e3cb42958b60c5682a551203420ca731c2"
+      },
+      "note": "Kullanıcı script.v3.md için açık G2 onayı verdi (2026-12-03)."
+    },
+    "G3": {
+      "gate": "G3",
+      "approved_at": "2026-12-03T10:31:46.303Z",
+      "approved_by": "user",
+      "recorded_by": "EP",
+      "files": {
+        "words.json": "d6be2b119ef7178840fe2017145b6071f07669194db4afc442b43095d689fd2b",
+        "transcript.md": "a4454ac75283aace314b09f1daa981a10c53eb2672f8def449ddd5360bbbc166",
+        "narration-deviations.md": "fc7b03531cab907e3fb0a8a9344c62c0c7aedc92f8f47d612e6d55bb8499a0d1",
+        "media:audio/raw/cc-shrinkflation-001-script.v3-elevenlabs.wav": "41ba468141f0d49d6c215010c1d72d3fd8d353e1d68460f2a509637f639fb30a"
+      },
+      "note": "Kullanıcı script.v3.md anlatımını ve G3 kaydını açıkça onayladı (2026-12-03)."
+    }
+  },
+  "waivers": [],
+  "publish_status": "not_uploaded",
+  "upload_id": null,
+  "events": [
+    {
+      "at": "2026-12-02T22:29:14.444Z",
+      "type": "created"
+    },
+    {
+      "at": "2026-12-02T22:29:14.567Z",
+      "type": "started",
+      "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-02T22:32:10.822Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:32:14.765Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
+    },
+    {
+      "at": "2026-12-02T22:33:42.521Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:33:50.353Z",
+      "type": "advance",
+      "detail": "5 → 6 script-draft"
+    },
+    {
+      "at": "2026-12-02T22:33:54.275Z",
+      "type": "advance",
+      "detail": "6 → 7 script-review"
+    },
+    {
+      "at": "2026-12-02T22:35:09.888Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:36:14.169Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:37:38.668Z",
+      "type": "audit",
+      "detail": "scriptwriter: accepted (2 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:38:31.181Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:39:59.434Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:40:03.369Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-12-02T22:41:12.049Z",
+      "type": "gate",
+      "detail": "G2 script.v2.md 107afddf1ddf"
+    },
+    {
+      "at": "2026-12-02T22:41:15.958Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-12-02T22:47:27.057Z",
+      "type": "audit",
+      "detail": "creative-director: accepted (4 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-02T22:47:33.541Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-12-02T22:47:37.379Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-12-02T22:47:41.197Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
+    },
+    {
+      "at": "2026-12-02T22:49:23.573Z",
+      "type": "advance",
+      "detail": "12 → 13 transcription"
+    },
+    {
+      "at": "2026-12-02T22:49:37.175Z",
+      "type": "transcribe",
+      "detail": "audio/raw/cc-shrinkflation-001-script.v2-elevenlabs.wav → words.json · 93 kelime · faster-whisper small.en (cpu int8)"
+    },
+    {
+      "at": "2026-12-02T22:52:07.424Z",
+      "type": "gate",
+      "detail": "G3 audio/raw/cc-shrinkflation-001-script.v2-elevenlabs.wav 341978dd055e · sapma 3"
+    },
+    {
+      "at": "2026-12-02T22:52:11.319Z",
+      "type": "advance",
+      "detail": "13 → 14 asset-collection"
+    },
+    {
+      "at": "2026-12-03T09:12:08.635Z",
+      "type": "script-reopen",
+      "detail": "14 → 7 · script.v2.md → script.v3.md"
+    },
+    {
+      "at": "2026-12-03T09:13:50.826Z",
+      "type": "audit",
+      "detail": "script-doctor: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-03T09:15:28.961Z",
+      "type": "audit",
+      "detail": "viewer-critic: accepted (1 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-03T09:16:31.212Z",
+      "type": "advance",
+      "detail": "7 → 8 user-script-approval"
+    },
+    {
+      "at": "2026-12-03T09:20:56.224Z",
+      "type": "gate",
+      "detail": "G2 script.v3.md c2fea31c831e"
+    },
+    {
+      "at": "2026-12-03T10:28:12.005Z",
+      "type": "advance",
+      "detail": "8 → 9 creative-direction"
+    },
+    {
+      "at": "2026-12-03T10:28:12.367Z",
+      "type": "advance",
+      "detail": "9 → 10 storyboard"
+    },
+    {
+      "at": "2026-12-03T10:28:12.805Z",
+      "type": "advance",
+      "detail": "10 → 11 shot-list"
+    },
+    {
+      "at": "2026-12-03T10:28:13.132Z",
+      "type": "advance",
+      "detail": "11 → 12 voice-recording"
+    },
+    {
+      "at": "2026-12-03T10:28:21.118Z",
+      "type": "voice_generated",
+      "detail": "script.v3.md → audio/raw/cc-shrinkflation-001-script.v3-elevenlabs.wav · model eleven_multilingual_v2 · 547 karakter · tüketim 0 kredi · metin sha256 89de6d2e8517 · wav sha256 41ba468141f0"
+    },
+    {
+      "at": "2026-12-03T10:28:38.403Z",
+      "type": "advance",
+      "detail": "12 → 13 transcription"
+    },
+    {
+      "at": "2026-12-03T10:28:54.601Z",
+      "type": "transcribe",
+      "detail": "audio/raw/cc-shrinkflation-001-script.v3-elevenlabs.wav → words.json · 97 kelime · faster-whisper small.en (cpu int8)"
+    },
+    {
+      "at": "2026-12-03T10:31:46.305Z",
+      "type": "gate",
+      "detail": "G3 audio/raw/cc-shrinkflation-001-script.v3-elevenlabs.wav 41ba468141f0 · sapma 7"
+    }
+  ],
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-02T22-29-56-658Z-a7959d",
+      "started_at": "2026-12-02T22:29:56.658Z",
+      "ended_at": "2026-12-02T22:32:10.815Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/claim-ledger.md",
+        "repo:productions/cost-culture/cc-shrinkflation-001/research.md",
+        "repo:productions/cost-culture/cc-shrinkflation-001/sources.csv"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-12-02T22-32-21-214Z-b8ae50",
+      "started_at": "2026-12-02T22:32:21.214Z",
+      "ended_at": "2026-12-02T22:33:42.515Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/outline.md",
+        "repo:productions/cost-culture/cc-shrinkflation-001/script.v1.md",
+        "repo:productions/cost-culture/cc-shrinkflation-001/story-analysis.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-02T22-34-00-529Z-c8d526",
+      "started_at": "2026-12-02T22:34:00.530Z",
+      "ended_at": "2026-12-02T22:35:09.882Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-02T22-35-16-037Z-a93403",
+      "started_at": "2026-12-02T22:35:16.037Z",
+      "ended_at": "2026-12-02T22:36:14.162Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "scriptwriter",
+      "snapshot_id": "2026-12-02T22-36-20-498Z-b04b95",
+      "started_at": "2026-12-02T22:36:20.498Z",
+      "ended_at": "2026-12-02T22:37:38.661Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/CHANGELOG.md",
+        "repo:productions/cost-culture/cc-shrinkflation-001/script.v2.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-02T22-37-49-460Z-fdabcc",
+      "started_at": "2026-12-02T22:37:49.460Z",
+      "ended_at": "2026-12-02T22:38:31.175Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-02T22-38-37-346Z-987aa1",
+      "started_at": "2026-12-02T22:38:37.347Z",
+      "ended_at": "2026-12-02T22:39:59.428Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/review-viewer.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "creative-director",
+      "snapshot_id": "2026-12-02T22-41-30-545Z-47ac4d",
+      "started_at": "2026-12-02T22:41:30.545Z",
+      "ended_at": "2026-12-02T22:47:27.050Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/director-notes.md",
+        "repo:productions/cost-culture/cc-shrinkflation-001/motion-intents.json",
+        "repo:productions/cost-culture/cc-shrinkflation-001/shot-list.csv",
+        "repo:productions/cost-culture/cc-shrinkflation-001/storyboard.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "script-doctor",
+      "snapshot_id": "2026-12-03T09-12-09-467Z-5d98de",
+      "started_at": "2026-12-03T09:12:09.468Z",
+      "ended_at": "2026-12-03T09:13:50.825Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/review-script-doctor.md"
+      ],
+      "violations": []
+    },
+    {
+      "agent": "viewer-critic",
+      "snapshot_id": "2026-12-03T09-13-51-398Z-32bfca",
+      "started_at": "2026-12-03T09:13:51.399Z",
+      "ended_at": "2026-12-03T09:15:28.958Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/cost-culture/cc-shrinkflation-001/review-viewer.md"
+      ],
+      "violations": []
+    }
+  ],
+  "script_revisions": [
+    {
+      "at": "2026-12-03T09:12:08.632Z",
+      "from_stage": 14,
+      "minimum_version": 3,
+      "gates": {
+        "G2": {
+          "gate": "G2",
+          "approved_at": "2026-12-02T22:41:12.048Z",
+          "approved_by": "user",
+          "recorded_by": "EP",
+          "files": {
+            "script.v2.md": "107afddf1ddf51fb624d4581c80baf7ba242205416d7ec112af43d7c5a943e87",
+            "review-script-doctor.md": "6e67ff003993843f3577ea1b189f93060e570efbb04f4dce576018e701ca3811",
+            "review-viewer.md": "1aa4aec612542ef96257d1dfd87d03dc7c07fd90b4f0658dac984be948561036",
+            "script-review.md": "c79b7c908bc0ddf11a06800f39b5ee751b830b5b68de414e6f1d7cf751bc4fa8"
+          }
+        },
+        "G3": {
+          "gate": "G3",
+          "approved_at": "2026-12-02T22:52:07.418Z",
+          "approved_by": "user",
+          "recorded_by": "EP",
+          "files": {
+            "words.json": "97eb624b6a5dee93e5d598e7c03f87a9ce71ff6ed47eb935e1b562d3b2366fa2",
+            "transcript.md": "c7e8310979324af0add647ae830e5d47d1f9ab81ca352cf41ed20e773fd403b5",
+            "narration-deviations.md": "0ef376d2242dfceb5c7fe716fbc7b5cf80ca591b4dfadd38515f32ac0010fb7e",
+            "media:audio/raw/cc-shrinkflation-001-script.v2-elevenlabs.wav": "341978dd055ed3c066d66c4c479ae728540b2154483ca53ffaa2c699d6abe335"
+          }
+        }
+      },
+      "recording_sha256": "341978dd055ed3c066d66c4c479ae728540b2154483ca53ffaa2c699d6abe335"
+    }
+  ]
+}

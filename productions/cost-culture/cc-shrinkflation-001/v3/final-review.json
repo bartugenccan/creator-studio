@@ -1,0 +1,12 @@
+{
+  "verdict": "revise",
+  "issues": [
+    "~3.7 s (S01→S02): hard-edged sharper rectangle of the aisle plane and an empty black strip under the rail read as a compositing seam in a still (criterion 6)",
+    "~9.3 s (S03): odometer shows '4⁹0 g' with a partial glyph below the band baseline on the hero number (criterion 6)",
+    "~18.6 s (S05 entry): large blurred beige panel over the left third and fully soft freezer; 'Representative photo' chip floats alone in the blur (criterion 6)",
+    "~27.9–29.8 s (S07): carriers P1/T1 very small in the lower-left quarter and the ruler tick splits G1 so it reads as '+', losing the gap link (criterion 6, open from review-3)",
+    "~30.5–33.2 s (S08): headline, two half labels, stamp, sources and two credits within ~2.6 s; reading-time risk",
+    "~0–16 s (S01–S04): locked identical shelf layout with a flat vector pack and bar chart over a blurred photo; closest to the rejected infographic / animated-post feel and below the proto-ref / CC-009 V4 bar (criterion 1, borderline; criterion 9 gap: no moving real footage, n7 slot still temp)",
+    "Records: asset-manifest lists n6 as a used procedural placeholder in S04 while assets.md/scenes.json say n6 is unused; temporary slots n5, n6, n7 still open; author spelling Çakir/Çakır unverified"
+  ]
+}

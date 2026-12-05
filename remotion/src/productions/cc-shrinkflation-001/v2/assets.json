@@ -1,0 +1,35 @@
+{
+  "_doc": "CC-021 v2 replaceable props (composition defaultProps; override with --props). Code-only render: no external file is selected (assets.selection.json = {selected: []}). Every entry is own material (temp:false) drawn in code while src is null. A non-null src is resolved with staticFile() against the render public dir. Coordinates are SOURCE pixels of the entry (pack 380x520, tag 320x210, grounds 1080x1920). 'place'/'centre' on pack and tag are the canonical screen positions (art-direction.md section 4). Details: productions/cost-culture/cc-shrinkflation-001/v2/assets.md",
+  "pack": {
+    "src": null,
+    "w": 380,
+    "h": 520,
+    "temp": false,
+    "anchors": {
+      "place": { "x": 311, "y": 560 },
+      "centre": { "x": 190, "y": 260 },
+      "q1": { "x": 28, "y": 400, "w": 324, "h": 80 },
+      "emblem": { "x": 190, "y": 200, "r": 90 },
+      "topRight": { "x": 380, "y": 0 },
+      "base": 520
+    }
+  },
+  "tag": {
+    "src": null,
+    "w": 320,
+    "h": 210,
+    "temp": false,
+    "anchors": {
+      "centre": { "x": 760, "y": 575 },
+      "rot": -4,
+      "hole": { "x": 28, "y": 105, "r": 10 },
+      "face": { "x": 168, "y": 115 }
+    }
+  },
+  "groundActI": { "src": null, "w": 1080, "h": 1920, "temp": false, "anchors": null },
+  "groundActII": { "src": null, "w": 1080, "h": 1920, "temp": false, "anchors": null },
+  "groundS07": { "src": null, "w": 1080, "h": 1920, "temp": false, "anchors": null },
+  "groundS08Us": { "src": null, "w": 1080, "h": 1920, "temp": false, "anchors": null },
+  "groundS08Uk": { "src": null, "w": 1080, "h": 1920, "temp": false, "anchors": null },
+  "groundS09": { "src": null, "w": 1080, "h": 1920, "temp": false, "anchors": null }
+}

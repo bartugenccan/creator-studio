@@ -1,0 +1,158 @@
+{
+  "aisle": {
+    "src": "assets/n3-grocery-aisle-harris-teeter-fe.jpg",
+    "w": 4032,
+    "h": 3024,
+    "temp": false,
+    "anchors": {
+      "crop": { "x": 1166, "y": 0, "w": 1701, "h": 3024 },
+      "vanishing": { "x": 2016, "y": 1572 },
+      "blur": 14
+    }
+  },
+  "aisleWall": {
+    "src": "assets/n3-grocery-aisle-harris-teeter-fe.jpg",
+    "w": 4032,
+    "h": 3024,
+    "temp": false,
+    "anchors": {
+      "crop": { "x": 2650, "y": 600, "w": 1382, "h": 2368 },
+      "focus": { "x": 3480, "y": 1500 },
+      "blur": 16,
+      "saturate": 0.7,
+      "placeX": -40.55,
+      "parallaxX": 40
+    }
+  },
+  "aisleTight": {
+    "src": "assets/n3-grocery-aisle-harris-teeter-fe.jpg",
+    "w": 4032,
+    "h": 3024,
+    "temp": false,
+    "anchors": {
+      "crop": { "x": 800, "y": 504, "w": 1418, "h": 2520 },
+      "focus": { "x": 1964, "y": 1660 },
+      "blur": 14,
+      "blurRack": 16
+    }
+  },
+  "rail": {
+    "src": "assets/n4-ice-cream-displayed-at-a-super.jpg",
+    "w": 6000,
+    "h": 4000,
+    "temp": false,
+    "anchors": {
+      "quad": [
+        { "x": 1700, "y": 2498 },
+        { "x": 4900, "y": 2601 },
+        { "x": 4892, "y": 2861 },
+        { "x": 1692, "y": 2758 }
+      ],
+      "crop": { "x": 1695, "y": 2549.5, "w": 3202, "h": 260 },
+      "rotateDeg": -1.844,
+      "sharpSrc": 60,
+      "labelBlur": 12,
+      "labelInk": 0.3
+    }
+  },
+  "freezer": {
+    "src": "assets/n4-ice-cream-displayed-at-a-super.jpg",
+    "w": 6000,
+    "h": 4000,
+    "temp": false,
+    "anchors": {
+      "crop": { "x": 150, "y": 0, "w": 2250, "h": 4000 },
+      "focus": { "x": 1500, "y": 1800 },
+      "framePolygon": [
+        { "x": 150, "y": 0 },
+        { "x": 560, "y": 0 },
+        { "x": 990, "y": 4000 },
+        { "x": 150, "y": 4000 }
+      ],
+      "tubBlur": 28,
+      "tubBlurFloor": 14,
+      "frameBlurRack": 16,
+      "frameFeather": 8,
+      "railPolygon": [
+        { "x": 795, "y": 2445 },
+        { "x": 2400, "y": 2496 },
+        { "x": 2400, "y": 2536 },
+        { "x": 795, "y": 2485 }
+      ],
+      "railBlur": 8,
+      "driftOrigin": { "x": 540, "y": 1186 }
+    }
+  },
+  "bls": {
+    "src": "assets/n2-postal-square-building.jpg",
+    "w": 3181,
+    "h": 1441,
+    "temp": false,
+    "anchors": {
+      "panStart": { "x": 0, "y": 0, "w": 1153, "h": 1441 },
+      "panEnd": { "x": 280, "y": 0, "w": 1153, "h": 1441 },
+      "splitCrop": { "x": 856, "y": 0, "w": 576, "h": 1441 },
+      "entrance": { "x": 1205, "y": 985 },
+      "bannerFreeXMax": 1433,
+      "saturate": 0.75,
+      "roofline": [
+        { "x": 0, "y": 960 },
+        { "x": 64, "y": 915 },
+        { "x": 1137, "y": 366 },
+        { "x": 1479, "y": 159 },
+        { "x": 2258, "y": 238 },
+        { "x": 3021, "y": 302 },
+        { "x": 3181, "y": 302 }
+      ]
+    }
+  },
+  "ons": {
+    "src": "assets/n1-office-of-national-statistics.jpg",
+    "w": 5179,
+    "h": 3451,
+    "temp": false,
+    "anchors": {
+      "crop": { "x": 560, "y": 640, "w": 640, "h": 1600 },
+      "tower": { "x": 945, "y": 893, "w": 260, "h": 700 },
+      "brushFromY": 1813,
+      "brushDim": 0.85
+    }
+  },
+  "n5": {
+    "src": null,
+    "w": 4032,
+    "h": 3024,
+    "temp": true,
+    "anchors": {
+      "quad": [
+        { "x": 0, "y": 1300 },
+        { "x": 4032, "y": 1300 },
+        { "x": 4032, "y": 1560 },
+        { "x": 0, "y": 1560 }
+      ],
+      "crop": { "x": 0, "y": 1300, "w": 4032, "h": 260 },
+      "rotateDeg": 0,
+      "sharpSrc": 60,
+      "labelBlur": 12,
+      "labelInk": 0.3
+    }
+  },
+  "n6": {
+    "src": null,
+    "w": 1920,
+    "h": 1080,
+    "temp": true,
+    "anchors": {}
+  },
+  "n7": {
+    "src": null,
+    "w": 1920,
+    "h": 1080,
+    "temp": true,
+    "anchors": {
+      "crop": { "x": 656, "y": 0, "w": 608, "h": 1080 },
+      "startFromSeconds": 0,
+      "blur": 14
+    }
+  }
+}

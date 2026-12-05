@@ -1,0 +1,88 @@
+{
+  "production": "cc-shrinkflation-001",
+  "version": "v3",
+  "round": 3,
+  "verdict": "pass",
+  "publishable": false,
+  "frames_reviewed": [60, 112, 232, 300, 345, 492, 600, 676, 770, 792, 867, 900, 905, 985, 1040, 1054],
+  "context_note": "These stills match the round-3 build. The round-2 high issue is fixed: the S07 n2 pan (f867, f900, f905) and the S08 left half (f985) show no 'National Postal Museum' banner, bracket or inscription. The round-2 medium issues are fixed too: S07 carriers stand on a paper plinth, the S08 Sources chip clears T1 and P1 is dropped, S05 racks onto a sharp bare rail edge with the PRICE chip sitting on it, and the S03 wall drifts sideways. No high issue remains. The open items are medium or low. A pass here is a creative-review pass only: rights are PENDING RIGHTS REVIEW, gates are untouched, and publishable stays false.",
+  "issues": [
+    {
+      "frame": "867, 900, 905 (S07, f815-914)",
+      "severity": "medium",
+      "route": "art",
+      "problem": "In S07 the 'record' beat is carried by very small objects. P1 is 110x158 and T1 is 120x66, both in the lower-left quarter at y 1142-1300. The 4 px ruler tick and its 16x76 paper backing land straight across the 40x16 lime G1, so at phone size G1 reads as two lime stubs either side of a white bar (a '+'), not as the gap being recorded. The real facade dominates the frame, which is right, but the drawn verdict object is close to criterion 6's 'small element' and loses the connection to S03/S06's G1 block.",
+      "change": "Keep G1 readable as one solid block. Either land the tick just to the right of G1 (tick x = G1 right edge + 6 px, spanning G1's height) so it measures the gap instead of covering it, or put the tick on top of G1 as a 2 px ink keyline along its top edge. Optionally scale both carriers by 1.4 about their base centre on the plinth (P1 ≈ 154x221, T1 ≈ 168x92, bottoms still at y 1300) and keep them left of x 520 so the pavilion stays clear.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "300 (S03)",
+      "severity": "low",
+      "route": "build",
+      "problem": "This is the round-2 low issue, still unchanged. Mid-roll, the odometer on P1's band shows '4⁰0' with a partial glyph under the baseline. The implementer argued that this is inherent to a rolling counter. In a still, though, it reads as a clipping glitch on the hero number.",
+      "change": "In carriers.tsx, set the digit cell height to exactly 1.0 × the font size, with overflow hidden, and roll the columns with a whole-cell offset, so a frame shows at most one partial neighbouring digit inside the cell and never below the band baseline. Alternatively, roll only the hundreds/tens columns together.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "600, 676 (S05)",
+      "severity": "low",
+      "route": "build",
+      "problem": "This is still open from round 2. The study chip reads 'Çakir' (dotted i). The research chain elsewhere spells it 'Çakır'. This is a fact check on a name, not an invented fact.",
+      "change": "The user or fact-checker should confirm the spelling in Journal of Retailing 90(1), 2014. If it is 'Çakır', set 'Study: Çakır & Balagtas, 2014' and check that IBM Plex Mono renders ı.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "867, 900, 905 (S07)",
+      "severity": "low",
+      "route": "art",
+      "problem": "Real street details sit under and next to the caption chips: a lit red traffic light (≈ x 885-1000, y 1380-1400) and an orange road sign (≈ x 380-420, y 1520-1540). They are not lime and they do not compete with G1, but at phone size the red light is the most saturated point in the lower band and pulls the eye to the right edge next to the caption. The art direction knows about them.",
+      "change": "Optional. Raise the ink band's top from y 1550 to y 1510 in S07 only, so the orange sign leaves the frame. Leave the traffic light alone: it is real evidence, so do not recolour it.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    },
+    {
+      "frame": "985 (S08, f914-997)",
+      "severity": "low",
+      "route": "edit",
+      "problem": "S08 still carries the headline, two half labels, the stamp, the Sources chip and two credit chips within about 2.6 s. Everything is inside the safe box and nothing overlaps, but there is a lot to read in that time.",
+      "change": "Optional. Fade the two photo credit chips in 10 f after the stamp lands (f 950 instead of with the wipe), so the eye goes headline → stamp → sources first.",
+      "need": "",
+      "queries": [],
+      "kind": ""
+    }
+  ],
+  "measured_findings": [
+    "Banner check (art-direction §7 S07 QC rule): the f905 still (pan end) shows no green banner or bracket pixel at the window's right edge. The right edge is the corner pavilion's plain stone with the relief medallion at about (895, 880) and the pedimented door at about (870, 1120), as specified. f867 and f900 are also banner-free. The S08 left half (f985) shows the same pavilion with no banner. The only green in S07 is a tiny street sign ('UNIT', about 20x8 px at (915, 1320)), which is not a lime competitor.",
+    "S07 carriers: the paper plinth is at y ≈1300-1316 across the full width. T1 (blank face, clip tab) and P1 stand on it at y 1300, and the ruler tick lands on G1 at f867 ('record' f870.6). A contact shadow is faintly visible on the plinth.",
+    "S08 layout: T1 is at about x 420-660, y 1200-1334, straddling the seam. The Sources chip is at y ≈1366-1400, a 32 px gap with no overlap. There is no P1. The stamp 'PRICE ↑' sits inside T1. The headline chip is x 72-459, two lines, with lime only on 'increase'. The 'UK · ONS adjusts too' chip ends at x ≈926, and the credit chips end at y ≈1496.",
+    "S05 plane C: a sharp, light rail edge is visible at y ≈1188-1215 under a 14 px-blurred tub plane, with no tag glyphs or digits inside it. 'PRICE ↑ · bigger reaction' sits on the rail, rotated about +1.8°, x ≈330-903. At f600 it is mid-landing at about 60% opacity (lands f609, 'higher' f612). At f676 it is fully landed with the 6 px lime underline on the rail edge, the single lime. 'SIZE ↓ · smaller reaction' is at y ≈1236-1306, x 72-621.",
+    "S03 wall parallax: comparing f232 → f300 → f345, the blurred red sign on the wall moves from x ≈450 to ≈455 to ≈465, consistent with a +40 px linear move over f251-378. The lip, carriers and strip stay fixed.",
+    "Lip QC (§7.0): at f60, f300, f770 and f1040, the top 6 output px of the lip show bare rail with no tub pixels. Real rail text ('SO DEL D/F CSH/M SALTL') is about 8 px and unreadable at phone size, and no real price digit is readable near $4.",
+    "Timing against the words.json cue frames in scenes.json and art-direction (30 fps): the bracket is closed at f112 ('price' f90.6). The odometer is mid-roll at f300 and settled at 360 with the '400 g → 360 g' chip at f345 ('360' f334.8). '−10% in the pack' and '≈ +11% per gram' are present at f492 ('11' f442.8). 'SIZE ↓' is present at f676 ('smaller' f652.8). 'easier sell' is present at f770 ('easier' f757.8). '↑' is on T1 and G1 is ash at f792 ('higher' f788.4). 'Size change recorded' and the tick are on G1 at f867 ('record' f870.6). The headline and stamp are present at f985 ('price' f943.2). The serif payoff is present at f1040/f1054. No late number or label in the samples. The S01 settle (f0-36), the #7 drop (f131-145), the #36f entry (f511-529), #16 (f815-830), the #18 wipe (f920-938) and the S09 pulse (f1022-1027) fall between samples and are unverified.",
+    "Ratio honesty: at f345, row A's paper ends at ≈732 and G1 spans ≈732-800 (68 px, 0.10 W). At f492 (after the 1.06 push), the ash gap is ≈725-797 and the lime per-gram extension ≈798-879, a ratio of about 1.11-1.12, which matches 0.111/0.100 within the read error. 400→360 g = −10% and 4/3.6 − 1 = +11.1%.",
+    "Safe box x 72-930 / y 240-1500: the ILLUSTRATIVE chip is at x ≈653-930, y 248-293 on every frame that shows $4, 400 g, 360 g or ≈11% (S01-S04, S06, S09). All chips start at x ≥ 72 and end at x ≤ 930 and y ≤ 1496. The S09 serif chip is at x 72-770, y 400-520. 'easier sell' is at x 644-900, y 636-700, clearing P1's lid (y ≈742). After the S04 push, the bars' left edge sits at x ≈69 (a graphic, not text). No clipped or overlapping text was found.",
+    "Asset presence and identity: n3 (Harris Teeter aisle) is in S01 and S09 (wide), S02-S04 (freezer wall) and S06 (low-left camera with shoppers). The n4 rail lip is in S01-S04, S06 and S09, and n4 is the full frame in S05 (ice-cream tubs, brands illegible). n2 (Postal Square Building) is in the S07 pan and the S08 left half. n1 (red-brick ONS Newport) is the S08 right half. All match inventory acquired_assets. n5, n6 and both n7 files are correctly unused. No temp or placeholder material is on screen.",
+    "Claims on screen: $4 / 400 g / 360 g / −10% / ≈ +11% are always labelled ILLUSTRATIVE. 'Chicago bulk ice cream · 1998–2007' and the study chip are scoped, and the photo is labelled 'Representative photo'. 'Size change recorded', 'Counted as a price increase', 'UK · ONS adjusts too' and 'Sources: BLS 2023 · ONS 2019' match the ledger as reviewed in round 2. The caption 'Postal Square Building, Washington DC · 2008' is dated and does not say 'HQ'. No unsourced number was found. The author spelling is still open (low).",
+    "Text length: the longest chip is the S07 caption (44 characters, within the ≤46 rule). Credits are mono, about 30 px, ash on ink: low contrast but legible."
+  ],
+  "creative_observation": [
+    "Criterion 1 (slide / Ken Burns): not hit. Every photo works with a second plane: the lip, carriers and strip on n3; planes A/B/C with a rack focus on n4; the sky/building planes, the plinth and the carriers on n2; and the hard split on n1/n2.",
+    "Criterion 2 (single movement language): not hit. The cut uses a settle, a world drop (#7), a lateral wall drift, true-scale bar events, an isolating push, a shape-mask entry (#36f), a rack focus, a type collision (#36b), a zoom-through plus documentary pan (#16), a hard split (#18), hard cuts and a pull-back.",
+    "Criterion 3 (decorative transition): not hit. Each transition is motivated: the shop drops away to one shelf on 'Picture', the G1 gap opens onto the freezer where the study lives, the tag's paper becomes the record building's facade, and the two offices split on the verdict.",
+    "Criterion 4 (concept only in a text card): not hit. The loss, the per-gram asymmetry, the 'easier sell' collision and the bookend are all staged as objects on the real shelf. In S05 the reaction chip is now anchored to the real rail, so the study beat no longer floats.",
+    "Criterion 5 (sync): no late number or label in the sampled frames.",
+    "Criterion 6 (composition): no hit. Each sampled frame has one lime focus: the bracket, G1, the per-gram extension, the rail underline, the ↑ fill, 'increase' and G1 in S09. The museum banners are gone. Lime is never text on paper (the ↑ is an ink glyph on a lime fill). The weakest frame is S07, where the drawn carriers are small and the tick covers G1 (medium, art).",
+    "Criterion 7 (honesty): not hit. Ratios are exact. The evidence photos are cropped, graded and blurred only, with a global grade on n2 and no selective recolour. ILLUSTRATIVE is on every example frame, and no real branded pack sits by the $4 tag. S07 no longer names a louder institution than BLS.",
+    "Criterion 8 (CC-009 template copy): not hit. A clipped shelf tag, a generic tub, an ink data strip and offices are not CC-009's hanging tags, paper sheet, stamp-on-paper and crowd. The order follows this story's argument.",
+    "Criterion 9 ('cinematic' as texture): not hit. The piece is bright daylight on real places, with depth from planes and focus, not darkness or grain. Against proto-ref and CC-009 V4, the remaining gap is the hero: those have a sharp real hero object, and here P1 is a flat vector pack, a deliberate choice to avoid false product identity. About 22 s still share one shelf layout. The S03 wall drift helps but is subtle. This does not hit the criterion, but it is the most likely reason a viewer would find the piece less rich than V4.",
+    "Strengths to keep: the S01/S09 bookend, where only 360 g and the lime gap change; the true-scale S03/S04 asymmetry; the S05 reaction chip on the real rail; the S06 collision; the banner-free S07 pan that ends on the pavilion and carries into S08 continuously; and the clean S08 verdict."
+  ],
+  "method_note": "judged from frame strips, not watched at normal speed; audio not listened to"
+}

@@ -1,0 +1,142 @@
+{
+  "production": "cc-shrinkflation-001",
+  "version": "v2",
+  "round": 1,
+  "verdict": "revise",
+  "publishable": false,
+  "stills_reviewed": [100, 240, 380, 470, 560, 700, 730, 744, 745, 805, 900, 975, 1030, 1150, 1245, 1285],
+  "issues": [
+    {
+      "frame": "240, 900, 975 (S02, S08); the whole cut",
+      "severity": "high",
+      "route": "acquisition",
+      "problem": "The plan lists n1 (ONS site photo) and n3 (BLS photo) as 'required, no stand-in' for S02 and S08. Neither was acquired, because Commons returned HTTP 429. inventory.json acquired_assets is [] and there is no assets sheet. So the factual acts (I: the ONS sample; III: the BLS and ONS record) carry no real material at all, and every frame is flat code-drawn vector graphics on ink or paper. That is exactly the dominant visual language the user rejected (cc-not-instagram-post, cc-real-material-first, cc-cinematic-is-not-dark-grain). Next to proto-ref and CC-009 V4, which are built on real photographed objects and places, the cut reads as an animated post. The art director also flags this as the biggest risk (art-direction.md section 11).",
+      "change": "Retry acquisition of the exact Commons files named in plan.md ('EP acquisition retry'). Then swap the replaceable grounds without changing camera or timing. ground.actI/S02: the ONS photo sliced into 3 planes under the existing lateral truck, with the own shelf silhouettes kept as the foreground plane. ground.s08.us: the BLS Postal Square photo, captioned as a dated 2008 historical site and never as the current HQ. ground.s08.uk: the ONS photo (an n1 recrop). Use the captions from file metadata only, and mark the rights PENDING RIGHTS REVIEW.",
+      "need": "n1",
+      "queries": [
+        "Office for National Statistics Government Buildings Newport Wikimedia Commons",
+        "ONS Newport Cardiff Road building photo",
+        "Office for National Statistics building exterior"
+      ],
+      "kind": "photo"
+    },
+    {
+      "frame": "900, 975 (S08)",
+      "severity": "high",
+      "route": "acquisition",
+      "problem": "n3 (BLS institutional photo) is missing, and the plan lists it as required with no stand-in. S08's US half is a ruler, an outline 'US' and a blank mini pack on ink. The institution has no real presence on screen.",
+      "change": "Acquire the exact Commons Postal Square file referenced in plan.md (2008, historical BLS site per bls.gov building history). Place it as ground.s08.us behind the existing upward ruler pan, using plane separation (building edge as the mid plane, ≤3% scale difference). The caption from metadata must carry the date and must not say 'current HQ'.",
+      "need": "n3",
+      "queries": [
+        "Postal Square Building Washington DC 2008 Wikimedia Commons",
+        "Bureau of Labor Statistics Postal Square building",
+        "Postal Square Building Massachusetts Avenue exterior"
+      ],
+      "kind": "photo"
+    },
+    {
+      "frame": "805 (S07)",
+      "severity": "high",
+      "route": "art",
+      "problem": "Criterion 4: the act's main idea ('official statistics treat that as a price rise') exists only as a text card. On a flat paper ground there is 'A PRICE' plus 'RISE' on a lime band and nothing else. The carriers (P1, T1) leave the frame, so the verdict is not staged on the object that the whole film builds up.",
+      "change": "Keep P1 and T1 in their canonical position on the paper bench through S07. Let the zoom-through lime extension resolve into the band as now, but set 'A PRICE RISE' as a back-plane headline BEHIND P1 (the pack occludes part of the letters, as in V4's title-behind-subject). Then on 'price rise' stamp a small ink 'counted as' mark onto T1's face. Keep the single lime (the band). If n4 (official CPI page) is ever acquired, it replaces the paper ground under the same layout.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    },
+    {
+      "frame": "805 (S07)",
+      "severity": "medium",
+      "route": "build",
+      "problem": "Sync: 'A PRICE' lands at f760 (cue 'treat' −3) and 'RISE' at f772 (cue 'that' −3). The spoken words are 'price' at 26.36 s (f791) and 'rise' at 26.60 s (f798), so the headline arrives 31 and 26 frames early (≈0.9 s). This conflicts with plan.md risk 5 ('headline on \"price rise\" 26.36 s') and the house 2–4 frame lead.",
+      "change": "In Record.tsx, set 'A PRICE' to cue(W.price3=58)+LEAD (f788) and 'RISE' to cue(rise=59)+LEAD (f795). To keep RISE readable, delay the hard cut to S08 into the long 'America's' word (27.02–28.10 s): S08_IN = 820 instead of 811, and shift 'US · BLS' to enter at 820. That gives the full headline ≈25 f of hold.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    },
+    {
+      "frame": "380, 700, 975, 1030",
+      "severity": "medium",
+      "route": "build",
+      "problem": "The tag's hanging string (x≈613–627 full and x≈780 in the mini UK carrier) cuts through top-band text. It crosses the period of 'held.' (f380), the middle of '$1.11' in the counter (f700/730), the word 'adjustment' (f975) and 'inflation' (f1030). This is a visible collision at phone size.",
+      "change": "In draw.tsx, start the string at y ≥ 440 (below the top band) with a 40 px gradient fade-in at its top end, so it never overlaps the 240–420 text band. For the scaled S08 carriers, do the same in local space, or hide the string entirely in S08.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    },
+    {
+      "frame": "900, 975 (S08)",
+      "severity": "medium",
+      "route": "build",
+      "problem": "The source strip at y≈1420 is overdrawn by the rulers. The US ruler (x 456–520) cuts 'C2' at f900, and at f975 both rulers plus the 2 px seam run through 'ONS 2019'. After the wipe the strip is also rendered twice (grey on ink, ink on paper), so the source line changes colour mid-word.",
+      "change": "Render one combined strip after the wipe as a top-most layer with its own ink/paper backing chip (or a paper plate 72–930 × 1400–1475), above the rulers and seam. Alternatively, stop the rulers at y 1380 with a 40 px fade.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    },
+    {
+      "frame": "975 (S08)",
+      "severity": "medium",
+      "route": "art",
+      "problem": "Criterion 4 (partial): the 'two countries, two methods' idea is only typographic. The two mini packs are identical and blank, and nothing in the frame shows what 'adjusts for size' or 'quality adjustment' does to the pack. The art direction itself calls this the weakest scene.",
+      "change": "Make the method act on the carrier. In each half, the ruler's highlighted tick slides to the mini P1's Q1 band on the method word and the tag face shows a small ink 'price ÷ size' (C2 wording; C5 = weight/volume/size adjustment). No new numbers. Keep the scene lime-free as planned.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    },
+    {
+      "frame": "100, 380, 470, 1030, 1150, 1245",
+      "severity": "medium",
+      "route": "art",
+      "problem": "Criterion 8 (template): T1 is a paper tag hung on a string from the frame top, and Act IV pulls back to a grid of many with one lime item. That is CC-009's hanging tag and its 'being chosen' tag-grid ending, in the same order. For shrinkflation, the narrative object is a shelf price, so the hanging string has no story reason (and causes the text collisions above).",
+      "change": "Re-anchor T1 as a shelf-edge price label clipped to the shelf lip in Act I (it then lies flat beside P1 on the bench in Act II). Drop the string. Keep the dot grid in S09 (motivated by 'averages many prices'), but build it from tiny shelf rows rather than an abstract square grid, so it doesn't mirror CC-009's tag wall.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    },
+    {
+      "frame": "100, 470, 1030, 1245",
+      "severity": "low",
+      "route": "art",
+      "problem": "The bottom band (y 1150–1500) is empty in S01, S04, S09 (before the grid) and S10, so these frames weigh to the top half at phone size. The 'STILL' back-plane word in S04 is almost fully covered by P1 and reads as 'S L'.",
+      "change": "In S01/S04/S10, place the shelf lip or bench edge plus a cast shadow lower (y≈1180–1260) to ground the hero. Move 'STILL' up to y≈440–560 so it reads above the pack, or drop it.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    },
+    {
+      "frame": "700, 730",
+      "severity": "low",
+      "route": "build",
+      "problem": "The #36l isolation hole edge is visible as a faint rectangle starting at x≈38, outside the 72 px safe line. The bars themselves start at x 80 (inside).",
+      "change": "Clip the scrim hole to x 72–930, or feather its edge by 24 px so it does not read as a box.",
+      "need": null,
+      "queries": [],
+      "kind": null
+    }
+  ],
+  "measured_findings": [
+    "Asset presence: /review/inventory.json acquired_assets = [], assets_sheet = null, /review/assets-sheet.jpg does not exist; assets.selection.json = {\"selected\": []}. plan.md marks n1 and n3 'required, no stand-in'. Both are missing, and no real photo or footage appears in any still.",
+    "No non-evidentiary placeholders are on screen; every element is own code-drawn material (no temp assets to report).",
+    "Duration: 1313 frames @30 fps = 43.77 s (≤ 50 s). The CCShortClose signature is present at f1285.",
+    "Cue timing vs words.json (landing frame vs word frame): '2015–2017' f187 vs '2015' f190 ✓; rail cursor reaches x≈906 at f226 = '2017' ✓ (still f240); 'usually' lime f338 vs f341 ✓; '$4' f445 vs f448 ✓; 360 g lands f531 vs '360.' f533 ✓ (still f560); '−10% product' f581 vs '10' f584 ✓; '≈ $1.11' / '+11%' f682 vs '11' f685 ✓ (still f700); 'A PRICE' f760 vs 'price' f791 ✗ (31 f early); 'RISE' f772 vs 'rise.' f798 ✗ (26 f early); 'UK · ONS' f932 on 'through' (wipe on 'Britain's' f920) ✓; 'One pack ≠ inflation' f1012 vs f1015 ✓; caption f1076 vs 'headline' f1079 ✓; '$', '÷', 'g' f1199/1204/1224 vs f1202/1207/1227 ✓ (from cues.ts and art-direction; only the end state is visible in still f1245).",
+    "Ratio honesty, measured on still f700: Q-bar ink 80→756 (676 px) + gap 756→828 (72 px) gives 676/748 = 0.904 ≈ 0.90 ✓. P-bar 80→828 (748 px) + lime 828→912 (84 px) gives 832/748 = 1.112 ≈ 1.111 ✓. Both bars share one scale, and the gap (72) is visibly smaller than the extension (84) ✓.",
+    "Claim check: '2015–2017' and 'UK · ONS SAMPLE' match C1; '400 g → 360 g', '$4', '$1.00 → ≈ $1.11 / 100 g', '−10% product', '≈ +11% per gram' match C4 (approximations carry ≈); 'A PRICE RISE' is sourced C2/C5; 'adjusts for size' matches C2; 'quality adjustment' matches C5; 'The headline rate averages many prices' uses 'many', not 'thousands' (C7 limitation respected) and is marked MY READ; '$ ÷ g' matches C10 with no shelf-label claim. No unsourced number was found.",
+    "The ILLUSTRATIVE label is visible on every still showing example figures (f100, f470, f560, f700, f730). The S03, S08, S09 and S10 tags and Q1 bands are blank ✓. P1's outline is identical across stills (no exterior shrinking) ✓.",
+    "Safe box (x 72–930, y 240–1500): all text is inside. ILLUSTRATIVE right edge ≈928; T1 right edge ≈926; counter line ends ≈902; the +11% chip right edge 912. Decorative elements outside: tag string from y 0; S08 rulers run to y 1920; the f700 scrim-hole edge sits at x≈38.",
+    "Overlaps: the tag string crosses top-band text at f380 ('held.'), f700/730 ('$1.11'), f975 ('adjustment') and f1030 ('inflation'). The rulers and seam cross the source strip at f900 ('C2') and f975 ('ONS 2019').",
+    "Lime count per still: one lime focus in every still checked (f100 Q1 text; f240 rail cursor; f380 'usually'; f560 gap; f700 extension+chip as one shape; f805 band; f1150 dot; f1245 ÷ chip). There is no lime text or line on paper ✓. f744–f745 are full-frame lime by design (zoom-through continuity)."
+  ],
+  "creative_observation": [
+    "Criterion 1 (slide / Ken Burns): not applicable as such, because no photo exists. The underlying risk it guards against is worse here: no real material at all.",
+    "Criterion 2 (single movement language): from the stills and code, the cut varies its movement: locked macro, lateral truck, ground drop (#7), isolating push, zoom-through (#16), tilt, hard split wipe (#18), pull-back/push-in arc. No hit.",
+    "Criterion 3 (decorative transition): the transitions are object-motivated (pack stays while the world drops; lime extension becomes the RISE band; dot becomes the pack). No hit, judged from end-state stills only.",
+    "Criterion 4 (concept only as text card): HIT in S07. 'A PRICE RISE' is a headline card with no carrier on screen. It is partial in S08, where two identical blank mini packs and text carry 'two methods'.",
+    "Criterion 5 (sync break): numbers land on their words. The S07 headline lands ≈0.9 s early, before 'price rise' (medium, not late).",
+    "Criterion 6 (composition): one lime per frame and nothing outside the safe area. There are repeated string/text collisions, and the bottom band is empty in S01/S04/S09/S10, which weights those frames upward (medium/low).",
+    "Criterion 7 (honesty): passes. Bars respect 0.90 and 1.111 on one scale, the ILLUSTRATIVE label is present, the pack outline never changes, and there is no fake document or seal.",
+    "Criterion 8 (template copy): partial hit. The string-hung paper tag and the ending 'one highlighted item in a wall of many' repeat CC-009's objects and order. The grid has a narrative reason; the hanging string does not.",
+    "Criterion 9 ('cinematic' as texture): HIT together with the material issue. Without real material, the 'cinematic' read rests on ink grounds, grain/vignette and premium type around a flat vector pack. Next to proto-ref and V4 (real watch, real storefront, real plane separation), this reads as the rejected 'animated Instagram post'. Craft is good: clean hierarchy, honest ratio graphic, strong S05–S06 reveal. But it does not replace the required n1/n3 material."
+  ],
+  "method_note": "judged from frame strips, not watched at normal speed; audio not listened to"
+}

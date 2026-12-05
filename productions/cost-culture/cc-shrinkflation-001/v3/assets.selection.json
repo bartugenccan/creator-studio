@@ -1,0 +1,196 @@
+{
+  "production": "cc-shrinkflation-001",
+  "version": "v3",
+  "revision": "art direction round 3 (after review-2.json): n2 S07/S08 re-windowed banner-free, n2 saturate 0.75, S05 plane C rail landing, S03 wall widened for lateral parallax",
+  "rights_note": "Every file stays PENDING RIGHTS REVIEW. Nothing here is verified. Anchors are source pixels of the originals in /review/assets/<name>, measured on downsampled views (n4 x3.00, n3 x2.02, n2 x1.59; tolerance about ±12 px).",
+  "selected": [
+    {
+      "name": "n3-grocery-aisle-harris-teeter-fe.jpg",
+      "scene": "S01",
+      "also_scenes": ["S09"],
+      "file": "assets/n3-grocery-aisle-harris-teeter-fe.jpg",
+      "temp": false,
+      "treatment": "plane separation: back plane of the hook/bookend composite. 9:16 slice, Gaussian defocus 14 px at output scale (Chobani/pack text and the shoppers' backs unreadable), retail grade. Foreground planes: n4 rail lip + own T1/P1 (+ data strip in S09). S01 opening event: back plane 1.07 -> 1.00 while lip/carriers go 1.10 -> 1.00 (f0-36, camera origin T1 centre; plane difference <=3%). S09: camera 1.06 -> 1.00, back plane 1.04 -> 1.00.",
+      "crop": [1166, 0, 1701, 3024],
+      "output_scale": 0.635,
+      "anchors": {
+        "focus": [2016, 1572],
+        "vanishing_point": [2016, 1572],
+        "subject_center": [2016, 1500],
+        "label_free_top": [1166, 378, 1701, 283],
+        "people_backs_region": [1740, 1390, 460, 540]
+      },
+      "credit": "Photo: Pokemonprime · CC BY 4.0 (on screen in S06 inside the data strip; full attribution in description)",
+      "attribution": "Grocery Aisle, Harris Teeter, Fernandina Beach, Florida.jpg · by Pokemonprime · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Grocery_Aisle,_Harris_Teeter,_Fernandina_Beach,_Florida.jpg"
+    },
+    {
+      "name": "n3-grocery-aisle-harris-teeter-fe.jpg",
+      "scene": "S02",
+      "also_scenes": ["S03", "S04"],
+      "file": "assets/n3-grocery-aisle-harris-teeter-fe.jpg",
+      "temp": false,
+      "treatment": "plane separation: the real freezer wall of the same aisle (glass doors, door handles, tub rows) is revealed behind the unmoved lip and carriers by the #7 drop on 'Picture' and stays the world for the whole worked example (no paper bench). Blur 16 px (Chobani packs sit in the lower right of this crop), retail grade with saturation 0.70 so the red 'SAVE NOW!' sign and the Igloo coolers stay quiet. Round 3: the crop is widened 50 src px to the left and placed at x -40.55, so S02 shows exactly the old view. In S03 (f251-378) the wall plane alone translates +40 px in x, linear, as lateral parallax with the foreground locked; it holds at +40 into S04. In the S04 isolating push it rides 1.00 -> 1.04 while the foreground goes 1.00 -> 1.06.",
+      "crop": [2650, 600, 1382, 2368],
+      "output_scale": 0.811,
+      "placement_x": -40.55,
+      "s03_translate_x": [0, 40],
+      "anchors": {
+        "focus": [3480, 1500],
+        "subject_center": [3400, 1500],
+        "door_handle_line_x": 3480,
+        "tub_rows": [3150, 900, 882, 2000],
+        "chobani_region": [3700, 2020, 332, 810],
+        "red_sign": [3200, 1100, 160, 110]
+      },
+      "credit": "Photo: Pokemonprime · CC BY 4.0 (same file; on screen in S06, full attribution in description)",
+      "attribution": "Grocery Aisle, Harris Teeter, Fernandina Beach, Florida.jpg · by Pokemonprime · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Grocery_Aisle,_Harris_Teeter,_Fernandina_Beach,_Florida.jpg"
+    },
+    {
+      "name": "n3-grocery-aisle-harris-teeter-fe.jpg",
+      "scene": "S06",
+      "file": "assets/n3-grocery-aisle-harris-teeter-fe.jpg",
+      "temp": false,
+      "treatment": "plane separation + rack focus: a lower, left-shifted camera on the same aisle (left freezer doors in perspective, the two shoppers, the floor), so the shot is new but the place is the same. Blur 14 px at the cut, rack focus to 16 px on 'brand' (cap; never more), so door verticals and the shoppers stay readable as a freezer aisle with buyers. Retail grade.",
+      "crop": [800, 504, 1418, 2520],
+      "output_scale": 0.7616,
+      "anchors": {
+        "focus": [1964, 1660],
+        "subject_center": [1964, 1660],
+        "shoppers": [1747, 1390, 434, 540],
+        "vanishing_point": [2016, 1572],
+        "left_door_run": [800, 1000, 950, 1100]
+      },
+      "credit": "Photo: Pokemonprime · CC BY 4.0",
+      "attribution": "Grocery Aisle, Harris Teeter, Fernandina Beach, Florida.jpg · by Pokemonprime · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Grocery_Aisle,_Harris_Teeter,_Fernandina_Beach,_Florida.jpg"
+    },
+    {
+      "name": "n4-ice-cream-displayed-at-a-super.jpg",
+      "scene": "S01",
+      "also_scenes": ["S02", "S03", "S04", "S06", "S09"],
+      "need_covered": "n5 (shelf lip), replaces rejected n5 file",
+      "file": "assets/n4-ice-cream-displayed-at-a-super.jpg",
+      "temp": false,
+      "treatment": "cut-out: a levelled strip of the real middle price rail whose TOP EDGE IS THE RAIL TOP LINE moved 20 src px down into the rail, so no tub packaging can be in the strip. Hard mask, no feather on the top edge: nothing above lip_quad's top line is ever drawn. Top 60 src px (bare rail front) stays sharp; everything below gets 12 px blur at output scale plus a 30% ink #141414 multiply, so the real shelf labels read as anonymous shapes. Desaturate -25%. 24 px soft ink shadow (35% -> 0) under the lip.",
+      "lip_quad": [[1700, 2498], [4900, 2601], [4892, 2861], [1692, 2758]],
+      "bounding_crop": [1692, 2498, 3208, 363],
+      "rotate_deg": -1.844,
+      "levelled_size": [3202, 260],
+      "output_scale": 0.3373,
+      "output_rect": [0, 1172, 1080, 88],
+      "anchors": {
+        "focus": [3300, 2560],
+        "rail_top_measured_left": [1710, 2478],
+        "rail_top_measured_right": [4890, 2580],
+        "sharp_band_height_src": 60,
+        "blur_band_from_src_offset": 60
+      },
+      "qc_rule": "On the first still, if any tub pixel shows in the top 6 output px of the lip, move both top corners DOWN in 6 src px steps (never up) and keep the height 260.",
+      "credit": "Photo: Nielsoncaetanosalmeron · CC BY 4.0 (on screen in S05; same file; full attribution in description)",
+      "attribution": "Ice cream displayed at a supermarket.jpg · by Nielsoncaetanosalmeron · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Ice_cream_displayed_at_a_supermarket.jpg"
+    },
+    {
+      "name": "n4-ice-cream-displayed-at-a-super.jpg",
+      "scene": "S05",
+      "file": "assets/n4-ice-cream-displayed-at-a-super.jpg",
+      "temp": false,
+      "treatment": "plane separation + rack focus behind a #36f shape-mask entry. Plane A (foreground) = cut-out of the freezer's left side wall + door frame, scale 1.03, mask feathered 8 px and, after the rack focus, blurred to match at its edge (16 px) so no doubled seam shows. Plane B = tub rows, 1.00 -> 1.015 (origin output 540,1186), blur 28 -> 14 px (floor) on 'buyers'. Round 3: plane C = hard-masked bare top edge of the middle shelf rail (no tags, no digits), a child of plane B with the same transform, blur 8 -> 0 px over f568-586, so the rack lands on something sharp. The 'PRICE ↑ · bigger reaction' chip sits on that rail, rotated +1.82°, with its lime underline as the rail edge. Retail grade, never dimmed below 75%.",
+      "crop": [150, 0, 2250, 4000],
+      "output_scale": 0.48,
+      "plane_c_polygon": [[795, 2445], [2400, 2496], [2400, 2536], [795, 2485]],
+      "plane_c_qc_rule": "If any tag glyph shows inside plane C on the f600 still, move the bottom edge UP in 6 src px steps (height >= 20 src px); if tub packaging shows, move the top edge DOWN.",
+      "anchors": {
+        "focus": [1500, 2470],
+        "subject_center": [1500, 1800],
+        "rail_top_left": [795, 2445],
+        "rail_top_right": [2400, 2496],
+        "rail_top_output": [[310, 1174], [1080, 1198]],
+        "rail_angle_deg": 1.82,
+        "foreground_frame_polygon": [[150, 0], [560, 0], [990, 4000], [150, 4000]],
+        "label_free_top": [150, 0, 2250, 875],
+        "label_free_bottom": [150, 2540, 2250, 625]
+      },
+      "credit": "Photo: Nielsoncaetanosalmeron · CC BY 4.0",
+      "attribution": "Ice cream displayed at a supermarket.jpg · by Nielsoncaetanosalmeron · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Ice_cream_displayed_at_a_supermarket.jpg"
+    },
+    {
+      "name": "n2-postal-square-building.jpg",
+      "scene": "S07",
+      "file": "assets/n2-postal-square-building.jpg",
+      "temp": false,
+      "treatment": "plane separation + documentary horizontal pan inside a 4:5 window (1080x1350 at y 200-1550, ink bands), re-windowed in round 3 to stay banner-free: along the long receding wing to the corner pavilion (relief medallion, pedimented door). Plane A = building (masked below the roofline polyline), plane B = sky, panning 3% slower at scale 1.01. Global grade saturate(0.75) contrast(1.06); no selective recolour. Downscale only (0.937). Foreground plane: own static paper plinth strip (x 0-1080, y 1300-1316, 2 px ink bottom edge); carriers stand on it with a visible contact shadow (14 px blur, ink 30%, offset 4 px, width +20).",
+      "crop_start": [0, 0, 1153, 1441],
+      "crop_end": [280, 0, 1153, 1441],
+      "output_scale": 0.937,
+      "output_rect": [0, 200, 1080, 1350],
+      "grade": "saturate(0.75) contrast(1.06) + 4% paper soft-light",
+      "anchors": {
+        "focus": [1235, 725],
+        "subject_center": [1000, 700],
+        "corner_pavilion_medallion": [1235, 725],
+        "pavilion_door": [1205, 985],
+        "roofline_polyline": [[0, 960], [64, 915], [1137, 366], [1479, 159], [2258, 238], [3021, 302], [3181, 302]],
+        "banner_free_x_max": 1433,
+        "banners_excluded": [[1492, 650, 114, 530], [2154, 690, 105, 500]],
+        "red_traffic_lights_note": [[115, 1130, 45, 90], [1205, 1240, 45, 100]]
+      },
+      "qc_rule": "On the f905 still, if any green banner or bracket pixel shows at the window's right edge, lower crop_end x in 20 px steps. Never move the end right.",
+      "credit": "Photo: AgnosticPreachersKid · CC BY-SA 3.0",
+      "attribution": "Postal Square Building.jpg · by AgnosticPreachersKid. Original uploader was AgnosticPreachersKid at en.wikipedia · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Postal_Square_Building.jpg"
+    },
+    {
+      "name": "n2-postal-square-building.jpg",
+      "scene": "S08",
+      "file": "assets/n2-postal-square-building.jpg",
+      "temp": false,
+      "treatment": "locked left half of the #18 hard split. Round 3: it is the right half of the S07 end frame, which slides 540 px left during the wipe: the corner pavilion, banner-free by construction (the old crop butted both banner edges). Global grade saturate(0.75) contrast(1.06). Downscale 0.937.",
+      "crop": [856, 0, 576, 1441],
+      "output_scale": 0.937,
+      "output_rect": [0, 200, 540, 1350],
+      "anchors": {
+        "focus": [1235, 725],
+        "subject_center": [1150, 800],
+        "pavilion_door": [1205, 985]
+      },
+      "credit": "Photo: AgnosticPreachersKid · CC BY-SA 3.0",
+      "attribution": "Postal Square Building.jpg · by AgnosticPreachersKid. Original uploader was AgnosticPreachersKid at en.wikipedia · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Postal_Square_Building.jpg"
+    },
+    {
+      "name": "n1-office-of-national-statistics.jpg",
+      "scene": "S08",
+      "file": "assets/n1-office-of-national-statistics.jpg",
+      "temp": false,
+      "treatment": "isolation + print/grade: locked right half of the split, crop on the brick tower block; foreground brush below source y 1813 darkened to 85% (never below 80%). Same daylight editorial grade as n2. Downscale only (0.844).",
+      "crop": [560, 640, 640, 1600],
+      "output_scale": 0.844,
+      "output_rect": [540, 200, 540, 1350],
+      "anchors": {
+        "focus": [1075, 1088],
+        "subject_center": [900, 1300],
+        "tower": [945, 893, 260, 700],
+        "sky_label_area": [560, 640, 640, 250],
+        "foreground_brush_from_y": 1813
+      },
+      "credit": "Photo: M J Roscoe · CC BY-SA 2.0",
+      "attribution": "Office of National Statistics, Newport - geograph.org.uk - 5071471.jpg · by M J Roscoe · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Office_of_National_Statistics,_Newport_-_geograph.org.uk_-_5071471.jpg"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "n6-unit-pricing-labels-guide-1652.jpg",
+      "reason": "Dropped in round 2. As an 18% ghost it read as a stray background bug (QC). At full strength the only part free of real figures is the header strip ('Best Brand Filtered Water 500 mL' / 'Retail Price | Unit Price'); printing our bars into its Unit Price field would overwrite a real NIST document. The worked example now stays on the real shelf, so n6 (optional) is not needed and no placeholder is used."
+    },
+    {
+      "name": "n5-2021-06-28-e-ink-price-tag-in.jpg",
+      "reason": "Wrong message and a conflicting brand: red 'PRICES DROPPED' twice and a legible 'Kleenex ... $11 / Was $16' tag next to where our $4 tag would sit. The usable bare rail is only about 330 px wide. The n5 need (shelf lip) is covered by the levelled n4 rail cut."
+    },
+    {
+      "name": "n7-science-nation-science-of-shop.mp4",
+      "reason": "Wrong subject (interviews, office, fisheye ceiling-camera views of a convenience store) and 640x360 (a 202x360 9:16 slice, 5.3x upscale). Optional need; S06 uses an n3 recrop."
+    },
+    {
+      "name": "n7-american-thrift-part-ii.mp4",
+      "reason": "Wrong subject: 1962 promotional film (factory line, kitchen, escalators, fairground, Jefferson Memorial), period colour, 640x480. Optional need."
+    }
+  ],
+  "uncovered": []
+}

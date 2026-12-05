@@ -1,0 +1,155 @@
+{
+  "code_only": false,
+  "note": "Real media is the dominant layer (brief: CODE_ONLY false). If n1 or n2 cannot be resolved, or no alternative for n3 or n4 resolves, report BLOCKED with the real error; do not fall back to code_only. All material PENDING RIGHTS REVIEW. Brands in retail photos must be illegible; no real product is presented as a shrinkflation case.",
+  "assets": [
+    {
+      "id": "n1",
+      "scene": "S08",
+      "kind": "photo",
+      "required": true,
+      "purpose": "The real Office for National Statistics building in Newport (UK) as the right half of the verdict split: 'UK · ONS adjusts too' (claim C5). Institutional identity, not shrinkflation evidence. Caption from file metadata, dated 2016.",
+      "refs": [
+        {"provider": "commons", "title": "File:Office of National Statistics, Newport - geograph.org.uk - 5071471.jpg"},
+        "https://commons.wikimedia.org/wiki/File:Office_of_National_Statistics,_Newport_-_geograph.org.uk_-_5071471.jpg"
+      ],
+      "queries": [
+        "Office for National Statistics Newport",
+        "ONS Government Buildings Newport",
+        "Office of National Statistics geograph"
+      ],
+      "ideal_resolution": ">= 1000 x 1920 px usable in a half-frame 540x1920 strip (source 5179x3451 gives ~971x3451 vertical slice, downscale only)",
+      "content": "Exterior of the ONS Newport building with recognisable facade/signage area; daylight; no people as subject",
+      "anchor": "Focus on the building entrance/facade centre; subject centre at x~50% of the half-frame, y~45%; free sky or forecourt area in the top 20% for the 'UK · ONS adjusts too' label",
+      "crop": "Vertical half-frame strip 9:32 (540x1920) cut from the landscape source; no upscaling; keep the main facade inside the strip",
+      "mask": "No mask needed; optional plane separation (building vs sky) with <=3% scale difference; top-band label sits on its own ink chip, image not dimmed below 80%",
+      "temp_ok": false
+    },
+    {
+      "id": "n2",
+      "scene": "S07",
+      "kind": "photo",
+      "required": true,
+      "purpose": "Postal Square Building, Washington DC, photographed 2008, BLS's home 1992-2024: the real institution behind 'When U.S. statisticians record a cut like that' (claim C2). Also the left half of the S08 split. Caption must carry the date 2008 and must never say 'current HQ'.",
+      "refs": [
+        {"provider": "commons", "title": "File:Postal Square Building.jpg"},
+        "https://commons.wikimedia.org/wiki/File:Postal_Square_Building.jpg"
+      ],
+      "queries": [
+        "Postal Square Building Washington DC",
+        "Bureau of Labor Statistics Postal Square 2008"
+      ],
+      "ideal_resolution": "Source 3181x1441: 4:5 window 1080x1350 needs ~1153x1441 source px (<=1.07x upscale); full-bleed 9:16 needs 810x1441 (1.33x upscale, maximum allowed)",
+      "content": "The Postal Square Building facade, clearly identifiable; no other building presented as BLS",
+      "anchor": "Facade centre band (entrance/arches) as the subject plane; horizontal pan path along the facade from left third to centre; sky in the top area as back plane; lower 25% left free for the small T1/P1 carriers and ruler tick",
+      "crop": "S07: 4:5 window (preferred) or 9:16 full-bleed <=1.33x, with a horizontal pan across the landscape source; S08: vertical half strip 540x1920 from the facade centre",
+      "mask": "Plane separation building vs sky (<=3% scale difference); no dimming below 80%; the dated caption strip on its own ink chip",
+      "temp_ok": false
+    },
+    {
+      "id": "n3",
+      "scene": "S01",
+      "kind": "photo",
+      "required": true,
+      "purpose": "A real, ordinary supermarket aisle: the hook's orientation frame (S01), the brand's shelf (S06, tighter recrop) and the bookend (S09). Texture and place, not evidence; brands must become illegible under defocus.",
+      "refs": [
+        {"provider": "commons", "title": "File:Grocery Aisle, Harris Teeter, Fernandina Beach, Florida.jpg"},
+        {"provider": "commons", "title": "File:Los Angeles (California, USA), Shop, South Olive Street -- 2012 -- 4845.jpg"},
+        {"provider": "commons", "title": "File:Produce department at Sauders Store, Seneca Falls, New York - 20221208.jpg"}
+      ],
+      "queries": [
+        "grocery store aisle shelves",
+        "supermarket aisle interior",
+        "supermarket shelves packaged food"
+      ],
+      "ideal_resolution": ">= 1700 x 3024 px vertical slice (B1 4032x3024 landscape gives a 1701x3024 9:16 slice, downscale only)",
+      "content": "Perspective down an aisle with packaged-goods shelves and a visible shelf edge; even daylight/store light; no readable brand as subject",
+      "anchor": "Vanishing point at x~45%, y~40%; a shelf lip running across y~60-66% of the frame (lands at y~1180-1260 after crop) to seat T1/P1; free, low-detail area in the top band (y 240-420) for labels",
+      "crop": "9:16 vertical slice (1080x1920) from the landscape source; S06 tighter recrop of shelf rows (scale <=1.4x of the slice, still >= 1080 px effective width)",
+      "mask": "Defocus (Gaussian) on the back plane so brands are illegible; optional shelf-lip foreground plane cut out with a straight mask; no grain",
+      "temp_ok": false
+    },
+    {
+      "id": "n4",
+      "scene": "S05",
+      "kind": "photo",
+      "required": true,
+      "purpose": "A real supermarket ice-cream freezer with tubs/cartons: the world of the Chicago bulk ice cream study (claim C11), seen through the 40 g gap mask. Labelled 'Representative photo': not from the study, not a shrinkflation case.",
+      "refs": [
+        {"provider": "commons", "title": "File:Ice cream displayed at a supermarket.jpg"},
+        {"provider": "commons", "title": "File:Empty ice cream aisle in Paris grocery store.jpg"}
+      ],
+      "queries": [
+        "ice cream freezer supermarket",
+        "ice cream tubs supermarket freezer",
+        "frozen dessert aisle grocery store"
+      ],
+      "ideal_resolution": ">= 2250 x 4000 px vertical slice (D1 6000x4000 gives a 2250x4000 slice; D2 4898x4998 near-square)",
+      "content": "Freezer case with tubs/cartons of ice cream, glass door or rim visible as a foreground plane; brands not readable after focus/crop",
+      "anchor": "Tubs as subject plane at frame centre (x~50%, y~50%); glass/frame edge as foreground plane; top band free for the scope label, bottom band free for the study strip and chips",
+      "crop": "9:16 vertical slice; the #36f gap mask expands from the S04 G1 position to full frame; no upscaling",
+      "mask": "Shape mask from G1 (rectangle outline) for the entry; rack focus achieved by defocusing foreground glass vs tubs (two cut planes); labels on ink chips, image not dimmed below 75%",
+      "temp_ok": false
+    },
+    {
+      "id": "n5",
+      "scene": "S01",
+      "kind": "photo",
+      "required": false,
+      "purpose": "Real shelf-edge / electronic price label close-up as the foreground shelf lip that T1 clips onto (S01, S06, S09). Price figures on the real label must not be readable.",
+      "refs": [
+        {"provider": "commons", "title": "File:2021-06-28 E-ink price tag in Sydney supermarket.jpg"},
+        {"provider": "commons", "title": "File:ESL Price Tag.JPG"}
+      ],
+      "queries": [
+        "shelf price tag supermarket",
+        "electronic shelf label",
+        "supermarket shelf edge label"
+      ],
+      "ideal_resolution": ">= 3000 px wide landscape (sources 4032x3024 / 3264x2448) for a full-width 1080 px lip strip",
+      "content": "Close-up of a shelf edge/rail with a price label; texture of the lip",
+      "anchor": "Shelf rail as a horizontal band at y~1180-1260 in the final frame; real label placed off-centre (right third) so T1 owns the centre-left",
+      "crop": "Horizontal strip ~1080x260 across the frame bottom-middle; real label digits cropped out or defocused",
+      "mask": "Straight cut-out of the rail as foreground plane; real label digits blurred",
+      "temp_ok": true
+    },
+    {
+      "id": "n6",
+      "scene": "S04",
+      "kind": "photo",
+      "required": false,
+      "purpose": "NIST unit pricing labels guide (public domain) as a faint real-world back plane behind the per-gram bars: unit price exists as a real label concept. No claim that labels are mandatory; brands/products on it cropped.",
+      "refs": [
+        {"provider": "commons", "title": "File:Unit Pricing Labels Guide (16521282019).jpg"}
+      ],
+      "queries": [
+        "unit pricing label guide NIST",
+        "unit price shelf label"
+      ],
+      "ideal_resolution": ">= 2000 px on the long side (source 2210x1721)",
+      "content": "The unit price field of the label examples; no readable brand",
+      "anchor": "Unit-price field near centre; placed behind the bench upper area, away from the bars",
+      "crop": "Partial crop around unit price fields, ~4:5, at 15-20% opacity",
+      "mask": "Opacity 15-20% on the bench; no highlighting of any figure on the document",
+      "temp_ok": true
+    },
+    {
+      "id": "n7",
+      "scene": "S06",
+      "kind": "video",
+      "required": false,
+      "purpose": "Short real footage of an ordinary grocery aisle (shoppers passing or a slow camera move) as a moving, defocused ground behind T1/P1 for 'a smaller tub can be an easier sell'. Texture only; brands illegible; no identifiable faces as subject.",
+      "refs": [],
+      "queries": [
+        "grocery store aisle shoppers",
+        "supermarket interior walking",
+        "supermarket shelves footage"
+      ],
+      "ideal_resolution": ">= 1920x1080 at >= 24 fps, >= 5 s usable; vertical or a 9:16 crop of the centre",
+      "content": "Aisle with shelves, possibly people passing at distance; steady or slow movement",
+      "anchor": "Shelf rows in the middle third; lower third free for the foreground shelf lip and carriers",
+      "crop": "9:16 centre crop (608x1080 from 1920x1080 needs 1.78x: acceptable only because it is heavily defocused background; prefer >=4K or vertical source)",
+      "mask": "Heavy defocus so brands/faces are illegible; no colour regime change",
+      "temp_ok": true
+    }
+  ]
+}
