@@ -4,6 +4,9 @@
 !.env.example
 .cs-local/
 
+# Yerel storytelling referansı
+/docs/references/tuanle-5-step-story-system.pdf
+
 # Bağımlılıklar ve build çıktıları
 node_modules/
 dist/

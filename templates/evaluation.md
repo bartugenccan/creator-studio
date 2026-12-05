@@ -22,6 +22,7 @@ verdict: DEVELOP FURTHER   # ACCEPT | DEVELOP FURTHER | REFRAME | DEFER | REJECT
 | Kanıt bulunabilirliği | | |
 | Görsel malzeme | | |
 | Kanal uyumu | | |
+| Hikâye / paylaşılabilirlik | | |
 | Zamanlama / güncellik | | |
 | Üretim maliyeti | | |
 

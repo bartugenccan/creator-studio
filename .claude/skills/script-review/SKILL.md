@@ -53,6 +53,15 @@ EP istemde kullanıcının verdiği kararları "kapalı kararlar" listesi olarak
 - Uzun videoda pencere ilk 15–30 sn; Short'ta ilk cümle. Uzun video ölçütünü Short'a uygulama.
 - Hook puanı ya da araç çıktısı inceleme girdisi değildir; kendi okumanla yargıla. Marka tonu kanal belgesindedir.
 
+## Hikâye testi (her incelemede, rolüne düşen kısım)
+Kaynak: `docs/story-method.md` (bu satırlar yeter; belgeyi okumak zorunlu değil). Puan yok; yalnız somut bulgu. Kanal belgesinde editoryal mercek varsa (C&C § Editoryal mercek) sorularını da uygula.
+- **Erken payoff:** açılış, açtığı sorunun cevabını kendisi veriyor ya da ana içgörü ortada tükeniyor mu?
+- **Kavram mı, hikâye mi:** metin bir kavramı tanımlamakla mı kalıyor; mekanizma ve insanın gündelik hayatı görünür mü?
+- **Zincir:** vuruşlar "ama / bu yüzden" ile mi bağlı, "ve sonra" ile mi? Karşılıksız kalan ayrıntı, yeni bilgi taşımayan cümle var mı?
+- **Canlandırma:** kulakla dinlenince zihinde görüntü oluşmayan soyut cümle var mı?
+- **Send:** video tek cümlede yeniden anlatılabiliyor mu; paylaşan kişiye söyleyecek bir şey veriyor mu?
+HIGH testi aynen geçerlidir: izleyiciyi kaybettirdiğini ya da tezi/payoff'u boşa düşürdüğünü somut alıntıyla gösteremiyorsan en fazla MEDIUM.
+
 ## Bulgu biçimi
 ```markdown
 ### F<n> · <ŞİDDET> · <kısa başlık>

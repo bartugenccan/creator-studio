@@ -20,3 +20,11 @@ Pilot lessons worth carrying forward: use an opaque prior-form inset if a compar
 
 ## Character motion
 Character action goes through [creator-character-motion](../creator-character-motion/SKILL.md), which picks the tier: Tier 1 master + idle + staging; **Tier 2 pose-first (default for action)**, complete poses drawn from the approved master and timed in `MotionClip`; Tier 3 articulated Rigby2D rig only when continuous motion or heavy reuse justifies it. Keep each character's motion profile (Byakuya restrained and ceremonial, Ichigo athletic and explosive). Moving a whole flattened sprite is only for camera-style moves, never for a dodge or a hand gesture.
+
+## Short-form editorial reference
+
+Adapt Tuan Le’s [5-Step Story System, pp. 1–4](../../../docs/references/tuanle-5-step-story-system.pdf) to the existing Anime in Bits cutscene format.
+
+- Open with a visible break in expectation and a specific question. Put the character, setting, and object of interest in the opening frame. Let the image carry names or context that would crowd the spoken hook.
+- Use concrete motion the viewer can picture with their eyes closed. Make each cut reveal a property, a consequence, or a change in the question. A deliberate silent hold earns its time when the image changes or anticipation builds.
+- Build the explanation through cause and effect. Use one canon-checked encounter to prove how the ability works. Give the viewer intermediate answers and end with a short line that resolves the opening question and can be retold in one sentence.

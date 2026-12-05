@@ -15,6 +15,7 @@ Sahibi: **scriptwriter**. Kanala özgü format kuralları kanal belgelerindedir 
 ## Short (≤60 sn; narrated-short)
 Aynı kurallar, daha küçük ölçek. Kelime çerçevesi kanal belgesinden (`CHANNEL.md`) gelir.
 - **story-analysis.md (≤10 satır):** tez (tek cümle) · izleyicinin varsayımı → yeni bakış · kullanılan iddia kimlikleri · en zayıf nokta ve dili. Alternatif açılar yazılmaz. **Tek kalıcı istisna:** 3 tek satırlık hook adayı (§ Hook adayları; açık karar 31).
+  Tezin altına iki satır daha (10 satıra dahil): `Zincir: A, ama B; bu yüzden C …` (§ Hikâye kontrolü) · `Retell: "<izleyicinin arkadaşına yazacağı tek İngilizce cümle>"`.
 - **outline.md (≤10 satır):** bölüm başına tek satır — `§n · amaç · iddialar · ~sn`.
 - **script.vN.md:** tek geçişte yazılır; her bölüm sonunda `<!-- claims: … -->`. Frontmatter aynı.
 - Revizyon: yalnız istemdeki bulgular, yalnız ilgili bölümler; değişmeyen bölümler aynen kalır.
@@ -40,6 +41,14 @@ Aynı kurallar, daha küçük ölçek. Kelime çerçevesi kanal belgesinden (`CH
 - Her bölüm bir soruyu kapatırken bir sonrakini açar. Kapanmayan döngü bırakılmaz.
 - "Ama asıl ilginç olan…" gibi boş geçişler yerine somut yeni bilgiyle geçiş yapılır.
 - Sonuç tezi geri çağırır ve izleyiciye yeni bir bakış bırakır; özet tekrarı değildir.
+
+## Hikâye kontrolü (Stop · Stay · Feel · Finish · Send)
+Ortak kaynak: [docs/story-method.md](../../../docs/story-method.md) (uzun videoda §1–§5 okunur; Short'ta bu özet yeter). Şablon değil; hikâyenin ihtiyacına göre uygulanır. Kanalın merceği `CHANNEL.md`'dedir (C&C: § Editoryal mercek).
+- **Stop:** tanıdık bir kurulum + kırılan bir beklenti; açılış kavramın/ürünün adıyla değil, çelişki ya da gündelik bir sahneyle başlar.
+- **Stay:** ilk cümle soruyu açar ama **cevabını vermez**; ana payoff son bölüme kadar tutulur. İlk cümle + ilk kare "neredeyiz, neden güvenelim" sorusunu cevaplar; otorite sinyali yalnız gerçek ve kaynaklıdır.
+- **Feel:** dinleyicinin zihninde görebileceği sözcükler (nesne, yer, eylem); soyut terim somut karşılığına çevrilir. Hikâye kavram hakkında değil, onun insanın gündelik hayatındaki karşılığı hakkındadır.
+- **Finish:** vuruşlar "ama / bu yüzden" ile bağlanır, "ve sonra" ile değil; açılışta kurulan her ayrıntı karşılık bulur; yeni bilgi taşımayan cümle çıkar.
+- **Send:** video tek cümlede yeniden anlatılabilir ve paylaşan kişiye söyleyecek bir şey verir (şaşkınlık, içgörü, mizah). Doğruluk her zaman önce gelir: merak için kanıtsız nedensellik kurulmaz.
 
 ## Süre
 - ~150 kelime/dakika. `estimated_seconds = word_count / 150 × 60` (yuvarla).

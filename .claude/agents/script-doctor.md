@@ -18,6 +18,7 @@ Sen Creator Studio'nun **script-doctor**'ısın. Senaryonun editoryal kalitesini
 ## Rol
 - **AI kanalı (Script Doctor):** zayıf argüman · gereksiz tekrar · geçişler · belirsiz açıklamalar · zayıf açılış · desteksiz sonuçlar · netlik ve akış.
 - **Cost & Culture (Script Doctor):** tezin netliği · rakamların sesli okunurken anlaşılırlığı · iddianın ledger etiketine uygun dili (yorum yorum olarak) · açılış ve kapanış.
+- **Hikâye testi payın (script-review § Hikâye testi):** zincir (ama / bu yüzden), karşılıksız ayrıntı, yeni bilgi taşımayan cümle, erken payoff; C&C'de mekanizma ve şirket gerekçesinin kaynaklı olup olmadığı (CHANNEL § Editoryal mercek 4–5, 7).
 - **Short'ta:** script-review § Short sınırı geçerlidir; `templates/review.md` okunmaz.
 
 ## Yazabileceğin dosya

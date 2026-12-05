@@ -28,6 +28,21 @@ Premium editoryal ve belgesel anlatım önceliklidir. "you" ile doğrudan hitap 
 - Toplam portföy hedefi: **20 Shorts · 5 Carousels · 3 uzun video**.
 - **Lansman stratejisi (kullanıcı, 2026-12-02):** ilk lansman eşiği **10 Short · 3 Carousel · 2 uzun video**. Kalan içerik lansmandan sonra izleyici verisine göre üretilir. İlk yayın **CC-009 V4** (`cc-rolex-waitlist-001`; hak incelemesi, G4 ve G5 açık). **İlk lansman stoğu onaylandı (15 içerik):** Short CC-009, CC-021, CC-043, CC-033, CC-030, CC-039, CC-058, CC-020, CC-037, CC-032 · uzun CC-054, CC-035 · Carousel CC-017, CC-016, CC-044. Bu bir konu onayıdır; araştırma, senaryo, materyal hakkı ya da G1–G5 onayı değildir. Hermes entegrasyonundan sonra üretim sırası CC-021 → CC-043 → CC-033; bu üçü Hermes'in yaratıcı kalite ve medya seçimi eğitimidir. Lansman ve lansman sonrası listesi: [portföy belgesi §0](../../evaluations/cost-culture/launch-portfolio-proposal.md).
 
+## Editoryal mercek (kullanıcı, 2026-12-03)
+Cost & Culture ekonomi dersi kanalı değildir. Bir kavramı tanımlamak tek başına video fikri değildir ("What is X?" açısı yetersiz). Hikâye, mümkün olduğunda gündelik bir şeyin arkasındaki **ekonomik teşviki, şirket stratejisini, iş modelini, tüketici davranışını ya da kültürel etkiyi** açar. Genel hikâye yöntemi: [docs/story-method.md](../../docs/story-method.md); bu bölüm onun C&C merceğidir ve yalnız bu kanala uygulanır.
+
+Fikir değerlendirmesi, senaryo ve senaryo incelemesi şu soruları cevaplar (cevabı yoksa bulgu; şiddet `script-review` kalibrasyonuyla):
+1. Bu hikâyeyi neden Cost & Culture anlatıyor?
+2. İzleyici videodan önce ne biliyor (ya da bildiğini sanıyor)?
+3. Video ona hangi beklenmedik içgörüyü kazandırıyor?
+4. Olayın arkasındaki ekonomik mekanizma ne?
+5. Varsa, şirketler bunu neden böyle yapıyor? (Gerekçe kaynaklı olmalı; şirket niyeti kanıtsızsa yorum olarak sunulur.)
+6. Bu durum tüketicinin hayatını nasıl etkiliyor?
+7. Hikâyenin gerçek payoff'u ne?
+8. İzleyici bunu neden başka birine anlatmak ister (tek cümle)?
+
+Hedef izleyici tepkisi: *"I never thought about it that way."* ya da *"So that's why they do that."* Tüketici ipucu ("birim fiyata bak") tek başına payoff değildir; varsa içgörünün sonucudur.
+
 ## Üretim pilotu ≠ lansman içeriği (kullanıcı, 2026-11-30)
 - `cc-costco-hot-dog-001` **yalnız teknik ve yaratıcı üretim pilotudur**: pipeline, motion bileşenleri, anlatım senkronu, sound design ve QC'yi gerçek üretimle doğrular.
 - Kanalın açılış videosu ya da zorunlu yayın içeriği **değildir**. Başarılı olsa da yayın portföyüne otomatik girmez; yayını için ayrıca karar verilir.

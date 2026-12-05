@@ -53,6 +53,8 @@ Her sahne bir başlık (`## S01`) ve şu alanlar:
 | Geçiş | kesme varsayılan; başka geçiş gerekçeli |
 | Yedek | `clip` ise hak alınamazsa kullanılacak `own`/`color` |
 
+Her sahne izleyiciye yeni bilgi verir; vermeyen sahne kısaltılır ya da kesilir. İlk kare "neredeyiz, kime/neye bakıyoruz, neye dikkat etmeliyiz" sorularını cevaplar; açılışta gösterilen nesne ya da sayı sonra karşılık bulur ([story-method](../../../docs/story-method.md) §2, §4).
+
 ### Koreografi alanları (C.3-6; Playbook §5–§6)
 Serbest alanlar yukarıdaki gibi kalır. Her sahneye ayrıca bir koreografi tablosu eklenir (önce sahnenin ne anlattığı, sonra bileşen — R2.3):
 
