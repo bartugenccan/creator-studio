@@ -35,3 +35,6 @@ remotion/public/fonts/
 
 # Hermes smoke çalıştırma çıktıları (geçici, yerel yol içerir)
 _hermes-smoke/
+
+# Marka kiti paketi (klasördeki dosyaların kopyası)
+/experiments/anime-in-bits-brand/*.zip
