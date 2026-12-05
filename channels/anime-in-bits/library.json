@@ -1179,7 +1179,7 @@
         "baseline": 420,
         "frontFoot": 141
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (b1-sword-hold), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to byakuya-neck-r2. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1188,7 +1188,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r1-b1-sword-hold.png",
       "sha256": "b326a68a88dbc13d44eb31e130c5374e49aa7891cdc82fc0510aaf96af967199",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-byakuya-r1-b2-sword-release",
@@ -1212,7 +1212,7 @@
         "baseline": 420,
         "frontFoot": 141
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (b2-sword-release), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to byakuya-neck-r2. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1221,7 +1221,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r1-b2-sword-release.png",
       "sha256": "c851d8f2b88a2e3de7a98b56f749b21413931d48e0c45ddc477ac0f2c6215cdd",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-byakuya-r2-b2b-arm-lowering",
@@ -1245,7 +1245,7 @@
         "baseline": 420,
         "frontFoot": 152
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (b2b-arm-lowering), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to byakuya-neck-r2. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1254,7 +1254,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r2-b2b-arm-lowering.png",
       "sha256": "0f7ab06afeb4f62d1f749d45aa5bf969defd6481820d6c1d49e61f05f8f0b0a4",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-byakuya-r2-b3-open-hand",
@@ -1278,7 +1278,7 @@
         "baseline": 420,
         "frontFoot": 152
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (b3-open-hand), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to byakuya-neck-r2. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1287,7 +1287,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r2-b3-open-hand.png",
       "sha256": "5b994e833303f33bf2d9a4ced16fc074218c40dee6ed19fe4c736f901c3bc69c",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-byakuya-r2-b3b-guide-rise",
@@ -1311,7 +1311,7 @@
         "baseline": 420,
         "frontFoot": 152
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (b3b-guide-rise), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to byakuya-neck-r2. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1320,7 +1320,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r2-b3b-guide-rise.png",
       "sha256": "1b23041d2d09801f2418c65b96b707bfeb5562e74b15a4de5b80e178686def80",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-byakuya-r2-b4-hand-guide",
@@ -1344,7 +1344,7 @@
         "baseline": 420,
         "frontFoot": 152
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (b4-hand-guide), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to byakuya-neck-r2. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1353,7 +1353,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r2-b4-hand-guide.png",
       "sha256": "99779d303cfd2493d8c5edb739287786ec75bdabb52dcddaad753a6d3da0ca05",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-byakuya-r3-b4v2-hand-guide",
@@ -1377,7 +1377,7 @@
         "baseline": 420,
         "frontFoot": 117
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (b4v2-hand-guide, request aib-byakuya-bankai-002-poses-r3), normalised with poses.py normalize: density, palette and ground matched to byakuya-neck-r2. No hand repaint. Replaces b4-hand-guide (salute-like gesture, user correction 2026-12-05).",
       "rights": {
         "status": "review_required",
@@ -1386,7 +1386,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r3-b4v2-hand-guide.png",
       "sha256": "d20bcd12c00221b7cd004478d7eb1fc1bc6048fd6aa45d3b9a08f611cdc14a4c",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for the episode r4 internal review only. Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-shikai-s1-defensive-stance",
@@ -1410,7 +1410,7 @@
         "baseline": 422,
         "frontFoot": 318
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (s1-defensive-stance), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-shikai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1419,7 +1419,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-shikai-s1-defensive-stance.png",
       "sha256": "2040ec776cece60aa76725ef5dfc0ecb9bad566d8d3983f51870da915397a5f8",
       "derived_from": "ichigo-shikai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-shikai-s2-attack-anticipation",
@@ -1443,7 +1443,7 @@
         "baseline": 422,
         "frontFoot": 318
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (s2-attack-anticipation), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-shikai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1452,7 +1452,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-shikai-s2-attack-anticipation.png",
       "sha256": "85ca7b5e58a90e0f9491b8f20e8e040095f114852c20ccf8b371f7289b232cb8",
       "derived_from": "ichigo-shikai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-shikai-s3-evasive-motion",
@@ -1476,7 +1476,7 @@
         "baseline": 422,
         "frontFoot": 318
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (s3-evasive-motion), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-shikai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1485,7 +1485,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-shikai-s3-evasive-motion.png",
       "sha256": "7fcf886264828f2bf79490d33c82421878077e14c8b26b68d14ad3430c96e9dc",
       "derived_from": "ichigo-shikai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-shikai-s4-recovery",
@@ -1509,7 +1509,7 @@
         "baseline": 422,
         "frontFoot": 318
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (s4-recovery), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-shikai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1518,7 +1518,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-shikai-s4-recovery.png",
       "sha256": "3a9c995c1907729de5d64885c9142c3494be569486f2d65fdfcec6ac5ea8ea17",
       "derived_from": "ichigo-shikai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-bankai-i1-defensive-stance",
@@ -1542,7 +1542,7 @@
         "baseline": 419,
         "frontFoot": 170
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (i1-defensive-stance), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-bankai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1551,7 +1551,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-bankai-i1-defensive-stance.png",
       "sha256": "77b68336810465bf7e0a98c0c5f8f63d8638c446788083f927aa621db4619b40",
       "derived_from": "ichigo-bankai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-bankai-i2-dodge-anticipation",
@@ -1575,7 +1575,7 @@
         "baseline": 419,
         "frontFoot": 170
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (i2-dodge-anticipation), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-bankai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1584,7 +1584,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-bankai-i2-dodge-anticipation.png",
       "sha256": "cf63f5ab2985e4145a1cbf0246a4ad76ad0a9dad48c9125316c500dcb19ff029",
       "derived_from": "ichigo-bankai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-bankai-i3-evasive-leap",
@@ -1608,7 +1608,7 @@
         "baseline": 419,
         "frontFoot": 170
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (i3-evasive-leap), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-bankai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1617,7 +1617,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-bankai-i3-evasive-leap.png",
       "sha256": "3414bf507b09d93e3884d0cb35b673dedec5f5ff1cb8b02cd736dd8a70a58ca8",
       "derived_from": "ichigo-bankai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-ichigo-bankai-i4-recovery",
@@ -1641,7 +1641,7 @@
         "baseline": 419,
         "frontFoot": 170
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (i4-recovery), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to ichigo-bankai. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1650,7 +1650,7 @@
       "path": "poses/aib-byakuya-bankai-002/ichigo-bankai-i4-recovery.png",
       "sha256": "68bb8d63fbc06debb2e42caaf53314ecb6c3d833d12e1a749b9def4ba6024d7d",
       "derived_from": "ichigo-bankai",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     },
     {
       "id": "bankai-002-byakuya-r1-b1-sword-cut",
@@ -1674,7 +1674,7 @@
         "baseline": 420,
         "frontFoot": 141
       },
-      "approval": "pending_user_review",
+      "approval": "approved_internal",
       "source": "User-generated pose (deterministic cut of the b1 pixels that are empty in b2: the sword that falls), normalised with poses.py normalize (spec aib-byakuya-bankai-002-episode-poses): density, palette and ground matched to byakuya-neck-r2. No hand repaint.",
       "rights": {
         "status": "review_required",
@@ -1683,7 +1683,7 @@
       "path": "poses/aib-byakuya-bankai-002/byakuya-r1-b1-sword-cut.png",
       "sha256": "04772bf8977a06ff60ce0e712f697cbbd18b74271c85110d6147091f3594b4be",
       "derived_from": "byakuya-neck-r2",
-      "approval_scope": "Registered 2026-12-05 for episode r3 internal review only (user: proceed to the r3 render with the delivered poses). Not approved."
+      "approval_scope": "User approved 2026-12-05 after reviewing the r3 and r4 internal renders (\"Onaylıyorum gayet iyi\"; all episode poses approved). Internal use; public use not decided."
     }
   ],
   "recipes": [
