@@ -5,7 +5,7 @@
   "title": "Renji's Bankai: Hihiō Zabimaru Explained",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 4,
+  "stage": 5,
   "paused": false,
   "created_at": "2026-12-05T18:23:08.422Z",
   "gates": {
@@ -31,7 +31,31 @@
       "at": "2026-12-05T18:23:08.450Z",
       "type": "started",
       "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-05T18:49:26.565Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T18:49:27.858Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
     }
   ],
-  "runs": []
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-05T18-44-47-491Z-62b164",
+      "started_at": "2026-12-05T18:44:47.492Z",
+      "ended_at": "2026-12-05T18:49:26.563Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-renji-bankai-007/claim-ledger.md",
+        "repo:productions/anime-in-bits/aib-renji-bankai-007/research.md",
+        "repo:productions/anime-in-bits/aib-renji-bankai-007/sources.csv"
+      ],
+      "violations": []
+    }
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Ichigo's Hollow Mask: The Fight Where His Hollow Broke Through",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 4,
+  "stage": 5,
   "paused": false,
   "created_at": "2026-12-05T18:23:12.392Z",
   "gates": {
@@ -31,7 +31,31 @@
       "at": "2026-12-05T18:23:12.419Z",
       "type": "started",
       "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-05T18:59:34.486Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T18:59:35.673Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
     }
   ],
-  "runs": []
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-05T18-54-06-211Z-8d9124",
+      "started_at": "2026-12-05T18:54:06.212Z",
+      "ended_at": "2026-12-05T18:59:34.484Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-ichigo-hollow-mask-009/claim-ledger.md",
+        "repo:productions/anime-in-bits/aib-ichigo-hollow-mask-009/research.md",
+        "repo:productions/anime-in-bits/aib-ichigo-hollow-mask-009/sources.csv"
+      ],
+      "violations": []
+    }
+  ]
 }

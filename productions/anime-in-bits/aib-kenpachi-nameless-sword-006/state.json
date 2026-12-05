@@ -5,7 +5,7 @@
   "title": "Kenpachi: Why His Sword Had No Name",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 4,
+  "stage": 5,
   "paused": false,
   "created_at": "2026-12-05T18:23:06.303Z",
   "gates": {
@@ -31,7 +31,31 @@
       "at": "2026-12-05T18:23:06.339Z",
       "type": "started",
       "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-05T18:44:45.179Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T18:44:46.226Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
     }
   ],
-  "runs": []
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-05T18-39-35-296Z-dd2b5e",
+      "started_at": "2026-12-05T18:39:35.297Z",
+      "ended_at": "2026-12-05T18:44:45.177Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-kenpachi-nameless-sword-006/claim-ledger.md",
+        "repo:productions/anime-in-bits/aib-kenpachi-nameless-sword-006/research.md",
+        "repo:productions/anime-in-bits/aib-kenpachi-nameless-sword-006/sources.csv"
+      ],
+      "violations": []
+    }
+  ]
 }

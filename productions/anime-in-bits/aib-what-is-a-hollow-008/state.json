@@ -5,7 +5,7 @@
   "title": "What Is a Hollow?",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 4,
+  "stage": 5,
   "paused": false,
   "created_at": "2026-12-05T18:23:10.372Z",
   "gates": {
@@ -31,7 +31,31 @@
       "at": "2026-12-05T18:23:10.399Z",
       "type": "started",
       "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-05T18:54:03.900Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T18:54:04.903Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
     }
   ],
-  "runs": []
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-05T18-49-32-373Z-c01dd2",
+      "started_at": "2026-12-05T18:49:32.374Z",
+      "ended_at": "2026-12-05T18:54:03.898Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-what-is-a-hollow-008/claim-ledger.md",
+        "repo:productions/anime-in-bits/aib-what-is-a-hollow-008/research.md",
+        "repo:productions/anime-in-bits/aib-what-is-a-hollow-008/sources.csv"
+      ],
+      "violations": []
+    }
+  ]
 }
