@@ -5,6 +5,7 @@ import { formatProfile } from '../src/formats.ts';
 import { validateManifest } from '../src/manifest.ts';
 import { sceneFilter } from '../src/render.ts';
 import { CHANNEL_PREFIX, FORMATS, ID_RE } from '../src/vault.ts';
+import { validateCatalog } from '../src/anime.ts';
 import { sandbox, write } from './helpers.ts';
 
 test('Anime uses the normal idea schema with a vertical output profile', () => {
@@ -45,4 +46,23 @@ test('the approved internal pilot cannot pass the publishable asset check', (t) 
   const r = validateManifest(cfg, { channel: 'anime-in-bits', id });
   assert.equal(r.ok, false);
   assert.match(r.problems.join(), /internal review.*restricted original episode audio/);
+});
+
+test('character catalog: every drawing is catalogued and forms never share pose-set slots', () => {
+  const cat = (form_key: string) => ({ form_key, costume: 'c', weapon_state: 'w', facing: 'right' as const, pose_category: 'idle', action: 'a', mirror: 'unreviewed' as const });
+  const item = (id: string, form_key?: string, kind = 'pose') => ({ id, kind, approval: 'approved_internal', rights: { status: 'review_required', usage: '' }, path: id + '.png', sha256: 'x', ...(form_key ? { catalog: cat(form_key) } : {}) });
+  const sets: { kind: string; id: string; slots: Record<string, string | null>; missing: string[] }[] = [
+    { kind: 'pose-set', id: 'ichigo-shikai', slots: { idle: 's-idle', attack: null }, missing: ['attack'] },
+    { kind: 'pose-set', id: 'ichigo-bankai', slots: { idle: 'b-idle' }, missing: [] },
+  ];
+  const ok = [item('s-idle', 'ichigo-shikai', 'form'), item('b-idle', 'ichigo-bankai', 'form'), item('bg', undefined, 'environment')];
+  validateCatalog(ok, sets);
+  assert.throws(() => validateCatalog([...ok, item('loose')], sets), /loose: character pose has no catalog/);
+  assert.throws(() => validateCatalog([...ok, item('x', 'renji-shikai')], sets), /no pose-set recipe/);
+  const mixed = structuredClone(sets); mixed[1]!.slots = { idle: 's-idle' };
+  assert.throws(() => validateCatalog(ok, mixed), /belongs to form ichigo-shikai; forms do not share drawings/);
+  const stale = structuredClone(sets); stale[0]!.missing = [];
+  assert.throws(() => validateCatalog(ok, stale), /missing does not match/);
+  const badFacing = [{ ...ok[0]!, catalog: { ...cat('ichigo-shikai'), facing: 'up' as never } }, ...ok.slice(1)];
+  assert.throws(() => validateCatalog(badFacing, sets), /catalog\.facing up/);
 });

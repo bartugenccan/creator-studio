@@ -10,6 +10,15 @@
       "arc": "Soul Society rescue",
       "form": "Shikai",
       "weapon": "Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-shikai",
+        "costume": "shihakusho",
+        "weapon_state": "zangetsu-shikai-held",
+        "facing": "right",
+        "pose_category": "idle",
+        "action": "idle-stand",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58IchigoPreparesActivate.png",
@@ -59,6 +68,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai",
       "weapon": "Tensa Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-bankai",
+        "costume": "bankai-coat",
+        "weapon_state": "tensa-zangetsu-held",
+        "facing": "right",
+        "pose_category": "idle",
+        "action": "idle-stand",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58IchigoRevealsBankai.png",
@@ -108,6 +126,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, scarf removed",
       "weapon": "Senbonzakura Kageyoshi, no sword held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "idle",
+        "action": "idle-stand",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58ByakuyaRefusesBelieve.png",
@@ -161,6 +188,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, scarf removed",
       "weapon": "Senbonzakura Kageyoshi, no sword held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "idle",
+        "action": "idle-stand",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58ByakuyaRefusesBelieve.png",
@@ -216,6 +252,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, scarf removed",
       "weapon": "Senbonzakura Kageyoshi, no sword held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "idle",
+        "action": "idle-stand",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58ByakuyaRefusesBelieve.png",
@@ -264,6 +309,15 @@
       "kind": "expression",
       "form": "Neutral scarf-free profile",
       "weapon": "None shown in portrait",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "not-shown",
+        "facing": "left",
+        "pose_category": "portrait",
+        "action": "profile-portrait",
+        "mirror": "unreviewed"
+      },
       "dimensions": [
         120,
         140
@@ -288,6 +342,15 @@
       "arc": "Soul Society rescue",
       "form": "Shikai release pose",
       "weapon": "Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-shikai",
+        "costume": "shihakusho",
+        "weapon_state": "zangetsu-shikai-held",
+        "facing": "right",
+        "pose_category": "release",
+        "action": "shikai-release-swing",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58IchigoPreparesActivate.png",
@@ -337,6 +400,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai standoff",
       "weapon": "Tensa Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-bankai",
+        "costume": "bankai-coat",
+        "weapon_state": "tensa-zangetsu-held",
+        "facing": "right",
+        "pose_category": "attack",
+        "action": "blade-to-throat",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58BladeToTheNeck.png",
@@ -381,6 +453,15 @@
       "character": "Byakuya Kuchiki",
       "arc": "Soul Society rescue",
       "form": "Bankai active",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "not-shown",
+        "facing": "n/a",
+        "pose_category": "reaction",
+        "action": "two-character-throat-panel",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58BladeToTheNeck.png"
@@ -418,6 +499,15 @@
       "character": "Byakuya Kuchiki",
       "arc": "Soul Society rescue",
       "form": "Bankai active",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "not-shown",
+        "facing": "n/a",
+        "pose_category": "reaction",
+        "action": "two-character-throat-panel",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "Ep58BladeToTheNeck.png"
@@ -1165,6 +1255,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai release, sealed sword",
       "weapon": "Senbonzakura (sealed)",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "sealed-sword-held",
+        "facing": "left",
+        "pose_category": "anticipation",
+        "action": "sword-hold",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1198,6 +1297,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai release, sealed sword",
       "weapon": "Senbonzakura (sealed)",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "sealed-sword-released",
+        "facing": "left",
+        "pose_category": "release",
+        "action": "sword-release",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1231,6 +1339,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, empty-handed",
       "weapon": "none held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "recovery",
+        "action": "arm-lowering",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1264,6 +1381,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, empty-handed",
       "weapon": "none held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "stance",
+        "action": "open-hand",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1297,6 +1423,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, empty-handed",
       "weapon": "none held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "in-between",
+        "action": "guide-rise",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1330,6 +1465,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, empty-handed",
       "weapon": "none held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "hand-guide",
+        "action": "hand-guide",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1363,6 +1507,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai active, empty-handed",
       "weapon": "none held",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "empty-handed",
+        "facing": "left",
+        "pose_category": "hand-guide",
+        "action": "wrist-guide-small",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1396,6 +1549,15 @@
       "arc": "Soul Society rescue",
       "form": "Shikai",
       "weapon": "Zangetsu (Shikai)",
+      "catalog": {
+        "form_key": "ichigo-shikai",
+        "costume": "shihakusho",
+        "weapon_state": "zangetsu-shikai-held",
+        "facing": "right",
+        "pose_category": "stance",
+        "action": "defensive-stance",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1429,6 +1591,15 @@
       "arc": "Soul Society rescue",
       "form": "Shikai",
       "weapon": "Zangetsu (Shikai)",
+      "catalog": {
+        "form_key": "ichigo-shikai",
+        "costume": "shihakusho",
+        "weapon_state": "zangetsu-shikai-held",
+        "facing": "right",
+        "pose_category": "anticipation",
+        "action": "attack-anticipation",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1462,6 +1633,15 @@
       "arc": "Soul Society rescue",
       "form": "Shikai",
       "weapon": "Zangetsu (Shikai)",
+      "catalog": {
+        "form_key": "ichigo-shikai",
+        "costume": "shihakusho",
+        "weapon_state": "zangetsu-shikai-held",
+        "facing": "right",
+        "pose_category": "evasive",
+        "action": "forward-lunge",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1495,6 +1675,15 @@
       "arc": "Soul Society rescue",
       "form": "Shikai",
       "weapon": "Zangetsu (Shikai)",
+      "catalog": {
+        "form_key": "ichigo-shikai",
+        "costume": "shihakusho",
+        "weapon_state": "zangetsu-shikai-held",
+        "facing": "right",
+        "pose_category": "recovery",
+        "action": "recovery",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1528,6 +1717,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai",
       "weapon": "Tensa Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-bankai",
+        "costume": "bankai-coat",
+        "weapon_state": "tensa-zangetsu-held",
+        "facing": "right",
+        "pose_category": "stance",
+        "action": "defensive-stance",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1561,6 +1759,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai",
       "weapon": "Tensa Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-bankai",
+        "costume": "bankai-coat",
+        "weapon_state": "tensa-zangetsu-held",
+        "facing": "right",
+        "pose_category": "anticipation",
+        "action": "dodge-anticipation",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1594,6 +1801,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai",
       "weapon": "Tensa Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-bankai",
+        "costume": "bankai-coat",
+        "weapon_state": "tensa-zangetsu-held",
+        "facing": "right",
+        "pose_category": "evasive",
+        "action": "backward-leap",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1627,6 +1843,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai",
       "weapon": "Tensa Zangetsu",
+      "catalog": {
+        "form_key": "ichigo-bankai",
+        "costume": "bankai-coat",
+        "weapon_state": "tensa-zangetsu-held",
+        "facing": "right",
+        "pose_category": "recovery",
+        "action": "landing-skid",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1660,6 +1885,15 @@
       "arc": "Soul Society rescue",
       "form": "Bankai release, sealed sword",
       "weapon": "Senbonzakura (sealed)",
+      "catalog": {
+        "form_key": "byakuya-bankai",
+        "costume": "captain-haori-scarf-removed",
+        "weapon_state": "sealed-sword-held",
+        "facing": "left",
+        "pose_category": "attack",
+        "action": "sword-cut",
+        "mirror": "unreviewed"
+      },
       "canon": {
         "episode": 58,
         "reference": "production research.md (C2-C9)",
@@ -1758,7 +1992,7 @@
         "hand-guide",
         "reaction"
       ],
-      "note": "Standard Tier 2 acting set (WORKFLOW.md § Daily cadence). Fill a missing slot once per form, then every episode reuses it by ID in episode-plan.json."
+      "note": "Index of approved Tier 2 drawings for this form (docs/character-motion.md § Character asset library). Slots hold drawings of this form only. An empty slot is filled only when an upcoming episode needs it; episodes reuse slots by ID in episode-plan.json."
     },
     {
       "kind": "pose-set",
@@ -1779,7 +2013,7 @@
         "hand-guide",
         "reaction"
       ],
-      "note": "Standard Tier 2 acting set (WORKFLOW.md § Daily cadence). Fill a missing slot once per form, then every episode reuses it by ID in episode-plan.json."
+      "note": "Index of approved Tier 2 drawings for this form (docs/character-motion.md § Character asset library). Slots hold drawings of this form only. An empty slot is filled only when an upcoming episode needs it; episodes reuse slots by ID in episode-plan.json."
     },
     {
       "kind": "pose-set",
@@ -1797,7 +2031,7 @@
       "missing": [
         "evasive"
       ],
-      "note": "Standard Tier 2 acting set (WORKFLOW.md § Daily cadence). Fill a missing slot once per form, then every episode reuses it by ID in episode-plan.json."
+      "note": "Index of approved Tier 2 drawings for this form (docs/character-motion.md § Character asset library). Slots hold drawings of this form only. An empty slot is filled only when an upcoming episode needs it; episodes reuse slots by ID in episode-plan.json."
     },
     {
       "kind": "pose-set-standard",
@@ -1812,7 +2046,7 @@
         "evasive",
         "recovery"
       ],
-      "note": "Every recurring character form gets these drawings once: idle (4 frames), release/call, attack anticipation, attack, hand guide, reaction, evasive, recovery. Optional: stance."
+      "note": "Slot names shared by every pose-set. Demand-driven (decision 36): no form is filled in advance; idle has 4 frames, stance is optional."
     }
   ]
 }

@@ -52,3 +52,13 @@ test('resolveEpisode: rejects unknown assets, non-character actors, missing beat
   const p5 = plan(); p5.scenes[0]!.at = { word: 1 };
   assert.throws(() => resolveEpisode(p5, words, lib), /first scene must start at 0/);
 });
+
+test('resolveEpisode: an actor flips only drawings whose catalog allows mirroring', () => {
+  const flipped = (): EpisodePlan => { const p = plan(); p.scenes[0]!.actors![0]!.flip = true; return p; };
+  assert.throws(() => resolveEpisode(flipped(), words, lib), /flips byakuya.*catalog\.mirror/);
+  const allowed = new Map([...lib].map(([k, v]): [string, LibraryArt] => [k, { ...v, mirror: 'allowed' }]));
+  assert.equal(resolveEpisode(flipped(), words, allowed).scenes[0]!.actors[0]!.flip, true);
+  const posesUnreviewed = new Map(allowed);
+  posesUnreviewed.set('b-release', { ...lib.get('b-release')!, mirror: 'unreviewed' });
+  assert.throws(() => resolveEpisode(flipped(), words, posesUnreviewed), /flips b-release/);
+});

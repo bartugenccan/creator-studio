@@ -54,7 +54,11 @@ export type EpisodePlan = {
 };
 
 /** What the template needs from library.json for one asset (paths are staticFile paths after staging). */
-export type LibraryArt = { id: string; kind: string; size: [number, number]; baseline: number; frames: string[] };
+export type LibraryArt = {
+  id: string; kind: string; size: [number, number]; baseline: number; frames: string[];
+  /** library catalog.mirror; an actor may flip only drawings whose asymmetric details were reviewed (`allowed`) */
+  mirror?: 'allowed' | 'forbidden' | 'unreviewed';
+};
 
 export type ResolvedArt = { frames: string[]; size: [number, number]; baseline: number };
 export type ResolvedActor = {
@@ -142,6 +146,11 @@ export function resolveEpisode(plan: EpisodePlan, words: readonly Word[], librar
         const t = inScene(p.at, 'pose ' + p.asset);
         if (t < timeline[timeline.length - 1]!.start) throw Error(`episode plan: ${s.id} poses must be in time order`);
         timeline.push({ start: t, art: art(p.asset, true) });
+      }
+      if (a.flip) {
+        for (const id of [a.asset, ...(a.poses ?? []).map((p) => p.asset)]) {
+          if (library.get(id)!.mirror !== 'allowed') throw Error(`episode plan: ${s.id} flips ${id}, but its catalog.mirror is not "allowed" (review asymmetric costume and weapon details first)`);
+        }
       }
       const move = a.move && { dx: a.move.dx ?? 0, dy: a.move.dy ?? 0, start: inScene(a.move.from, 'move'), end: inScene(a.move.to, 'move') };
       if (move && !(move.end > move.start)) throw Error(`episode plan: ${s.id} move must end after it starts`);

@@ -16,6 +16,14 @@ working rules.
 - Tier 2 must not become a slideshow: anticipation, weight transfer, action pose, intermediates where the jump does not read, follow-through, recovery, smear/impact frames, secondary hair and cloth, profile timing, holds and fast frames, camera and environment reaction. Effects never hide a weak pose. Ask for intermediate poses after watching playback, not before.
 - Record effort in the production's `pose-benchmark.md`; do not call Tier 2 scalable before real episode assets pass.
 
+## Library before requests (user decision 2026-12-05, decision 36)
+- Tier 2 stays the default; Tier 3 only with a stated reason. Do not restart rig or layer-decomposition work, install ComfyUI, download models, train LoRAs or generate new artwork without separate authorization.
+- Before writing a pose spec: `cs anime library --form <form_key>` and match each beat on form, costume, weapon state and facing. Reuse when visually and canonically right; list reused ids under `reuse`. Request only what this episode needs. No pose packs in advance.
+- Forms are independent (Ichigo Shikai ≠ Ichigo Bankai). A pose-set slot only holds its own form's drawings; `cs anime library` fails otherwise.
+- `flip` only drawings with `catalog.mirror: allowed`, set after checking asymmetric costume and weapon details. Everything registered so far is `unreviewed`.
+- Register every approved pose with its full `catalog` (fields in [docs/character-motion.md § Character asset library](../../../docs/character-motion.md#character-asset-library-demand-driven)) and point the matching pose-set slot at it when it fills one.
+- The provider is replaceable through files only (request package in, `<pose id>.png` out; § Artwork provider boundary). Record provider, prompt changes and seed/version in the package README, or `unrecorded`; never invent them. Episodes 003–005 fill [artwork-benchmark.md](../../../channels/anime-in-bits/artwork-benchmark.md).
+
 ## Hard rules (Tier 3)
 - Rigby2D **v0.6.2 @ 5ff5936** only, outside the repo. No in-house skeletal engine. Remotion renders.
 - Rigby is used only through `build-rig.sh` (Nearest filter, double export with hash compare).

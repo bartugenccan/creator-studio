@@ -27,6 +27,57 @@ interface Item extends HashedFile {
   frames?: HashedFile[];
   layers?: HashedFile[];
   provider?: { project?: HashedFile };
+  /** a master/pose id on character drawings; motions record an object here */
+  derived_from?: string | Record<string, unknown>;
+  catalog?: Catalog;
+}
+
+// ── Character asset catalog (docs/character-motion.md § Character asset library) ─────────────────────────────────
+
+/** Lookup keys for a character drawing. Franchise, character, approval, master (derived_from/style_version) and hash
+ *  are the item's existing fields. `form_key` names the form's pose-set recipe; forms never share drawings. */
+export interface Catalog {
+  form_key: string;
+  costume: string;
+  weapon_state: string;
+  facing: 'left' | 'right' | 'front' | 'back' | 'n/a';
+  pose_category: string;
+  action: string;
+  /** flip in an episode plan only when `allowed` (asymmetric costume/weapon details reviewed) */
+  mirror: 'allowed' | 'forbidden' | 'unreviewed';
+}
+export const CHARACTER_KINDS = new Set(['form', 'pose', 'expression', 'special-movement']);
+const FACINGS = new Set(['left', 'right', 'front', 'back', 'n/a']);
+const MIRRORS = new Set(['allowed', 'forbidden', 'unreviewed']);
+type Recipe = { kind: string; id: string; slots?: Record<string, string | null> | string[]; missing?: string[] };
+
+/** Every character drawing carries a catalog; pose-set slots hold only drawings of that form. Throws on the first error. */
+export function validateCatalog(items: readonly Item[], recipes: readonly Recipe[]): void {
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const sets = new Map(recipes.filter((r) => r.kind === 'pose-set').map((r) => [r.id, r]));
+  for (const it of items) {
+    if (typeof it.derived_from === 'string' && !byId.has(it.derived_from)) throw Error(`${it.id}: derived_from ${it.derived_from} is not in the library`);
+    if (!CHARACTER_KINDS.has(it.kind)) continue;
+    const c = it.catalog;
+    if (!c) throw Error(`${it.id}: character ${it.kind} has no catalog`);
+    for (const k of ['form_key', 'costume', 'weapon_state', 'pose_category', 'action'] as const) {
+      if (typeof c[k] !== 'string' || !c[k].trim()) throw Error(`${it.id}: catalog.${k} is missing`);
+    }
+    if (!sets.has(c.form_key)) throw Error(`${it.id}: catalog.form_key ${c.form_key} has no pose-set recipe`);
+    if (!FACINGS.has(c.facing)) throw Error(`${it.id}: catalog.facing ${String(c.facing)} is not one of ${[...FACINGS].join(', ')}`);
+    if (!MIRRORS.has(c.mirror)) throw Error(`${it.id}: catalog.mirror ${String(c.mirror)} is not one of ${[...MIRRORS].join(', ')}`);
+  }
+  for (const r of sets.values()) {
+    const slots = r.slots && !Array.isArray(r.slots) ? r.slots : {};
+    const empty = Object.entries(slots).filter(([, v]) => v === null).map(([k]) => k).sort();
+    if (JSON.stringify(empty) !== JSON.stringify([...(r.missing ?? [])].sort())) throw Error(`pose-set ${r.id}: missing does not match its empty slots`);
+    for (const [slot, id] of Object.entries(slots)) {
+      if (id === null) continue;
+      const it = byId.get(id);
+      if (!it) throw Error(`pose-set ${r.id}.${slot}: ${id} is not in the library`);
+      if (it.catalog?.form_key !== r.id) throw Error(`pose-set ${r.id}.${slot}: ${id} belongs to form ${String(it.catalog?.form_key)}; forms do not share drawings`);
+    }
+  }
 }
 interface Pilot {
   id: string;
@@ -54,9 +105,14 @@ function verifiedFile(root: string, record: HashedFile): string {
 
 export function animeLibrary(cfg: Config): { items: Item[]; files: Map<string, string> } {
   const root = join(requireMediaDir(cfg), 'library', CHANNEL);
-  const doc = readJson<{ channel: string; items: Item[] }>(join(cfg.repoRoot, 'channels', CHANNEL, 'library.json'));
+  const doc = readJson<{ channel: string; items: Item[]; recipes?: Recipe[] }>(join(cfg.repoRoot, 'channels', CHANNEL, 'library.json'));
   if (doc.channel !== CHANNEL || !Array.isArray(doc.items) || new Set(doc.items.map((i) => i.id)).size !== doc.items.length) {
     fail('Anime library has an invalid channel or duplicate asset IDs.');
+  }
+  try {
+    validateCatalog(doc.items, doc.recipes ?? []);
+  } catch (e) {
+    fail('Anime library catalog: ' + (e as Error).message);
   }
   const files = new Map<string, string>();
   for (const item of doc.items) {
@@ -192,7 +248,8 @@ export function episodeLibrary(items: Item[]): Map<string, LibraryArt> {
     const x = it as Item & { dimensions?: [number, number]; anchors?: { baseline?: number } };
     if (!x.dimensions) continue;
     const files = x.frames?.length ? x.frames : x.path ? [x] : [];
-    out.set(it.id, { id: it.id, kind: it.kind, size: x.dimensions, baseline: x.anchors?.baseline ?? x.dimensions[1], frames: files.map((f) => 'lib/' + f.path) });
+    out.set(it.id, { id: it.id, kind: it.kind, size: x.dimensions, baseline: x.anchors?.baseline ?? x.dimensions[1], frames: files.map((f) => 'lib/' + f.path),
+      ...(it.catalog ? { mirror: it.catalog.mirror } : {}) });
   }
   return out;
 }

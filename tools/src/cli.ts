@@ -53,7 +53,7 @@ import { VERDICTS, type Verdict, createIdea, deferIdea, listIdeas, readIdea, rec
 
 const HELP = `cs — Creator Studio
   channels                                          (active production channels)
-  anime library                                     (validate local Anime in Bits library and rights labels)
+  anime library [--form <key>]                      (validate the Anime in Bits library, catalog and rights; list one form)
   anime register-pilot                              (register the approved internal review; no publishing gates)
   anime scaffold <id>                               (six-beat episode-plan.json + pronunciation files; never overwrites)
   anime render <id> [--dry-run] [--replace]          (episode-plan.json → silent AIBEpisode picture in MEDIA_DIR motion/)
@@ -192,6 +192,7 @@ export function main(argv: string[]): number | Promise<number> {
       preview: { type: 'boolean' },
       confirm: { type: 'boolean' },
       composition: { type: 'string' },
+      form: { type: 'string' },
       replace: { type: 'boolean' },
       thumbnails: { type: 'boolean' },
       sheets: { type: 'boolean' },
@@ -245,7 +246,13 @@ export function main(argv: string[]): number | Promise<number> {
     case 'anime': {
       if (sub === 'library') {
         const result = animeLibrary(cfg);
-        for (const item of result.items) console.log(`${item.id} · ${item.kind} · ${item.rights.status}`);
+        const form = typeof o.form === 'string' ? o.form : undefined;   // --form <form_key>: that form's drawings only
+        for (const item of result.items) {
+          const c = item.catalog;
+          if (form && c?.form_key !== form) continue;
+          const cat = c ? ` · ${c.form_key} · ${c.pose_category}/${c.action} · ${c.facing} · weapon ${c.weapon_state} · mirror ${c.mirror}` : '';
+          console.log(`${item.id} · ${item.kind}${cat} · ${item.approval} · ${item.rights.status}`);
+        }
         console.log(`${result.files.size} files verified`);
         return 0;
       }
@@ -272,7 +279,7 @@ export function main(argv: string[]): number | Promise<number> {
         console.log(JSON.stringify(animeEpisodeRender(cfg, a1, { replace: !!o['replace'], dryRun: !!o['dry-run'] }), null, 2));
         return 0;
       }
-      return fail('Usage: cs anime library | scaffold <id> | render <id> [--dry-run] [--replace] | register-pilot | render-pilot [--dry-run] | motion preview <motion-id>');
+      return fail('Usage: cs anime library [--form <key>] | scaffold <id> | render <id> [--dry-run] [--replace] | register-pilot | render-pilot [--dry-run] | motion preview <motion-id>');
     }
     case 'doctor': {
       const lines = doctor(cfg);

@@ -124,7 +124,7 @@ def main():
         review.mkdir(parents=True, exist_ok=False)
         review_sheet(Image.open(lib / hist['path']).convert('RGBA'), Image.open(dest).convert('RGBA'), review)
         (review / 'ingest-report.md').write_text((ing / 'report.md').read_text(encoding='utf8'), encoding='utf8')
-        item = {k: hist[k] for k in ('anime', 'character', 'arc', 'form', 'weapon') if k in hist}
+        item = {k: hist[k] for k in ('anime', 'character', 'arc', 'form', 'weapon', 'catalog') if k in hist}
         item.update({'id': a.id, 'kind': 'form', 'style_version': a.id, 'dimensions': hist.get('dimensions'),
                      'approval': 'pending_user_review', 'derived_from': hist['id'],
                      'source': f"Rig-ready master from layered artwork (spec {parts['spec']}); ingest {ing.name}. "

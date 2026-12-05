@@ -137,8 +137,13 @@ def cmd_request(a):
              '| character | # | pose | what | entry → exit | ground | folder |', '|---|---|---|---|---|---|---|'] + rows
     lines += ['', '## Reused, no new artwork', ''] + (reuse or ['- none'])
     lines += ['', '## Effort log (fill in while generating)', '',
-              '| pose | attempts | accepted attempt | minutes | note |', '|---|---|---|---|---|']
-    lines += [f"| `{p['id']}` |  |  |  |  |" for ch in spec['characters'] for p in ch['poses']]
+              'Active = minutes you spent working; elapsed = wall-clock minutes until the accepted image, waiting included.', '',
+              '| pose | attempts | accepted attempt | active min | elapsed min | note |', '|---|---|---|---|---|---|']
+    lines += [f"| `{p['id']}` |  |  |  |  |  |" for ch in spec['characters'] for p in ch['poses']]
+    lines += ['', '## Provenance (docs/character-motion.md § Artwork provider boundary)', '',
+              'Write `unrecorded` for anything the provider does not show. Never guess a seed or model version.', '',
+              '- provider and model as shown: ', '- prompt changes from `prompt.md` (paste the sent text if it differs): ',
+              '- seed / model version / settings: ', '- cost (credits or plan): ']
     (out / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf8')
     print(json.dumps({'ok': True, 'out': str(out), 'poses': len(rows)}))
 

@@ -53,7 +53,73 @@ weak pose. The number of poses follows the action, not a fixed count.
 Recorded per character in the production's `pose-benchmark.md`: artwork requests, failed generation attempts,
 manual correction effort, preparation time, pose consistency, motion quality at playback, reuse across episodes,
 compared with the Tier 3 preparation of the same character. Tier 2 is called scalable only after real episode
-assets pass.
+assets pass. From episode 003 on, the three-episode artwork benchmark below replaces this per-character table.
+
+## Character asset library (demand-driven)
+
+User decision 2026-12-05 ([open decision 36](architecture.md#açık-kararlar)). The library grows as a side effect of
+episodes; it is not a separate project and never delays an episode. There is one registry,
+`channels/anime-in-bits/library.json`; do not add a parallel manifest.
+
+**Where each lookup key lives** (character drawings: kinds `form`, `pose`, `expression`, `special-movement`):
+
+| key | field |
+|---|---|
+| franchise | `anime` |
+| character | `character` |
+| character form | `catalog.form_key` = id of the form's `pose-set` recipe (`ichigo-shikai`, `ichigo-bankai`, `byakuya-bankai`) |
+| costume state | `catalog.costume` (`shihakusho`, `bankai-coat`, `captain-haori-scarf-removed`) |
+| weapon state | `catalog.weapon_state` (`tensa-zangetsu-held`, `sealed-sword-held`, `empty-handed`, `not-shown`) |
+| facing | `catalog.facing`: `left` · `right` · `front` · `back` · `n/a` (multi-character panel) |
+| pose category | `catalog.pose_category` (`idle`, `stance`, `anticipation`, `attack`, `release`, `hand-guide`, `reaction`, `evasive`, `recovery`, `in-between`, `portrait`) |
+| gesture / action | `catalog.action` (`dodge-anticipation`, `wrist-guide-small`) |
+| mirroring | `catalog.mirror`: `allowed` · `forbidden` · `unreviewed` |
+| approval | `approval` (+ `approval_scope`, `approved_by`) |
+| master artwork version | `derived_from` (master id) + `style_version` |
+| hash | `sha256` (and per-frame hashes) |
+
+`cs anime library` fails when a character drawing has no catalog, a `form_key` has no pose-set recipe, a facing or
+mirror value is unknown, a `derived_from` id is missing, a recipe's `missing` list disagrees with its empty slots, or a
+pose-set slot holds a drawing of another form. **Forms are independent:** Ichigo Shikai and Ichigo Bankai never share a
+slot or stand in for each other. A transformation scene may still switch an actor from one form's drawing to the
+other's in `episode-plan.json`.
+
+**Mirroring.** `episode-plan.json` may `flip` an actor only when every drawing it shows has `catalog.mirror: allowed`.
+Set `allowed` only after checking asymmetric details (hair parting, kenseikan, sword side and hand, scarf, sleeve and
+coat tears, insignia). Every drawing registered so far is `unreviewed`. A mirrored drawing that breaks canon is a
+`forbidden` item, not a render-time fix.
+
+**Per episode (demand-driven).**
+1. From the storyboard, list the acting beats per character form.
+2. `cs anime library --form <form_key>` and match each beat to an approved drawing (same form, costume, weapon state,
+   facing; flip only when `mirror: allowed`). Reuse when it is visually and canonically right.
+3. Request only what is still missing, in the episode's pose spec (`reuse` lists the matched ids).
+4. Register each newly approved pose with its catalog, and point the form's `pose-set` slot at it when it fills one.
+   Slots are an index of what exists; an empty slot is not a to-do. No pose packs ahead of a real episode.
+
+## Artwork provider boundary
+
+The artwork generator must be replaceable (the current external reference-based generator; later, possibly a local
+ComfyUI workflow, a reference-based image-editing API or another provider) without changing storyboards, pose specs,
+normalisation, ingestion or rendering. The boundary already exists as files; there is no provider abstraction in code
+and none is to be written until a provider is actually integrated.
+
+| side | contract |
+|---|---|
+| in (to any provider) | the `poses.py request` package: per pose `reference.png` (master on #00FF00), `prompt.md`, `request.json`; `batch.md` per character. For a fix, `hybrid.py masks` gives `request.png`, `mask.png`, `reference.png`, `prompt.md` (masked inpainting) |
+| out (from any provider) | `<generated dir>/<pose id>.png` at any size and scale, on a green or transparent background |
+| provenance | the package `README.md` effort log: provider and model as shown to the user, the prompt actually sent (when it differs from `prompt.md`), attempts, user minutes and, when the provider exposes them, seed and model version. Never invent missing values; write `unrecorded` |
+| downstream (provider-independent) | `poses.py normalize` → verdicts → register (catalog) → `episode-plan.json` / `MotionClip` → `cs anime render` |
+
+A new provider is acceptable only if its output passes the same normalisation and verdicts without changes downstream.
+
+## Artwork benchmark: episodes 003–005
+
+Rollup: [channels/anime-in-bits/artwork-benchmark.md](../channels/anime-in-bits/artwork-benchmark.md). Primary
+success metric: less user intervention and production time with no loss of artwork quality. After episode 005 the
+evidence decides whether a local-generation PoC is justified (conditions in that file). Until then: no ComfyUI
+installation, no model downloads, no LoRA training, no paid calls and no new artwork generation without separate
+authorization; Tier 3 and layer decomposition stay closed.
 
 ## Setup (pinned)
 
@@ -104,6 +170,7 @@ A layer dir holds `parts/<name>.png` + `parts/<name>.rgba` (raw RGBA, same canva
 | `rig` | `provider{name, version, commit, project{path, sha256}}`, `layers[]` (hashed), `joints`, approval, rights |
 | `clip` | `category` (idle, hold, raise, drop, hand-raise, guide, defend, dodge, dash, attack-prep, attack, recover, react), `source{file, animation}`, `timing{anticipation, action, follow_through, recovery}` |
 | `motion` | `frames[]` (hashed), `fps` ≤ 60, whole-number `hold`, `derived_from{rig, clip, profile}` pointing at a real rig, clip and profile in `motion-profiles.json` |
+| `form`, `pose`, `expression`, `special-movement` | `catalog` ([Character asset library](#character-asset-library-demand-driven)); checked in `tools/src/anime.ts` `validateCatalog` |
 
 Character personality lives in `channels/anime-in-bits/motion-profiles.json` (time scale, hold,
 amplitude, anticipation, overshoot, secondary motion, "never" list), not in the clips.
