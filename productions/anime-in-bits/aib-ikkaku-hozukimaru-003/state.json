@@ -5,7 +5,7 @@
   "title": "Ikkaku's Hōzukimaru: The Spear That Isn't a Spear",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 4,
+  "stage": 5,
   "paused": false,
   "created_at": "2026-12-05T18:23:00.072Z",
   "gates": {
@@ -31,7 +31,31 @@
       "at": "2026-12-05T18:23:00.101Z",
       "type": "started",
       "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-05T18:30:51.184Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T18:30:58.198Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
     }
   ],
-  "runs": []
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-05T18-26-13-054Z-1963a5",
+      "started_at": "2026-12-05T18:26:13.056Z",
+      "ended_at": "2026-12-05T18:30:51.182Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-ikkaku-hozukimaru-003/claim-ledger.md",
+        "repo:productions/anime-in-bits/aib-ikkaku-hozukimaru-003/research.md",
+        "repo:productions/anime-in-bits/aib-ikkaku-hozukimaru-003/sources.csv"
+      ],
+      "violations": []
+    }
+  ]
 }

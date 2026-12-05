@@ -5,7 +5,7 @@
   "title": "Shikai vs Bankai: What Actually Changes",
   "format": "anime-explainer",
   "fixture": false,
-  "stage": 4,
+  "stage": 5,
   "paused": false,
   "created_at": "2026-12-05T18:23:02.147Z",
   "gates": {
@@ -31,7 +31,31 @@
       "at": "2026-12-05T18:23:02.175Z",
       "type": "started",
       "detail": "stage 4"
+    },
+    {
+      "at": "2026-12-05T18:34:42.927Z",
+      "type": "audit",
+      "detail": "research-agent: accepted (3 değişiklik, 0 ihlal)"
+    },
+    {
+      "at": "2026-12-05T18:34:55.733Z",
+      "type": "advance",
+      "detail": "4 → 5 story-development"
     }
   ],
-  "runs": []
+  "runs": [
+    {
+      "agent": "research-agent",
+      "snapshot_id": "2026-12-05T18-30-59-487Z-ef7bd4",
+      "started_at": "2026-12-05T18:30:59.488Z",
+      "ended_at": "2026-12-05T18:34:42.925Z",
+      "result": "accepted",
+      "changed": [
+        "repo:productions/anime-in-bits/aib-shikai-vs-bankai-004/claim-ledger.md",
+        "repo:productions/anime-in-bits/aib-shikai-vs-bankai-004/research.md",
+        "repo:productions/anime-in-bits/aib-shikai-vs-bankai-004/sources.csv"
+      ],
+      "violations": []
+    }
+  ]
 }
