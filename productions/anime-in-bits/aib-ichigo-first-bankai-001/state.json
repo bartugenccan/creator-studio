@@ -10,7 +10,7 @@
   "created_at": "2026-12-04T12:18:07.852Z",
   "gates": {},
   "waivers": [],
-  "publish_status": "not_uploaded",
+  "publish_status": "published",
   "upload_id": null,
   "events": [
     {
@@ -21,6 +21,11 @@
       "at": "2026-12-04T12:18:07.853Z",
       "type": "internal_review_imported",
       "detail": "User approved the pilot as a production format. Approved internal V3: faafb0d42ff60b0cbef06e404345d77cae8bf84c0983e14c2b490d7c377bbbf3. Original episode audio is internal-only. No retrospective publishing gate entries."
+    },
+    {
+      "at": "2026-12-05T18:09:03.644Z",
+      "type": "published_by_user",
+      "detail": "User published outside cs (no cs upload, no G5 record). YouTube https://youtube.com/shorts/myheDADxJz8 (public, publishDate 2026-12-04T03:49:02-08:00, checked via YouTube oEmbed + watch page 2026-12-05); Instagram https://www.instagram.com/p/DghrRjzqSV5/ (user-provided)."
     }
   ],
   "runs": []

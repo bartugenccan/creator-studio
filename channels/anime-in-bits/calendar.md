@@ -9,8 +9,8 @@ Daily Shorts/Reels from 2026-12-06 ([decision 35](../../docs/architecture.md#aç
 
 | # | Date | Arc | Working title | Idea ID | New assets | Reused |
 |---|---|---|---|---|---|---|
-| 1 | — | Soul Society | Ichigo’s First Bankai: Tensa Zangetsu Explained | `aib-ichigo-first-bankai-001` | — | — |
-| 2 | — | Soul Society | Byakuya’s Bankai: Senbonzakura Kageyoshi Explained | `aib-byakuya-bankai-002` | — | — |
+| 1 | 2026-12-04 | Soul Society | Ichigo’s First Bankai: Tensa Zangetsu Explained | `aib-ichigo-first-bankai-001` | published: [YouTube](https://youtube.com/shorts/myheDADxJz8) · [Instagram](https://www.instagram.com/p/DghrRjzqSV5/) | — |
+| 2 | 2026-12-05 | Soul Society | Byakuya’s Bankai: Senbonzakura Kageyoshi Explained | `aib-byakuya-bankai-002` | published: [YouTube](https://youtube.com/shorts/01iJmmk8pPc) · [Instagram](https://www.instagram.com/p/Dgkj7L5qZJa/) | — |
 | 3 | 2026-12-06 | Soul Society | Ikkaku's Hōzukimaru: The Sword That Splits Into a Spear | `aib-ikkaku-hozukimaru-003` | Ikkaku (Shikai) | ichigo-shikai poses s1–s4 |
 | 4 | 2026-12-07 | Soul Society | Renji's Zabimaru: How a Sword Becomes a Whip | `aib-renji-zabimaru-004` | Renji (Shikai) | ichigo-shikai poses |
 | 5 | 2026-12-08 | Primer | Shikai vs Bankai: What Actually Changes | `aib-shikai-vs-bankai-005` | — | ichigo-shikai, ichigo-bankai, byakuya, renji |

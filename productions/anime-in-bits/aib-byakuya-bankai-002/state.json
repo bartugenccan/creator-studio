@@ -44,7 +44,7 @@
     }
   },
   "waivers": [],
-  "publish_status": "not_uploaded",
+  "publish_status": "published",
   "upload_id": null,
   "events": [
     {
@@ -360,6 +360,11 @@
       "at": "2026-12-05T14:42:43.390Z",
       "type": "advance",
       "detail": "16 → 17 audio-post"
+    },
+    {
+      "at": "2026-12-05T18:09:03.651Z",
+      "type": "published_by_user",
+      "detail": "User published outside cs (no cs upload, no G5 record). YouTube https://youtube.com/shorts/01iJmmk8pPc (public, publishDate 2026-12-05T07:14:40-08:00, checked via YouTube oEmbed + watch page 2026-12-05); Instagram https://www.instagram.com/p/Dgkj7L5qZJa/ (user-provided)."
     }
   ],
   "runs": [
