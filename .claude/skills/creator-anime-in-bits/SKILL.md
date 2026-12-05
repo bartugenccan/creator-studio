@@ -18,6 +18,10 @@ Routing: `anime-explainer` is an established format, so `cs route` keeps the sha
 
 Pilot lessons worth carrying forward: use an opaque prior-form inset if a comparison helps, and a dedicated reveal pose and standoff for the iconic action. Keep authoring on the retained pixel grid. Match proof to the exact episode. Leave otherwise clear Japanese names alone. Preserve speech pauses when revising picture timing.
 
+## Daily cadence
+
+The channel publishes daily from the [content calendar](../../../channels/anime-in-bits/calendar.md). Build episodes with the episode template: `cs anime scaffold <id>`, then `episode-plan.json` with library IDs only, then `cs anime render <id>`. Reuse `pose-set` drawings before requesting new ones. Batch research, scripts, voice and pose requests by week, and keep gates per episode. External `ig-*` and `yt-*` skills give input for hooks, captions, titles and retention only, and never replace a stage or a gate. See [WORKFLOW § Daily cadence](../../../channels/anime-in-bits/WORKFLOW.md#daily-cadence).
+
 ## Character motion
 Character action goes through [creator-character-motion](../creator-character-motion/SKILL.md), which picks the tier: Tier 1 master + idle + staging; **Tier 2 pose-first (default for action)**, complete poses drawn from the approved master and timed in `MotionClip`; Tier 3 articulated Rigby2D rig only when continuous motion or heavy reuse justifies it. Keep each character's motion profile (Byakuya restrained and ceremonial, Ichigo athletic and explosive). Moving a whole flattened sprite is only for camera-style moves, never for a dodge or a hand gesture.
 

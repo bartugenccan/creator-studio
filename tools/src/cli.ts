@@ -23,7 +23,7 @@ import { checkFailed, checkText, generate, plan, planText, voiceCheck, voiceEnv 
 import { exportFinal, renderPreview } from './render.ts';
 import { advance, approveGate, gateCheckText, reopenScriptReview, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
 import { CHANNELS, DEFAULT_REPO, isChannel, loadConfig, mediaProductionDir, requireMediaDir } from './paths.ts';
-import { animeLibrary, animeMotionPreview, registerAnimePilot, renderAnimePilot } from './anime.ts';
+import { animeEpisodeRender, animeLibrary, animeMotionPreview, animeScaffold, registerAnimePilot, renderAnimePilot } from './anime.ts';
 import { animeSpeech, animeVoiceEnv, approveAnimeAudition, importAnimeAlignment } from './anime-voice.ts';
 import { SIGNALS_FILE, analyzeFile, signalsPath, signalsSummary } from './signals.ts';
 import { realDeps, youtubeAuth, youtubeCheck } from './publish/commands.ts';
@@ -55,6 +55,8 @@ const HELP = `cs — Creator Studio
   channels                                          (active production channels)
   anime library                                     (validate local Anime in Bits library and rights labels)
   anime register-pilot                              (register the approved internal review; no publishing gates)
+  anime scaffold <id>                               (six-beat episode-plan.json + pronunciation files; never overwrites)
+  anime render <id> [--dry-run] [--replace]          (episode-plan.json → silent AIBEpisode picture in MEDIA_DIR motion/)
   anime render-pilot [--dry-run]                     (internal-only reproduction, never a publishing export)
 
   doctor
@@ -261,7 +263,16 @@ export function main(argv: string[]): number | Promise<number> {
         console.log(`${a2} · ${r.frames} drawings · ${r.out}`);
         return 0;
       }
-      return fail('Usage: cs anime library | register-pilot | render-pilot [--dry-run] | motion preview <motion-id>');
+      if (sub === 'scaffold' && a1) {
+        const w = animeScaffold(cfg, a1);
+        console.log(w.length ? 'written: ' + w.join(', ') : 'nothing to write (files exist)');
+        return 0;
+      }
+      if (sub === 'render' && a1) {
+        console.log(JSON.stringify(animeEpisodeRender(cfg, a1, { replace: !!o['replace'], dryRun: !!o['dry-run'] }), null, 2));
+        return 0;
+      }
+      return fail('Usage: cs anime library | scaffold <id> | render <id> [--dry-run] [--replace] | register-pilot | render-pilot [--dry-run] | motion preview <motion-id>');
     }
     case 'doctor': {
       const lines = doctor(cfg);

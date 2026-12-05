@@ -1738,6 +1738,81 @@
         "byakuya-throat-reaction-neck-r2"
       ],
       "note": "Use the user-approved short-neck revision for eligible internal work. The original V3 assets remain pinned for pilot reproduction."
+    },
+    {
+      "kind": "pose-set",
+      "id": "ichigo-shikai",
+      "slots": {
+        "idle": "ichigo-shikai",
+        "release": "ichigo-release",
+        "attack-anticipation": "bankai-002-ichigo-shikai-s2-attack-anticipation",
+        "attack": null,
+        "hand-guide": null,
+        "reaction": null,
+        "evasive": "bankai-002-ichigo-shikai-s3-evasive-motion",
+        "recovery": "bankai-002-ichigo-shikai-s4-recovery",
+        "stance": "bankai-002-ichigo-shikai-s1-defensive-stance"
+      },
+      "missing": [
+        "attack",
+        "hand-guide",
+        "reaction"
+      ],
+      "note": "Standard Tier 2 acting set (WORKFLOW.md § Daily cadence). Fill a missing slot once per form, then every episode reuses it by ID in episode-plan.json."
+    },
+    {
+      "kind": "pose-set",
+      "id": "ichigo-bankai",
+      "slots": {
+        "idle": "ichigo-bankai",
+        "release": null,
+        "attack-anticipation": "bankai-002-ichigo-bankai-i2-dodge-anticipation",
+        "attack": "ichigo-bankai-throat",
+        "hand-guide": null,
+        "reaction": null,
+        "evasive": "bankai-002-ichigo-bankai-i3-evasive-leap",
+        "recovery": "bankai-002-ichigo-bankai-i4-recovery",
+        "stance": "bankai-002-ichigo-bankai-i1-defensive-stance"
+      },
+      "missing": [
+        "release",
+        "hand-guide",
+        "reaction"
+      ],
+      "note": "Standard Tier 2 acting set (WORKFLOW.md § Daily cadence). Fill a missing slot once per form, then every episode reuses it by ID in episode-plan.json."
+    },
+    {
+      "kind": "pose-set",
+      "id": "byakuya-bankai",
+      "slots": {
+        "idle": "byakuya-neck-r2",
+        "release": "bankai-002-byakuya-r1-b2-sword-release",
+        "attack-anticipation": "bankai-002-byakuya-r1-b1-sword-hold",
+        "attack": "bankai-002-byakuya-r1-b1-sword-cut",
+        "hand-guide": "bankai-002-byakuya-r3-b4v2-hand-guide",
+        "reaction": "byakuya-throat-reaction-neck-r2",
+        "evasive": null,
+        "recovery": "bankai-002-byakuya-r2-b2b-arm-lowering"
+      },
+      "missing": [
+        "evasive"
+      ],
+      "note": "Standard Tier 2 acting set (WORKFLOW.md § Daily cadence). Fill a missing slot once per form, then every episode reuses it by ID in episode-plan.json."
+    },
+    {
+      "kind": "pose-set-standard",
+      "id": "aib-standard-slots",
+      "slots": [
+        "idle",
+        "release",
+        "attack-anticipation",
+        "attack",
+        "hand-guide",
+        "reaction",
+        "evasive",
+        "recovery"
+      ],
+      "note": "Every recurring character form gets these drawings once: idle (4 frames), release/call, attack anticipation, attack, hand guide, reaction, evasive, recovery. Optional: stance."
     }
   ]
 }

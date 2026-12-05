@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { constants, copyFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs';
+import { constants, copyFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { ffmpegOk, ffprobe } from './media.ts';
@@ -7,7 +7,8 @@ import { realMotionDeps } from './motion.ts';
 import { type MotionRecord, validateMotionRecords } from './motion-registry.ts';
 import { type Config, CHANNELS, isWithinOrEqual, mediaProductionDir, productionDir, requireMediaDir } from './paths.ts';
 import { addEvent, findProduction, loadState, newState, saveState } from './state.ts';
-import { fail, fileExists, readJson, sha256FileSync } from './util.ts';
+import { fail, fileExists, readJson, sha256FileSync, writeJson } from './util.ts';
+import { type EpisodePlan, type EpisodeProps, type LibraryArt, type Word, planAssets, resolveEpisode } from '../../remotion/src/anime-in-bits/episodePlan.ts';
 
 const CHANNEL = 'anime-in-bits';
 export const ANIME_PILOT = 'aib-ichigo-first-bankai-001';
@@ -177,4 +178,111 @@ export function animeMotionPreview(cfg: Config, id: string): { out: string; fram
   } finally {
     rmSync(stage, { recursive: true, force: true });
   }
+}
+
+// ── Episode template (channels/anime-in-bits/WORKFLOW.md § Daily cadence) ──────────────────────────────────────────
+
+export const EPISODE_PLAN = 'episode-plan.json';
+const EPISODE_VISUAL = 'motion/episode-visual.mp4';
+
+/** Library items as drawable art for the template; staticFile paths are `lib/<registry path>`. */
+export function episodeLibrary(items: Item[]): Map<string, LibraryArt> {
+  const out = new Map<string, LibraryArt>();
+  for (const it of items) {
+    const x = it as Item & { dimensions?: [number, number]; anchors?: { baseline?: number } };
+    if (!x.dimensions) continue;
+    const files = x.frames?.length ? x.frames : x.path ? [x] : [];
+    out.set(it.id, { id: it.id, kind: it.kind, size: x.dimensions, baseline: x.anchors?.baseline ?? x.dimensions[1], frames: files.map((f) => 'lib/' + f.path) });
+  }
+  return out;
+}
+
+function readWords(dir: string): Word[] {
+  const file = join(dir, 'words.json');
+  if (!fileExists(file)) fail('words.json is missing; align the narration first (cs voice align / cs transcribe).');
+  const doc = readJson<{ words?: Word[] }>(file);
+  if (!Array.isArray(doc.words) || !doc.words.length) fail('words.json has no words.');
+  return doc.words;
+}
+
+/** Resolves episode-plan.json against words.json and the verified library (no rendering). */
+export function animeEpisodeProps(cfg: Config, id: string) {
+  const { channel, dir } = findProduction(cfg, id);
+  if (channel !== CHANNEL) fail(`${id} is not an Anime in Bits production.`);
+  const planFile = join(dir, EPISODE_PLAN);
+  if (!fileExists(planFile)) fail(`${EPISODE_PLAN} is missing; run cs anime scaffold ${id}.`);
+  const plan = readJson<EpisodePlan>(planFile);
+  if (plan.id !== id) fail(`${EPISODE_PLAN} belongs to ${plan.id}, not ${id}.`);
+  const lib = animeLibrary(cfg);
+  let props: EpisodeProps;
+  try {
+    props = resolveEpisode(plan, readWords(dir), episodeLibrary(lib.items));
+  } catch (e) {
+    fail((e as Error).message);
+  }
+  return { plan, planFile, props, lib, dir };
+}
+
+/** cs anime render <id>: silent AIBEpisode picture into MEDIA_DIR/productions/anime-in-bits/<id>/motion/. */
+export function animeEpisodeRender(cfg: Config, id: string, opts: { replace?: boolean; dryRun?: boolean } = {}) {
+  const { plan, planFile, props, lib } = animeEpisodeProps(cfg, id);
+  const assets = planAssets(plan);
+  const files = new Set<string>();
+  for (const a of assets) for (const f of episodeLibrary(lib.items).get(a)!.frames) files.add(f.slice('lib/'.length));
+  const media = requireMediaDir(cfg);
+  const out = join(mediaProductionDir(media, CHANNEL, id), EPISODE_VISUAL);
+  const summary = { composition: 'AIBEpisode', scenes: props.scenes.length, seconds: Number(props.duration.toFixed(3)), assets, out };
+  if (opts.dryRun) return summary;
+  if (fileExists(out) && !opts.replace) fail(`${EPISODE_VISUAL} exists; pass --replace to render a new one.`);
+  const d = realMotionDeps(cfg);
+  const tmp = mkdtempSync(join(tmpdir(), 'cs-aib-episode-'));
+  try {
+    const pub = join(tmp, 'public');
+    const save = (from: string, rel: string) => {
+      const dest = join(pub, rel);
+      mkdirSync(dirname(dest), { recursive: true });
+      copyFileSync(from, dest, constants.COPYFILE_EXCL);
+    };
+    for (const rel of files) save(lib.files.get(rel) ?? fail('Unverified library file: ' + rel), 'lib/' + rel);
+    save(join(d.remotionDir, 'public', 'fonts', 'pressstart2p', 'PressStart2P-Regular.ttf'), 'fonts/pressstart2p/PressStart2P-Regular.ttf');
+    const propsFile = join(tmp, 'props.json');
+    writeFileSync(propsFile, JSON.stringify(props));
+    const picture = join(tmp, 'episode.mp4');
+    const r = d.exec(process.execPath, [d.remotionCli, 'render', 'src/index.ts', 'AIBEpisode', picture, '--public-dir=' + pub,
+      '--props=' + propsFile, '--codec=h264', '--crf=15', '--pixel-format=yuv420p', '--color-space=bt709', '--log=warn'], { cwd: d.remotionDir });
+    if (r.code !== 0) fail('Remotion failed: ' + r.stderr.slice(-3000));
+    mkdirSync(dirname(out), { recursive: true });
+    copyFileSync(picture, out);
+    const record = { schema: 'anime-in-bits/episode-render@1', id, composition: 'AIBEpisode', plan_sha256: sha256FileSync(planFile),
+      sha256: sha256FileSync(out), seconds: summary.seconds, assets: assets.map((a) => ({ id: a, rights: lib.items.find((i) => i.id === a)!.rights.status })) };
+    writeJson(out.replace(/\.mp4$/, '.json'), record);
+    const s = loadState(cfg, id);
+    addEvent(s, 'anime_episode_render', `${EPISODE_VISUAL} ${record.sha256} from ${EPISODE_PLAN} ${record.plan_sha256}`);
+    saveState(cfg, s);
+    return { ...summary, sha256: record.sha256 };
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** cs anime scaffold <id>: six-beat episode-plan.json + pronunciation files, never overwriting. */
+export function animeScaffold(cfg: Config, id: string): string[] {
+  const { channel, dir } = findProduction(cfg, id);
+  if (channel !== CHANNEL) fail(`${id} is not an Anime in Bits production.`);
+  const written: string[] = [];
+  const put = (name: string, body: string) => {
+    const file = join(dir, name);
+    if (fileExists(file)) return;
+    writeFileSync(file, body, { flag: 'wx' });
+    written.push(name);
+  };
+  const scene = (beat: string, word: number) => ({ id: beat, beat, at: { word }, bg: { asset: 'sokyoku-hill', push: 1.03 }, actors: [] });
+  const plan: EpisodePlan = {
+    schema: 'anime-in-bits/episode-plan@1', id, tail: 0.8, captionsTop: 1450,
+    scenes: [scene('context', 0), scene('reveal', 1), scene('appearance', 2), scene('mechanics', 3), scene('demonstration', 4), scene('takeaway', 5)] as EpisodePlan['scenes'],
+  };
+  put(EPISODE_PLAN, JSON.stringify(plan, null, 2) + '\n');
+  put('pronunciation.json', JSON.stringify({ aliases: [] }, null, 2) + '\n');
+  put('pronunciation-test.txt', '');
+  return written;
 }

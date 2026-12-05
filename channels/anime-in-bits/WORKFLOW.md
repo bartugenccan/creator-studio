@@ -62,6 +62,25 @@ node experiments/anime-explained-poc-01/render-v2.mjs video --v3
 
 The historical asset scripts expect the original D: pack and coordinates. V1 also used `make_idle.py`, `make_extras.py`, `make_props.mjs` and `render.mjs`. V2 has its own props generator and render mode. Keep existing speech and episode media under local media. The recorded pilot’s reports, approved masters, and earlier versions remain in `MEDIA_DIR/inbox/anime-explained-poc-01/work/`.
 
+## Daily cadence
+
+The channel publishes one episode a day from the [content calendar](calendar.md) ([decision 35](../../docs/architecture.md#açık-kararlar)). The speed comes from three reusable parts and weekly batches. Every gate and approval stays per episode.
+
+**Reusable parts**
+- **Episode template.** A production writes only `episode-plan.json`: scenes keyed to narration words (`{ "word": N }`, optional `edge: "end"` and `offset`, or `{ "s": seconds }`). Each scene names library IDs for the background, actors, pose switches, effects (`petals`, `pillar`, `dust`, `kick`), an optional tag and shake. The plan must cover the six beats of the [episode template](EPISODE_TEMPLATE.md); `appearance` is optional. `cs anime scaffold <id>` writes the skeleton and the pronunciation files, and never overwrites. `cs anime render <id> --dry-run` resolves and validates the plan. Without `--dry-run`, it renders the silent `AIBEpisode` picture to `MEDIA_DIR/productions/anime-in-bits/<id>/motion/episode-visual.mp4` and writes a record (plan sha256, assets and their rights labels). The edit plan uses that picture as an `own` clip. Narration, any original clip and SFX are muxed by the normal stages. Production-specific code under `remotion/src/productions/<id>/` is the exception and needs a stated reason, such as a release effect the template cannot draw.
+- **Character bank.** Every recurring form gets the standard acting set once: idle (4 frames), release, attack anticipation, attack, hand guide, reaction, evasive and recovery (`pose-set` recipes in [library.json](library.json), which list missing slots). Fill a missing slot through the Tier 2 pose request. Later episodes reuse the drawings by ID. Backgrounds are made once per arc location.
+- **Calendar asset columns.** Each calendar row lists new and reused assets, so a week's missing drawings can be requested in one batch.
+
+**Weekly batch (7 episodes)**
+1. Monthly, before the batch: run `ig-viral` and `yt-viral` (user-level plugins, decision 35). Save the merged swipe file to `research/swipe-YYYY-MM.md`. It is input for ordering and hooks, not a decision.
+2. Research, script and both reviews for the week's rows. While drafting the hook, score 3–5 options with the `ig-reel` and `yt-script` hook scorers. The scores are input; the script, reviews and G2 decide. The user gives G1, start and G2 per episode, in one sitting.
+3. Voice: one approved credit ceiling for the batch, then `cs voice test` / approve / `generate` / `align` per episode as above. G3 per episode.
+4. Pictures: request missing bank poses in one batch. Then per episode run `cs anime scaffold`, edit `episode-plan.json`, `cs anime render`, the edit plan, `cs render`, `cs qc` and G4.
+5. Package: lint the caption with `ig-caption` and `ig-human`, the title with `yt-package` and the description with `yt-seo`. Write `MEDIA_DIR/paylasilacak/anime-in-bits/<id>/` (video + `paylasim-metni.md`). The user publishes. Record publication only with platform evidence.
+6. After publication: `yt-retention` reads only a real YouTube Studio export the user provides. `ig-comment`, `ig-reply`, `ig-story` and `yt-comment` draft responses; the user posts them.
+
+Target: at most 1.5 hours of EP time per episode once the template and bank are in place. Each production logs its time in `production-log.md`; review the target against real times after the first week. Keep at least three finished episodes in stock.
+
 ## Produce the next episode with the normal Creator Studio stages
 
 Characters that act (dodge, sword release, hand guide) use the Character Motion System ([docs/character-motion.md § Animation tiers](../../docs/character-motion.md#animation-tiers), skill `creator-character-motion`). Default is **Tier 2 pose-first**: write `pose-specs/<id>.json` (template [POSE_REQUEST_TEMPLATE.md](POSE_REQUEST_TEMPLATE.md)), build the request package with `assets/rig/poses.py request` into `MEDIA_DIR/handoff/anime-in-bits/<id>/`, generate complete poses from the approved master (one conversation per character, no paid calls), normalise and register them, then time them in `MotionClip` with anticipation, follow-through, smear and impact frames. Tier 1 (master + idle + staging) covers non-action shots. Tier 3 (layered art → Rigby2D → PNG drawings) only with a stated reason. Do not drag flattened sprites for body motion.
@@ -72,10 +91,6 @@ Characters that act (dodge, sword release, hand guide) use the Character Motion 
 4. Create chapter-specific Remotion visuals under `remotion/src/productions/<id>`. Reuse the channel’s FX and word-cue patterns. Reference the resulting silent visual clips as `own` from production-local `motion/` with rights evidence. Follow the normal [edit plan](../../docs/edit-plan.md); use `cs pauses snap` for measured holds and `cs captions` for timed captions. For a separate caption sequence, set `overlay-plan.json` `burn_captions: true` and use `cs motion render <id> --composition AIBCaptionOverlay` with the ordinary overlay plan. Avoid double captions on clips that already include them.
 5. Keep `music` absent by default. Every Anime in Bits audio cue requires a matching manifest row with the verified file hash, user-approved source time range and explicit clearance evidence. Run `cs manifest validate`, `cs audio-post`, `cs render`, and `cs qc` at their existing stages. Inspect representative frames and source timing and obtain normal G4 before export. Use the standard YouTube package, user-only G5 and private-first rules. Reels are delivered as a cleared vertical asset with copy for the user’s native publishing tools.
 
-### Next planned topic
+### Next topics
 
-```powershell
-npm run cs -- idea new --id aib-byakuya-bankai-002 --title "Byakuya’s Bankai: Senbonzakura Kageyoshi Explained" --channel anime-in-bits --format anime-explainer
-```
-
-This creates an inbox note. After evaluation and explicit G1, the user's separate start action is `npm run cs -- start aib-byakuya-bankai-002`.
+The [content calendar](calendar.md) holds the order. Its ideas are already in the vault inbox with `series: bleach` and `episode: N`. After evaluation and explicit G1, the user's separate start action is `npm run cs -- start <id>`.

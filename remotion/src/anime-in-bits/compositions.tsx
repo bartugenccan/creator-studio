@@ -4,6 +4,7 @@ import { AnimeExplainedPoc01V2, Captions, usePixelFont, type PocV2Props } from '
 import type { Word } from '../shared/timing';
 import { MotionClip } from './MotionClip';
 import { motionDuration } from './motionFrame';
+import { EpisodeTemplateComposition } from './EpisodeTemplate';
 
 const fps = 30;
 const defaults: PocV2Props = { words: [], audioSeconds: 0 };
@@ -41,6 +42,7 @@ const MotionPreview: React.FC<MotionPreviewProps> = ({ frames, fps, hold, size, 
 
 export const AnimeInBitsCompositions: React.FC = () => (
   <>
+    <EpisodeTemplateComposition />
     <Composition id="AIBCaptionOverlay" component={AnimeCaptions} width={1080} height={1920} fps={fps}
       durationInFrames={1} defaultProps={{ words: [], scenes: [], captions: [] }}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, Math.round((props.scenes.at(-1)?.end ?? 0) * fps)) })} />
