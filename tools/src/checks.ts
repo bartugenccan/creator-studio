@@ -73,6 +73,10 @@ export function reviewsComplete(cfg: Config, s: State): CheckResult & { script?:
   const dir = productionDir(cfg, s.channel, s.id);
   const latest = latestScript(dir);
   if (!latest) return bad('script.vN.md yok');
+  const revision = s.script_revisions?.at(-1);
+  if (revision && latest.n < revision.minimum_version) {
+    return bad(`Yeniden açılan inceleme script.v${revision.minimum_version}.md veya daha yeni bir senaryo gerektirir.`);
+  }
   const sha = sha256FileSync(join(dir, latest.file));
   const waived = s.waivers.some((w) => w.gate === 'G2' && w.applies_to?.[latest.file] === sha);
   const problems: string[] = [];

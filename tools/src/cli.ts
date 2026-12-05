@@ -21,7 +21,7 @@ import { qcSummary, runQc } from './qc.ts';
 import { transcribe } from './transcribe.ts';
 import { checkFailed, checkText, generate, plan, planText, voiceCheck, voiceEnv } from './voice.ts';
 import { exportFinal, renderPreview } from './render.ts';
-import { advance, approveGate, gateCheckText, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
+import { advance, approveGate, gateCheckText, reopenScriptReview, reviewInfo, startProduction, statusText, waiveG2 } from './ops.ts';
 import { CHANNELS, DEFAULT_REPO, isChannel, loadConfig, mediaProductionDir, requireMediaDir } from './paths.ts';
 import { animeLibrary, animeMotionPreview, registerAnimePilot, renderAnimePilot } from './anime.ts';
 import { animeSpeech, animeVoiceEnv, approveAnimeAudition, importAnimeAlignment } from './anime-voice.ts';
@@ -68,6 +68,7 @@ const HELP = `cs — Creator Studio
   gate waive G2 <id> --reason "<gerekçe>"            (kullanıcının açık isteğiyle)
   gate check <id>
   start <id> [--fixture]                             (kullanıcının açık isteğiyle)
+  script reopen <id>                                 (yeni sürüm için önceki onayları arşivler; incelemeye döner)
   advance <id>
   status [<id>]
   state <id>
@@ -335,6 +336,12 @@ export function main(argv: string[]): number | Promise<number> {
     case 'start': {
       const s = startProduction(cfg, need(sub, '<id>'), { fixture: !!o.fixture });
       console.log(`başlatıldı: productions/${s.channel}/${s.id} (aşama ${s.stage})`);
+      return 0;
+    }
+    case 'script': {
+      if (sub !== 'reopen') fail('Kullanım: cs script reopen <id>');
+      const s = reopenScriptReview(cfg, need(a1, '<id>'));
+      console.log(`${s.id}: önceki onaylar arşivlendi · aşama ${s.stage} · yeni senaryo incelemeleri gerekli`);
       return 0;
     }
     case 'advance': {

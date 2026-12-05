@@ -148,6 +148,7 @@ Kullanıcı revizyon isterse scriptwriter `script.v(N+1).md` yazar.
 - Scriptwriter istemine kapalı kararlar listesi ve uygulanacak bulgu listesi verilir; başka bulgu uygulanmaz.
 - Bölüm kartı başlıkları senaryoda değil `director-notes.md`'de yazılır (creative-direction); yalnız başlık için yeni senaryo sürümü açılmaz.
 - Eski incelemeler yeni hash'le eşleşmez; ya incelemeler yeniden yapılır ya da kullanıcı açıkça feragat eder (`cs gate waive G2 <id> --reason "…"`). EP feragati kendisi önermez, yalnız seçenek olarak söyler.
+- G2 sonrası yeni senaryo sürümü hazır olduğunda, yayın aşamasına girmemiş prodüksiyonu `cs script reopen <id>` ile aşama 7’ye al. Komut önceki G2 ve ona bağlı kapıları geçmişe taşır. Yeni incelemeler ve sentezden sonra normal `cs advance` ile aşama 8’e geç ve yeni G2 kararını bekle.
 
 ## Asla
 - `cs gate approve G5` ve `--preview` dışındaki `cs publish` komutunu çalıştırma, hazırlayıp çalıştırma, denetimini aşmaya çalışma (pty, oturum bilgisi). Kullanıcı kendisi yazar; `cs` ajan oturumunu reddeder (açık karar 30).

@@ -48,6 +48,15 @@ export interface StateEvent {
   detail?: string;
 }
 
+export interface ScriptRevision {
+  at: string;
+  from_stage: number;
+  minimum_version: number;
+  gates: Partial<Record<GateId, GateRecord>>;
+  recording_sha256?: string;
+  preview_sha256?: string;
+}
+
 export interface State {
   schema: typeof STATE_SCHEMA;
   id: string;
@@ -64,6 +73,7 @@ export interface State {
   upload_id: string | null;
   events: StateEvent[];
   runs: RunRecord[];
+  script_revisions?: ScriptRevision[];
 }
 
 export function statePath(cfg: Config, channel: Channel, id: string): string {

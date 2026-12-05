@@ -1,17 +1,18 @@
 /** Kapı, başlatma, ilerleme ve durum işlemleri. Yalnız EP (ana oturum) çalıştırır. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkAll, gateValid, latestScript, reviewsComplete } from './checks.ts';
-import { type Config, type Channel, CHANNELS, evaluationsDir, mediaProductionDir, productionDir, productionRel, requireMediaDir } from './paths.ts';
+import { checkAll, gateValid, latestScript, reviewsComplete, scriptVersions } from './checks.ts';
+import { type Config, type Channel, CHANNELS, checkMediaDir, evaluationsDir, mediaProductionDir, productionDir, productionRel, requireMediaDir } from './paths.ts';
 import { FIRST_PRODUCTION_STAGE, type GateId, INTERIM_REVIEWS, REVIEWS, STAGES, stageByNumber } from './stages.ts';
 import { type Session, requireHumanSession } from './publish/human.ts';
-import { type State, addEvent, listProductions, loadState, newState, saveState } from './state.ts';
+import { type ScriptRevision, type State, addEvent, listProductions, loadState, newState, saveState } from './state.ts';
 import { loadWords } from './editplan.ts';
 import { MANIFEST_FILE, validateManifest } from './manifest.ts';
 import { MEASUREMENTS_FILE, type Measurements } from './qc.ts';
 import { PREVIEW } from './render.ts';
-import { fail, nowIso, readJson, sha256FileSync } from './util.ts';
+import { fail, fileExists, nowIso, readJson, sha256FileSync } from './util.ts';
 import { type IdeaNote, markInProduction, parseFrontmatter, readIdea, readVerdict, selectIdea } from './vault.ts';
+import { ttsText } from './voice.ts';
 import { PACKAGE_FILE, g5Files, packageCodeOf, verifyPackage } from './publish/package.ts';
 
 /** evaluations/<channel>/<id>.md ya da en yüksek <id>.vN.md. */
@@ -78,6 +79,48 @@ export function startProduction(cfg: Config, id: string, opts: { fixture?: boole
 }
 
 // ---------------------------------------------------------------- G2
+
+/** Onayları arşivler ve yeni sürümü mevcut inceleme akışına geri alır. */
+export function reopenScriptReview(cfg: Config, id: string): State {
+  const s = loadState(cfg, id);
+  if (s.paused) fail(`${id} duraklatılmış.`);
+  if (s.stage < 8 || s.stage >= 22 || s.publish_status !== 'not_uploaded' || s.upload_id !== null) {
+    fail('Senaryo incelemesi yalnız yayın aşamasından önce, yüklenmemiş prodüksiyonlarda (aşama 8–21) yeniden açılır.');
+  }
+  const previous = s.gates.G2;
+  if (!previous) fail('Senaryo incelemesini yeniden açmak için önceki G2 kaydı gerekir.');
+
+  const dir = productionDir(cfg, s.channel, s.id);
+  const versions = scriptVersions(dir);
+  const approved = versions.find(({ file }) => Object.hasOwn(previous.files, file));
+  if (!approved || !fileExists(join(dir, approved.file)) || readSha(cfg, s, approved.file) !== previous.files[approved.file]) {
+    fail('Önceki G2 senaryosu eksik veya onaylanan hash ile eşleşmiyor.');
+  }
+  const latest = versions.at(-1)!;
+  if (latest.n <= approved.n || !fileExists(join(dir, latest.file))) {
+    fail(`${approved.file} sürümünden daha yeni bir script.vN.md gerekli.`);
+  }
+
+  const revision: ScriptRevision = { at: nowIso(), from_stage: s.stage, minimum_version: latest.n, gates: {} };
+  const recording = loadWords(dir).words?.audio_sha256;
+  if (recording) revision.recording_sha256 = recording;
+  const media = checkMediaDir(cfg);
+  if (s.stage >= 18 && !media.ok) fail(`Önceki önizleme doğrulanamadı: ${media.errors.join('; ')}`);
+  if (media.ok) {
+    const preview = join(mediaProductionDir(media.media!, s.channel, s.id), PREVIEW);
+    if (fileExists(preview)) revision.preview_sha256 = sha256FileSync(preview);
+  }
+  for (const gate of ['G2', 'G3', 'G4', 'G5'] as const) {
+    const record = s.gates[gate];
+    if (record) revision.gates[gate] = record;
+    delete s.gates[gate];
+  }
+  (s.script_revisions ??= []).push(revision);
+  s.stage = 7;
+  addEvent(s, 'script-reopen', `${revision.from_stage} → 7 · ${approved.file} → ${latest.file}`);
+  saveState(cfg, s);
+  return s;
+}
 
 export function approveG2(cfg: Config, id: string, by: string, note?: string): State {
   const s = loadState(cfg, id);
@@ -147,6 +190,24 @@ export function approveG3(cfg: Config, id: string, by: string, note?: string): S
   const mism = Object.entries(expect).filter(([k, v]) => String(fm[k] ?? '') !== v).map(([k]) => k);
   if (mism.length) fail(`narration-deviations.md güncel değil (${mism.join(', ')} uyuşmuyor); 'cs narration-diff ${id}' yeniden çalıştırılmalı.`);
   if (!existsSync(join(dir, 'transcript.md'))) fail('transcript.md yok.');
+  if (s.script_revisions?.length) {
+    const transcript = readFm(join(dir, 'transcript.md'), 'transcript.md');
+    if (transcript.words_sha256 !== wordsSha || transcript.recording_sha256 !== recSha || transcript.recording !== wr.words.audio) {
+      fail(`transcript.md güncel değil; 'cs narration-diff ${id}' yeniden çalıştırılmalı.`);
+    }
+    const current = ttsText(readFileSync(join(dir, script), 'utf8'));
+    for (const revision of s.script_revisions) {
+      const oldG3 = revision.gates.G3;
+      const oldRecording = Object.entries(oldG3?.files ?? {}).some(([file, sha]) => file.startsWith('media:') && sha === recSha);
+      if (!oldRecording && revision.recording_sha256 !== recSha) continue;
+      const oldScript = Object.entries(revision.gates.G2?.files ?? {}).find(([file]) => /^script\.v\d+\.md$/.test(file));
+      const oldPath = oldScript && join(dir, oldScript[0]);
+      if (!oldScript || !oldPath || !fileExists(oldPath) || sha256FileSync(oldPath) !== oldScript[1] ||
+          ttsText(readFileSync(oldPath, 'utf8')) !== current) {
+        fail('Önceki senaryonun kaydı güncel anlatıma ait değil. Yeni kayıt ve transkripsiyon gerekli.');
+      }
+    }
+  }
   s.gates.G3 = {
     gate: 'G3',
     approved_at: nowIso(),
@@ -181,6 +242,9 @@ export function approveG4(cfg: Config, id: string, by: string, note?: string): S
   if (!existsSync(preview)) fail(`${PREVIEW} yok.`);
   if (!existsSync(measAbs)) fail(`${MEASUREMENTS_FILE} yok; önce 'cs qc ${id}'.`);
   const previewSha = sha256FileSync(preview);
+  if (s.script_revisions?.some((r) => r.preview_sha256 === previewSha || r.gates.G4?.files[`media:${PREVIEW}`] === previewSha)) {
+    fail('G4 için güncel senaryoyla hazırlanmış yeni bir önizleme gerekli.');
+  }
   const meas = readJson<Measurements>(measAbs);
   const measSha = sha256FileSync(measAbs);
   if (meas.sha256 !== previewSha || meas.file !== PREVIEW) problems.push('QC ölçümü güncel önizlemeye ait değil; cs qc yeniden çalışmalı');
