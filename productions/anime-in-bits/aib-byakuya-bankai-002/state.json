@@ -238,6 +238,11 @@
       "at": "2026-12-05T14:15:29.096Z",
       "type": "advance",
       "detail": "11 → 12 voice-recording"
+    },
+    {
+      "at": "2026-12-05T14:33:39.700Z",
+      "type": "voice_test_generated",
+      "detail": "Anime in Bits · estimated 98, header 39 credits"
     }
   ],
   "runs": [

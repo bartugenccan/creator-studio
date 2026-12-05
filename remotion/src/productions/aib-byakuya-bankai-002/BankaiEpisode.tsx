@@ -156,7 +156,8 @@ const Grip: React.FC<{root: string; mix: number; withoutSword?: boolean}> = ({ro
  * and moves his hand only on "guides the blades with his hands".
  */
 const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; idle: number; tick: number; v4?: boolean}> = ({root, t, at, idle, tick, v4}) => {
-  // v4: the guide gesture is b4v2 (bent elbow, open palm), reached straight from b3; b3b and b4 are not used.
+  // v4 (user, 2026-12-05): the blade-guiding gesture is b4v2 (bent elbow, palm up, wrist-led) in the close-up and the
+  // 2x wide shot; the rigid straight-arm b3b/b4 do not appear. The sword-release poses (b1, b2, b2b) are unchanged.
   const guide = v4 ? 'b4v2' : 'b4';
   const B = {x: 146, floor: 236, h: 110};
   if (t < at(4)) {
@@ -289,7 +290,7 @@ const EpisodeR3: React.FC<{root: string; t: number; at: (i: number) => number; i
     const rel = at(122);
     return <Cam zoom={1} cx={90} cy={200}>
       <Hill root={root} push={1.2} dim={.7}/>
-      <Actor root={root} pose={t < rel ? 'b1' : v4 ? 'b3' : 'b2'} x={118} floor={268} height={170}/>
+      <Actor root={root} pose={t < rel ? 'b1' : 'b2'} x={118} floor={268} height={170}/>
       <SwordFall root={root} x={118} floor={268} height={170} since={t - rel}/>
     </Cam>;
   }
@@ -328,9 +329,8 @@ const HookR3: React.FC<{root: string; t: number; h: Word[]; idle: number; tick: 
     </Cam>;
   }
   // "For Byakuya... it's a declaration of power.": close on the hand; it opens on "declaration".
-  // no straight-arm open-hand poses in v4 (user, 2026-12-05): the hand opens straight into b3, arm lowered and relaxed
   const rel = at(12);
-  const pose = t < rel ? 'b1' : 'b3';
+  const pose = t < rel ? 'b1' : t < rel + .55 ? 'b2' : 'b2b';
   const h2 = 236 + 14 * smooth(look(t, at(8), sinkAt));
   return <AbsoluteFill>
     <Hill root={root} dim={.72 - .12 * look(t, at(8), sinkAt)} push={1.23}/>

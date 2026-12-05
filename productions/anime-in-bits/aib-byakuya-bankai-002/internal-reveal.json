@@ -52,8 +52,8 @@
       "sink_end_before_bankai": 0.9,
       "tail_seconds": 0.52
     },
-    "gain_db": 10,
+    "gain_db": 11,
     "sfx_duck_db": -4,
-    "note": "User 2026-12-05: dialogue +3 dB over the v3 cut (7 → 10 dB) as a starting point, matched by measurement and listening; competing SFX -4 dB under the announcement; true peak below -1 dBTP. Pauses are minimum gaps; the take is never time-stretched."
+    "note": "User 2026-12-05: dialogue +3 dB over the v3 cut as the starting point (10 dB = level with the -14.8 LUFS narration), set to 11 dB so it sits about 1 LU above it (measured 2026-12-05); final balance by listening; competing SFX -4 dB under the announcement; true peak below -1 dBTP. Pauses are minimum gaps; the take is never time-stretched."
   }
 }
